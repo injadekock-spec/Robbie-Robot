@@ -8,6 +8,7 @@ Leerapps voor het basisonderwijs met Robbie Robot als gids. Elke app staat in ee
 | Robbie's Raketrace (maaltafels) | [`maaltafels/`](maaltafels/) | vanaf het 2de leerjaar |
 | Robbie's pixeltekenaar | [`pixeltekenaar/`](pixeltekenaar/) | 1ste en 2de leerjaar |
 | Robbie's Schaakkasteel | [`schaken/`](schaken/) | sterke denkers vanaf 7 jaar |
+| Stiltebatterij | [`stiltebatterij/`](stiltebatterij/) | leerkracht, 5de en 6de leerjaar |
 
 ## Online zetten (GitHub Pages)
 
@@ -51,3 +52,11 @@ De schaakapp gebruikt **hetzelfde Supabase-project, dezelfde klassen, klascodes,
    - prentjescode wissen of voortgang wissen.
 
 De app is één bestand (`schaken/index.html`) zonder externe bibliotheken; alleen de lettertypes komen van Google Fonts.
+
+## Stiltebatterij
+
+Een hulpmiddel voor de leerkracht op het digibord: bij zelfstandig werken meet de microfoon het geluidsniveau en laadt een batterij op zolang het stil is. Haalt de groep het doel, dan verdient ze een spelletje van 5 minuten.
+
+- Open `…/stiltebatterij/` in Chrome en geef toestemming voor de microfoon. Er wordt niets opgenomen: de pagina meet alleen hoe luid het is, op het toestel zelf.
+- Groepen, leerlingennamen, instellingen en de lesgeschiedenis blijven in de browser van dat toestel (localStorage). Niets gaat naar Supabase of naar deze map.
+- Geen Supabase nodig. Zonder microfoon kan je alles uitproberen met *Uitproberen zonder microfoon*.

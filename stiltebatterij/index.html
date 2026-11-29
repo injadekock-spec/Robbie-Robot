@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stiltebatterij</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: strak en sportief voor 10- tot 12-jarigen: een laadstation, geen kleuterklas
+   IDEA: het scherm gedraagt zich als een laadpaal; stilte is stroom
+   PICTURE: één enorme batterij met segmenten, doellijn en laadglans
+   COLOUR and TYPE: grafiet en wit, elektrisch groen als lading, signaaloranje voor te luid; Archivo, breed voor cijfers
+   LAYOUT: batterij domineert, rechts geluidsmeter en acties, onderaan leerlingen met levens */
+:root{color-scheme:light dark;
+--bg:light-dark(#eceee9,#0d110f);--panel:light-dark(#ffffff,#161b18);--ink:light-dark(#101412,#edf2ee);--muted:light-dark(#566059,#9ba69f);
+--line:light-dark(#d5dad3,#2a322d);--soft:light-dark(#e2e6df,#1f2622);--go:#14c260;--go2:light-dark(#08803d,#45e391);--warn:#ff6418;--warn2:light-dark(#b93d00,#ff8f52);--on:#03140a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+.wide{font-stretch:125%}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:transparent;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.gcard:focus-visible,.chip:focus-visible,.tok:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.btn.pri{background:var(--ink);color:var(--panel)}
+.btn.go{background:var(--go);border-color:var(--go);color:var(--on)}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:#1a0800}
+.btn.ghost{border-color:var(--line)}
+.btn.xl{min-height:64px;font-size:20px;padding:14px 26px;font-stretch:115%}
+.btn:disabled{opacity:.45;cursor:default}
+kbd{font:600 12px/1 Archivo,sans-serif;border:1px solid currentColor;border-radius:5px;padding:2px 5px;opacity:.6}
+input:not([type=range]):not([type=checkbox]),select,textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+textarea{resize:vertical;line-height:1.45}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--go);height:32px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(3vw,16px);background:var(--ink);color:var(--panel)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;font-stretch:125%}
+.logo{width:40px;height:22px}
+.band{padding:clamp(22px,3vw,48px) max(3vw,16px)}
+.intro{max-width:760px;margin-bottom:26px}
+.intro h1{font-size:clamp(32px,4.6vw,52px);font-stretch:125%;font-weight:850}
+.intro p{color:var(--muted);font-size:17px;margin:12px 0 0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;max-width:1400px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:16px}
+.card h2{font-size:22px;font-stretch:115%}
+.glist{display:flex;flex-wrap:wrap;gap:8px}
+.gcard{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;text-align:left;cursor:pointer;display:grid;min-height:46px}
+.gcard b{font-weight:700}.gcard span{font-size:13px;color:var(--muted)}
+.gcard.on{border-color:var(--ink);background:var(--ink);color:var(--panel)}.gcard.on span{color:inherit;opacity:.75}
+.gcard.add{place-items:center;color:var(--muted);border-style:dashed}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--bg);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:32px;font-weight:850;font-stretch:125%;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.hist{display:flex;align-items:flex-end;gap:5px;height:90px;position:relative;border-bottom:1.5px solid var(--line);padding-top:6px}
+.hist i{flex:1;max-width:28px;border-radius:5px 5px 0 0;background:var(--line)}
+.hist i.w{background:var(--go)}
+.hist em{position:absolute;left:0;right:0;border-top:2px dashed var(--muted);font-style:normal}
+.hist .none{align-self:center;margin:auto;color:var(--muted);font-size:14px}
+.sets{display:grid;gap:14px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.srow select{width:auto;min-width:96px}
+.srow output{font-weight:800;font-stretch:120%;min-width:52px;text-align:right}
+.srow.full{grid-template-columns:1fr}
+.hint{font-size:13px;color:var(--muted);font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* board */
+#board{min-height:calc(100vh - 54px);display:grid;grid-template-rows:auto 1fr auto}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.bg b{font-size:20px;font-weight:800;font-stretch:115%;display:block;line-height:1.1}.bg span{font-size:14px;color:var(--muted)}
+.phases{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.phases button{border:0;background:transparent;border-radius:10px;min-height:46px;padding:8px 16px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center}
+.phases button.on{background:var(--ink);color:var(--panel)}
+.phases button[data-p=werken].on{background:var(--go);color:var(--on)}
+.bact{display:flex;gap:10px;flex-wrap:wrap}
+.bmain{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(18px,3vw,44px);padding:clamp(14px,2.2vw,32px) max(3vw,16px);align-items:center}
+.pctrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.pct{font-size:clamp(72px,11vw,168px);font-weight:900;font-stretch:125%;line-height:.85;letter-spacing:-.02em}
+.pct small{font-size:.42em;margin-left:4px}
+.pctside{display:grid;gap:8px;justify-items:end;text-align:right}
+.goaltxt{font-size:18px;font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:650;font-size:15px}
+.badge svg{width:18px;height:18px}
+.badge.hit{background:var(--go);color:var(--on)}
+.batt{display:flex;align-items:center}
+.cell{position:relative;flex:1;height:clamp(140px,26vh,320px);border:clamp(7px,.9vw,13px) solid var(--ink);border-radius:clamp(20px,2.4vw,36px);padding:clamp(7px,.8vw,12px);background:var(--panel);transition:transform .3s}
+.cap{width:clamp(14px,1.6vw,26px);height:40%;background:var(--ink);border-radius:0 12px 12px 0}
+.fill{height:100%;width:0;border-radius:clamp(11px,1.5vw,22px);background:linear-gradient(180deg,color-mix(in srgb,var(--go) 80%,#fff),var(--go) 45%,color-mix(in srgb,var(--go) 80%,#000));transition:width .35s linear;position:relative;overflow:hidden}
+.fill.loud{background:linear-gradient(180deg,color-mix(in srgb,var(--warn) 80%,#fff),var(--warn) 45%,color-mix(in srgb,var(--warn) 80%,#000))}
+.fill.idle{filter:saturate(.35)}
+.fill.charging::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.55) 50%,transparent 100%);width:40%;animation:sheen 2.4s linear infinite}
+@keyframes sheen{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+.seg{position:absolute;inset:clamp(7px,.8vw,12px);background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),var(--panel) calc(10% - 3px) 10%);pointer-events:none;border-radius:clamp(11px,1.5vw,22px)}
+.goal{position:absolute;top:-30px;bottom:-12px;border-left:3px dashed var(--ink);pointer-events:none}
+.goal span{position:absolute;top:-4px;left:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.cell.pulse{animation:pulse .7s ease-out}
+@keyframes pulse{0%{transform:scale(1)}35%{transform:scale(1.025)}100%{transform:scale(1)}}
+.status{margin-top:26px;display:grid;gap:4px}
+.status b{font-size:clamp(24px,3vw,38px);font-stretch:118%;font-weight:850;line-height:1.1}
+.status span{font-size:17px;color:var(--muted)}
+.status.loud b{color:var(--warn2)}.status.ok b{color:var(--go2)}
+.bright{display:grid;gap:16px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:stretch}
+.meter{position:relative;height:190px;background:var(--soft);border-radius:12px;overflow:hidden}
+.mfill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--go);transition:height .1s linear}
+.mfill.over{background:var(--warn)}
+.mthr{position:absolute;left:-2px;right:-2px;border-top:3px solid var(--ink)}
+.mtext{display:grid;align-content:space-between;gap:8px}
+.mtext b{font-size:18px;line-height:1.15}
+.mnote{font-size:14px;color:var(--muted)}
+.mcard.off .mfill{background:var(--line)}
+.sim{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:10px;font-size:14px;font-weight:600}
+.acts{display:grid;gap:10px}
+.act{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;min-height:64px}
+.act:hover{border-color:var(--ink)}
+.act svg{width:44px;height:44px;padding:9px;border-radius:12px;background:var(--ink);color:var(--panel)}
+.act b{display:block;font-size:17px}.act span{font-size:13px;color:var(--muted)}
+.tokens{display:flex;flex-wrap:wrap;gap:8px;padding:14px max(3vw,16px) 22px;border-top:1px solid var(--line)}
+.tokens:empty{display:none}
+.tok{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px 6px 6px;cursor:pointer;min-height:44px}
+.tok b{min-width:32px;height:32px;padding:0 8px;border-radius:9px;background:var(--ink);color:var(--panel);display:grid;place-items:center;font-weight:800;font-size:15px;white-space:nowrap}
+.tok.out{opacity:.5}.tok.out b{background:var(--muted)}
+.tok.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.hearts{display:flex;gap:2px}
+.hearts svg{width:17px;height:17px;fill:var(--warn)}
+.hearts svg.e{fill:none;stroke:var(--muted);stroke-width:2}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:50;display:none;padding:20px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);overflow:auto}
+#ov.show{display:flex}
+#ov.dark{color-scheme:dark;background:#0b0e0c;color:#eef3ef;--go2:#45e391;--warn2:#ff8f52;--ink:#eef3ef;--panel:#0b0e0c;--muted:#a3ada6;--line:#2c342f;--soft:#1c221f;--bg:#141916}
+.ovc{margin:auto;width:min(1040px,100%);text-align:center;display:grid;gap:22px;justify-items:center;padding:20px 0}
+.ovc h2{font-size:clamp(40px,7vw,96px);font-stretch:125%;font-weight:900;letter-spacing:-.01em}
+.ovc .lead{font-size:clamp(19px,2.2vw,28px);max-width:760px;margin:0;font-weight:500}
+.ovc .small{font-size:15px;color:var(--muted);margin:0}
+.ringw{position:relative;width:clamp(180px,26vw,300px);aspect-ratio:1}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:var(--soft)}
+.ring .fgc{stroke:var(--go);stroke-linecap:round;transition:stroke-dashoffset .12s linear,stroke .2s}
+.ring.over .fgc{stroke:var(--warn)}
+.rnum{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(56px,8vw,104px);font-weight:900;font-stretch:125%}
+.res{font-size:clamp(30px,4.5vw,56px);font-weight:900;font-stretch:120%}
+.res.ok{color:var(--go2)}.res.bad{color:var(--warn2)}
+.flash{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:70;animation:flash .6s ease-out forwards}
+@keyframes flash{from{opacity:.95}to{opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px}
+.chip{min-height:46px;padding:8px 14px;border-radius:12px;border:2px solid var(--go);background:color-mix(in srgb,var(--go) 16%,transparent);font-weight:650;cursor:pointer}
+.chip.off{border-color:var(--line);background:transparent;color:var(--muted);text-decoration:line-through}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:100%}
+.choice{min-height:72px;border-radius:16px;border:2px solid var(--line);background:var(--panel);font-weight:750;font-size:18px;cursor:pointer;padding:12px;display:grid;gap:2px}
+.choice span{font-weight:500;font-size:14px;color:var(--muted)}
+.choice:hover{border-color:var(--ink)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;width:100%}
+.gm{text-align:left;border-radius:18px;border:2px solid var(--line);background:var(--panel);padding:18px;cursor:pointer;display:grid;gap:6px;min-height:120px;align-content:start}
+.gm b{font-size:20px;font-stretch:115%}.gm span{font-size:14px;color:var(--muted)}
+.gm.hl{border-color:var(--go);background:var(--go);color:var(--on)}.gm.hl span{color:inherit}
+.minibatt{width:min(440px,90%);height:72px;border:8px solid var(--ink);border-radius:22px;padding:6px;position:relative}
+.minibatt i{display:block;height:100%;border-radius:12px;background:var(--go)}
+.minibatt.bad i{background:var(--warn)}
+.summary{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ghead{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(3vw,16px);border-bottom:1px solid var(--line);background:var(--bg);z-index:2}
+.ghead b{font-size:18px;font-stretch:115%}
+.gtime{font-size:30px;font-weight:900;font-stretch:125%;font-variant-numeric:tabular-nums}
+.gtime.low{color:var(--warn2)}
+.gbody{width:100%;display:grid;gap:22px;justify-items:center;padding-top:60px}
+.statement{font-size:clamp(28px,4vw,54px);font-weight:800;line-height:1.15;max-width:950px;text-wrap:balance}
+.big{font-size:clamp(80px,14vw,200px);font-weight:900;font-stretch:125%;line-height:.95}
+.verdict{font-size:clamp(40px,6vw,80px);font-weight:900;font-stretch:125%}
+.verdict.t{color:var(--go2)}.verdict.f{color:var(--warn2)}
+.range{width:min(820px,100%);height:26px;background:var(--soft);border-radius:999px;position:relative;overflow:hidden}
+.range i{position:absolute;top:0;bottom:0;background:var(--go);border-radius:999px;transition:all .4s}
+.hlin::-webkit-inner-spin-button,.hlin::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.hlin{-moz-appearance:textfield;max-width:280px;font-size:44px!important;text-align:center;font-weight:800;padding:8px!important}
+.bar{width:min(700px,100%);height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--go);transition:width .2s linear}
+/* panel */
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:60;transform:translateX(105%);transition:transform .25s;overflow:auto;padding:20px;display:grid;gap:22px;align-content:start;box-shadow:-20px 0 60px rgba(0,0,0,.18)}
+#panel.open{transform:none}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ph h2{font-size:24px;font-stretch:115%}
+.psec{display:grid;gap:10px}
+.psec h3{font-size:16px;text-transform:none;color:var(--muted);font-weight:700}
+.secret{border:2px dashed var(--line);border-radius:14px;min-height:64px;display:grid;place-items:center;font-weight:700;cursor:pointer;user-select:none;touch-action:none;padding:10px;text-align:center}
+.secret.shown{border-style:solid;border-color:var(--go);font-size:22px}
+.plist{display:grid;gap:6px}
+.prow{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--bg)}
+.prow.hl{outline:3px solid var(--go)}
+.prow .nr{font-weight:800;text-align:center}
+.prow .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.lbtn{display:flex;gap:4px}
+.lbtn button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);font-size:22px;font-weight:700;cursor:pointer}
+#toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;display:grid;gap:8px;justify-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:var(--ink);color:var(--panel);padding:12px 20px;border-radius:14px;font-weight:700;font-size:18px;animation:tin .25s ease-out;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.go{background:var(--go);color:var(--on)}.toast.warn{background:var(--warn);color:#1a0800}
+@keyframes tin{from{transform:translateY(12px);opacity:0}}
+@media (max-width:1100px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols .card:last-child{grid-column:1/-1}}
+@media (max-width:900px){.bmain{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}.stats b{font-size:26px}.bhead{flex-direction:column;align-items:stretch}.phases button{flex:1;justify-content:center;padding:8px}.phases kbd,.bact kbd{display:none}.pctside{justify-items:start;text-align:left}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="hrt" viewBox="0 0 24 24"><path d="M12 21.3l-1.4-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.3z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.8z"/></symbol>
+<symbol id="i-think" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.6.5.8 1.1.8 1.9V16h6v-.3c0-.8.3-1.4.8-1.9A6.5 6.5 0 0 0 12 2.5z"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 10.5l2.7 2.7L16 8"/><path d="M9 21h6"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><svg class="logo" viewBox="0 0 40 22" aria-hidden="true"><rect x="1.2" y="1.2" width="32" height="19.6" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="35" y="7" width="4" height="8" rx="1.5" fill="currentColor"/><rect x="5" y="5" width="17" height="12" rx="2.2" fill="#14c260"/></svg><span>Stiltebatterij</span></div>
+  <div class="hint" style="color:inherit;opacity:.7" id="topnote">Laad op met stilte, verdien een spel</div>
+</header>
+
+<main id="setup" class="band">
+  <div class="intro">
+    <h1>Laad de batterij op met stilte</h1>
+    <p>Bij zelfstandig werken luistert de microfoon mee: is het stil, dan laadt de batterij op. Tijdens de instructie meet hij alleen bij een stilteflits of denktijd. Is de batterij op het einde voldoende geladen, dan verdient de groep een spelletje. De microfoon meet alleen hoe luid het is: er wordt niets opgenomen of bewaard.</p>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h2>Groepen</h2>
+      <div id="groups" class="glist"></div>
+      <label>Naam van de groep<input id="gname" autocomplete="off"></label>
+      <label>Leerlingen <small>Eén per regel. Een schuilnaam mag ook. Alles blijft op dit toestel.</small><textarea id="gpupils" rows="9"></textarea></label>
+      <div class="row"><button class="btn ghost" data-act="delgroup" id="delg">Groep verwijderen</button></div>
+    </div>
+    <div class="card">
+      <h2 id="gtitle">Deze groep</h2>
+      <div class="stats" id="gstats"></div>
+      <div><div class="hint" style="margin-bottom:6px">Laatste lessen (groen = spel verdiend, streepjeslijn = doel)</div><div id="hist" class="hist"></div></div>
+      <button class="btn go xl" data-act="attend">Start de les</button>
+      <p class="hint" style="margin:0">Sneltoetsen tijdens de les: I instructie · W werken · P pauze · F stilteflits · D denktijd · L luistercheck · T lerarenpaneel</p>
+    </div>
+    <div class="card">
+      <h2>Instellingen</h2>
+      <div class="sets" id="sets"></div>
+    </div>
+  </div>
+</main>
+
+<main id="board" hidden>
+  <div class="bhead">
+    <div class="bg"><b id="bgName"></b><span id="bgMeta"></span></div>
+    <div class="phases">
+      <button data-act="phase" data-p="instructie">Instructie <kbd>I</kbd></button>
+      <button data-act="phase" data-p="werken">Zelfstandig werken <kbd>W</kbd></button>
+      <button data-act="phase" data-p="pauze">Pauze <kbd>P</kbd></button>
+    </div>
+    <div class="bact"><button class="btn ghost" data-act="panel">Lerarenpaneel <kbd>T</kbd></button><button class="btn pri" data-act="end">Les afronden</button></div>
+  </div>
+  <div class="bmain">
+    <section>
+      <div class="pctrow">
+        <div class="pct"><span id="pct">0</span><small>%</small></div>
+        <div class="pctside"><div class="goaltxt" id="goalTxt"></div><div id="badges" class="row" style="justify-content:inherit"></div></div>
+      </div>
+      <div class="batt"><div class="cell" id="cell"><div class="fill" id="fill"></div><div class="seg"></div><div class="goal" id="goal"><span>doel</span></div></div><div class="cap"></div></div>
+      <div class="status" id="status"><b id="stB"></b><span id="stS"></span></div>
+    </section>
+    <aside class="bright">
+      <div class="mcard" id="mcard">
+        <div class="meter"><div class="mfill" id="mfill"></div><div class="mthr" id="mthr"></div></div>
+        <div class="mtext"><b id="mB">Geluid nu</b><div class="mnote" id="mN"></div></div>
+        <div class="sim" id="simbox" hidden><label>Testmodus: schuif om klasgeluid na te bootsen<input type="range" id="sim" min="-75" max="-15" value="-62"></label></div>
+      </div>
+      <div class="acts">
+        <button class="act" data-act="flits"><svg><use href="#i-bolt"/></svg><div><b>Stilteflits</b><span>10 seconden muisstil</span></div><kbd>F</kbd></button>
+        <button class="act" data-act="denk"><svg><use href="#i-think"/></svg><div><b>Denktijd</b><span>stil nadenken na een vraag</span></div><kbd>D</kbd></button>
+        <button class="act" data-act="luister"><svg><use href="#i-check"/></svg><div><b>Luistercheck</b><span>vraag over de uitleg, wisbordjes</span></div><kbd>L</kbd></button>
+      </div>
+    </aside>
+  </div>
+  <div class="tokens" id="tokens"></div>
+</main>
+
+<div id="ov" role="dialog" aria-modal="true"></div>
+<aside id="panel" aria-label="Lerarenpaneel"></aside>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+{
+const KEY='stiltebatterij.v1';
+const DEF={sens:10,werkMin:15,goal:80,autoFlits:true,denkSec:30,show:'nummers',lives:3,regenMin:10,gameMin:5,superGoal:5};
+let D=null;
+try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||typeof D!=='object')D={};
+D.settings=Object.assign({},DEF,D.settings||{});
+D.groups=Array.isArray(D.groups)?D.groups:[];
+const S=D.settings;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const heart=f=>`<svg class="${f?'':'e'}"><use href="#hrt"/></svg>`;
+
+if(!D.groups.length){
+  D.groups.push({id:uid(),name:'Voorbeeldgroep',history:[],pupils:['Emma','Noah','Lina','Finn','Mila','Arthur','Nora','Jules','Lore','Mats','Fien','Seppe'].map(n=>({id:uid(),name:n}))});
+  D.cur=D.groups[0].id;save();
+}
+const grp=()=>D.groups.find(g=>g.id===D.cur)||D.groups[0];
+function gstats(g){const h=g.history||[];let streak=0;for(let i=h.length-1;i>=0&&h[i].won;i--)streak++;let rec=0,run=0;for(const x of h){run=x.won?run+1:0;rec=Math.max(rec,run)}return{streak,rec,wins:h.filter(x=>x.won).length,n:h.length}}
+
+/* ---------- audio ---------- */
+const A={ctx:null,an:null,buf:null,stream:null,ok:false,sim:false,simVal:-62};
+function ensureCtx(){try{if(!A.ctx)A.ctx=new (window.AudioContext||window.webkitAudioContext)();A.ctx.resume()}catch(e){}}
+async function micStart(){
+  try{
+    A.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const src=A.ctx.createMediaStreamSource(A.stream);A.an=A.ctx.createAnalyser();A.an.fftSize=2048;src.connect(A.an);A.buf=new Float32Array(A.an.fftSize);A.ok=true;return true;
+  }catch(e){A.ok=false;return false}
+}
+function micStop(){try{A.stream&&A.stream.getTracks().forEach(t=>t.stop())}catch(e){}A.stream=null;A.an=null;A.ok=false}
+function readLevel(){
+  if(A.sim)return A.simVal+(Math.random()*3-1.5);
+  if(!A.an)return -100;
+  A.an.getFloatTimeDomainData(A.buf);let s=0;for(let i=0;i<A.buf.length;i++)s+=A.buf[i]*A.buf[i];
+  return Math.max(-100,20*Math.log10(Math.sqrt(s/A.buf.length)+1e-9));
+}
+function beep(f=880,d=.18,type='sine',v=.12,when=0){
+  if(!A.ctx)return;try{const t=A.ctx.currentTime+when,o=A.ctx.createOscillator(),g=A.ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(A.ctx.destination);o.start(t);o.stop(t+d+.05)}catch(e){}
+}
+const chime=()=>{beep(660,.22);beep(880,.22,'sine',.12,.18);beep(1320,.4,'sine',.1,.36)};
+const buzz=()=>{beep(190,.35,'square',.06);beep(150,.45,'square',.06,.3)};
+
+/* ---------- lesson state ---------- */
+let L=null,T=null,ovOpen=false,flow=0,curGame=null,gameIv=null,askRes=null,absent=new Set(),lvl=-100,lastT=performance.now();
+const label=p=>S.show==='namen'?p.name:'nr '+p.nr;
+
+function toast(msg,kind=''){const t=document.createElement('div');t.className='toast '+kind;t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),3400)}
+function bonus(n,msg){if(!L)return;L.charge=Math.min(100,L.charge+n);toast(`+${n}%  ${msg}`,'go');const c=$('#cell');c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');checkGoal()}
+function checkGoal(){if(L&&!L.goalHit&&L.charge>=S.goal){L.goalHit=true;chime();toast('Doel gehaald! Hou het zo vol.','go')}}
+function scheduleFlits(){if(L)L.nextFlits=performance.now()+(2+Math.random()*3)*60000}
+
+/* ---------- setup screen ---------- */
+function setRow(key,lab,ctrl,hint){return `<div class="srow${ctrl.includes('type="range"')?' full':''}"><span>${lab}${hint?`<br><span class="hint">${hint}</span>`:''}</span>${ctrl}</div>`}
+function sel(key,opts){return `<select data-set="${key}">${opts.map(([v,t])=>`<option value="${v}"${String(S[key])===String(v)?' selected':''}>${t}</option>`).join('')}</select>`}
+function settingsHTML(live){
+  return [
+    `<div class="srow full"><span>Soepelheid van de meter <output id="v-sens">${S.sens}</output><br><span class="hint">Lager is strenger. Begin rond 10 en stel bij in de les.</span></span><input type="range" min="4" max="24" step="1" value="${S.sens}" data-set="sens"></div>`,
+    `<div class="srow full"><span>Doel om het spel te verdienen <output id="v-goal">${S.goal}%</output></span><input type="range" min="50" max="100" step="5" value="${S.goal}" data-set="goal"></div>`,
+    setRow('werkMin','Minuten stil werken voor een volle batterij',sel('werkMin',[[8,'8 min'],[10,'10 min'],[12,'12 min'],[15,'15 min'],[20,'20 min'],[25,'25 min'],[30,'30 min']]),'Bonussen tellen er nog bij.'),
+    setRow('autoFlits','Onverwachte stilteflitsen tijdens instructie',`<input type="checkbox" data-set="autoFlits"${S.autoFlits?' checked':''}>`,'Ongeveer om de 2 à 5 minuten'),
+    setRow('denkSec','Duur van de denktijd',sel('denkSec',[[20,'20 s'],[30,'30 s'],[45,'45 s'],[60,'60 s']])),
+    setRow('show','Leerlingen op het bord',sel('show',[['nummers','Nummers'],['namen','Namen'],['verborgen','Verborgen']]),'Namen zie je altijd in het lerarenpaneel'),
+    live?'':setRow('lives','Levens per leerling',sel('lives',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']])),
+    setRow('regenMin','Leven terugverdienen na',sel('regenMin',[[0,'Uit'],[5,'5 min'],[10,'10 min'],[15,'15 min']]),'Zonder nieuw leven te verliezen'),
+    setRow('gameMin','Speltijd',sel('gameMin',[[3,'3 min'],[5,'5 min'],[7,'7 min'],[10,'10 min']])),
+    setRow('superGoal','Superlading: grote beloning na',sel('superGoal',[[0,'Uit'],[3,'3 spellen'],[5,'5 spellen'],[8,'8 spellen'],[10,'10 spellen']]),'Jij kiest de grote beloning')
+  ].join('');
+}
+function renderSetup(){
+  const g=grp();
+  $('#groups').innerHTML=D.groups.map(x=>`<button class="gcard${x.id===g.id?' on':''}" data-act="selgroup" data-id="${esc(x.id)}"><b>${esc(x.name)}</b><span>${x.pupils.length} leerlingen</span></button>`).join('')+`<button class="gcard add" data-act="newgroup">+ Nieuwe groep</button>`;
+  $('#gname').value=g.name;$('#gpupils').value=g.pupils.map(p=>p.name).join('\n');
+  renderStats();
+  $('#sets').innerHTML=settingsHTML(false);
+}
+function renderStats(){
+  const g=grp(),s=gstats(g);
+  $('#gtitle').textContent=g.name||'Deze groep';
+  const sup=S.superGoal>0?`${s.wins%S.superGoal}/${S.superGoal}`:'uit';
+  $('#gstats').innerHTML=`<div class="stat"><b>${s.streak}</b><span>reeks lessen</span></div><div class="stat"><b>${s.rec}</b><span>record</span></div><div class="stat"><b>${sup}</b><span>superlading</span></div>`;
+  const h=(g.history||[]).slice(-14);
+  $('#hist').innerHTML=h.length?h.map(x=>`<i class="${x.won?'w':''}" style="height:${Math.max(4,x.pct)}%" title="${esc(x.date)}: ${x.pct}%"></i>`).join('')+`<em style="bottom:${S.goal}%"></em>`:'<span class="none">Nog geen lessen gespeeld</span>';
+}
+function setPupils(g,txt){const names=txt.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,40);const old=g.pupils.slice();g.pupils=names.map(n=>{const i=old.findIndex(p=>p.name===n);return i>=0?old.splice(i,1)[0]:{id:uid(),name:n}})}
+
+/* ---------- board ---------- */
+function showBoard(on){$('#setup').hidden=on;$('#board').hidden=!on;$('#topnote').textContent=on?'Les bezig':'Laad op met stilte, verdien een spel';window.scrollTo(0,0)}
+function renderBoard(){
+  if(!L)return;const g=D.groups.find(x=>x.id===L.gid)||grp(),s=gstats(g);
+  $('#bgName').textContent=g.name;
+  $('#bgMeta').textContent=`Reeks ${s.streak} · record ${s.rec}`+(S.superGoal>0?` · superlading ${s.wins%S.superGoal}/${S.superGoal}`:'');
+  document.querySelectorAll('.phases button').forEach(b=>b.classList.toggle('on',b.dataset.p===L.phase));
+  $('#goal').style.left=`calc(${S.goal}% )`;
+  $('#goalTxt').textContent=`Doel: ${S.goal}%`;
+  renderTokens();
+}
+function renderBadges(){
+  if(!L)return;let h='';
+  if(L.goalHit)h+=`<span class="badge hit">Doel gehaald</span>`;
+  if(L.secret)h+=`<span class="badge"><svg><use href="#i-eye"/></svg>Geheime leerling actief</span>`;
+  if(A.sim)h+=`<span class="badge">Testmodus</span>`;
+  if($('#badges').innerHTML!==h)$('#badges').innerHTML=h;
+}
+function renderTokens(){
+  if(!L||S.show==='verborgen'){$('#tokens').innerHTML='';return}
+  $('#tokens').innerHTML=L.pupils.map(p=>`<button class="tok${p.lives<=0?' out':''}" data-act="tok" data-id="${esc(p.id)}" id="tk-${esc(p.id)}" aria-label="${esc(label(p))}, ${p.lives} levens"><b>${S.show==='namen'?esc(p.name):p.nr}</b><span class="hearts">${Array.from({length:S.lives},(_,i)=>heart(i<p.lives)).join('')}</span></button>`).join('');
+}
+function boardTick(above,now){
+  const pct=Math.floor(L.charge);
+  $('#pct').textContent=pct;
+  const f=$('#fill');f.style.width=L.charge+'%';
+  const st=$('#status');let b,s,cls='';
+  const charging=L.phase==='werken'&&!L.loud&&!ovOpen;
+  f.classList.toggle('charging',charging);f.classList.toggle('loud',L.phase==='werken'&&L.loud);f.classList.toggle('idle',L.phase!=='werken');
+  if(L.phase==='instructie'){b='Instructie';s=S.autoFlits?'De meter luistert niet. Maar let op: een stilteflits kan elk moment komen.':'De meter luistert niet tijdens de uitleg.'}
+  else if(L.phase==='pauze'){b='Pauze';s='De batterij staat even stil.'}
+  else if(L.loud){cls='loud';const drain=now-L.loudSince>4000;b=drain?'Te luid, de batterij loopt leeg':'Te luid, de batterij laadt niet';s='Word stil, dan laadt ze meteen weer op.'}
+  else{cls='ok';b='Stil, de batterij laadt op';s=pct>=100?'Volledig geladen!':`Nog ${Math.max(0,S.goal-pct)}% tot het doel.`}
+  st.className='status '+cls;if($('#stB').textContent!==b)$('#stB').textContent=b;if($('#stS').textContent!==s)$('#stS').textContent=s;
+  // meter
+  const lo=L.base-8,span=S.sens+22,pos=v=>Math.max(0,Math.min(1,(v-lo)/span));
+  const mf=$('#mfill');mf.style.height=(pos(lvl)*100)+'%';mf.classList.toggle('over',above);
+  $('#mthr').style.bottom=(pos(L.base+S.sens)*100)+'%';
+  const measuring=L.phase==='werken'||(T&&T.measure);
+  $('#mcard').classList.toggle('off',!measuring);
+  const mb=measuring?(above?'Te luid':'Stil genoeg'):'Meter in rust';
+  if($('#mB').textContent!==mb)$('#mB').textContent=mb;
+  const mn=measuring?'Boven de lijn telt als te luid, maar pas als het langer dan 2 seconden duurt.':'De meter telt pas mee bij zelfstandig werken, een stilteflits of denktijd.';
+  if($('#mN').textContent!==mn)$('#mN').textContent=mn;
+  $('#simbox').hidden=!A.sim;
+  renderBadges();
+}
+function setPhase(p){if(!L||L.done)return;L.phase=p;if(p==='instructie')scheduleFlits();L.loud=false;L.aboveSince=null;renderBoard()}
+
+/* ---------- main loop ---------- */
+setInterval(()=>{
+  const now=performance.now(),dt=Math.min(.5,(now-lastT)/1000);lastT=now;
+  if(!L)return;
+  const raw=readLevel();lvl=lvl<-99?raw:lvl*.55+raw*.45;
+  const above=lvl>L.base+S.sens;
+  if(T&&T.measure){T.t+=dt;if(T.type==='cal')T.samples.push(raw);else{if(above){T.above+=dt;T.run+=dt;T.longest=Math.max(T.longest,T.run)}else T.run=0}
+    if(T.t>=T.dur){const x=T;T=null;x.res(x)}else if(T.upd)T.upd(T)}
+  if(above){L.belowSince=null;if(L.aboveSince==null)L.aboveSince=now}else{L.aboveSince=null;if(L.belowSince==null)L.belowSince=now}
+  if(!L.loud&&L.aboveSince!=null&&now-L.aboveSince>2000){L.loud=true;L.loudSince=now;if(L.phase==='werken'&&!ovOpen)beep(240,.2,'triangle',.07)}
+  if(L.loud&&L.belowSince!=null&&now-L.belowSince>1200)L.loud=false;
+  if(L.phase==='werken'&&!ovOpen&&!L.done){const rate=100/(S.werkMin*60);L.st.work+=dt;
+    if(!L.loud){L.charge=Math.min(100,L.charge+rate*dt);L.st.quiet+=dt;checkGoal()}else if(now-L.loudSince>4000)L.charge=Math.max(0,L.charge-rate*2*dt)}
+  if(L.phase==='instructie'&&S.autoFlits&&!ovOpen&&!L.done&&L.nextFlits&&now>L.nextFlits){L.nextFlits=0;startFlits()}
+  if(S.regenMin>0&&!L.done){const t=Date.now();for(const p of L.pupils){if(p.lives<S.lives&&t-p.last>=S.regenMin*60000){p.lives++;p.last=t;if(S.show!=='verborgen')toast(`${label(p)} verdiende een leven terug`);renderTokens();if($('#panel').classList.contains('open'))renderPanel()}}}
+  if(!$('#board').hidden)boardTick(above,now);
+},100);
+
+/* ---------- overlay helpers ---------- */
+function openOv(cls=''){flow++;const o=$('#ov');o.className='show '+cls;ovOpen=true;return flow}
+function setOv(html){$('#ov').innerHTML=`<div class="ovc">${html}</div>`}
+function closeOv(){flow++;T=null;ovOpen=false;askRes=null;clearInterval(gameIv);if(curGame&&curGame.iv)clearInterval(curGame.iv);curGame=null;const o=$('#ov');o.className='';o.innerHTML=''}
+function ask(html){return new Promise(r=>{askRes=r;setOv(html)})}
+function measure(dur,upd){return new Promise(res=>{T={measure:true,type:'m',t:0,dur,above:0,run:0,longest:0,samples:[],upd,res}})}
+function ring(id,txt){return `<div class="ringw"><svg class="ring" id="${id}" viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fgc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><div class="rnum" id="${id}n">${txt}</div></div>`}
+function ringSet(id,frac,txt,over){const r=document.getElementById(id);if(!r)return;r.querySelector('.fgc').style.strokeDashoffset=100*frac;r.classList.toggle('over',!!over);const n=document.getElementById(id+'n');if(n&&n.textContent!==String(txt))n.textContent=txt}
+function flashFx(){const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),700)}
+async function countdown(id,n){for(let i=n;i>0;i--){if(id!==flow)return false;const e=document.getElementById('cd');if(e)e.textContent=i;beep(520,.12,'sine',.08);await wait(1000)}return id===flow}
+
+/* ---------- calibrate ---------- */
+async function calibrate(){
+  const id=openOv('dark');
+  setOv(`<h2>Even ijken</h2><p class="lead">Iedereen 6 seconden helemaal stil. Zo leert de meter hoe stil het in dit lokaal is.</p>${ring('rc',6)}`);
+  await wait(600);if(id!==flow)return;
+  const r=await new Promise(res=>{T={measure:true,type:'cal',t:0,dur:6,samples:[],above:0,run:0,longest:0,res,upd:x=>ringSet('rc',x.t/6,Math.ceil(6-x.t))}});
+  if(id!==flow)return;
+  const s=r.samples.slice().sort((a,b)=>a-b);L.base=s.length?s[Math.floor(s.length*.4)]:-60;
+  setOv(`<h2>Klaar</h2><p class="lead">De meter is afgesteld. Veel succes!</p>`);beep(880,.2);
+  await wait(1300);if(id===flow){closeOv();setPhase(L.phase||'instructie')}
+}
+
+/* ---------- stilteflits ---------- */
+async function startFlits(){
+  if(!L||L.done||ovOpen)return;const id=openOv('dark');
+  chime();
+  setOv(`<h2>Stilteflits!</h2><p class="lead">Stop wat je doet. Iedereen muisstil over</p><div class="big" id="cd">3</div>`);
+  if(!await countdown(id,3))return;
+  setOv(`<h2>Stilteflits</h2><p class="lead">10 seconden helemaal stil</p>${ring('rf',10)}`);
+  const r=await measure(10,x=>ringSet('rf',x.t/10,Math.ceil(10-x.t),x.run>.3));
+  if(id!==flow)return;
+  L.st.flitsN++;const ok=r.longest<1.5&&r.above/r.t<.2;
+  if(ok){L.st.flitsOk++;flashFx();beep(1500,.08,'square',.08);setOv(`<h2>Flits!</h2><p class="res ok">Muisstil. +5% bonus</p>`);bonus(5,'stilteflits')}
+  else{buzz();setOv(`<h2>Geflitst</h2><p class="res bad">Te luid: geen bonus deze keer</p>`)}
+  await wait(2600);if(id===flow){closeOv();if(L&&L.phase==='instructie')scheduleFlits()}
+}
+
+/* ---------- denktijd ---------- */
+async function startDenk(){
+  if(!L||L.done||ovOpen)return;const id=openOv('dark'),d=+S.denkSec;
+  beep(700,.25);
+  setOv(`<h2>Denktijd</h2><p class="lead">Denk in stilte na over de vraag. Nog niets zeggen.</p>${ring('rd',d)}`);
+  await wait(700);if(id!==flow)return;
+  const r=await measure(d,x=>ringSet('rd',x.t/d,Math.ceil(d-x.t),x.run>.3));
+  if(id!==flow)return;
+  L.st.denkN++;const ok=r.longest<2.5&&r.above/r.t<.25;
+  if(ok){L.st.denkOk++;bonus(3,'stil nagedacht')}
+  chime();
+  const v=await ask(`<h2>${ok?'Mooi stil nagedacht':'Er werd gepraat'}</h2><p class="res ${ok?'ok':'bad'}">${ok?'+3% bonus':'Geen bonus'}</p><p class="lead">Schrijf je antwoord op je wisbordje.</p><div class="row" style="justify-content:center"><button class="btn xl pri" data-act="v" data-v="close">Bordjes omhoog</button><button class="btn xl ghost" data-act="v" data-v="luister">Score als luistercheck</button></div>`);
+  if(id!==flow)return;
+  if(v==='luister'){await scoreLuister(id)}else closeOv();
+}
+
+/* ---------- luistercheck ---------- */
+async function startLuister(){
+  if(!L||L.done||ovOpen)return;const id=openOv('dark');beep(600,.15);beep(900,.2,'sine',.1,.15);
+  const v=await ask(`<h2>Luistercheck</h2><p class="lead">Ik stel een vraag over wat ik net uitlegde. Schrijf je antwoord op je wisbordje.</p><div class="row" style="justify-content:center"><button class="btn xl go" data-act="v" data-v="t">Start schrijftijd (20 s)</button><button class="btn xl ghost" data-act="v" data-v="now">Meteen bordjes omhoog</button></div><p class="small">Bij de luistercheck telt het juiste antwoord, niet het geluid.</p>`);
+  if(id!==flow)return;
+  if(v==='t'){
+    setOv(`<h2>Schrijf je antwoord</h2>${ring('rl',20)}`);
+    const t0=performance.now();
+    await new Promise(res=>{const iv=setInterval(()=>{if(id!==flow){clearInterval(iv);return}const t=(performance.now()-t0)/1000;ringSet('rl',Math.min(1,t/20),Math.max(0,Math.ceil(20-t)));if(t>=20){clearInterval(iv);res()}},100)});
+    if(id!==flow)return;
+  }
+  chime();await scoreLuister(id);
+}
+async function scoreLuister(id){
+  const v=await ask(`<h2>Bordjes omhoog!</h2><p class="lead">Hoeveel leerlingen hebben het juist?</p><div class="choices">
+  <button class="choice" data-act="v" data-v="8">Iedereen<span>+8%</span></button>
+  <button class="choice" data-act="v" data-v="5">Bijna iedereen<span>+5%</span></button>
+  <button class="choice" data-act="v" data-v="2">Ongeveer de helft<span>+2%</span></button>
+  <button class="choice" data-act="v" data-v="0">Nog niet<span>geen bonus</span></button></div>`);
+  if(id!==flow)return;
+  const n=+v;L.st.luister.push(n);
+  if(n>0)bonus(n,'goed geluisterd');else toast('Nog eens goed luisteren straks!');
+  closeOv();
+}
+
+/* ---------- les afronden ---------- */
+async function endLesson(){
+  if(!L||L.done)return;const id=openOv();
+  if(L.secret){
+    const sp=L.pupils.find(p=>p.id===L.secret);
+    const v=await ask(`<h2>De geheime leerling</h2><p class="lead">Was de geheime leerling de hele les aandachtig?</p><p class="small">Alleen jij weet wie het is. Kijk in het lerarenpaneel als je het vergeten bent.</p><div class="row" style="justify-content:center"><button class="btn xl go" data-act="v" data-v="y">Ja, onthullen (+10%)</button><button class="btn xl ghost" data-act="v" data-v="n">Nee, de naam blijft geheim</button></div>`);
+    if(id!==flow)return;
+    if(v==='y'&&sp){chime();setOv(`<p class="lead">De geheime leerling was</p><h2>${esc(sp.name)}</h2><p class="res ok">Top gedaan! +10% voor de hele groep</p>`);bonus(10,'geheime leerling');await wait(3200)}
+    else{setOv(`<h2>Geheim</h2><p class="lead">De naam blijft geheim. Volgende les nieuwe kansen!</p>`);await wait(2200)}
+    if(id!==flow)return;
+  }
+  const g=D.groups.find(x=>x.id===L.gid)||grp(),pct=Math.floor(L.charge),won=pct>=S.goal;
+  L.done=true;g.history=g.history||[];g.history.push({date:new Date().toISOString().slice(0,10),pct,won});if(g.history.length>200)g.history=g.history.slice(-200);save();
+  const s=gstats(g),superHit=won&&S.superGoal>0&&s.wins%S.superGoal===0;
+  const out=L.pupils.filter(p=>p.lives<=0);
+  const work=L.st.work>0?Math.round(L.st.quiet/L.st.work*100):null;
+  const summ=[L.st.flitsN?`Stilteflitsen ${L.st.flitsOk}/${L.st.flitsN}`:'',L.st.denkN?`Denktijd ${L.st.denkOk}/${L.st.denkN}`:'',L.st.luister.length?`Luistercheck ${L.st.luister.length}×`:'',work!=null?`Stil gewerkt ${work}% van de werktijd`:''].filter(Boolean).map(x=>`<span class="badge">${x}</span>`).join('');
+  if(won)chime();else buzz();
+  resultScreen({pct,won,superHit,s,out,summ});
+}
+function resultScreen(o){
+  lastRes=o;
+  const outLine=o.out.length?`<p class="small">${o.out.length} ${o.out.length===1?'leerling doet':'leerlingen doen'} tijdens het spel een stille taak. <button class="btn ghost" data-act="showout" style="min-height:36px;padding:4px 12px;margin-left:6px">Toon wie</button><span id="outlist"></span></p>`:'';
+  const games=Object.entries(GAMES).map(([k,g])=>`<button class="gm" data-act="game" data-g="${k}" id="gm-${k}"><b>${g.name}</b><span>${g.desc}</span></button>`).join('');
+  setOv(`<div class="minibatt${o.won?'':' bad'}"><i style="width:${Math.max(3,o.pct)}%"></i></div>
+  <h2>${o.won?'Spelletje verdiend!':'Net niet'}</h2>
+  <p class="lead">${o.won?`De batterij staat op ${o.pct}%. Het doel was ${S.goal}%.`:`${o.pct}% van de ${S.goal}% die nodig was. Volgende les nieuwe kansen!`} ${o.won?`Reeks: ${o.s.streak} ${o.s.streak===1?'les':'lessen'} op rij.`:''}</p>
+  ${o.superHit?`<p class="res ok">Superlading! ${S.superGoal} spellen verdiend: tijd voor de grote beloning.</p>`:''}
+  <div class="summary">${o.summ}</div>${o.won?outLine:''}
+  ${o.won?`<div class="games">${games}</div><div class="row" style="justify-content:center"><button class="btn xl go" data-act="spin">Laat het toeval kiezen</button><button class="btn xl ghost" data-act="home">Terug naar start</button></div>`:`<button class="btn xl pri" data-act="home">Terug naar start</button>`}`);
+}
+function goHome(){closeOv();micStop();L=null;T=null;$('#panel').classList.remove('open');showBoard(false);renderSetup()}
+
+/* ---------- lerarenpaneel ---------- */
+function renderPanel(hl){
+  if(!L){$('#panel').innerHTML='';return}
+  const t=Date.now();
+  const rows=L.pupils.map(p=>{const back=p.lives<S.lives&&S.regenMin>0?Math.max(1,Math.ceil((S.regenMin*60000-(t-p.last))/60000)):0;
+    return `<div class="prow${hl===p.id?' hl':''}" id="pr-${esc(p.id)}"><span class="nr">${p.nr}</span><span class="nm">${esc(p.name)}<small>${p.lives<=0?'Geen levens: stille taak bij het spel':''}${back?`${p.lives<=0?' · ':''}leven terug over ${back} min`:''}</small></span><span class="hearts">${Array.from({length:S.lives},(_,i)=>heart(i<p.lives)).join('')}</span><span class="lbtn"><button data-act="life" data-d="-1" data-id="${esc(p.id)}" aria-label="Leven afnemen">−</button><button data-act="life" data-d="1" data-id="${esc(p.id)}" aria-label="Leven teruggeven">+</button></span></div>`}).join('');
+  $('#panel').innerHTML=`<div class="ph"><h2>Lerarenpaneel</h2><button class="btn ghost" data-act="panel">Sluiten</button></div>
+  <div class="psec"><h3>Geheime leerling</h3>${L.secret?`<div class="secret" data-hold="1" id="secret">Houd ingedrukt om te zien</div>`:'<div class="hint">Geen leerlingen in deze groep.</div>'}<div class="row"><button class="btn ghost" data-act="newsecret">Iemand anders kiezen</button></div></div>
+  <div class="psec"><h3>Levens</h3><div class="plist">${rows||'<div class="hint">Geen leerlingen aanwezig.</div>'}</div></div>
+  <div class="psec"><h3>Meting</h3><div class="row"><button class="btn ghost" data-act="recal">Opnieuw ijken</button>${A.sim?'<span class="hint">Testmodus: geen microfoon</span>':''}</div></div>
+  <div class="psec"><h3>Instellingen</h3><div class="sets">${settingsHTML(true)}</div></div>`;
+  if(hl){const e=document.getElementById('pr-'+hl);e&&e.scrollIntoView({block:'center'})}
+}
+function togglePanel(on,hl){const p=$('#panel');const o=on===undefined?!p.classList.contains('open'):on;if(o)renderPanel(hl);p.classList.toggle('open',o)}
+
+/* ---------- games ---------- */
+const FACTS=[
+['Een octopus heeft drie harten.',1,'Twee harten pompen bloed door de kieuwen, één door de rest van het lichaam.'],
+['De bliksem slaat nooit twee keer op dezelfde plek in.',0,'Hoge gebouwen worden vaak getroffen. Het Empire State Building krijgt elk jaar zo’n twintig keer de bliksem.'],
+['Honing kan duizenden jaren goed blijven.',1,'In oude Egyptische graven vond men potten honing die nog eetbaar was.'],
+['Je kan de Chinese Muur vanuit de ruimte met het blote oog zien.',0,'De muur is lang, maar veel te smal. Astronauten zien hem niet zonder hulpmiddelen.'],
+['Een banaan is volgens plantkundigen een bes.',1,'Plantkundig is een banaan een bes, een aardbei niet.'],
+['Een aardbei is volgens plantkundigen een bes.',0,'De echte vruchtjes van de aardbei zijn de kleine pitjes aan de buitenkant.'],
+['België heeft drie officiële talen.',1,'Nederlands, Frans en Duits.'],
+['Een goudvis onthoudt maar drie seconden iets.',0,'Proeven tonen aan dat goudvissen dingen maandenlang kunnen onthouden.'],
+['Een struisvogel steekt zijn kop in het zand als hij bang is.',0,'Dat is een fabel. Struisvogels lopen weg of gaan plat liggen.'],
+['Venus is de heetste planeet van ons zonnestelsel.',1,'Door haar dikke wolkenlaag wordt het er ongeveer 460 °C, nog heter dan op Mercurius.'],
+['Op de top van de Mount Everest kookt water al bij een lagere temperatuur dan aan zee.',1,'De luchtdruk is er lager, dus water kookt er al bij ongeveer 70 °C.'],
+['Pinguïns leven op de Noordpool.',0,'Wilde pinguïns leven op het zuidelijk halfrond, onder andere op Antarctica.'],
+['Een spin is een insect.',0,'Spinnen zijn spinachtigen: ze hebben acht poten, insecten zes.'],
+['Het Atomium werd gebouwd voor de wereldtentoonstelling van 1958.',1,'Het stelt een ijzerkristal voor, 165 miljard keer vergroot.'],
+['Een vleermuis is een vogel.',0,'Vleermuizen zijn zoogdieren: ze krijgen levende jongen en drinken melk.'],
+['Haaien bestonden al vóór de dinosaurussen.',1,'Haaien zwemmen al meer dan 400 miljoen jaar rond, dinosaurussen verschenen veel later.'],
+['Een volwassene heeft meer dan 200 botten.',1,'Een volwassene heeft er 206.'],
+['Een baby heeft minder botten dan een volwassene.',0,'Een baby heeft er meer. Veel botten groeien later aan elkaar vast.'],
+['Een kameel bewaart water in zijn bulten.',0,'In de bulten zit vet. Dat is een voorraad voedsel en energie.'],
+['Een diamant bestaat uit koolstof.',1,'Net als het potloodstift-materiaal grafiet, maar anders geordend.'],
+['Geluid gaat sneller door water dan door lucht.',1,'In water gaat geluid ongeveer vier keer zo snel.'],
+['Een jaar op Mars duurt langer dan een jaar op aarde.',1,'Mars doet er 687 aardse dagen over om rond de zon te draaien.'],
+['Oude ramen zijn onderaan dikker omdat glas heel traag naar beneden stroomt.',0,'Glas stroomt niet. Vroeger was glas gewoon ongelijk dik en zette men de dikke kant onderaan.'],
+['Brussel is de hoofdstad van België én van Vlaanderen.',1,'Brussel is ook de hoofdstad van Vlaanderen, al ligt het zelf niet in het Vlaams Gewest.'],
+['De maan geeft zelf licht.',0,'De maan weerkaatst het licht van de zon.'],
+['Een volwassen olifant kan niet springen.',1,'Olifanten zijn te zwaar en hun poten zijn er niet voor gebouwd.'],
+['Vlinders proeven met hun poten.',1,'Op hun poten zitten smaakzintuigen, zo weten ze of een blad goed is om eitjes op te leggen.'],
+['Een zeepaardje is een vis.',1,'Een vreemde vis wel: bij zeepaardjes draagt het mannetje de jongen.'],
+['Mensen gebruiken maar 10% van hun hersenen.',0,'Dat is een fabel. Je gebruikt alle delen van je hersenen, alleen niet allemaal tegelijk.'],
+['Ingeslikte kauwgom blijft zeven jaar in je maag.',0,'Je lichaam verteert kauwgom niet, maar je scheidt hem gewoon binnen enkele dagen uit.'],
+['Antarctica is de grootste woestijn ter wereld.',1,'Een woestijn is een gebied waar bijna geen neerslag valt. Dat geldt ook voor koude woestijnen.'],
+['Een kolibrie kan achteruit vliegen.',1,'Als enige vogel kan hij echt achteruit vliegen.'],
+['Licht van de zon doet er ongeveer acht minuten over om de aarde te bereiken.',1,'Iets meer dan acht minuten, voor zo’n 150 miljoen kilometer.'],
+['Een bliksemschicht is heter dan het oppervlak van de zon.',1,'Bliksem kan ongeveer vijf keer zo heet worden.'],
+['Een slak heeft duizenden tandjes.',1,'Op haar tong zitten rijen piepkleine tandjes.'],
+['Je kan een ei alleen op de eerste lentedag rechtop laten staan.',0,'Met wat geduld lukt het op elke dag van het jaar.'],
+['Venus draait trager om haar as dan dat ze rond de zon draait.',1,'Eén draai om haar as duurt 243 aardse dagen, een rondje rond de zon 225.'],
+['Een kat heeft meer botten dan een mens.',1,'Een kat heeft er ongeveer 230 tot 250, onder andere door haar staart.']
+];
+const CATS=['een dier','een land','een stad of gemeente','een beroep','iets om te eten','iets in de klas','een sport','een voornaam','iets in de keuken','een kledingstuk','een lichaamsdeel','iets dat vliegt','iets groens','een muziekinstrument','groente of fruit','een vervoermiddel','een werkwoord','iets in de zee','spel of speelgoed','iets in de supermarkt','een gevoel','iets in de natuur','een plant of bloem','iets in een slaapkamer','iets dat je in een rugzak steekt'];
+const LETTERS='ABDEGHKLMNOPRSTVWZ'.split('');
+const rd=v=>Math.round(v*1000)/1000;const nf=v=>String(rd(v)).replace('.',',');
+const SUMS={
+ L5:[()=>{const a=rnd(3,9),b=rnd(3,9);return[`${a} × ${b}`,a*b]},()=>{const a=rnd(2,9),b=rnd(2,9)*10;return[`${a} × ${b}`,a*b]},()=>{const a=rnd(3,9),b=rnd(3,9);return[`${a*b} : ${a}`,b]},
+  ()=>{const x=rnd(11,99)*5;return[`1000 − ${x}`,1000-x]},()=>{const x=rnd(120,780),y=pick([99,199,299]);return[`${x} + ${y}`,x+y]},()=>{const x=rnd(13,49)*2;return[`de helft van ${x}`,x/2]},
+  ()=>{const d=pick([2,3,4,5]),m=rnd(3,12)*d;return[`1/${d} van ${m}`,m/d]},()=>{const a=rnd(1,9)+pick([.25,.5,.75]),b=rnd(1,5)+pick([.25,.5]);return[`${nf(a)} + ${nf(b)}`,a+b]},()=>{const a=rnd(12,48)*10,b=rnd(2,9)*10;return[`${a} − ${b}`,a-b]}],
+ L6:[()=>{const p=pick([10,20,25,50,75]);const base=p===25||p===75?rnd(2,20)*4:p===50?rnd(3,40)*2:rnd(2,20)*10;return[`${p}% van ${base}`,p*base/100]},
+  ()=>{const d=pick([3,4,5,6,8]),n=rnd(2,d-1),m=rnd(2,12)*d;return[`${n}/${d} van ${m}`,n*m/d]},()=>{const a=pick([.2,.4,.5,.6,.8,1.5,2.5]),b=rnd(2,9);return[`${nf(a)} × ${b}`,a*b]},
+  ()=>{const a=rnd(4,15);return[`${a}²`,a*a]},()=>{const a=rnd(11,19),b=rnd(3,9);return[`${a} × ${b}`,a*b]},()=>{const b=pick([2,4,5]),q=rnd(11,49)/10;return[`${nf(q*b)} : ${b}`,q]},
+  ()=>{const a=rnd(2,9),b=rnd(2,9),c=rnd(2,20);return[`${c} + ${a} × ${b}`,c+a*b]},()=>{const x=rnd(12,999)/100;return[`${nf(x)} × 100`,x*100]},()=>{const x=rnd(105,995);return[`${x} : 10`,x/10]}]
+};
+const GAMES={
+ waar:{name:'Waar of niet waar',desc:'Sta recht bij waar, blijf zitten bij niet waar. Iedereen speelt tegelijk.',
+  init(){this.q=shuffle(FACTS);this.i=0;this.rev=false;this.draw()},
+  draw(){const [t,v,u]=this.q[this.i];gb(`<p class="small">Stelling ${this.i+1}</p><div class="statement">${esc(t)}</div>
+   ${this.rev?`<div class="verdict ${v?'t':'f'}">${v?'Waar':'Niet waar'}</div><p class="lead">${esc(u)}</p><button class="btn xl pri" data-act="g" data-g="next">Volgende stelling</button>`:`<p class="lead">Waar? Sta recht. Niet waar? Blijf zitten.</p><button class="btn xl go" data-act="g" data-g="rev">Toon het antwoord</button>`}`)},
+  on(a){if(a==='rev'){this.rev=true;beep(880,.15)}if(a==='next'){this.i=(this.i+1)%this.q.length;this.rev=false}this.draw()}},
+ cat:{name:'Letterjacht',desc:'Een letter en een categorie: schrijf zo snel mogelijk een woord op je wisbordje.',
+  init(){this.cats=shuffle(CATS);this.n=0;this.round()},
+  round(){clearInterval(this.iv);this.l=pick(LETTERS);this.c=this.cats[this.n++%this.cats.length];this.ph='run';this.t0=performance.now();
+   gb(`<p class="lead">Schrijf ${esc(this.c)} met de letter</p><div class="big">${this.l}</div>${ring('rg',30)}<p class="small">Een woord dat niemand anders heeft, levert een punt op.</p>`);beep(700,.2);
+   this.iv=setInterval(()=>{const t=(performance.now()-this.t0)/1000;ringSet('rg',Math.min(1,t/30),Math.max(0,Math.ceil(30-t)));if(t>=30){clearInterval(this.iv);chime();this.done()}},100)},
+  done(){gb(`<p class="lead">${esc(this.c)} met de letter</p><div class="big">${this.l}</div><h2 style="font-size:clamp(36px,5vw,64px)">Bordjes omhoog!</h2><p class="lead">Wie heeft een woord dat niemand anders heeft?</p><button class="btn xl go" data-act="g" data-g="next">Nieuwe ronde</button>`)},
+  on(a){if(a==='next')this.round()}},
+ hl:{name:'Hoger of lager',desc:'Raad het geheime getal. Om de beurt mag iemand anders een gok doen.',
+  init(){this.max=0;gb(`<p class="lead">Kies hoe moeilijk</p><div class="row" style="justify-content:center"><button class="btn xl pri" data-act="g" data-g="m100">1 tot 100</button><button class="btn xl pri" data-act="g" data-g="m500">1 tot 500</button><button class="btn xl pri" data-act="g" data-g="m1000">1 tot 1000</button></div>`)},
+  start(m){this.max=m;this.s=rnd(1,m);this.lo=1;this.hi=m;this.n=0;this.msg='Doe een eerste gok';this.cls='';this.draw();setTimeout(()=>{const i=$('#hlin');i&&i.focus()},50)},
+  draw(){const w=this.won;gb(`<p class="lead">Het geheime getal ligt tussen</p><div class="big" style="font-size:clamp(56px,9vw,120px)">${this.lo} – ${this.hi}</div>
+   <div class="range"><i style="left:${(this.lo-1)/this.max*100}%;width:${(this.hi-this.lo+1)/this.max*100}%"></i></div>
+   <div class="verdict ${this.cls}">${esc(this.msg)}</div>
+   ${w?`<p class="lead">Geraden in ${this.n} ${this.n===1?'poging':'pogingen'}!</p><button class="btn xl go" data-act="g" data-g="again">Nieuw getal</button>`:`<form class="row" style="justify-content:center" id="hlf"><input class="hlin" id="hlin" type="number" inputmode="numeric" min="1" max="${this.max}" aria-label="Gok"><button class="btn xl go" type="submit">Raad</button></form><p class="small">Pogingen: ${this.n}. Lukt het in minder dan ${Math.ceil(Math.log2(this.max))+2}?</p>`}`)},
+  guess(v){if(!(v>=1&&v<=this.max)){this.msg=`Kies een getal van 1 tot ${this.max}`;this.cls='';this.draw();return}this.n++;
+   if(v<this.s){this.lo=Math.max(this.lo,v+1);this.msg=`${v}? Hoger!`;this.cls='t';beep(900,.12)}else if(v>this.s){this.hi=Math.min(this.hi,v-1);this.msg=`${v}? Lager!`;this.cls='f';beep(400,.12)}else{this.lo=this.hi=v;this.won=true;this.msg=`${v} is juist!`;this.cls='t';chime()}
+   this.draw();const i=$('#hlin');i&&i.focus()},
+  on(a){if(a[0]==='m'){this.won=false;this.start(+a.slice(1))}if(a==='again'){this.won=false;this.start(this.max)}}},
+ tijd:{name:'Tijdsgevoel',desc:'Ogen dicht en ga zitten als je denkt dat de tijd om is. Wie zit het dichtst bij de bel?',
+  init(){this.intro()},
+  intro(){clearInterval(this.iv);this.goal=rnd(15,30);gb(`<p class="lead">Iedereen staat recht en doet de ogen dicht. Ga zitten als je denkt dat er</p><div class="big">${this.goal} s</div><p class="lead">voorbij zijn. Bij de bel kijkt iedereen: wie het laatst ging zitten vóór de bel, wint.</p><button class="btn xl go" data-act="g" data-g="go">Start</button>`)},
+  go(){chime();this.t0=performance.now();gb(`<div class="big" style="opacity:.25">• • •</div><p class="lead">Ogen dicht. Ga zitten als je denkt dat het ${this.goal} seconden is.</p><p class="small">De tijd blijft geheim tot de bel.</p>`);
+   this.iv=setInterval(()=>{const t=(performance.now()-this.t0)/1000;if(t>=this.goal){clearInterval(this.iv);beep(1200,.5,'square',.1);beep(1200,.5,'square',.1,.6);flashFx();
+    gb(`<div class="verdict t">Bel!</div><p class="lead">Dat waren precies ${this.goal} seconden. Ogen open: wie ging het laatst zitten vóór de bel? Wie nog recht staat, was te laat.</p><button class="btn xl go" data-act="g" data-g="new">Nieuwe ronde</button>`)}},100)},
+  on(a){if(a==='go')this.go();if(a==='new')this.intro()}},
+ reken:{name:'Rekenflits',desc:'Snelle hoofdrekensommen op het wisbordje. Wie heeft ze allemaal juist?',
+  init(){gb(`<p class="lead">Kies het niveau</p><div class="row" style="justify-content:center"><button class="btn xl pri" data-act="g" data-g="L5">5de leerjaar</button><button class="btn xl pri" data-act="g" data-g="L6">6de leerjaar</button></div>`)},
+  next(){clearInterval(this.iv);this.n++;const [q,a]=pick(SUMS[this.lv])();this.a=a;this.t0=performance.now();
+   gb(`<p class="small">Som ${this.n}</p><div class="big" style="font-size:clamp(64px,11vw,160px)">${q}</div><div class="bar"><i id="rb" style="width:100%"></i></div><div id="ra"><button class="btn xl ghost" data-act="g" data-g="show">Toon antwoord</button></div>`);
+   this.iv=setInterval(()=>{const t=(performance.now()-this.t0)/1000,b=$('#rb');if(b)b.style.width=Math.max(0,100-t/12*100)+'%';if(t>=12){clearInterval(this.iv);beep(700,.2);const r=$('#ra');if(r&&!this.sh)r.innerHTML=`<p class="lead">Bordjes omhoog!</p><button class="btn xl go" data-act="g" data-g="show">Toon antwoord</button>`}},100);this.sh=false},
+  on(a){if(a==='L5'||a==='L6'){this.lv=a;this.n=0;this.next()}if(a==='show'){clearInterval(this.iv);this.sh=true;const r=$('#ra');if(r)r.innerHTML=`<div class="verdict t">= ${nf(this.a)}</div><button class="btn xl pri" data-act="g" data-g="nx">Volgende som</button>`}if(a==='nx')this.next()}}
+};
+function gb(h){const e=$('#gb');if(e)e.innerHTML=h}
+function startGame(k){
+  const G=GAMES[k];if(!G)return;clearInterval(gameIv);if(curGame&&curGame.iv)clearInterval(curGame.iv);
+  curGame=G;let left=S.gameMin*60;
+  $('#ov').innerHTML=`<div class="ghead"><b>${G.name}</b><span class="gtime" id="gt"></span><span class="row"><button class="btn ghost" data-act="backres">Ander spel</button><button class="btn pri" data-act="home">Stoppen</button></span></div><div class="ovc"><div class="gbody" id="gb"></div></div>`;
+  const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  $('#gt').textContent=fmt(left);G.won=false;G.init();
+  gameIv=setInterval(()=>{left--;const t=$('#gt');if(t){t.textContent=fmt(Math.max(0,left));t.classList.toggle('low',left<=30)}
+    if(left<=0){clearInterval(gameIv);if(curGame&&curGame.iv)clearInterval(curGame.iv);curGame=null;chime();
+      $('#ov').innerHTML=`<div class="ovc"><h2>Tijd is om!</h2><p class="lead">Goed gespeeld. Tot de volgende les!</p><button class="btn xl pri" data-act="home">Terug naar start</button></div>`}},1000);
+}
+async function spin(){
+  const keys=Object.keys(GAMES),id=flow;let i=0;const steps=14+rnd(0,keys.length-1);
+  for(let s=0;s<steps;s++){if(id!==flow)return;document.querySelectorAll('.gm').forEach(e=>e.classList.remove('hl'));const e=document.getElementById('gm-'+keys[i%keys.length]);e&&e.classList.add('hl');beep(500+s*30,.05,'sine',.06);await wait(80+s*14);i++}
+  if(id!==flow)return;chime();await wait(900);if(id===flow)startGame(keys[(i-1)%keys.length]);
+}
+
+/* ---------- events ---------- */
+let lastRes=null;
+const ACT={
+ selgroup:b=>{D.cur=b.dataset.id;save();renderSetup()},
+ newgroup:()=>{const g={id:uid(),name:'Nieuwe groep',history:[],pupils:[]};D.groups.push(g);D.cur=g.id;save();renderSetup();$('#gname').select()},
+ delgroup:b=>{if(D.groups.length<2){toast('Je hebt minstens één groep nodig');return}if(b.dataset.sure){D.groups=D.groups.filter(g=>g.id!==grp().id);D.cur=D.groups[0].id;save();renderSetup();b.textContent='Groep verwijderen';delete b.dataset.sure;return}b.dataset.sure=1;b.textContent='Zeker? Klik nog eens';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='Groep verwijderen'}},4000)},
+ attend:()=>{const g=grp();absent=new Set();openOv();drawAttend(g)},
+ chip:b=>{const id=b.dataset.id;absent.has(id)?absent.delete(id):absent.add(id);b.classList.toggle('off',absent.has(id));b.setAttribute('aria-pressed',!absent.has(id))},
+ startmic:()=>startLesson(false),startsim:()=>startLesson(true),
+ phase:b=>setPhase(b.dataset.p),
+ panel:()=>togglePanel(),
+ tok:b=>togglePanel(true,b.dataset.id),
+ life:b=>{const p=L&&L.pupils.find(x=>x.id===b.dataset.id);if(!p)return;const d=+b.dataset.d;p.lives=Math.max(0,Math.min(S.lives,p.lives+d));p.last=Date.now();renderTokens();renderPanel(p.id);if(d<0){const t=document.getElementById('tk-'+p.id);t&&t.classList.add('shake')}},
+ newsecret:()=>{if(!L||!L.pupils.length)return;const others=L.pupils.filter(p=>p.id!==L.secret);L.secret=(others.length?pick(others):L.pupils[0]).id;toast('Nieuwe geheime leerling gekozen');renderPanel()},
+ recal:()=>{togglePanel(false);calibrate()},
+ end:()=>{togglePanel(false);endLesson()},
+ flits:()=>startFlits(),denk:()=>startDenk(),luister:()=>startLuister(),
+ v:b=>{if(askRes){const r=askRes;askRes=null;r(b.dataset.v)}},
+ game:b=>startGame(b.dataset.g),spin:()=>spin(),
+ g:b=>{curGame&&curGame.on(b.dataset.g,b)},
+ backres:()=>{clearInterval(gameIv);if(curGame&&curGame.iv)clearInterval(curGame.iv);curGame=null;flow++;if(lastRes)resultScreen(lastRes)},
+ showout:()=>{const e=$('#outlist');if(e&&L)e.textContent=' '+L.pupils.filter(p=>p.lives<=0).map(p=>S.show==='namen'?p.name:'nr '+p.nr).join(', ')},
+ home:()=>goHome()
+};
+function drawAttend(g){
+  setOv(`<h2 style="font-size:clamp(36px,5vw,64px)">Wie is er vandaag?</h2><p class="lead">Tik op wie afwezig is.</p>
+  <div class="chips">${g.pupils.map(p=>`<button class="chip" data-act="chip" data-id="${esc(p.id)}" aria-pressed="true">${esc(p.name)}</button>`).join('')||'<span class="small">Deze groep heeft nog geen leerlingen. Je kan ook zonder starten.</span>'}</div>
+  <div class="row" style="justify-content:center"><button class="btn xl go" data-act="startmic">Microfoon aanzetten en starten</button><button class="btn xl ghost" data-act="startsim">Uitproberen zonder microfoon</button></div>
+  <p class="small">Je browser vraagt toestemming voor de microfoon. Er wordt niets opgenomen: alleen het geluidsniveau wordt gemeten.</p><button class="btn ghost" data-act="home">Annuleren</button>`);
+}
+async function startLesson(sim){
+  const g=grp();ensureCtx();
+  if(!sim){setOv(`<h2>Microfoon</h2><p class="lead">Geef toestemming in de melding van je browser.</p>`);const ok=await micStart();if(!ok){sim=true;toast('Geen toegang tot de microfoon: testmodus staat aan','warn')}}
+  A.sim=sim;if(sim)A.simVal=-62;$('#sim').value=-62;
+  const present=g.pupils.filter(p=>!absent.has(p.id));
+  L={gid:g.id,charge:0,phase:'instructie',base:-60,pupils:present.map(p=>({id:p.id,name:p.name,nr:g.pupils.indexOf(p)+1,lives:+S.lives,last:Date.now()})),
+     secret:present.length?pick(present).id:null,loud:false,aboveSince:null,belowSince:null,loudSince:0,nextFlits:0,goalHit:false,done:false,
+     st:{flitsOk:0,flitsN:0,denkOk:0,denkN:0,luister:[],quiet:0,work:0}};
+  lvl=-100;showBoard(true);renderBoard();closeOv();calibrate();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f)f(b,e)});
+document.addEventListener('submit',e=>{if(e.target.id==='hlf'){e.preventDefault();const v=parseInt($('#hlin').value,10);$('#hlin').value='';curGame&&curGame.guess&&curGame.guess(v)}});
+function onInput(e){
+  const t=e.target;
+  if(t.id==='gname'){grp().name=t.value.slice(0,40);save();$('#groups .gcard.on b')&&($('#groups .gcard.on b').textContent=grp().name);$('#gtitle').textContent=grp().name;return}
+  if(t.id==='gpupils'){setPupils(grp(),t.value);save();const s=$('#groups .gcard.on span');s&&(s.textContent=grp().pupils.length+' leerlingen');return}
+  if(t.id==='sim'){A.simVal=+t.value;return}
+  const k=t.dataset.set;if(!k)return;
+  S[k]=t.type==='checkbox'?t.checked:(isNaN(+t.value)?t.value:+t.value);save();
+  if(k==='sens'||k==='goal')document.querySelectorAll('#v-'+k).forEach(o=>o.textContent=k==='goal'?S.goal+'%':S.sens);
+  if(L){renderBoard();if(k==='autoFlits'&&S.autoFlits&&L.phase==='instructie')scheduleFlits();if(k==='show'||k==='regenMin')renderPanel()}
+  else renderStats();
+}
+document.addEventListener('input',onInput);document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')onInput(e)});
+const holdOn=e=>{const s=e.target.closest('[data-hold]');if(!s||!L)return;e.preventDefault();const p=L.pupils.find(x=>x.id===L.secret);s.textContent=p?p.name:'?';s.classList.add('shown')};
+const holdOff=()=>{const s=$('#secret');if(s&&s.classList.contains('shown')){s.textContent='Houd ingedrukt om te zien';s.classList.remove('shown')}};
+document.addEventListener('pointerdown',holdOn);document.addEventListener('pointerup',holdOff);document.addEventListener('pointercancel',holdOff);document.addEventListener('pointerleave',holdOff);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea,select'))return;if(!L||L.done)return;
+  const k=e.key.toLowerCase();
+  if(k==='escape'){if($('#panel').classList.contains('open'))togglePanel(false);else if(ovOpen&&!curGame){closeOv();if(L.phase==='instructie')scheduleFlits()}return}
+  if(ovOpen)return;
+  const m={i:()=>setPhase('instructie'),w:()=>setPhase('werken'),p:()=>setPhase('pauze'),f:startFlits,d:startDenk,l:startLuister,t:()=>togglePanel()};
+  if(m[k]){e.preventDefault();m[k]()}
+});
+window.addEventListener('beforeunload',e=>{if(L&&!L.done){e.preventDefault();e.returnValue=''}});
+renderSetup();
+}
+</script>
+</body>
+</html>

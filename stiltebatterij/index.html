@@ -178,6 +178,58 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 .hlin::-webkit-inner-spin-button,.hlin::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.hlin{-moz-appearance:textfield;max-width:280px;font-size:44px!important;text-align:center;font-weight:800;padding:8px!important}
 .bar{width:min(700px,100%);height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--go);transition:width .2s linear}
+/* team- en spelonderdelen */
+.teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:min(900px,100%)}
+.team{border-radius:16px;padding:10px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;border:3px solid var(--tc);background:var(--panel)}
+.team.t0{--tc:#2f6fe4}.team.t1{--tc:#ff7f11}
+.team b{font-size:18px;font-stretch:115%}
+.tscore{font-size:36px;font-weight:900;font-stretch:125%;grid-row:span 2;line-height:1}
+.team small{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct{font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;color:#fff;min-width:78px;text-align:center}
+.ct.t0{background:#2f6fe4}.ct.t1{background:#ff7f11;color:#1a0800}
+.cboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 16px;width:min(980px,100%)}
+.crow{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.crow .pegs{flex-wrap:nowrap;gap:5px}.crow em{font-style:normal;color:var(--muted);font-size:13px;min-width:18px}
+.pegs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.peg{width:32px;height:32px;border-radius:50%;background:var(--p);display:inline-grid;place-items:center;font-weight:800;font-size:13px;color:rgba(0,0,0,.6);border:0;padding:0}
+.pegs.cur .peg{width:60px;height:60px;font-size:20px}
+.peg.empty{background:transparent;border:3px dashed var(--line)}
+.pegs.pick .peg{width:66px;height:66px;font-size:22px;cursor:pointer;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.pegs.pick .peg:disabled{opacity:.18;cursor:default}
+.fbk{display:grid;grid-template-columns:repeat(2,13px);gap:3px;margin-left:auto}
+.fbk i,.legb,.legw{width:13px;height:13px;border-radius:50%;border:2px solid var(--line);display:inline-block;vertical-align:-2px}
+.fbk i.b,.legb{background:var(--ink);border-color:var(--ink)}
+.fbk i.w,.legw{border-color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;width:min(920px,100%)}
+.rule{border-radius:18px;padding:16px;background:var(--c);color:var(--t,#fff);display:grid;gap:2px;text-align:left}
+.rule b{font-size:26px;font-stretch:120%}.rule span{font-weight:650}
+.sig{width:min(1040px,100%);height:min(58vh,540px);border-radius:30px;background:var(--c);display:grid;place-items:center;animation:pop .16s ease-out}
+.sig span{font-size:clamp(64px,13vw,190px);font-weight:900;font-stretch:125%;color:var(--t,#fff)}
+@keyframes pop{from{transform:scale(.93);opacity:.2}}
+.duel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:100%;height:min(66vh,640px);touch-action:none;user-select:none;-webkit-user-select:none}
+.dz{border-radius:30px;background:#5c1515;display:grid;place-items:end center;padding:22px;color:#fff;font-size:26px;cursor:pointer;transition:background .05s}
+.duel.go .dz{background:#14c260;color:#03140a}
+.dmsg{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:clamp(64px,11vw,160px);font-weight:900;font-stretch:125%;color:#fff}
+.duel.go .dmsg{color:#03140a}
+.dhud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;width:min(1100px,100%);align-items:center}
+.dhud .lead{font-size:20px}
+.unrest{width:min(1100px,100%);height:18px}.unrest i{transition:width .1s linear}
+.unrest.hot i{background:var(--warn)}
+.arena{position:relative;width:min(1100px,100%);height:min(60vh,580px);border-radius:30px;background:radial-gradient(ellipse at 50% 92%,#4a3412 0,#1c160d 55%,#0d0b07 100%);overflow:hidden;color:#f3ecdc}
+.arena.awake{animation:quake .12s linear 12;background:radial-gradient(ellipse at 50% 92%,#7a2a0c 0,#2a1208 55%,#0d0605 100%)}
+@keyframes quake{25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
+.dragon{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(620px,70%);height:auto}
+.dragon .eye-o,.dragon .fire{display:none}
+.arena.awake .dragon .eye-o,.arena.awake .dragon .fire{display:inline}
+.arena.awake .dragon .eye-c,.arena.awake .dragon .zz{display:none}
+.zz{animation:zz 3s ease-in-out infinite}
+@keyframes zz{0%,100%{opacity:.25;transform:translateY(6px)}50%{opacity:1;transform:translateY(-4px)}}
+.coin{position:absolute;width:84px;height:84px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff6c4,#f2c230 45%,#a87806);box-shadow:0 0 34px rgba(255,205,60,.55);cursor:pointer;font-weight:900;color:#6b4a00;font-size:34px;animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 54px rgba(255,205,60,.9)}}
+.dintro{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;padding:24px;background:rgba(10,8,5,.72);text-align:center}
+.dintro p{max-width:720px;font-size:clamp(18px,2vw,24px);margin:0}
+.roar{position:absolute;top:10%;left:0;right:0;text-align:center;font-size:clamp(48px,8vw,110px);font-weight:900;font-stretch:125%;color:#ff8f52}
+.hintw{font-weight:900;font-stretch:125%;line-height:1;font-size:clamp(56px,10vw,150px);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
 /* panel */
 #panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:60;transform:translateX(105%);transition:transform .25s;overflow:auto;padding:20px;display:grid;gap:22px;align-content:start;box-shadow:-20px 0 60px rgba(0,0,0,.18)}
 #panel.open{transform:none}
@@ -223,7 +275,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 <main id="setup" class="band">
   <div class="intro">
     <h1>Laad de batterij op met stilte</h1>
-    <p>Bij zelfstandig werken luistert de microfoon mee: is het stil, dan laadt de batterij op. Tijdens de instructie meet hij alleen bij een stilteflits of denktijd. Is de batterij op het einde voldoende geladen, dan verdient de groep een spelletje. De microfoon meet alleen hoe luid het is: er wordt niets opgenomen of bewaard.</p>
+    <p>Bij zelfstandig werken luistert de microfoon mee: is het stil, dan laadt de batterij op. Bij de start van elke instructie meet hij hoe snel het stil wordt, en tijdens de denktijd. Is de batterij op het einde voldoende geladen, dan verdient de groep een spelletje. De microfoon meet alleen hoe luid het is: er wordt niets opgenomen of bewaard.</p>
   </div>
   <div class="cols">
     <div class="card">
@@ -238,7 +290,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
       <div class="stats" id="gstats"></div>
       <div><div class="hint" style="margin-bottom:6px">Laatste lessen (groen = spel verdiend, streepjeslijn = doel)</div><div id="hist" class="hist"></div></div>
       <button class="btn go xl" data-act="attend">Start de les</button>
-      <p class="hint" style="margin:0">Sneltoetsen tijdens de les: I instructie · W werken · P pauze · F stilteflits · D denktijd · L luistercheck · T lerarenpaneel</p>
+      <p class="hint" style="margin:0">Sneltoetsen tijdens de les: I instructie · W werken · P pauze · S stille start · D denktijd · L luistercheck · T lerarenpaneel</p>
     </div>
     <div class="card">
       <h2>Instellingen</h2>
@@ -273,7 +325,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
         <div class="sim" id="simbox" hidden><label>Testmodus: schuif om klasgeluid na te bootsen<input type="range" id="sim" min="-75" max="-15" value="-62"></label></div>
       </div>
       <div class="acts">
-        <button class="act" data-act="flits"><svg><use href="#i-bolt"/></svg><div><b>Stilteflits</b><span>10 seconden muisstil</span></div><kbd>F</kbd></button>
+        <button class="act" data-act="stil"><svg><use href="#i-bolt"/></svg><div><b>Stille start</b><span>hoe snel is iedereen stil?</span></div><kbd>S</kbd></button>
         <button class="act" data-act="denk"><svg><use href="#i-think"/></svg><div><b>Denktijd</b><span>stil nadenken na een vraag</span></div><kbd>D</kbd></button>
         <button class="act" data-act="luister"><svg><use href="#i-check"/></svg><div><b>Luistercheck</b><span>vraag over de uitleg, wisbordjes</span></div><kbd>L</kbd></button>
       </div>
@@ -289,7 +341,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 <script>
 {
 const KEY='stiltebatterij.v1';
-const DEF={sens:10,werkMin:15,goal:80,autoFlits:true,denkSec:30,show:'nummers',lives:3,regenMin:10,gameMin:5,superGoal:5};
+const DEF={sens:10,werkMin:15,goal:80,stilleStart:true,denkSec:30,show:'nummers',lives:3,regenMin:10,gameMin:5,superGoal:5};
 let D=null;
 try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!D||typeof D!=='object')D={};
@@ -342,7 +394,6 @@ const label=p=>S.show==='namen'?p.name:'nr '+p.nr;
 function toast(msg,kind=''){const t=document.createElement('div');t.className='toast '+kind;t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),3400)}
 function bonus(n,msg){if(!L)return;L.charge=Math.min(100,L.charge+n);toast(`+${n}%  ${msg}`,'go');const c=$('#cell');c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');checkGoal()}
 function checkGoal(){if(L&&!L.goalHit&&L.charge>=S.goal){L.goalHit=true;chime();toast('Doel gehaald! Hou het zo vol.','go')}}
-function scheduleFlits(){if(L)L.nextFlits=performance.now()+(2+Math.random()*3)*60000}
 
 /* ---------- setup screen ---------- */
 function setRow(key,lab,ctrl,hint){return `<div class="srow${ctrl.includes('type="range"')?' full':''}"><span>${lab}${hint?`<br><span class="hint">${hint}</span>`:''}</span>${ctrl}</div>`}
@@ -352,7 +403,7 @@ function settingsHTML(live){
     `<div class="srow full"><span>Soepelheid van de meter <output id="v-sens">${S.sens}</output><br><span class="hint">Lager is strenger. Begin rond 10 en stel bij in de les.</span></span><input type="range" min="4" max="24" step="1" value="${S.sens}" data-set="sens"></div>`,
     `<div class="srow full"><span>Doel om het spel te verdienen <output id="v-goal">${S.goal}%</output></span><input type="range" min="50" max="100" step="5" value="${S.goal}" data-set="goal"></div>`,
     setRow('werkMin','Minuten stil werken voor een volle batterij',sel('werkMin',[[8,'8 min'],[10,'10 min'],[12,'12 min'],[15,'15 min'],[20,'20 min'],[25,'25 min'],[30,'30 min']]),'Bonussen tellen er nog bij.'),
-    setRow('autoFlits','Onverwachte stilteflitsen tijdens instructie',`<input type="checkbox" data-set="autoFlits"${S.autoFlits?' checked':''}>`,'Ongeveer om de 2 à 5 minuten'),
+    setRow('stilleStart','Stille start bij elke instructie',`<input type="checkbox" data-set="stilleStart"${S.stilleStart?' checked':''}>`,'Hoe sneller het stil is, hoe groter de bonus'),
     setRow('denkSec','Duur van de denktijd',sel('denkSec',[[20,'20 s'],[30,'30 s'],[45,'45 s'],[60,'60 s']])),
     setRow('show','Leerlingen op het bord',sel('show',[['nummers','Nummers'],['namen','Namen'],['verborgen','Verborgen']]),'Namen zie je altijd in het lerarenpaneel'),
     live?'':setRow('lives','Levens per leerling',sel('lives',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']])),
@@ -407,7 +458,7 @@ function boardTick(above,now){
   const st=$('#status');let b,s,cls='';
   const charging=L.phase==='werken'&&!L.loud&&!ovOpen;
   f.classList.toggle('charging',charging);f.classList.toggle('loud',L.phase==='werken'&&L.loud);f.classList.toggle('idle',L.phase!=='werken');
-  if(L.phase==='instructie'){b='Instructie';s=S.autoFlits?'De meter luistert niet. Maar let op: een stilteflits kan elk moment komen.':'De meter luistert niet tijdens de uitleg.'}
+  if(L.phase==='instructie'){b='Instructie';s='De meter luistert niet tijdens de uitleg. Denktijd en luistercheck leveren bonus op.'}
   else if(L.phase==='pauze'){b='Pauze';s='De batterij staat even stil.'}
   else if(L.loud){cls='loud';const drain=now-L.loudSince>4000;b=drain?'Te luid, de batterij loopt leeg':'Te luid, de batterij laadt niet';s='Word stil, dan laadt ze meteen weer op.'}
   else{cls='ok';b='Stil, de batterij laadt op';s=pct>=100?'Volledig geladen!':`Nog ${Math.max(0,S.goal-pct)}% tot het doel.`}
@@ -420,12 +471,12 @@ function boardTick(above,now){
   $('#mcard').classList.toggle('off',!measuring);
   const mb=measuring?(above?'Te luid':'Stil genoeg'):'Meter in rust';
   if($('#mB').textContent!==mb)$('#mB').textContent=mb;
-  const mn=measuring?'Boven de lijn telt als te luid, maar pas als het langer dan 2 seconden duurt.':'De meter telt pas mee bij zelfstandig werken, een stilteflits of denktijd.';
+  const mn=measuring?'Boven de lijn telt als te luid, maar pas als het langer dan 2 seconden duurt.':'De meter telt pas mee bij zelfstandig werken, de stille start of de denktijd.';
   if($('#mN').textContent!==mn)$('#mN').textContent=mn;
   $('#simbox').hidden=!A.sim;
   renderBadges();
 }
-function setPhase(p){if(!L||L.done)return;L.phase=p;if(p==='instructie')scheduleFlits();L.loud=false;L.aboveSince=null;renderBoard()}
+function setPhase(p){if(!L||L.done)return;const prev=L.phase;L.phase=p;L.loud=false;L.aboveSince=null;renderBoard();if(p==='instructie'&&prev!=='instructie'&&S.stilleStart&&!ovOpen)stilleStart()}
 
 /* ---------- main loop ---------- */
 setInterval(()=>{
@@ -433,14 +484,15 @@ setInterval(()=>{
   if(!L)return;
   const raw=readLevel();lvl=lvl<-99?raw:lvl*.55+raw*.45;
   const above=lvl>L.base+S.sens;
-  if(T&&T.measure){T.t+=dt;if(T.type==='cal')T.samples.push(raw);else{if(above){T.above+=dt;T.run+=dt;T.longest=Math.max(T.longest,T.run)}else T.run=0}
+  if(curGame&&curGame.tick)curGame.tick(dt,above);
+  if(T&&T.measure&&T.step)T.step(dt,above);
+  else if(T&&T.measure){T.t+=dt;if(T.type==='cal')T.samples.push(raw);else{if(above){T.above+=dt;T.run+=dt;T.longest=Math.max(T.longest,T.run)}else T.run=0}
     if(T.t>=T.dur){const x=T;T=null;x.res(x)}else if(T.upd)T.upd(T)}
   if(above){L.belowSince=null;if(L.aboveSince==null)L.aboveSince=now}else{L.aboveSince=null;if(L.belowSince==null)L.belowSince=now}
   if(!L.loud&&L.aboveSince!=null&&now-L.aboveSince>2000){L.loud=true;L.loudSince=now;if(L.phase==='werken'&&!ovOpen)beep(240,.2,'triangle',.07)}
   if(L.loud&&L.belowSince!=null&&now-L.belowSince>1200)L.loud=false;
   if(L.phase==='werken'&&!ovOpen&&!L.done){const rate=100/(S.werkMin*60);L.st.work+=dt;
     if(!L.loud){L.charge=Math.min(100,L.charge+rate*dt);L.st.quiet+=dt;checkGoal()}else if(now-L.loudSince>4000)L.charge=Math.max(0,L.charge-rate*2*dt)}
-  if(L.phase==='instructie'&&S.autoFlits&&!ovOpen&&!L.done&&L.nextFlits&&now>L.nextFlits){L.nextFlits=0;startFlits()}
   if(S.regenMin>0&&!L.done){const t=Date.now();for(const p of L.pupils){if(p.lives<S.lives&&t-p.last>=S.regenMin*60000){p.lives++;p.last=t;if(S.show!=='verborgen')toast(`${label(p)} verdiende een leven terug`);renderTokens();if($('#panel').classList.contains('open'))renderPanel()}}}
   if(!$('#board').hidden)boardTick(above,now);
 },100);
@@ -448,7 +500,7 @@ setInterval(()=>{
 /* ---------- overlay helpers ---------- */
 function openOv(cls=''){flow++;const o=$('#ov');o.className='show '+cls;ovOpen=true;return flow}
 function setOv(html){$('#ov').innerHTML=`<div class="ovc">${html}</div>`}
-function closeOv(){flow++;T=null;ovOpen=false;askRes=null;clearInterval(gameIv);if(curGame&&curGame.iv)clearInterval(curGame.iv);curGame=null;const o=$('#ov');o.className='';o.innerHTML=''}
+function closeOv(){flow++;T=null;ovOpen=false;askRes=null;clearInterval(gameIv);stopGame();const o=$('#ov');o.className='';o.innerHTML=''}
 function ask(html){return new Promise(r=>{askRes=r;setOv(html)})}
 function measure(dur,upd){return new Promise(res=>{T={measure:true,type:'m',t:0,dur,above:0,run:0,longest:0,samples:[],upd,res}})}
 function ring(id,txt){return `<div class="ringw"><svg class="ring" id="${id}" viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fgc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><div class="rnum" id="${id}n">${txt}</div></div>`}
@@ -468,19 +520,20 @@ async function calibrate(){
   await wait(1300);if(id===flow){closeOv();setPhase(L.phase||'instructie')}
 }
 
-/* ---------- stilteflits ---------- */
-async function startFlits(){
-  if(!L||L.done||ovOpen)return;const id=openOv('dark');
-  chime();
-  setOv(`<h2>Stilteflits!</h2><p class="lead">Stop wat je doet. Iedereen muisstil over</p><div class="big" id="cd">3</div>`);
-  if(!await countdown(id,3))return;
-  setOv(`<h2>Stilteflits</h2><p class="lead">10 seconden helemaal stil</p>${ring('rf',10)}`);
-  const r=await measure(10,x=>ringSet('rf',x.t/10,Math.ceil(10-x.t),x.run>.3));
+/* ---------- stille start ---------- */
+async function stilleStart(){
+  if(!L||L.done||ovOpen)return;const id=openOv('dark');beep(700,.15);
+  setOv(`<h2>Stille start</h2><p class="lead">Iedereen klaar en stil. Zodra het 5 seconden stil is, begint de uitleg.</p>${ring('rs','5')}<p class="small">Hoe sneller het stil is, hoe groter de bonus.</p><button class="btn ghost" data-act="closeov">Overslaan</button>`);
+  await wait(400);if(id!==flow)return;
+  const r=await new Promise(res=>{const x={measure:true,type:'ss',t:0,q:0,res,step:(dt,above)=>{x.t+=dt;x.q=above?0:x.q+dt;ringSet('rs',Math.min(1,x.q/5),Math.max(0,Math.ceil(5-x.q)),above);if(x.q>=5||x.t>=45){T=null;res(x)}}};T=x});
   if(id!==flow)return;
-  L.st.flitsN++;const ok=r.longest<1.5&&r.above/r.t<.2;
-  if(ok){L.st.flitsOk++;flashFx();beep(1500,.08,'square',.08);setOv(`<h2>Flits!</h2><p class="res ok">Muisstil. +5% bonus</p>`);bonus(5,'stilteflits')}
-  else{buzz();setOv(`<h2>Geflitst</h2><p class="res bad">Te luid: geen bonus deze keer</p>`)}
-  await wait(2600);if(id===flow){closeOv();if(L&&L.phase==='instructie')scheduleFlits()}
+  L.st.ssN++;const ok=r.q>=5,secs=Math.round(r.t);
+  let n=0,msg='';
+  if(ok&&r.t<=8){n=4;msg='Bliksemsnel stil!'}else if(ok&&r.t<=15){n=2;msg='Mooi, iedereen stil.'}else if(ok){msg='Stil, maar het duurde wat lang.'}else{msg='Het werd niet stil genoeg.'}
+  if(n)L.st.ssOk++;
+  chime();setOv(`<h2>${msg}</h2><p class="res ${n?'ok':'bad'}">${n?`+${n}% bonus`:'Geen bonus'}</p><p class="small">Stil na ${secs} ${secs===1?'seconde':'seconden'}</p>`);
+  if(n)bonus(n,'stille start');
+  await wait(2000);if(id===flow)closeOv();
 }
 
 /* ---------- denktijd ---------- */
@@ -540,7 +593,7 @@ async function endLesson(){
   const s=gstats(g),superHit=won&&S.superGoal>0&&s.wins%S.superGoal===0;
   const out=L.pupils.filter(p=>p.lives<=0);
   const work=L.st.work>0?Math.round(L.st.quiet/L.st.work*100):null;
-  const summ=[L.st.flitsN?`Stilteflitsen ${L.st.flitsOk}/${L.st.flitsN}`:'',L.st.denkN?`Denktijd ${L.st.denkOk}/${L.st.denkN}`:'',L.st.luister.length?`Luistercheck ${L.st.luister.length}×`:'',work!=null?`Stil gewerkt ${work}% van de werktijd`:''].filter(Boolean).map(x=>`<span class="badge">${x}</span>`).join('');
+  const summ=[L.st.ssN?`Stille start ${L.st.ssOk}/${L.st.ssN}`:'',L.st.denkN?`Denktijd ${L.st.denkOk}/${L.st.denkN}`:'',L.st.luister.length?`Luistercheck ${L.st.luister.length}×`:'',work!=null?`Stil gewerkt ${work}% van de werktijd`:''].filter(Boolean).map(x=>`<span class="badge">${x}</span>`).join('');
   if(won)chime();else buzz();
   resultScreen({pct,won,superHit,s,out,summ});
 }
@@ -615,17 +668,110 @@ const FACTS=[
 ];
 const CATS=['een dier','een land','een stad of gemeente','een beroep','iets om te eten','iets in de klas','een sport','een voornaam','iets in de keuken','een kledingstuk','een lichaamsdeel','iets dat vliegt','iets groens','een muziekinstrument','groente of fruit','een vervoermiddel','een werkwoord','iets in de zee','spel of speelgoed','iets in de supermarkt','een gevoel','iets in de natuur','een plant of bloem','iets in een slaapkamer','iets dat je in een rugzak steekt'];
 const LETTERS='ABDEGHKLMNOPRSTVWZ'.split('');
-const rd=v=>Math.round(v*1000)/1000;const nf=v=>String(rd(v)).replace('.',',');
-const SUMS={
- L5:[()=>{const a=rnd(3,9),b=rnd(3,9);return[`${a} × ${b}`,a*b]},()=>{const a=rnd(2,9),b=rnd(2,9)*10;return[`${a} × ${b}`,a*b]},()=>{const a=rnd(3,9),b=rnd(3,9);return[`${a*b} : ${a}`,b]},
-  ()=>{const x=rnd(11,99)*5;return[`1000 − ${x}`,1000-x]},()=>{const x=rnd(120,780),y=pick([99,199,299]);return[`${x} + ${y}`,x+y]},()=>{const x=rnd(13,49)*2;return[`de helft van ${x}`,x/2]},
-  ()=>{const d=pick([2,3,4,5]),m=rnd(3,12)*d;return[`1/${d} van ${m}`,m/d]},()=>{const a=rnd(1,9)+pick([.25,.5,.75]),b=rnd(1,5)+pick([.25,.5]);return[`${nf(a)} + ${nf(b)}`,a+b]},()=>{const a=rnd(12,48)*10,b=rnd(2,9)*10;return[`${a} − ${b}`,a-b]}],
- L6:[()=>{const p=pick([10,20,25,50,75]);const base=p===25||p===75?rnd(2,20)*4:p===50?rnd(3,40)*2:rnd(2,20)*10;return[`${p}% van ${base}`,p*base/100]},
-  ()=>{const d=pick([3,4,5,6,8]),n=rnd(2,d-1),m=rnd(2,12)*d;return[`${n}/${d} van ${m}`,n*m/d]},()=>{const a=pick([.2,.4,.5,.6,.8,1.5,2.5]),b=rnd(2,9);return[`${nf(a)} × ${b}`,a*b]},
-  ()=>{const a=rnd(4,15);return[`${a}²`,a*a]},()=>{const a=rnd(11,19),b=rnd(3,9);return[`${a} × ${b}`,a*b]},()=>{const b=pick([2,4,5]),q=rnd(11,49)/10;return[`${nf(q*b)} : ${b}`,q]},
-  ()=>{const a=rnd(2,9),b=rnd(2,9),c=rnd(2,20);return[`${c} + ${a} × ${b}`,c+a*b]},()=>{const x=rnd(12,999)/100;return[`${nf(x)} × 100`,x*100]},()=>{const x=rnd(105,995);return[`${x} : 10`,x/10]}]
-};
+const WORDS=['olifant','brandweerman','pannenkoek','vliegtuig','verjaardag','regenboog','tandarts','voetbal','sneeuwman','paraplu','kangoeroe','vulkaan','piraat','zwembad','pizza','gitaar','tandenborstel','spook','kasteel','dinosaurus','helikopter','ijsje','koelkast','trampoline','zeemeermin','robot','circus','kerstman','fiets','bibliotheek','ridder','haai','tent','vuurtoren','bakker','skateboard','pinguïn','telefoon','raket','spiegel','toverstok','boomhut','popcorn','achtbaan','monster','ziekenhuis','sneeuwbal','vlinder','kampvuur','politie','pyjama','schatkist','wekker','krokodil','astronaut','frietkot','wasmachine','strand','tornado','koning','heks','lift','paddenstoel','vampier','badeend','camping','schildpad','tovenaar','bliksem','kauwgom','zandkasteel','waterval','stofzuiger','spinnenweb','marathon','toilet','eekhoorn','museum','wolkenkrabber','boerderij','duikbril','snowboard','barbecue','kaars','postbode','eiland','woestijn','dokter','ballon','hamster','supermarkt','ontbijt','vogelverschrikker','dansen','zwemmen','slapen','niezen','fluiten','jongleren','schaatsen','klimmen','koken','vissen','toveren','verstoppertje','sinterklaas','zeilboot','duikplank','scheidsrechter','goochelaar','ijsbeer','kapper','graafmachine','glijbaan','brug','sleutel','kikker','paard','muis','tandpasta','regenjas','kroon','schaar','kussengevecht','sneeuwstorm','vuurwerk','zonnebril','kerstboom','treinstation','parachute','tijger','uil','bowling','pinda','lasagne','muziekfestival','rugzak','waterpistool'];
+const PEGS=['#e63946','#2f6fe4','#f5c518','#1fae54','#9b5de5','#ff7f11'];
+const peg=c=>`<span class="peg" style="--p:${PEGS[c]}">${c+1}</span>`;
+const DRAGON=`<svg class="dragon" viewBox="-50 0 490 260" aria-hidden="true">
+<ellipse cx="220" cy="250" rx="214" ry="26" fill="#b8860b"/>
+<g fill="#f2c230">${[[40,240],[86,234],[140,246],[318,238],[366,244],[404,234],[262,250],[186,252],[220,236]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="6"/>`).join('')}</g>
+<path d="M338 214c50-2 78-22 72-52l20-8-16 28c8 34-28 52-76 54z" fill="#4b2d86"/>
+<path d="M128 222c-10-74 62-116 136-108 64 7 100 48 96 108z" fill="#5b3a9e"/>
+<path d="M170 214c14-40 70-62 126-52" stroke="#9a7fe0" stroke-width="12" fill="none" stroke-linecap="round" opacity=".45"/>
+<path d="M224 118l44-86 14 68 38-48 6 78z" fill="#3f2475"/>
+<path d="M204 124l-12-18 20 6zM250 116l-6-20 18 12zM292 124v-20l14 16z" fill="#3f2475"/>
+<g transform="translate(40 0)">
+<path d="M58 214c-32 0-52-12-52-30s22-26 48-24c10-24 44-36 76-28 28 8 44 32 32 56-8 20-44 26-104 26z" fill="#5b3a9e"/>
+<path d="M114 136l12-32 8 36zM140 144l20-28v36z" fill="#eadcb0"/>
+<circle cx="22" cy="188" r="4" fill="#25143f"/>
+<path class="eye-c" d="M92 174q11 10 24 0" stroke="#1b0f30" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g class="eye-o"><ellipse cx="104" cy="172" rx="13" ry="11" fill="#ffd23f"/><ellipse cx="104" cy="172" rx="3.5" ry="10" fill="#1b0f30"/></g>
+<path class="fire" d="M8 194c-10-18-34-14-44-34 2 18-14 22-30 14 10 14 4 26-10 30 20 6 44 2 60 0 10 0 18-2 24-10z" fill="#ff6418"/>
+<path class="fire" d="M8 194c-10-10-24-8-32-18 0 12-8 16-18 14 8 8 22 10 34 10 8 0 12-2 16-6z" fill="#ffd23f"/>
+</g>
+<g class="zz" fill="#e9e4ff" font-family="Archivo,sans-serif" font-weight="800"><text x="176" y="122" font-size="26">z</text><text x="198" y="94" font-size="34">z</text><text x="226" y="62" font-size="46">Z</text></g>
+</svg>`;
+function players(){return L?L.pupils.filter(p=>p.lives>0):[]}
+function ensureTeams(force){if(!L)return;if(!L.teams||force){const ps=shuffle(players()),old=L.teams;L.teams=[{name:'Team Bliksem',m:[],score:force&&old?old[0].score:0},{name:'Team Stroom',m:[],score:force&&old?old[1].score:0}];ps.forEach((p,i)=>L.teams[i%2].m.push(p.name))}}
+function teamsHTML(){return `<div class="teams">${L.teams.map((t,i)=>`<div class="team t${i}"><b>${esc(t.name)}</b><span class="tscore">${t.score}</span><small>${t.m.map(esc).join(', ')||'Verdeel de groep zelf in twee'}</small></div>`).join('')}</div>`}
+function curGroup(){return(L&&D.groups.find(x=>x.id===L.gid))||grp()}
+function getRec(k){const g=curGroup();return(g.records||{})[k]}
+function setRec(k,v){const g=curGroup();g.records=g.records||{};g.records[k]=v;save()}
 const GAMES={
+ draak:{name:'De slapende draak',desc:'Sluip om de beurt naar het bord en steel een munt. De microfoon is het oor van de draak.',
+  init(){this.coins=0;this.unrest=0;this.state='intro';this.q=shuffle(players().map(p=>p.name));this.qi=0;this.rec=getRec('draak')||0;this.newRec=false;this.render()},
+  who(){return this.q.length?this.q[this.qi%this.q.length]:null},
+  place(){this.cx=rnd(3,86);this.cy=rnd(5,36)},
+  render(){const w=this.who();
+   gb(`<div class="dhud"><span class="lead">Buit: <b>${this.coins}</b> ${this.coins===1?'munt':'munten'}</span><span class="lead">Record: <b>${this.rec}</b></span><span class="lead">${this.state==='intro'?'':w?`Sluiper: <b>${esc(w)}</b>`:'Volgende sluiper'}</span></div>
+   <div class="bar unrest${this.unrest>66?' hot':''}" title="Onrust van de draak"><i id="du" style="width:${this.unrest}%"></i></div>
+   <div class="arena${this.state==='awake'?' awake':''}">${DRAGON}
+   ${this.state==='sneak'?`<button class="coin" data-act="g" data-g="coin" style="left:${this.cx}%;top:${this.cy}%" aria-label="Munt stelen">€</button>`:''}
+   ${this.state==='awake'?`<div class="roar">GRAAAH!</div>`:''}
+   ${this.state==='intro'?`<div class="dintro"><p>De draak slaapt op zijn schat. Om de beurt sluipt iemand naar het bord en tikt op de gouden munt. De microfoon is het oor van de draak: hoort hij lawaai, dan wordt hij onrustig. Is de balk vol, dan wordt hij wakker en pakt hij 2 munten terug.</p><p>Hoeveel munten steelt de groep? Kunnen jullie het record breken?</p><button class="btn xl go" data-act="g" data-g="go">Start</button></div>`:''}
+   </div>${A.sim?`<label class="small" style="width:min(420px,100%)">Testmodus: klasgeluid<input type="range" id="sim2" min="-75" max="-15" value="${A.simVal}"></label>`:''}`)},
+  tick(dt,above){if(this.state!=='sneak')return;this.unrest=Math.max(0,Math.min(100,this.unrest+(above?55:-9)*dt));const u=$('#du');if(u){u.style.width=this.unrest+'%';u.parentElement.classList.toggle('hot',this.unrest>66)}if(this.unrest>=100)this.wake()},
+  wake(){this.state='awake';this.coins=Math.max(0,this.coins-2);this.unrest=0;beep(110,.9,'sawtooth',.12);beep(78,1.2,'sawtooth',.1,.25);this.render();clearTimeout(this.to);this.to=setTimeout(()=>{if(curGame!==this)return;this.state='sneak';this.qi++;this.place();this.render()},3600)},
+  on(a){if(a==='go'){this.state='sneak';this.place();this.render()}
+   if(a==='coin'&&this.state==='sneak'){this.coins++;beep(1500,.05,'sine',.04);this.qi++;this.place();if(this.coins>this.rec){if(this.rec>0&&!this.newRec){toast('Nieuw record!','go');this.newRec=true}this.rec=this.coins;setRec('draak',this.coins)}this.render()}},
+  stop(){clearTimeout(this.to);this.state='x'}},
+ reflex:{name:'Reflexkoning',desc:'Iedereen staat recht en reageert op de kleur van het scherm, niet op het woord. Fout? Ga zitten.',
+  C:[['groen','#1fae54','#fff','handen omhoog'],['rood','#e63946','#fff','handen op je hoofd'],['geel','#f5c518','#1a1400','armen kruisen'],['blauw','#2f6fe4','#fff','bevriezen, niets doen']],
+  init(){this.intro()},
+  intro(){this.stop();gb(`<p class="lead">Iedereen staat recht. Reageer op de <b>kleur van het scherm</b>, niet op het woord dat er staat!</p>
+   <div class="rules">${this.C.map(c=>`<div class="rule" style="--c:${c[1]};--t:${c[2]}"><b>${c[0][0].toUpperCase()+c[0].slice(1)}</b><span>${c[3]}</span></div>`).join('')}</div>
+   <p class="lead">Te traag of fout? Ga zitten. Het tempo gaat steeds omhoog. Wie het laatst rechtstaat, is reflexkoning.</p><button class="btn xl go" data-act="g" data-g="go">Start</button>`)},
+  go(){this.n=0;this.speed=2600;this.run=true;this.last=null;this.next()},
+  next(){if(!this.run)return;this.n++;const opts=this.C.filter(x=>x!==this.last),c=pick(opts);this.last=c;const trick=this.n>3&&Math.random()<.5,w=trick?pick(this.C.filter(x=>x!==c))[0]:c[0];
+   gb(`<div class="sig" style="--c:${c[1]};--t:${c[2]}"><span>${w.toUpperCase()}</span></div><div class="row" style="justify-content:center"><span class="small">Signaal ${this.n} · om de ${(this.speed/1000).toFixed(1).replace('.',',')} s</span><button class="btn pri" data-act="g" data-g="stop">Stop: wie staat er nog?</button></div>`);
+   beep(520,.05,'sine',.06);const sp=this.speed;this.speed=Math.max(850,this.speed*.95);this.to=setTimeout(()=>this.next(),sp)},
+  on(a){if(a==='go')this.go();if(a==='stop'){this.stop();chime();gb(`<div class="verdict t">Wie staat er nog?</div><p class="lead">Dat is de reflexkoning! Gehaald tot signaal ${this.n}.</p><button class="btn xl go" data-act="g" data-g="again">Nieuwe ronde: iedereen recht</button>`)}if(a==='again')this.intro()},
+  stop(){this.run=false;clearTimeout(this.to)}},
+ duel:{name:'Reactieduel',desc:'Twee spelers aan het bord. Tik zodra het groen wordt. Te vroeg is verloren. De winnaar blijft staan.',
+  init(){this.king=null;this.streak=0;this.best=getRec('duel')||null;this.ready()},
+  ready(){this.stop();this.state='ready';gb(`<p class="lead">Twee spelers aan het bord, één links en één rechts. De rest voorspelt: duim naar links of naar rechts?</p>
+   ${this.king?`<p class="lead">Koning: <b>${this.king}</b> · ${this.streak} op rij</p>`:''}${this.best?`<p class="small">Snelste tijd van de groep: ${this.best} ms</p>`:''}
+   <button class="btn xl go" data-act="g" data-g="go">Klaar? Start</button><p class="small">Op een Chromebook kan het ook met het toetsenbord: A voor links, L voor rechts.</p>`)},
+  go(){this.stop();this.state='wait';gb(`<div class="duel" id="duel"><div class="dz" data-side="Links"><b>Links</b></div><div class="dz" data-side="Rechts"><b>Rechts</b></div><div class="dmsg" id="dmsg">Wacht…</div></div>`);
+   this.to=setTimeout(()=>{if(curGame!==this)return;this.state='go';this.t0=performance.now();const d=$('#duel');d&&d.classList.add('go');const m=$('#dmsg');m&&(m.textContent='NU!');beep(1000,.1)},rnd(1500,5000))},
+  hit(side){if(this.state==='wait'){clearTimeout(this.to);buzz();this.result(side==='Links'?'Rechts':'Links',null,`${side} tikte te vroeg!`)}else if(this.state==='go'){this.result(side,Math.round(performance.now()-this.t0),'')}},
+  result(win,ms,why){this.state='done';if(this.king===win)this.streak++;else{this.king=win;this.streak=1}
+   let rec='';if(ms!=null&&(!this.best||ms<this.best)){this.best=ms;setRec('duel',ms);rec=' Nieuw groepsrecord!'}if(ms!=null)chime();
+   gb(`<div class="verdict t">${win} wint!</div><p class="lead">${why||`Reactietijd: <b>${ms} ms</b>.${rec}`}</p><p class="lead">${win} blijft staan · ${this.streak} op rij</p><button class="btn xl go" data-act="g" data-g="go">Volgende uitdager</button>`)},
+  key(k){if(k==='a'){this.hit('Links');return true}if(k==='l'){this.hit('Rechts');return true}},
+  on(a){if(a==='go')this.go()},
+  stop(){clearTimeout(this.to)}},
+ hints:{name:'Hints!',desc:'Eén speler staat met de rug naar het bord, het team geeft hints. Hoeveel woorden in 60 seconden?',
+  init(){ensureTeams();this.turn=0;this.words=shuffle(WORDS);this.wi=0;this.intro()},
+  intro(){this.stop();const t=L.teams[this.turn],c=t.m.length?pick(t.m):null;
+   gb(`${teamsHTML()}<p class="lead"><b>${esc(t.name)}</b> is aan de beurt.${c?` <b>${esc(c)}</b> raadt`:' Eén speler raadt'} en gaat met de rug naar het bord staan.</p>
+   <p class="small">Het team geeft hints. Verboden: het woord zelf, een deel ervan of een vertaling. Het andere team let op!</p>
+   <div class="row" style="justify-content:center"><button class="btn xl go" data-act="g" data-g="go">Start 60 seconden</button><button class="btn xl ghost" data-act="g" data-g="newteams">Nieuwe teams</button></div>`)},
+  go(){this.got=0;this.run=true;this.t0=performance.now();this.word();this.iv=setInterval(()=>{const t=(performance.now()-this.t0)/1000,b=$('#hb'),n=$('#hn');if(b)b.style.width=Math.max(0,100-t/60*100)+'%';if(n)n.textContent=Math.max(0,Math.ceil(60-t));if(t>=60){this.stop();this.end()}},100)},
+  word(){const w=this.words[this.wi++%this.words.length],t=(performance.now()-this.t0)/1000;
+   gb(`<div class="dhud" style="width:min(900px,100%)"><b class="gtime" id="hn">${Math.max(0,Math.ceil(60-t))}</b><span class="lead">${esc(L.teams[this.turn].name)}: <b>${this.got}</b> geraden</span></div><div class="bar"><i id="hb" style="width:${Math.max(0,100-t/60*100)}%"></i></div>
+   <div class="hintw">${esc(w)}</div><div class="row" style="justify-content:center"><button class="btn xl go" data-act="g" data-g="ok">Geraden <kbd>→</kbd></button><button class="btn xl ghost" data-act="g" data-g="pass">Pas <kbd>←</kbd></button></div>`)},
+  end(){const t=L.teams[this.turn];t.score+=this.got;chime();gb(`<div class="verdict t">Tijd!</div><p class="lead">${esc(t.name)} raadde ${this.got} ${this.got===1?'woord':'woorden'}.</p>${teamsHTML()}<button class="btn xl pri" data-act="g" data-g="next">Beurt voor ${esc(L.teams[1-this.turn].name)}</button>`)},
+  key(k){if(!this.run)return;if(k==='arrowright'){this.on('ok');return true}if(k==='arrowleft'){this.on('pass');return true}},
+  on(a){if(a==='go')this.go();if(a==='ok'&&this.run){this.got++;beep(990,.08);this.word()}if(a==='pass'&&this.run){beep(300,.08);this.word()}if(a==='next'){this.turn=1-this.turn;this.intro()}if(a==='newteams'){ensureTeams(true);this.intro()}},
+  stop(){this.run=false;clearInterval(this.iv)}},
+ code:{name:'Codekraker',desc:'Kraak de geheime kleurencode. De teams gokken om beurt. Welk team kraakt hem eerst?',
+  init(){ensureTeams();this.turn=0;this.reset()},
+  reset(){this.code=shuffle([0,1,2,3,4,5]).slice(0,4);this.rows=[];this.cur=[];this.won=null;this.draw()},
+  fb(g){let b=0,w=0;g.forEach((c,i)=>{if(this.code[i]===c)b++;else if(this.code.includes(c))w++});return[b,w]},
+  draw(){const t=L.teams[this.turn],over=this.won!=null||this.rows.length>=12;
+   gb(`${teamsHTML()}
+   ${this.rows.length?`<div class="cboard">${this.rows.map((r,i)=>`<div class="crow"><em>${i+1}</em><span class="ct t${r.t}">${esc(L.teams[r.t].name.replace('Team ',''))}</span><span class="pegs">${r.g.map(peg).join('')}</span><span class="fbk">${'<i class="b"></i>'.repeat(r.f[0])}${'<i class="w"></i>'.repeat(r.f[1])}${'<i></i>'.repeat(4-r.f[0]-r.f[1])}</span></div>`).join('')}</div>`:''}
+   ${over?`<div class="verdict ${this.won!=null?'t':'f'}">${this.won!=null?`${esc(L.teams[this.won].name)} kraakt de code! +3`:'Niemand kraakte de code'}</div><div class="pegs cur">${this.code.map(peg).join('')}</div><button class="btn xl go" data-act="g" data-g="again">Nieuwe code</button>`:
+   `<p class="lead"><b>${esc(t.name)}</b> is aan de beurt. Kies 4 verschillende kleuren.</p>
+   <div class="pegs cur">${[0,1,2,3].map(i=>this.cur[i]!=null?peg(this.cur[i]):'<span class="peg empty"></span>').join('')}</div>
+   <div class="pegs pick">${PEGS.map((c,i)=>`<button class="peg" style="--p:${c}" data-act="g" data-g="k${i}"${this.cur.includes(i)?' disabled':''} aria-label="Kleur ${i+1}">${i+1}</button>`).join('')}</div>
+   <div class="row" style="justify-content:center"><button class="btn xl ghost" data-act="g" data-g="undo">Wissen</button><button class="btn xl go" data-act="g" data-g="check"${this.cur.length<4?' disabled':''}>Controleer</button></div>
+   <p class="small"><i class="legb"></i> juiste kleur op de juiste plek &nbsp; <i class="legw"></i> juiste kleur op een verkeerde plek</p>`}`)},
+  on(a){if(a==='again'){if(this.won!=null)this.turn=1-this.won;this.reset();return}
+   if(a[0]==='k'&&this.cur.length<4){const c=+a.slice(1);if(!this.cur.includes(c)){this.cur.push(c);beep(500+this.cur.length*90,.06,'sine',.06)}}
+   if(a==='undo')this.cur=[];
+   if(a==='check'&&this.cur.length===4){const f=this.fb(this.cur);this.rows.push({t:this.turn,g:this.cur,f});this.cur=[];if(f[0]===4){this.won=this.turn;L.teams[this.turn].score+=3;chime();flashFx()}else{beep(380,.12);this.turn=1-this.turn}}
+   this.draw()}},
  waar:{name:'Waar of niet waar',desc:'Sta recht bij waar, blijf zitten bij niet waar. Iedereen speelt tegelijk.',
   init(){this.q=shuffle(FACTS);this.i=0;this.rev=false;this.draw()},
   draw(){const [t,v,u]=this.q[this.i];gb(`<p class="small">Stelling ${this.i+1}</p><div class="statement">${esc(t)}</div>
@@ -637,41 +783,18 @@ const GAMES={
    gb(`<p class="lead">Schrijf ${esc(this.c)} met de letter</p><div class="big">${this.l}</div>${ring('rg',30)}<p class="small">Een woord dat niemand anders heeft, levert een punt op.</p>`);beep(700,.2);
    this.iv=setInterval(()=>{const t=(performance.now()-this.t0)/1000;ringSet('rg',Math.min(1,t/30),Math.max(0,Math.ceil(30-t)));if(t>=30){clearInterval(this.iv);chime();this.done()}},100)},
   done(){gb(`<p class="lead">${esc(this.c)} met de letter</p><div class="big">${this.l}</div><h2 style="font-size:clamp(36px,5vw,64px)">Bordjes omhoog!</h2><p class="lead">Wie heeft een woord dat niemand anders heeft?</p><button class="btn xl go" data-act="g" data-g="next">Nieuwe ronde</button>`)},
-  on(a){if(a==='next')this.round()}},
- hl:{name:'Hoger of lager',desc:'Raad het geheime getal. Om de beurt mag iemand anders een gok doen.',
-  init(){this.max=0;gb(`<p class="lead">Kies hoe moeilijk</p><div class="row" style="justify-content:center"><button class="btn xl pri" data-act="g" data-g="m100">1 tot 100</button><button class="btn xl pri" data-act="g" data-g="m500">1 tot 500</button><button class="btn xl pri" data-act="g" data-g="m1000">1 tot 1000</button></div>`)},
-  start(m){this.max=m;this.s=rnd(1,m);this.lo=1;this.hi=m;this.n=0;this.msg='Doe een eerste gok';this.cls='';this.draw();setTimeout(()=>{const i=$('#hlin');i&&i.focus()},50)},
-  draw(){const w=this.won;gb(`<p class="lead">Het geheime getal ligt tussen</p><div class="big" style="font-size:clamp(56px,9vw,120px)">${this.lo} – ${this.hi}</div>
-   <div class="range"><i style="left:${(this.lo-1)/this.max*100}%;width:${(this.hi-this.lo+1)/this.max*100}%"></i></div>
-   <div class="verdict ${this.cls}">${esc(this.msg)}</div>
-   ${w?`<p class="lead">Geraden in ${this.n} ${this.n===1?'poging':'pogingen'}!</p><button class="btn xl go" data-act="g" data-g="again">Nieuw getal</button>`:`<form class="row" style="justify-content:center" id="hlf"><input class="hlin" id="hlin" type="number" inputmode="numeric" min="1" max="${this.max}" aria-label="Gok"><button class="btn xl go" type="submit">Raad</button></form><p class="small">Pogingen: ${this.n}. Lukt het in minder dan ${Math.ceil(Math.log2(this.max))+2}?</p>`}`)},
-  guess(v){if(!(v>=1&&v<=this.max)){this.msg=`Kies een getal van 1 tot ${this.max}`;this.cls='';this.draw();return}this.n++;
-   if(v<this.s){this.lo=Math.max(this.lo,v+1);this.msg=`${v}? Hoger!`;this.cls='t';beep(900,.12)}else if(v>this.s){this.hi=Math.min(this.hi,v-1);this.msg=`${v}? Lager!`;this.cls='f';beep(400,.12)}else{this.lo=this.hi=v;this.won=true;this.msg=`${v} is juist!`;this.cls='t';chime()}
-   this.draw();const i=$('#hlin');i&&i.focus()},
-  on(a){if(a[0]==='m'){this.won=false;this.start(+a.slice(1))}if(a==='again'){this.won=false;this.start(this.max)}}},
- tijd:{name:'Tijdsgevoel',desc:'Ogen dicht en ga zitten als je denkt dat de tijd om is. Wie zit het dichtst bij de bel?',
-  init(){this.intro()},
-  intro(){clearInterval(this.iv);this.goal=rnd(15,30);gb(`<p class="lead">Iedereen staat recht en doet de ogen dicht. Ga zitten als je denkt dat er</p><div class="big">${this.goal} s</div><p class="lead">voorbij zijn. Bij de bel kijkt iedereen: wie het laatst ging zitten vóór de bel, wint.</p><button class="btn xl go" data-act="g" data-g="go">Start</button>`)},
-  go(){chime();this.t0=performance.now();gb(`<div class="big" style="opacity:.25">• • •</div><p class="lead">Ogen dicht. Ga zitten als je denkt dat het ${this.goal} seconden is.</p><p class="small">De tijd blijft geheim tot de bel.</p>`);
-   this.iv=setInterval(()=>{const t=(performance.now()-this.t0)/1000;if(t>=this.goal){clearInterval(this.iv);beep(1200,.5,'square',.1);beep(1200,.5,'square',.1,.6);flashFx();
-    gb(`<div class="verdict t">Bel!</div><p class="lead">Dat waren precies ${this.goal} seconden. Ogen open: wie ging het laatst zitten vóór de bel? Wie nog recht staat, was te laat.</p><button class="btn xl go" data-act="g" data-g="new">Nieuwe ronde</button>`)}},100)},
-  on(a){if(a==='go')this.go();if(a==='new')this.intro()}},
- reken:{name:'Rekenflits',desc:'Snelle hoofdrekensommen op het wisbordje. Wie heeft ze allemaal juist?',
-  init(){gb(`<p class="lead">Kies het niveau</p><div class="row" style="justify-content:center"><button class="btn xl pri" data-act="g" data-g="L5">5de leerjaar</button><button class="btn xl pri" data-act="g" data-g="L6">6de leerjaar</button></div>`)},
-  next(){clearInterval(this.iv);this.n++;const [q,a]=pick(SUMS[this.lv])();this.a=a;this.t0=performance.now();
-   gb(`<p class="small">Som ${this.n}</p><div class="big" style="font-size:clamp(64px,11vw,160px)">${q}</div><div class="bar"><i id="rb" style="width:100%"></i></div><div id="ra"><button class="btn xl ghost" data-act="g" data-g="show">Toon antwoord</button></div>`);
-   this.iv=setInterval(()=>{const t=(performance.now()-this.t0)/1000,b=$('#rb');if(b)b.style.width=Math.max(0,100-t/12*100)+'%';if(t>=12){clearInterval(this.iv);beep(700,.2);const r=$('#ra');if(r&&!this.sh)r.innerHTML=`<p class="lead">Bordjes omhoog!</p><button class="btn xl go" data-act="g" data-g="show">Toon antwoord</button>`}},100);this.sh=false},
-  on(a){if(a==='L5'||a==='L6'){this.lv=a;this.n=0;this.next()}if(a==='show'){clearInterval(this.iv);this.sh=true;const r=$('#ra');if(r)r.innerHTML=`<div class="verdict t">= ${nf(this.a)}</div><button class="btn xl pri" data-act="g" data-g="nx">Volgende som</button>`}if(a==='nx')this.next()}}
+  on(a){if(a==='next')this.round()}}
 };
+function stopGame(){if(curGame){if(curGame.stop)curGame.stop();if(curGame.iv)clearInterval(curGame.iv)}curGame=null}
 function gb(h){const e=$('#gb');if(e)e.innerHTML=h}
 function startGame(k){
-  const G=GAMES[k];if(!G)return;clearInterval(gameIv);if(curGame&&curGame.iv)clearInterval(curGame.iv);
+  const G=GAMES[k];if(!G)return;clearInterval(gameIv);stopGame();
   curGame=G;let left=S.gameMin*60;
   $('#ov').innerHTML=`<div class="ghead"><b>${G.name}</b><span class="gtime" id="gt"></span><span class="row"><button class="btn ghost" data-act="backres">Ander spel</button><button class="btn pri" data-act="home">Stoppen</button></span></div><div class="ovc"><div class="gbody" id="gb"></div></div>`;
   const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
   $('#gt').textContent=fmt(left);G.won=false;G.init();
   gameIv=setInterval(()=>{left--;const t=$('#gt');if(t){t.textContent=fmt(Math.max(0,left));t.classList.toggle('low',left<=30)}
-    if(left<=0){clearInterval(gameIv);if(curGame&&curGame.iv)clearInterval(curGame.iv);curGame=null;chime();
+    if(left<=0){clearInterval(gameIv);stopGame();chime();
       $('#ov').innerHTML=`<div class="ovc"><h2>Tijd is om!</h2><p class="lead">Goed gespeeld. Tot de volgende les!</p><button class="btn xl pri" data-act="home">Terug naar start</button></div>`}},1000);
 }
 async function spin(){
@@ -696,11 +819,11 @@ const ACT={
  newsecret:()=>{if(!L||!L.pupils.length)return;const others=L.pupils.filter(p=>p.id!==L.secret);L.secret=(others.length?pick(others):L.pupils[0]).id;toast('Nieuwe geheime leerling gekozen');renderPanel()},
  recal:()=>{togglePanel(false);calibrate()},
  end:()=>{togglePanel(false);endLesson()},
- flits:()=>startFlits(),denk:()=>startDenk(),luister:()=>startLuister(),
+ stil:()=>stilleStart(),closeov:()=>closeOv(),denk:()=>startDenk(),luister:()=>startLuister(),
  v:b=>{if(askRes){const r=askRes;askRes=null;r(b.dataset.v)}},
  game:b=>startGame(b.dataset.g),spin:()=>spin(),
  g:b=>{curGame&&curGame.on(b.dataset.g,b)},
- backres:()=>{clearInterval(gameIv);if(curGame&&curGame.iv)clearInterval(curGame.iv);curGame=null;flow++;if(lastRes)resultScreen(lastRes)},
+ backres:()=>{clearInterval(gameIv);stopGame();flow++;if(lastRes)resultScreen(lastRes)},
  showout:()=>{const e=$('#outlist');if(e&&L)e.textContent=' '+L.pupils.filter(p=>p.lives<=0).map(p=>S.show==='namen'?p.name:'nr '+p.nr).join(', ')},
  home:()=>goHome()
 };
@@ -717,7 +840,7 @@ async function startLesson(sim){
   const present=g.pupils.filter(p=>!absent.has(p.id));
   L={gid:g.id,charge:0,phase:'instructie',base:-60,pupils:present.map(p=>({id:p.id,name:p.name,nr:g.pupils.indexOf(p)+1,lives:+S.lives,last:Date.now()})),
      secret:present.length?pick(present).id:null,loud:false,aboveSince:null,belowSince:null,loudSince:0,nextFlits:0,goalHit:false,done:false,
-     st:{flitsOk:0,flitsN:0,denkOk:0,denkN:0,luister:[],quiet:0,work:0}};
+     st:{ssOk:0,ssN:0,denkOk:0,denkN:0,luister:[],quiet:0,work:0}};
   lvl=-100;showBoard(true);renderBoard();closeOv();calibrate();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f)f(b,e)});
@@ -726,24 +849,26 @@ function onInput(e){
   const t=e.target;
   if(t.id==='gname'){grp().name=t.value.slice(0,40);save();$('#groups .gcard.on b')&&($('#groups .gcard.on b').textContent=grp().name);$('#gtitle').textContent=grp().name;return}
   if(t.id==='gpupils'){setPupils(grp(),t.value);save();const s=$('#groups .gcard.on span');s&&(s.textContent=grp().pupils.length+' leerlingen');return}
-  if(t.id==='sim'){A.simVal=+t.value;return}
+  if(t.id==='sim'||t.id==='sim2'){A.simVal=+t.value;const o=$('#sim');if(o)o.value=t.value;return}
   const k=t.dataset.set;if(!k)return;
   S[k]=t.type==='checkbox'?t.checked:(isNaN(+t.value)?t.value:+t.value);save();
   if(k==='sens'||k==='goal')document.querySelectorAll('#v-'+k).forEach(o=>o.textContent=k==='goal'?S.goal+'%':S.sens);
-  if(L){renderBoard();if(k==='autoFlits'&&S.autoFlits&&L.phase==='instructie')scheduleFlits();if(k==='show'||k==='regenMin')renderPanel()}
+  if(L){renderBoard();if(k==='show'||k==='regenMin')renderPanel()}
   else renderStats();
 }
 document.addEventListener('input',onInput);document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')onInput(e)});
-const holdOn=e=>{const s=e.target.closest('[data-hold]');if(!s||!L)return;e.preventDefault();const p=L.pupils.find(x=>x.id===L.secret);s.textContent=p?p.name:'?';s.classList.add('shown')};
+const holdOn=e=>{const z=e.target.closest('.dz');if(z&&curGame&&curGame.hit){e.preventDefault();curGame.hit(z.dataset.side);return}const s=e.target.closest('[data-hold]');if(!s||!L)return;e.preventDefault();const p=L.pupils.find(x=>x.id===L.secret);s.textContent=p?p.name:'?';s.classList.add('shown')};
 const holdOff=()=>{const s=$('#secret');if(s&&s.classList.contains('shown')){s.textContent='Houd ingedrukt om te zien';s.classList.remove('shown')}};
 document.addEventListener('pointerdown',holdOn);document.addEventListener('pointerup',holdOff);document.addEventListener('pointercancel',holdOff);document.addEventListener('pointerleave',holdOff);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});
 document.addEventListener('keydown',e=>{
-  if(e.target.matches('input,textarea,select'))return;if(!L||L.done)return;
+  if(e.target.matches('input,textarea,select'))return;
+  if(curGame&&curGame.key&&curGame.key(e.key.toLowerCase())){e.preventDefault();return}
+  if(!L||L.done)return;
   const k=e.key.toLowerCase();
-  if(k==='escape'){if($('#panel').classList.contains('open'))togglePanel(false);else if(ovOpen&&!curGame){closeOv();if(L.phase==='instructie')scheduleFlits()}return}
+  if(k==='escape'){if($('#panel').classList.contains('open'))togglePanel(false);else if(ovOpen&&!curGame)closeOv();return}
   if(ovOpen)return;
-  const m={i:()=>setPhase('instructie'),w:()=>setPhase('werken'),p:()=>setPhase('pauze'),f:startFlits,d:startDenk,l:startLuister,t:()=>togglePanel()};
+  const m={i:()=>setPhase('instructie'),w:()=>setPhase('werken'),p:()=>setPhase('pauze'),s:stilleStart,d:startDenk,l:startLuister,t:()=>togglePanel()};
   if(m[k]){e.preventDefault();m[k]()}
 });
 window.addEventListener('beforeunload',e=>{if(L&&!L.done){e.preventDefault();e.returnValue=''}});

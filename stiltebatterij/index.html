@@ -205,6 +205,11 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 .rule b{font-size:26px;font-stretch:120%}.rule span{font-weight:650}
 .sig{width:min(1040px,100%);height:min(58vh,540px);border-radius:30px;background:var(--c);display:grid;place-items:center;animation:pop .16s ease-out}
 .sig span{font-size:clamp(64px,13vw,190px);font-weight:900;font-stretch:125%;color:var(--t,#fff)}
+.sig.withhelp{height:min(46vh,430px)}
+.legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(1040px,100%)}
+.legend div{background:var(--c);color:var(--t,#fff);border-radius:14px;padding:8px 12px;display:grid;text-align:left}
+.legend b{font-size:15px;text-transform:capitalize;opacity:.85}.legend span{font-size:clamp(15px,1.6vw,20px);font-weight:800;line-height:1.15}
+@media (max-width:640px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @keyframes pop{from{transform:scale(.93);opacity:.2}}
 .duel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:100%;height:min(66vh,640px);touch-action:none;user-select:none;-webkit-user-select:none}
 .dz{border-radius:30px;background:#5c1515;display:grid;place-items:end center;padding:22px;color:#fff;font-size:26px;cursor:pointer;transition:background .05s}
@@ -348,7 +353,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 <script>
 {
 const KEY='stiltebatterij.v1';
-const DEF={sens:10,werkMin:15,goal:80,stilleStart:true,denkSec:30,show:'nummers',lives:3,regenMin:10,gameMin:5,superGoal:5};
+const DEF={reflexHelp:true,sens:10,werkMin:15,goal:80,stilleStart:true,denkSec:30,show:'nummers',lives:3,regenMin:10,gameMin:5,superGoal:5};
 let D=null;
 try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!D||typeof D!=='object')D={};
@@ -728,12 +733,13 @@ const GAMES={
   init(){this.intro()},
   intro(){this.stop();gb(`<p class="lead">Iedereen staat recht. Reageer op de <b>kleur van het scherm</b>, niet op het woord dat er staat!</p>
    <div class="rules">${this.C.map(c=>`<div class="rule" style="--c:${c[1]};--t:${c[2]}"><b>${c[0][0].toUpperCase()+c[0].slice(1)}</b><span>${c[3]}</span></div>`).join('')}</div>
-   <p class="lead">Te traag of fout? Ga zitten. Het tempo gaat steeds omhoog. Wie het laatst rechtstaat, is reflexkoning.</p><button class="btn xl go" data-act="g" data-g="go">Start</button>`)},
+   <p class="lead">Te traag of fout? Ga zitten. Het tempo gaat steeds omhoog. Wie het laatst rechtstaat, is reflexkoning.</p><p class="small">Tijdens het spel staat onderaan een spiekbrief. Kennen ze de kleuren, verberg hem dan voor een moeilijker spel.</p><button class="btn xl go" data-act="g" data-g="go">Start</button>`)},
   go(){this.n=0;this.speed=2600;this.run=true;this.last=null;this.next()},
   next(){if(!this.run)return;this.n++;const opts=this.C.filter(x=>x!==this.last),c=pick(opts);this.last=c;const trick=this.n>3&&Math.random()<.5,w=trick?pick(this.C.filter(x=>x!==c))[0]:c[0];
-   gb(`<div class="sig" style="--c:${c[1]};--t:${c[2]}"><span>${w.toUpperCase()}</span></div><div class="row" style="justify-content:center"><span class="small">Signaal ${this.n} · om de ${(this.speed/1000).toFixed(1).replace('.',',')} s</span><button class="btn pri" data-act="g" data-g="stop">Stop: wie staat er nog?</button></div>`);
+   gb(`<div class="sig${S.reflexHelp?' withhelp':''}" style="--c:${c[1]};--t:${c[2]}"><span>${w.toUpperCase()}</span></div>${S.reflexHelp?`<div class="legend">${this.C.map(x=>`<div style="--c:${x[1]};--t:${x[2]}"><b>${x[0]}</b><span>${x[3]}</span></div>`).join('')}</div>`:''}<div class="row" style="justify-content:center"><span class="small">Signaal ${this.n} · om de ${(this.speed/1000).toFixed(1).replace('.',',')} s</span><button class="btn ghost" data-act="g" data-g="help">${S.reflexHelp?'Spiekbrief verbergen':'Spiekbrief tonen'}</button><button class="btn pri" data-act="g" data-g="stop">Stop: wie staat er nog?</button></div>`);
    beep(520,.05,'sine',.06);const sp=this.speed;this.speed=Math.max(1200,this.speed*.95);this.to=setTimeout(()=>this.next(),sp)},
-  on(a){if(a==='go')this.go();if(a==='stop'){this.stop();chime();gb(`<div class="verdict t">Wie staat er nog?</div><p class="lead">Dat is de reflexkoning! Gehaald tot signaal ${this.n}.</p><button class="btn xl go" data-act="g" data-g="again">Nieuwe ronde: iedereen recht</button>`)}if(a==='again')this.intro()},
+  on(a,b){if(a==='help'){S.reflexHelp=!S.reflexHelp;save();const sg=document.querySelector('.sig');if(sg)sg.classList.toggle('withhelp',S.reflexHelp);const lg=document.querySelector('.legend');if(lg)lg.hidden=!S.reflexHelp;else if(S.reflexHelp&&sg)sg.insertAdjacentHTML('afterend',`<div class="legend">${this.C.map(x=>`<div style="--c:${x[1]};--t:${x[2]}"><b>${x[0]}</b><span>${x[3]}</span></div>`).join('')}</div>`);if(b)b.textContent=S.reflexHelp?'Spiekbrief verbergen':'Spiekbrief tonen';return}
+   if(a==='go')this.go();if(a==='stop'){this.stop();chime();gb(`<div class="verdict t">Wie staat er nog?</div><p class="lead">Dat is de reflexkoning! Gehaald tot signaal ${this.n}.</p><button class="btn xl go" data-act="g" data-g="again">Nieuwe ronde: iedereen recht</button>`)}if(a==='again')this.intro()},
   stop(){this.run=false;clearTimeout(this.to)}},
  duel:{name:'Reactieduel',desc:'Twee spelers aan het bord. Tik zodra het groen wordt. Te vroeg is verloren. De winnaar blijft staan.',
   init(){this.king=null;this.streak=0;this.best=getRec('duel')||null;const q=shuffle(players().map(p=>p.name));this.p={Links:q.shift()||null,Rechts:q.shift()||null};this.q=q;this.ready()},

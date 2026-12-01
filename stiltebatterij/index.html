@@ -718,7 +718,7 @@ const GAMES={
    if(a==='coin'&&this.state==='sneak'){this.coins++;beep(1500,.05,'sine',.04);this.qi++;this.place();if(this.coins>this.rec){if(this.rec>0&&!this.newRec){toast('Nieuw record!','go');this.newRec=true}this.rec=this.coins;setRec('draak',this.coins)}this.render()}},
   stop(){clearTimeout(this.to);this.state='x'}},
  reflex:{name:'Reflexkoning',desc:'Iedereen staat recht en reageert op de kleur van het scherm, niet op het woord. Fout? Ga zitten.',
-  C:[['groen','#1fae54','#fff','handen omhoog'],['rood','#e63946','#fff','handen op je hoofd'],['geel','#f5c518','#1a1400','armen kruisen'],['blauw','#2f6fe4','#fff','bevriezen, niets doen']],
+  C:[['groen','#1fae54','#fff','handen omhoog'],['rood','#e63946','#fff','door je knieën zakken'],['geel','#f5c518','#1a1400','op één been staan'],['blauw','#2f6fe4','#fff','één keer springen'],['paars','#9b5de5','#fff','draai je om']],
   init(){this.intro()},
   intro(){this.stop();gb(`<p class="lead">Iedereen staat recht. Reageer op de <b>kleur van het scherm</b>, niet op het woord dat er staat!</p>
    <div class="rules">${this.C.map(c=>`<div class="rule" style="--c:${c[1]};--t:${c[2]}"><b>${c[0][0].toUpperCase()+c[0].slice(1)}</b><span>${c[3]}</span></div>`).join('')}</div>
@@ -726,7 +726,7 @@ const GAMES={
   go(){this.n=0;this.speed=2600;this.run=true;this.last=null;this.next()},
   next(){if(!this.run)return;this.n++;const opts=this.C.filter(x=>x!==this.last),c=pick(opts);this.last=c;const trick=this.n>3&&Math.random()<.5,w=trick?pick(this.C.filter(x=>x!==c))[0]:c[0];
    gb(`<div class="sig" style="--c:${c[1]};--t:${c[2]}"><span>${w.toUpperCase()}</span></div><div class="row" style="justify-content:center"><span class="small">Signaal ${this.n} · om de ${(this.speed/1000).toFixed(1).replace('.',',')} s</span><button class="btn pri" data-act="g" data-g="stop">Stop: wie staat er nog?</button></div>`);
-   beep(520,.05,'sine',.06);const sp=this.speed;this.speed=Math.max(850,this.speed*.95);this.to=setTimeout(()=>this.next(),sp)},
+   beep(520,.05,'sine',.06);const sp=this.speed;this.speed=Math.max(1200,this.speed*.95);this.to=setTimeout(()=>this.next(),sp)},
   on(a){if(a==='go')this.go();if(a==='stop'){this.stop();chime();gb(`<div class="verdict t">Wie staat er nog?</div><p class="lead">Dat is de reflexkoning! Gehaald tot signaal ${this.n}.</p><button class="btn xl go" data-act="g" data-g="again">Nieuwe ronde: iedereen recht</button>`)}if(a==='again')this.intro()},
   stop(){this.run=false;clearTimeout(this.to)}},
  duel:{name:'Reactieduel',desc:'Twee spelers aan het bord. Tik zodra het groen wordt. Te vroeg is verloren. De winnaar blijft staan.',

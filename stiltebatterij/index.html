@@ -211,6 +211,12 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 .duel.go .dz{background:#14c260;color:#03140a}
 .dmsg{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:clamp(64px,11vw,160px);font-weight:900;font-stretch:125%;color:#fff}
 .duel.go .dmsg{color:#03140a}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;width:min(820px,100%)}
+.duo div{border-radius:18px;padding:14px 18px;background:var(--panel);border:3px solid var(--line);display:grid;gap:2px}
+.duo div.k{border-color:var(--go)}
+.duo small{font-size:14px;color:var(--muted);font-weight:700}
+.duo b{font-size:clamp(28px,4vw,48px);font-stretch:118%;font-weight:900;line-height:1.05;overflow-wrap:anywhere}
+.duo>span{font-weight:700;color:var(--muted)}
 .dhud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;width:min(1100px,100%);align-items:center}
 .dhud .lead{font-size:20px}
 .unrest{width:min(1100px,100%);height:18px}.unrest i{transition:width .1s linear}
@@ -730,16 +736,22 @@ const GAMES={
   on(a){if(a==='go')this.go();if(a==='stop'){this.stop();chime();gb(`<div class="verdict t">Wie staat er nog?</div><p class="lead">Dat is de reflexkoning! Gehaald tot signaal ${this.n}.</p><button class="btn xl go" data-act="g" data-g="again">Nieuwe ronde: iedereen recht</button>`)}if(a==='again')this.intro()},
   stop(){this.run=false;clearTimeout(this.to)}},
  duel:{name:'Reactieduel',desc:'Twee spelers aan het bord. Tik zodra het groen wordt. Te vroeg is verloren. De winnaar blijft staan.',
-  init(){this.king=null;this.streak=0;this.best=getRec('duel')||null;this.ready()},
-  ready(){this.stop();this.state='ready';gb(`<p class="lead">Twee spelers aan het bord, één links en één rechts. De rest voorspelt: duim naar links of naar rechts?</p>
-   ${this.king?`<p class="lead">Koning: <b>${this.king}</b> · ${this.streak} op rij</p>`:''}${this.best?`<p class="small">Snelste tijd van de groep: ${this.best} ms</p>`:''}
+  init(){this.king=null;this.streak=0;this.best=getRec('duel')||null;const q=shuffle(players().map(p=>p.name));this.p={Links:q.shift()||null,Rechts:q.shift()||null};this.q=q;this.ready()},
+  nm(side){return this.p[side]?esc(this.p[side]):side},
+  named(){return!!(this.p.Links&&this.p.Rechts)},
+  duo(){return `<div class="duo"><div class="${this.king==='Links'?'k':''}"><small>Links${this.king==='Links'?` · koning, ${this.streak} op rij`:''}</small><b>${this.nm('Links')}</b></div><span>tegen</span><div class="${this.king==='Rechts'?'k':''}"><small>Rechts${this.king==='Rechts'?` · koning, ${this.streak} op rij`:''}</small><b>${this.nm('Rechts')}</b></div></div>`},
+  ready(){this.stop();this.state='ready';
+   gb(`<p class="lead">${this.named()?'Naar het bord:':'Twee spelers aan het bord, één links en één rechts.'}</p>${this.named()?this.duo():''}
+   <p class="lead">De rest voorspelt: duim naar links of naar rechts?</p>${this.best?`<p class="small">Snelste tijd van de groep: ${this.best} ms</p>`:''}
    <button class="btn xl go" data-act="g" data-g="go">Klaar? Start</button><p class="small">Op een Chromebook kan het ook met het toetsenbord: A voor links, L voor rechts.</p>`)},
-  go(){this.stop();this.state='wait';gb(`<div class="duel" id="duel"><div class="dz" data-side="Links"><b>Links</b></div><div class="dz" data-side="Rechts"><b>Rechts</b></div><div class="dmsg" id="dmsg">Wacht…</div></div>`);
+  go(){this.stop();this.state='wait';gb(`<div class="duel" id="duel"><div class="dz" data-side="Links"><b>${this.nm('Links')}</b></div><div class="dz" data-side="Rechts"><b>${this.nm('Rechts')}</b></div><div class="dmsg" id="dmsg">Wacht…</div></div>`);
    this.to=setTimeout(()=>{if(curGame!==this)return;this.state='go';this.t0=performance.now();const d=$('#duel');d&&d.classList.add('go');const m=$('#dmsg');m&&(m.textContent='NU!');beep(1000,.1)},rnd(1500,5000))},
-  hit(side){if(this.state==='wait'){clearTimeout(this.to);buzz();this.result(side==='Links'?'Rechts':'Links',null,`${side} tikte te vroeg!`)}else if(this.state==='go'){this.result(side,Math.round(performance.now()-this.t0),'')}},
-  result(win,ms,why){this.state='done';if(this.king===win)this.streak++;else{this.king=win;this.streak=1}
+  hit(side){if(this.state==='wait'){clearTimeout(this.to);buzz();this.result(side==='Links'?'Rechts':'Links',null,`${this.nm(side)} tikte te vroeg!`)}else if(this.state==='go'){this.result(side,Math.round(performance.now()-this.t0),'')}},
+  result(win,ms,why){this.state='done';const lose=win==='Links'?'Rechts':'Links',wn=this.nm(win);
+   if(this.king===win)this.streak++;else{this.king=win;this.streak=1}
    let rec='';if(ms!=null&&(!this.best||ms<this.best)){this.best=ms;setRec('duel',ms);rec=' Nieuw groepsrecord!'}if(ms!=null)chime();
-   gb(`<div class="verdict t">${win} wint!</div><p class="lead">${why||`Reactietijd: <b>${ms} ms</b>.${rec}`}</p><p class="lead">${win} blijft staan · ${this.streak} op rij</p><button class="btn xl go" data-act="g" data-g="go">Volgende uitdager</button>`)},
+   let next='';if(this.named()){if(this.q.length){this.q.push(this.p[lose]);this.p[lose]=this.q.shift()}next=`<p class="lead">Volgende uitdager: <b>${this.nm(lose)}</b>, kom ${lose.toLowerCase()} staan.</p>`}
+   gb(`<div class="verdict t">${wn} wint!</div><p class="lead">${why||`Reactietijd: <b>${ms} ms</b>.${rec}`}</p><p class="lead">${wn} blijft staan · ${this.streak} op rij</p>${next}${this.named()?this.duo():''}<button class="btn xl go" data-act="g" data-g="go">Start het volgende duel</button>`)},
   key(k){if(k==='a'){this.hit('Links');return true}if(k==='l'){this.hit('Rechts');return true}},
   on(a){if(a==='go')this.go()},
   stop(){clearTimeout(this.to)}},

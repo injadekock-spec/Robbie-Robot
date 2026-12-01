@@ -290,6 +290,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
       <div class="stats" id="gstats"></div>
       <div><div class="hint" style="margin-bottom:6px">Laatste lessen (groen = spel verdiend, streepjeslijn = doel)</div><div id="hist" class="hist"></div></div>
       <button class="btn go xl" data-act="attend">Start de les</button>
+      <button class="btn ghost" data-act="trygames">Spelletjes uitproberen</button>
       <p class="hint" style="margin:0">Sneltoetsen tijdens de les: I instructie · W werken · P pauze · S stille start · D denktijd · L luistercheck · T lerarenpaneel</p>
     </div>
     <div class="card">
@@ -599,6 +600,8 @@ async function endLesson(){
 }
 function resultScreen(o){
   lastRes=o;
+  if(o.trial){const gs=Object.entries(GAMES).map(([k,g])=>`<button class="gm" data-act="game" data-g="${k}" id="gm-${k}"><b>${g.name}</b><span>${g.desc}</span></button>`).join('');
+    setOv(`<h2 style="font-size:clamp(36px,5vw,64px)">Spelletjes uitproberen</h2><p class="lead">Kies een spel om het te bekijken. Er wordt niets bewaard en de microfoon staat uit: bij de draak boots je het geluid na met een schuifbalk.</p><div class="games">${gs}</div><div class="row" style="justify-content:center"><button class="btn xl go" data-act="spin">Laat het toeval kiezen</button><button class="btn xl ghost" data-act="home">Terug naar start</button></div>`);return}
   const outLine=o.out.length?`<p class="small">${o.out.length} ${o.out.length===1?'leerling doet':'leerlingen doen'} tijdens het spel een stille taak. <button class="btn ghost" data-act="showout" style="min-height:36px;padding:4px 12px;margin-left:6px">Toon wie</button><span id="outlist"></span></p>`:'';
   const games=Object.entries(GAMES).map(([k,g])=>`<button class="gm" data-act="game" data-g="${k}" id="gm-${k}"><b>${g.name}</b><span>${g.desc}</span></button>`).join('');
   setOv(`<div class="minibatt${o.won?'':' bad'}"><i style="width:${Math.max(3,o.pct)}%"></i></div>
@@ -695,7 +698,7 @@ function ensureTeams(force){if(!L)return;if(!L.teams||force){const ps=shuffle(pl
 function teamsHTML(){return `<div class="teams">${L.teams.map((t,i)=>`<div class="team t${i}"><b>${esc(t.name)}</b><span class="tscore">${t.score}</span><small>${t.m.map(esc).join(', ')||'Verdeel de groep zelf in twee'}</small></div>`).join('')}</div>`}
 function curGroup(){return(L&&D.groups.find(x=>x.id===L.gid))||grp()}
 function getRec(k){const g=curGroup();return(g.records||{})[k]}
-function setRec(k,v){const g=curGroup();g.records=g.records||{};g.records[k]=v;save()}
+function setRec(k,v){if(L&&L.trial)return;const g=curGroup();g.records=g.records||{};g.records[k]=v;save()}
 const GAMES={
  draak:{name:'De slapende draak',desc:'Sluip om de beurt naar het bord en steel een munt. De microfoon is het oor van de draak.',
   init(){this.coins=0;this.unrest=0;this.state='intro';this.q=shuffle(players().map(p=>p.name));this.qi=0;this.rec=getRec('draak')||0;this.newRec=false;this.render()},
@@ -809,6 +812,9 @@ const ACT={
  selgroup:b=>{D.cur=b.dataset.id;save();renderSetup()},
  newgroup:()=>{const g={id:uid(),name:'Nieuwe groep',history:[],pupils:[]};D.groups.push(g);D.cur=g.id;save();renderSetup();$('#gname').select()},
  delgroup:b=>{if(D.groups.length<2){toast('Je hebt minstens één groep nodig');return}if(b.dataset.sure){D.groups=D.groups.filter(g=>g.id!==grp().id);D.cur=D.groups[0].id;save();renderSetup();b.textContent='Groep verwijderen';delete b.dataset.sure;return}b.dataset.sure=1;b.textContent='Zeker? Klik nog eens';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='Groep verwijderen'}},4000)},
+ trygames:()=>{const g=grp();ensureCtx();micStop();A.sim=true;A.simVal=-62;$('#sim').value=-62;
+   L={gid:g.id,trial:true,charge:0,phase:'pauze',base:-60,pupils:g.pupils.map((p,i)=>({id:p.id,name:p.name,nr:i+1,lives:+S.lives,last:Date.now()})),secret:null,loud:false,aboveSince:null,belowSince:null,loudSince:0,goalHit:false,done:true,st:{ssOk:0,ssN:0,denkOk:0,denkN:0,luister:[],quiet:0,work:0}};
+   lvl=-100;openOv();resultScreen({trial:true})},
  attend:()=>{const g=grp();absent=new Set();openOv();drawAttend(g)},
  chip:b=>{const id=b.dataset.id;absent.has(id)?absent.delete(id):absent.add(id);b.classList.toggle('off',absent.has(id));b.setAttribute('aria-pressed',!absent.has(id))},
  startmic:()=>startLesson(false),startsim:()=>startLesson(true),

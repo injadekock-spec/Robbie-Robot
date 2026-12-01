@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101412">
+<title>Stiltebatterij afstandsbediening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<script src="supabase.js"></script>
+<style>
+/* VOICE: een afstandsbediening: groot, kalm, met één hand te gebruiken
+   IDEA: de laadpaal van het digibord in je broekzak
+   PICTURE: de batterijstand bovenaan, daaronder grote knoppen
+   COLOUR and TYPE: grafiet en wit, elektrisch groen, signaaloranje; Archivo
+   LAYOUT: één kolom, belangrijkste knoppen binnen bereik van de duim */
+:root{color-scheme:light dark;--bg:light-dark(#eceee9,#0d110f);--panel:light-dark(#fff,#161b18);--ink:light-dark(#101412,#edf2ee);--muted:light-dark(#566059,#9ba69f);--line:light-dark(#d5dad3,#2a322d);--soft:light-dark(#e2e6df,#1f2622);--go:#14c260;--on:#03140a;--warn:#ff6418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#101412;color:#edf2ee;position:sticky;top:0;z-index:5}
+.top b{font-size:18px;font-stretch:120%;font-weight:800}
+.conn{display:flex;align-items:center;gap:8px;font-size:14px;opacity:.9}
+.conn i{width:10px;height:10px;border-radius:50%;background:#7b847e}
+.conn.ok i{background:var(--go);box-shadow:0 0 8px var(--go)}.conn.bad i{background:var(--warn)}
+main{padding:14px 14px 0;display:grid;gap:14px;max-width:560px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
+.card h2{margin:0;font-size:15px;color:var(--muted);font-weight:700}
+.btn{min-height:52px;border-radius:14px;border:2px solid var(--ink);background:transparent;font-weight:700;font-size:17px;cursor:pointer;padding:8px 14px;touch-action:manipulation}
+.btn.go{background:var(--go);border-color:var(--go);color:var(--on)}
+.btn.pri{background:var(--ink);color:var(--panel)}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:#1a0800}
+.btn.ghost{border-color:var(--line)}
+.btn:disabled{opacity:.35}
+.btn:active{transform:scale(.97)}
+.stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.pct{font-size:52px;font-weight:900;font-stretch:125%;line-height:1;grid-row:span 2}
+.pct small{font-size:22px}
+.meta b{display:block;font-size:18px}.meta span{color:var(--muted);font-size:14px}
+.bar{height:14px;border-radius:999px;background:var(--soft);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--go);transition:width .4s}
+.bar i.loud{background:var(--warn)}
+.bar em{position:absolute;top:-2px;bottom:-2px;border-left:2px dashed var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--soft);padding:5px;border-radius:16px}
+.seg button{min-height:50px;border:0;border-radius:12px;background:transparent;font-weight:700;font-size:15px}
+.seg button.on{background:var(--ink);color:var(--panel)}
+.seg button.on.w{background:var(--go);color:var(--on)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.acts .btn{min-height:64px;font-size:15px;line-height:1.15}
+.board{border:2px solid var(--go)}
+.board .t{font-size:20px;font-weight:800;font-stretch:115%}
+.blist{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 6px 6px 8px;border-radius:12px;background:var(--bg)}
+.prow .nr{font-weight:800;text-align:center;color:var(--muted)}
+.prow .nm{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow.out .nm{color:var(--muted);text-decoration:line-through}
+.hearts{display:flex;gap:1px}.hearts svg{width:16px;height:16px;fill:var(--warn)}.hearts svg.e{fill:none;stroke:var(--muted);stroke-width:2}
+.lb{display:flex;gap:6px}.lb button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font-size:24px;font-weight:800}
+.lb button:active{background:var(--soft)}
+.secret{min-height:60px;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;font-weight:700;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+.secret.on{border-style:solid;border-color:var(--go);font-size:22px}
+.empty{text-align:center;color:var(--muted);padding:18px 8px}
+.pair{display:grid;gap:12px}
+.pair input{font-size:28px;letter-spacing:.2em;text-align:center;text-transform:uppercase;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.foot{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-weight:700;z-index:9}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hrt" viewBox="0 0 24 24"><path d="M12 21.3l-1.4-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.3z"/></symbol></svg>
+<header class="top"><b>Stiltebatterij</b><span class="conn" id="conn"><i></i><span id="connT">Niet gekoppeld</span></span></header>
+<main id="app"></main>
+<div class="toast" id="toast" hidden></div>
+<script>
+{
+const SB_URL='https://tkpwczonptfvaqexitaf.supabase.co',SB_KEY='sb_publishable_-yG-PMEeMZaj-y6cxErc6g_qvqB40tv';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='stiltebatterij.afstand';
+const okCode=c=>/^[A-Z0-9]{6}$/.test(c||'');
+let code=null;try{code=localStorage.getItem(KEY)}catch(e){}
+const fromHash=decodeURIComponent((location.hash||'').slice(1)).toUpperCase();
+if(okCode(fromHash)){code=fromHash;try{localStorage.setItem(KEY,code)}catch(e){}}
+if(!okCode(code))code=null;
+let S=null,lastState=0,ch=null,bc=null,client=null,subOk=false,confirmEnd=false,hello=null;
+
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,1800)}
+function buzz(){try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+function send(ev,payload){try{bc&&bc.postMessage({ev,payload})}catch(e){}try{ch&&subOk&&ch.send({type:'broadcast',event:ev,payload})}catch(e){}}
+function cmd(o){buzz();send('cmd',o)}
+function connect(){
+  disconnect();if(!code)return;const topic='stilte-'+code;
+  try{bc=new BroadcastChannel(topic);bc.onmessage=e=>{if(e.data&&e.data.ev==='state')gotState(e.data.payload)}}catch(e){}
+  try{if(window.supabase&&supabase.createClient){client=client||supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+    ch=client.channel(topic,{config:{broadcast:{self:false}}});ch.on('broadcast',{event:'state'},m=>gotState(m.payload)).subscribe(st=>{subOk=st==='SUBSCRIBED';if(subOk)send('hello',{});conn()})}}catch(e){}
+  send('hello',{});clearInterval(hello);hello=setInterval(()=>{send('hello',{});conn()},10000);conn();
+}
+function disconnect(){try{ch&&client&&client.removeChannel(ch)}catch(e){}try{bc&&bc.close()}catch(e){}ch=null;bc=null;subOk=false;clearInterval(hello)}
+let lastSig='',down=false,pend=false;
+function gotState(p){if(!p||typeof p!=='object')return;S=p;lastState=Date.now();conn();
+  const sig=JSON.stringify(Object.assign({},p,{charge:0,loud:0}));
+  if(sig===lastSig&&$('#stat')){$('#stat').outerHTML=statHTML();return}
+  lastSig=sig;if(down){pend=true;$('#stat')&&($('#stat').outerHTML=statHTML());return}render()}
+function conn(){const c=$('#conn'),t=$('#connT');const fresh=Date.now()-lastState<25000;
+  c.className='conn '+(!code?'':fresh?'ok':'bad');t.textContent=!code?'Niet gekoppeld':fresh?'Verbonden':'Zoekt het digibord…'}
+setInterval(conn,3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code){send('hello',{});setTimeout(()=>{if(Date.now()-lastState>8000)connect()},2500)}});
+
+const hearts=(n,max)=>Array.from({length:max},(_,i)=>`<svg class="${i<n?'':'e'}"><use href="#hrt"/></svg>`).join('');
+function render(){
+  const a=$('#app');
+  if(!code){a.innerHTML=`<div class="card pair"><h2>Koppelen</h2><p class="hint">Scan de QR-code op het digibord (Lerarenpaneel → Smartphone koppelen), of typ de code die erbij staat.</p><input id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="CODE" aria-label="Code"><button class="btn go" data-c="pair">Koppelen</button></div>`;return}
+  if(!S){a.innerHTML=`<div class="card"><div class="empty">Verbinden met het digibord…<br><br>Staat de Stiltebatterij open op het digibord? Dan verschijnt alles hier vanzelf.</div></div>${foot()}`;return}
+  const lesson=S.lesson,ph=S.phase,ov=S.ov;
+  let h=statHTML();
+  if(ov&&(S.btns||[]).length){h+=`<div class="card board"><h2>Op het digibord</h2>${S.title?`<div class="t">${esc(S.title)}</div>`:''}<div class="blist">${S.btns.map(b=>`<button class="btn ${/^(v:y|v:t|v:8|g:ok|g:go|g:next|spin:|g:again|g:nx)/.test(b.k)?'go':/^(g:bad|v:0)/.test(b.k)?'warn':'ghost'}" data-c="click" data-k="${esc(b.k)}"${b.dis?' disabled':''}>${esc(b.t)}</button>`).join('')}</div></div>`}
+  else if(ov&&S.title){h+=`<div class="card board"><h2>Op het digibord</h2><div class="t">${esc(S.title)}</div></div>`}
+  if(lesson){
+    h+=`<div class="seg">${[['instructie','Instructie'],['werken','Werken'],['pauze','Pauze']].map(([p,t])=>`<button class="${ph===p?'on':''}${p==='werken'?' w':''}" data-c="phase" data-p="${p}">${t}</button>`).join('')}</div>`;
+    h+=`<div class="acts"><button class="btn pri" data-c="stil"${ov?' disabled':''}>Stille start</button><button class="btn pri" data-c="denk"${ov?' disabled':''}>Denktijd</button><button class="btn pri" data-c="luister"${ov?' disabled':''}>Luister&shy;check</button></div>`;
+    h+=`<div class="card"><h2>Levens</h2>${S.pupils.length?`<div class="blist">${S.pupils.map(p=>`<div class="prow${p.l<=0?' out':''}"><span class="nr">${p.nr}</span><span class="nm">${esc(p.n)}</span><span class="hearts">${hearts(p.l,S.lives)}</span><span class="lb"><button data-c="life" data-id="${esc(p.id)}" data-d="-1" aria-label="Leven afnemen">−</button><button data-c="life" data-id="${esc(p.id)}" data-d="1" aria-label="Leven teruggeven">+</button></span></div>`).join('')}</div>`:'<div class="empty">Geen leerlingen in deze les.</div>'}</div>`;
+    if(S.secret)h+=`<div class="card"><h2>Geheime leerling</h2><div class="secret" id="secret">Houd ingedrukt om te zien</div></div>`;
+    h+=`<button class="btn ${confirmEnd?'warn':'ghost'}" data-c="end"${ov?' disabled':''}>${confirmEnd?'Zeker? Tik nog eens om af te ronden':'Les afronden'}</button>`;
+  }else if(!ov){h+=`<div class="card"><div class="empty">Er is nog geen les bezig. Start de les op het digibord, daarna kan je hier alles bedienen.</div></div>`}
+  a.innerHTML=h+foot();
+}
+function statHTML(){const lesson=S.lesson,ph=S.phase;return `<div class="card" id="stat"><div class="stat"><div class="pct">${lesson?S.charge:'–'}<small>${lesson?'%':''}</small></div><div class="meta"><b>${esc(S.group||'')}</b><span>${lesson?(ph==='werken'?(S.loud?'Zelfstandig werken · te luid':'Zelfstandig werken · stil'):ph==='instructie'?'Instructie':'Pauze'):S.trial?'Spelletjes uitproberen':'Geen les bezig'}</span></div>
+   ${lesson?`<div class="bar" style="grid-column:2"><i class="${S.loud&&ph==='werken'?'loud':''}" style="width:${S.charge}%"></i><em style="left:${S.goal}%"></em></div>`:''}</div></div>`}
+const foot=()=>`<div class="foot"><button class="btn ghost" data-c="unpair" style="min-height:44px;font-size:14px">Ontkoppelen (code ${esc(code)})</button></div>`;
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]');if(!b||b.disabled)return;const c=b.dataset.c;
+  if(c==='pair'){const v=($('#codeIn').value||'').trim().toUpperCase();if(!okCode(v)){toast('Een code heeft 6 tekens');return}code=v;try{localStorage.setItem(KEY,code)}catch(e){}S=null;connect();render();return}
+  if(c==='unpair'){disconnect();code=null;S=null;try{localStorage.removeItem(KEY)}catch(e){}history.replaceState(null,'',location.pathname);render();conn();return}
+  if(c==='phase'){cmd({a:'phase',p:b.dataset.p});if(S){S.phase=b.dataset.p;render()}return}
+  if(c==='stil'||c==='denk'||c==='luister'){cmd({a:c});return}
+  if(c==='click'){cmd({a:'click',k:b.dataset.k});return}
+  if(c==='life'){const d=+b.dataset.d;cmd({a:'life',id:b.dataset.id,d});const p=S&&S.pupils.find(x=>x.id===b.dataset.id);if(p){p.l=Math.max(0,Math.min(S.lives,p.l+d));render()}return}
+  if(c==='end'){if(!confirmEnd){confirmEnd=true;render();setTimeout(()=>{confirmEnd=false;render()},4000);return}confirmEnd=false;cmd({a:'end'});render();return}
+});
+const show=on=>{const s=$('#secret');if(!s||!S)return;s.textContent=on?S.secret:'Houd ingedrukt om te zien';s.classList.toggle('on',on)};
+document.addEventListener('pointerdown',e=>{down=true;if(e.target.closest('#secret')){e.preventDefault();show(true)}});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{show(false);setTimeout(()=>{down=false;if(pend){pend=false;render()}},60)}));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('#secret'))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codeIn'){const b=document.querySelector('[data-c=pair]');b&&b.click()}});
+render();if(code)connect();
+}
+</script>
+</body>
+</html>

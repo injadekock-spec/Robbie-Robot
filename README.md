@@ -59,4 +59,5 @@ Een hulpmiddel voor de leerkracht op het digibord: bij zelfstandig werken meet d
 
 - Open `…/stiltebatterij/` in Chrome en geef toestemming voor de microfoon. Er wordt niets opgenomen: de pagina meet alleen hoe luid het is, op het toestel zelf.
 - Groepen, leerlingennamen, instellingen en de lesgeschiedenis blijven in de browser van dat toestel (localStorage). Niets gaat naar Supabase of naar deze map.
-- Geen Supabase nodig. Zonder microfoon kan je alles uitproberen met *Uitproberen zonder microfoon*.
+- Bediening via smartphone: koppel je gsm met de QR-code (Lerarenpaneel → Smartphone koppelen). De gsm opent `stiltebatterij/afstand.html` en praat met het digibord via Supabase Realtime Broadcast (geen tabellen, er wordt niets opgeslagen; de leerlingennamen gaan wel even over die verbinding). `supabase.js` (supabase-js 2.119.0) en `qrcode.js` (qrcode-generator 1.4.4, MIT) staan in de map zelf.
+- Voor de rest geen Supabase nodig. Zonder microfoon kan je alles uitproberen met *Uitproberen zonder microfoon*.

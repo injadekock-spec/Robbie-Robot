@@ -718,7 +718,7 @@ const GAMES={
    if(a==='coin'&&this.state==='sneak'){this.coins++;beep(1500,.05,'sine',.04);this.qi++;this.place();if(this.coins>this.rec){if(this.rec>0&&!this.newRec){toast('Nieuw record!','go');this.newRec=true}this.rec=this.coins;setRec('draak',this.coins)}this.render()}},
   stop(){clearTimeout(this.to);this.state='x'}},
  reflex:{name:'Reflexkoning',desc:'Iedereen staat recht en reageert op de kleur van het scherm, niet op het woord. Fout? Ga zitten.',
-  C:[['groen','#1fae54','#fff','handen omhoog'],['rood','#e63946','#fff','door je knieën zakken'],['geel','#f5c518','#1a1400','op één been staan'],['blauw','#2f6fe4','#fff','één keer springen'],['paars','#9b5de5','#fff','draai je om']],
+  C:[['groen','#1fae54','#fff','handen omhoog'],['rood','#e63946','#fff','door je knieën zakken'],['geel','#f5c518','#1a1400','op één been staan'],['blauw','#2f6fe4','#fff','armen kruisen'],['paars','#9b5de5','#fff','draai een rondje']],
   init(){this.intro()},
   intro(){this.stop();gb(`<p class="lead">Iedereen staat recht. Reageer op de <b>kleur van het scherm</b>, niet op het woord dat er staat!</p>
    <div class="rules">${this.C.map(c=>`<div class="rule" style="--c:${c[1]};--t:${c[2]}"><b>${c[0][0].toUpperCase()+c[0].slice(1)}</b><span>${c[3]}</span></div>`).join('')}</div>

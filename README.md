@@ -9,6 +9,7 @@ Leerapps voor het basisonderwijs met Robbie Robot als gids. Elke app staat in ee
 | Robbie's pixeltekenaar | [`pixeltekenaar/`](pixeltekenaar/) | 1ste en 2de leerjaar |
 | Robbie's Schaakkasteel | [`schaken/`](schaken/) | sterke denkers vanaf 7 jaar |
 | Stiltebatterij | [`stiltebatterij/`](stiltebatterij/) | leerkracht, 5de en 6de leerjaar |
+| De Grote Pakjesnacht (Sinterklaas, maal- en deeltafels) | [`pakjesnacht/`](pakjesnacht/) | 2de – 6de leerjaar, ook als klasrace op het digibord |
 
 ## Online zetten (GitHub Pages)
 

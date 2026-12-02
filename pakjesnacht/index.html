@@ -603,12 +603,12 @@ class Schoorsteen extends Level{
 }
 
 class Galop extends Level{
-  constructor(){super(3);this.typed=true;this.noLives=true;this.x=0;this.v=0;this.ph=0;this.obs=[];this.gifts=[];this.jh=0;this.jump=null;this.stum=0;this.stumbles=0;this.jumps=0;this.bonus=0;this.finishX=null;this.done=0;this.lastOx=0;this.active=null;this.waiting=false;this.spawnObs()}
+  constructor(){super(3);this.typed=true;this.x=0;this.v=0;this.ph=0;this.obs=[];this.gifts=[];this.jh=0;this.jump=null;this.stum=0;this.stumbles=0;this.jumps=0;this.bonus=0;this.finishX=null;this.done=0;this.lastOx=0;this.active=null;this.waiting=false;this.spawnObs()}
   ry(){return VH-175}
   sp(){return[1200,1500,1000][S.time]}
   base(){return[250,170,210][S.time]}
   spawnObs(){if(this.qm.finished(S.n)){if(this.finishX===null){this.finishX=Math.max(this.lastOx,this.x)+1100;this.active=null;$('#q').textContent='Naar de finish!';fitQ();padClear()}return}
-    if(this.obs.filter(o=>o.st==='ok'||o.st==='bad').length>=2){this.active=null;this.pending=true;$('#q').textContent='Goed bezig!';fitQ();padClear();return}
+    if(this.obs.filter(o=>o.st==='ok'||o.st==='bad').length>=2){this.active=null;this.pending=true;$('#q').textContent=this.obs.some(o=>o.st==='bad')?'Opgelet!':'Goed bezig!';fitQ();padClear();return}
     const ox=this.obs.length?Math.max(this.lastOx+this.sp(),this.x+900):1150;
     for(let gx=(this.obs.length?this.lastOx:250)+380;gx<ox-380;gx+=340)if(Math.random()<.75)this.gifts.push({x:gx,h:Math.random()<.5?200:235,got:false,c:GC[Math.floor(Math.random()*GC.length)]});
     const o={x:ox,q:this.qm.next(),type:Math.floor(Math.random()*3),st:'open',ax:this.x,br:0};this.obs.push(o);this.lastOx=ox;this.setActive(o)}
@@ -622,7 +622,7 @@ class Galop extends Level{
     this.x+=this.v*dt;this.ph+=dt*Math.max(this.v,40)/30;
     if(a&&a.st==='open'&&S.time&&!this.over){const tot=(a.x-140)-a.ax;timebar(tot>0?Math.max(.01,(this.x-a.ax)/tot):0)}else timebar(0);
     if(this.jump){this.jump.t+=dt/this.jump.d;const k=Math.min(1,this.jump.t);this.jh=Math.sin(k*Math.PI)*this.jump.h;if(k>=1){this.jump=null;this.jh=0;if(this.v>20)burst(this.x,ry,8,['#fff','#eef3ff'],120,true)}}
-    for(const o of this.obs){if(o.st==='done'||o.st==='gone')continue;
+    if(!this.over)for(const o of this.obs){if(o.st==='done'||o.st==='gone')continue;
       if(o.st==='ok'&&this.x>=o.x-150){this.bigJump();o.st='gone';this.done++;this.jumps++;hudUpd(this)}
       else if(o.st==='bad'&&this.x>=o.x-70)this.trip(o);
       else if(o.st==='open'&&S.time&&this.x>=o.x-140){this.judge(null);o.st='bad';this.spawnObs();this.trip(o)}}
@@ -633,7 +633,7 @@ class Galop extends Level{
   submit(v){const a=this.active;if(this.over||!a||a.st!=='open')return false;const ok=this.judge(v);a.st=ok?'ok':'bad';if(ok)floatText(a.x,this.ry()-190,'Hop!','#7CFFB2',true);this.spawnObs();return true}
   hop(){if(this.over||this.jump||this.stum>0)return;this.jump={t:0,d:.62,h:140};tone(500,.18,'square',.04,0,900)}
   bigJump(){if(this.pending){this.pending=false;setTimeout(()=>{if(!this.over)this.spawnObs()},0)}this.v=Math.max(this.v,210);this.jump={t:0,d:Math.min(1.2,Math.max(.55,320/this.v)),h:165};SFX.jump();burst(this.x,this.ry(),12,['#fff','#ffd166'],160,true)}
-  trip(o){o.st='done';o.br=.001;if(this.pending){this.pending=false;setTimeout(()=>{if(!this.over)this.spawnObs()},0)}this.stum=.9;this.stumbles++;this.done++;this.jump=null;this.jh=0;this.v=Math.min(this.v,60);shake=12;noise(.45,.35,500);floatText(o.x,this.ry()-170,'Oei!','#ff8c8c',true);for(let i=0;i<10;i++)parts.push({x:o.x+(Math.random()-.5)*50,y:this.ry()-Math.random()*90,vx:(Math.random()-.5)*260,vy:-Math.random()*260,life:1,r:4+Math.random()*5,c:o.type===1?'#f4f8ff':'#8a3b2f',w:true});hudUpd(this)}
+  trip(o){o.st='done';o.br=.001;this.hurt();if(this.lives<=0)this.finished=true;if(this.pending){this.pending=false;setTimeout(()=>{if(!this.over)this.spawnObs()},0)}this.stum=.9;this.stumbles++;this.done++;this.jump=null;this.jh=0;this.v=Math.min(this.v,60);shake=12;noise(.45,.35,500);floatText(o.x,this.ry()-170,'Oei!','#ff8c8c',true);for(let i=0;i<10;i++)parts.push({x:o.x+(Math.random()-.5)*50,y:this.ry()-Math.random()*90,vx:(Math.random()-.5)*260,vy:-Math.random()*260,life:1,r:4+Math.random()*5,c:o.type===1?'#f4f8ff':'#8a3b2f',w:true});hudUpd(this)}
   click(){this.hop()}
   progText(){return Math.min(this.done,S.n)+'/'+S.n+' · '+this.bonus+' bonus'}
   pScreen(){return{x:VW*.28,y:this.ry()}}
@@ -707,7 +707,7 @@ function gameUI(on){$('#hud').classList.toggle('on',on);$('#keys').classList.tog
 const LV=[{n:'Het Pakhuis',d:'Sorteer de pakjes in de juiste zak',h:'Pakjes rollen over de band. Klik op de <em>zak met het juiste antwoord</em> of druk op 1, 2 of 3. Hier verlies je nog geen mijters: rustig opwarmen!'},
   {n:'Over de Daken',d:'Spring op de juiste schoorsteen',h:'Je loopt over de daken. Spring op de <em>schoorsteen met het juiste antwoord</em> (klik, of druk 1, 2 of 3). Een foute schoorsteen brokkelt af en je valt in de goot!'},
   {n:'Schoorsteenwerk',d:'Typ het antwoord, sneller dan de rook',h:'Bij elke schoorsteen <em>typ je het antwoord</em> en druk je op Enter of OK. Het pakje vliegt de schoorsteen in.'},
-  {n:"Amerigo's Galop",d:'Spring over hindernissen naar de finish',h:'Galoppeer met Amerigo naar de finish! Op elke hindernis staat een som: <em>typ het juiste antwoord</em> en Amerigo springt er vanzelf over. Fout? Dan struikelt hij. Tussendoor zweven <em>bonuspakjes</em>: druk op de <em>spatiebalk</em> (of de knop Spring) om ze te vangen. Hoe sneller je rekent, hoe sneller Amerigo galoppeert!'},
+  {n:"Amerigo's Galop",d:'Spring over hindernissen naar de finish',h:'Galoppeer met Amerigo naar de finish! Op elke hindernis staat een som: <em>typ het juiste antwoord</em> en Amerigo springt er vanzelf over. Fout of te laat? Dan struikelt hij en verlies je een <em>mijter</em>. Zijn je mijters op, dan stopt de galop. Tussendoor zweven <em>bonuspakjes</em>: druk op de <em>spatiebalk</em> (of de knop Spring) om ze te vangen. Hoe sneller je rekent, hoe sneller Amerigo galoppeert!'},
   {n:'De Pakjesstorm',d:'Versla de storm en red de pakjes',h:'De Pakjesstorm blaast alle pakjes weg! Elk <em>juist antwoord</em> vangt een pakje terug. Fout? Dan slaat de bliksem in. Versla de storm!'}];
 const unlocked=i=>i===0||S.open||(P.stars[i-1]||0)>0;
 function infoText(){return`Tafels ${S.tables.join(', ')} · ${{m:'maaltafels',d:'deeltafels',b:'maal- en deeltafels'}[S.op]}${S.miss?' · ontbrekende factor':''} · ${S.n} sommen per level`}

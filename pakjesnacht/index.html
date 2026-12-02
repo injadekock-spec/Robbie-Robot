@@ -86,6 +86,16 @@ h2{font-size:clamp(30px,4.6vw,48px);margin:0 0 12px;color:var(--gold);text-shado
 #combo{position:absolute;left:14px;top:76px;font-family:"Lilita One";font-size:30px;color:var(--gold);text-shadow:0 3px 0 #8a1020,0 0 14px rgba(255,200,80,.7);opacity:0;transition:opacity .2s, transform .15s;pointer-events:none}
 #combo.on{opacity:1}
 #combo.pop{transform:scale(1.3)}
+#score{color:#ffd166}#score.pop{animation:spop .25s}
+@keyframes spop{50%{transform:scale(1.18)}}
+#noise{gap:6px}#noise i{display:inline-block;width:12px;border-radius:3px;background:rgba(255,255,255,.2)}
+#noise i.on1{background:#ffd166}#noise i.on2{background:#ff8c42}#noise i.on3{background:#ff2040}
+#noise.hit{animation:shk .35s}
+#qbox.zap{background:linear-gradient(#fff6a8,#ffd23f);border-color:#fff7c2;box-shadow:0 6px 0 #c48a00,0 0 34px rgba(255,220,60,.9)}
+.score{font-family:"Lilita One";font-size:34px;color:var(--gold);margin:2px 0 6px;text-shadow:0 3px 0 #8a1020}
+.newrec{display:inline-block;background:var(--red);color:#fff;font-family:"Lilita One";font-size:22px;padding:4px 16px;border-radius:12px;margin:0 0 8px;animation:recp 1s ease-in-out infinite}
+@keyframes recp{50%{transform:scale(1.08) rotate(-2deg)}}
+.lv .rc{font-size:14px;font-weight:900;color:#ffd166;margin-top:4px;min-height:1.2em}
 #pad{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:8px;pointer-events:auto;width:min(780px,96vw)}
 #pad.on{display:flex}
 #ans{min-width:150px;height:66px;padding:0 22px;border-radius:16px;background:#fffdf5;color:var(--ink);font-family:"Lilita One";font-size:48px;display:grid;place-items:center;border:4px solid var(--gold);box-shadow:0 5px 0 #a8650a,0 0 24px rgba(244,197,66,.45)}
@@ -187,6 +197,7 @@ h2{font-size:clamp(30px,4.6vw,48px);margin:0 0 12px;color:var(--gold);text-shado
     <div class="panel" style="text-align:center">
       <h2 id="rT"></h2>
       <div class="stars" id="rS"></div>
+      <div id="rP"></div>
       <p class="res" id="rL"></p>
       <div id="rM"></div>
       <div class="row" id="rB"></div>
@@ -268,7 +279,7 @@ h2{font-size:clamp(30px,4.6vw,48px);margin:0 0 12px;color:var(--gold);text-shado
   </section>
 
   <div id="hud">
-    <div class="hr" id="hudL"><div class="pill" id="lives"></div><div class="pill" id="prog"></div><div class="pill" id="bag" style="display:none"></div></div>
+    <div class="hr" id="hudL"><div class="pill" id="lives"></div><div class="pill" id="prog"></div><div class="pill" id="bag" style="display:none"></div><div class="pill" id="noise" style="display:none"></div><div class="pill" id="score" style="display:none"></div></div>
     <div id="qbox"><div class="q" id="q"></div><div id="timebar"><i></i></div></div>
     <div class="hr" id="hudR"><button class="ico" data-mus aria-label="Muziek aan of uit"></button><button class="ico" data-snd aria-label="Geluid aan of uit"></button><button class="ico" id="bPause" aria-label="Pauze"></button></div>
   </div>
@@ -327,7 +338,8 @@ const SFX={
 const MEL=[76,79,84,79,81,79,76,74,76,79,81,84,83,81,79,0,79,77,76,74,72,74,76,79,81,79,77,76,74,72,74,0];
 const BASS=[48,48,53,53,55,55,48,48];
 let mStep=0,mTimer=null;
-function startMusic(){if(mTimer)return;mTimer=setInterval(()=>{if(musOff||!AC||AC.state!=='running')return;const m=MEL[mStep%MEL.length];if(m)tone(mf(m),.24,'triangle',.032,0,0,true);if(mStep%4===0)tone(mf(BASS[Math.floor(mStep/4)%BASS.length]),.55,'sine',.06,0,0,true);if(mStep%2===1)tone(mf(96),.05,'sine',.012,0,0,true);mStep++},200)}
+let mTempo=200;
+function startMusic(){if(mTimer)return;const step=()=>{mTimer=setTimeout(step,mTempo);if(musOff||!AC||AC.state!=='running')return;const m=MEL[mStep%MEL.length];if(m)tone(mf(m),.24,'triangle',.032,0,0,true);if(mStep%4===0)tone(mf(BASS[Math.floor(mStep/4)%BASS.length]),.55,'sine',.06,0,0,true);if(mStep%2===1)tone(mf(96),.05,'sine',.012,0,0,true);mStep++};mTimer=setTimeout(step,mTempo)}
 
 /* ---------- iconen ---------- */
 const I={
@@ -474,12 +486,17 @@ const SPARK=['#ffd166','#ffffff','#ff4d6d','#7bdff2'];
 /* ---------- HUD ---------- */
 let bannerT=null,typed='';
 function fitQ(){const q=$('#q');if(!q.textContent)return;q.style.fontSize='';const narrow=innerWidth<=900;const side=narrow?0:Math.max($('#hudL').offsetWidth,$('#hudR').offsetWidth)+16;const avail=innerWidth-24-2*side-62;let f=parseFloat(getComputedStyle(q).fontSize);while(q.scrollWidth>avail&&f>18){f-=2;q.style.fontSize=f+'px'}}
-function showQ(t){$('#q').innerHTML=t.replace('…','<span class="bl">?</span>');fitQ();const b=$('#qbox');b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),150)}
+function showQ(t){$('#qbox').classList.remove('zap');$('#q').innerHTML=t.replace('…','<span class="bl">?</span>');fitQ();const b=$('#qbox');b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),150)}
 function banner(top,main){if(paused)return;const b=$('#banner');b.innerHTML=`<small>${top}</small>${main}`;b.classList.add('on');clearTimeout(bannerT);bannerT=setTimeout(()=>b.classList.remove('on'),1700)}
 function timebar(f){const tb=$('#timebar');if(!(f>0)){tb.style.display='none';return}tb.style.display='block';tb.firstChild.style.width=Math.max(0,(1-f)*100)+'%'}
 const SACK='<svg viewBox="0 0 24 24"><path d="M5 21c-2-6 0-10 3-12h8c3 2 5 6 3 12z" fill="#b07a43"/><path d="M8 9l-1-4h10l-1 4z" fill="#8a5a2b"/><rect x="7.5" y="8" width="9" height="2" rx="1" fill="#c8102e"/></svg>';
-function hudUpd(L){const bg=$('#bag'),bn=L.qm.bag.length;if(L.id<3&&bn){bg.style.display='flex';bg.innerHTML=SACK+'<span>Foutenzak '+bn+'</span>';if(bg.dataset.n!=String(bn)){bg.classList.remove('hit');void bg.offsetWidth;bg.classList.add('hit')}bg.dataset.n=bn}else bg.style.display='none';const lv=$('#lives');if(L.noLives)lv.style.display='none';else{lv.style.display='flex';lv.innerHTML=L.lives===Infinity?MITRE+'<span>∞</span>':MITRE.repeat(Math.max(0,L.lives))}$('#prog').innerHTML=GIFT+'<span>'+L.progText()+'</span>';fitQ();
-  const c=$('#combo');if(L.streak>=3){c.textContent=L.streak+' op rij!';c.classList.add('on','pop');setTimeout(()=>c.classList.remove('pop'),150)}else c.classList.remove('on')}
+const STARI='<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" fill="#f4c542" stroke="#a8650a" stroke-width="1.3"/></svg>';
+const NOISEI='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#ff8c42" stroke-width="2" stroke-linecap="round"/></svg>';
+const fmt=n=>Math.round(n).toLocaleString('nl-BE');
+function scoreUpd(L){const sc=$('#score');if(L&&L.id<5){sc.style.display='flex';sc.innerHTML=STARI+'<span>'+fmt(L.score)+'</span>';sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop')}else sc.style.display='none'}
+function noiseUpd(L){const ne=$('#noise');if(L&&L.noiseMax){ne.style.display='flex';ne.innerHTML=NOISEI+'<span>Lawaai</span>'+Array.from({length:L.noiseMax},(_,i)=>`<i class="${i<L.noise?'on'+(i+1):''}" style="height:${10+i*6}px"></i>`).join('')}else ne.style.display='none'}
+function hudUpd(L){scoreUpd(L);noiseUpd(L);const bg=$('#bag'),bn=L.qm.bag.length;if(L.id<3&&bn){bg.style.display='flex';bg.innerHTML=SACK+'<span>Foutenzak '+bn+'</span>';if(bg.dataset.n!=String(bn)){bg.classList.remove('hit');void bg.offsetWidth;bg.classList.add('hit')}bg.dataset.n=bn}else bg.style.display='none';const lv=$('#lives');if(L.noLives)lv.style.display='none';else{lv.style.display='flex';lv.innerHTML=L.lives===Infinity?MITRE+'<span>∞</span>':MITRE.repeat(Math.max(0,L.lives))}$('#prog').innerHTML=GIFT+'<span>'+L.progText()+'</span>';fitQ();
+  const c=$('#combo');if(L.streak>=3){c.textContent=L.streak+' op rij!'+(L.mult>1&&L.id<5?'  ×'+L.mult:'');c.classList.add('on','pop');setTimeout(()=>c.classList.remove('pop'),150)}else c.classList.remove('on')}
 function padClear(){typed='';$('#ans').textContent='?'}
 function padKey(k){if(!scene||!scene.typed||paused)return;if(k==='jump'){if(scene.hop)scene.hop();return}SFX.tick();
   if(k==='del')typed=typed.slice(0,-1);
@@ -490,12 +507,13 @@ $('#keys').addEventListener('pointerdown',e=>{const b=e.target.closest('button')
 
 /* ---------- levels ---------- */
 class Level{
-  constructor(id){this.id=id;this.isLevel=true;this.qm=new QM();this.max=S.lives===0?Infinity:S.lives;this.lives=this.max;this.streak=0;this.best=0;this.q=null;this.qT=0;this.over=false;this.t=0;this.typed=false;this.noLives=false;this.got=0;this.wt=0;this.camX=0}
+  constructor(id){this.id=id;this.isLevel=true;this.qm=new QM();this.max=S.lives===0?Infinity:S.lives;this.lives=this.max;this.streak=0;this.best=0;this.q=null;this.qT=0;this.over=false;this.t=0;this.typed=false;this.noLives=false;this.got=0;this.wt=0;this.camX=0;this.score=0;this.mult=1;this.dbl=1;this.recShown=false;this.prevBest=(P.best&&P.best[id])||0}
   newQ(){this.q=this.qm.next();this.qT=performance.now();showQ(this.q.text);if(this.typed)padClear();this.wt=0}
   judge(val){const ms=performance.now()-this.qT;const ok=this.qm.answer(this.q,val,ms);
-    if(ok){this.streak++;this.best=Math.max(this.best,this.streak);this.got++;SFX.ok(this.streak);if(this.streak%5===0)this.pep()}
-    else{SFX.bad();this.streak=0;banner(val===null?'Te laat! Het was:':'Oeps! Het juiste antwoord:',this.q.full)}
+    if(ok){this.streak++;this.best=Math.max(this.best,this.streak);this.got++;SFX.ok(this.streak);this.mult=this.streak>=10?5:this.streak>=6?3:this.streak>=3?2:1;this.addScore((100+Math.max(0,Math.round((4500-ms)/45)))*this.mult*this.dbl);if(this.streak%5===0)this.pep()}
+    else{SFX.bad();this.streak=0;this.mult=1;banner(val===null?'Te laat! Het was:':'Oeps! Het juiste antwoord:',this.q.full)}
     hudUpd(this);if(this.id<3&&this.qm.answered===S.n&&this.qm.bag.length&&!this.bagMsg){this.bagMsg=true;const n=this.qm.bag.length;setTimeout(()=>{if(!this.over)banner('Bijna klaar!',n===1?'Nog 1 som in de foutenzak':'Nog '+n+' sommen in de foutenzak')},ok?200:1900)}return ok}
+  addScore(n){this.score+=n;if(this.id<5&&!this.recShown&&this.prevBest>0&&this.score>this.prevBest){this.recShown=true;const p=this.pScreen();floatText(p.x,p.y-210,'Nieuw record!','#ff8cc6');setTimeout(()=>SFX.coin(),200)}}
   pep(){const p=this.pScreen();setTimeout(()=>SFX.coin(),120);if(!this.noLives&&this.lives<this.max){this.lives++;floatText(p.x,p.y-170,'Pepernoot! +1 mijter','#ffd166')}else floatText(p.x,p.y-170,'Pepernoot!','#ffd166');burst(p.x,p.y-130,22,['#c9853a','#8b5a2b','#ffd166','#fff']);flash=.35;flashCol='#ffd166'}
   hurt(){if(this.noLives)return;if(this.lives!==Infinity)this.lives--;shake=14;flash=.4;flashCol='#ff2040';const lv=$('#lives');lv.classList.remove('hit');void lv.offsetWidth;lv.classList.add('hit');hudUpd(this);if(this.lives<=0&&!this.over){this.over=true;setTimeout(()=>endLevel(this,false,'Oei, je mijters zijn op!'),1100)}}
   limit(){return[0,12,6][S.time]}
@@ -545,65 +563,94 @@ function drawSack(x,y,num,b,sh,key){X.save();X.translate(x+Math.sin(sh*40)*sh*9,
   X.restore()}
 
 class Daken extends Level{
-  constructor(){super(1);this.roofs=[{x:-600,w:1000,ci:1}];this.px=40;this.dy=0;this.ph=0;this.pills=[];this.round()}
+  constructor(){super(1);this.roofs=[{x:-600,w:1000,ci:1}];this.px=40;this.dy=0;this.ph=0;this.pills=[];this.gap=560;this.hb=0;this.round()}
+  cs(){return[0,42,80][S.time]}
   ry(){return VH-150}
   round(){if(this.qm.finished(S.n)){this.over=true;this.st='done';const pass=this.passStd()&&this.lives>0;setTimeout(()=>endLevel(this,pass,pass?'Over alle daken gesprongen!':'Bijna! Probeer nog eens.'),500);return}
     const r=this.roofs[this.roofs.length-1];this.re=r.x+r.w;this.nx=this.re+340;this.roofs.push({x:this.nx,w:380+Math.random()*160,ci:Math.floor(Math.random()*HC.length)});if(this.roofs.length>4)this.roofs.shift();
     this.newQ();this.opts=choices(this.q);const hs=shuffle([-62,-14,34]);this.pills=this.opts.map((v,i)=>({x:this.re+62+i*108,dy:hs[i]+Math.random()*14-7,v,alive:true,cr:0}));this.st='run'}
   update(dt){this.t+=dt;const lim=this.limit();
-    if(this.st==='run'){this.ph+=dt*12;this.px+=310*dt;if(this.px>=this.re-30){this.px=this.re-30;this.st='wait'}timebar(0)}
-    else if(this.st==='wait'){this.ph+=dt*2;if(lim){this.wt+=dt;timebar(this.wt/lim);if(this.wt>=lim){this.st='fall';this.vy=-160;this.vx=80;timebar(0);this.judge(null);this.hurt()}}}
+    const cs=this.cs();
+    if(this.st==='run'){this.ph+=dt*12;this.px+=310*dt;if(cs)this.gap=Math.min(560,this.gap+26*dt);if(this.px>=this.re-30){this.px=this.re-30;this.st='wait'}}
+    else if(this.st==='wait'){this.ph+=dt*2;if(cs)this.gap-=cs*dt}
     else if(this.st==='jump'){this.jt+=dt/this.jd;const k=Math.min(1,this.jt);this.px=this.j0x+(this.j1x-this.j0x)*k;this.dy=this.j0y+(this.j1y-this.j0y)*k-Math.sin(k*Math.PI)*this.jh;if(k>=1){this.dy=this.j1y;this.onLand()}}
     else if(this.st==='fall'){this.ph+=dt*4;this.vy+=1200*dt;this.dy+=this.vy*dt;this.px+=this.vx*dt;if(this.dy>VH)this.respawn()}
     else if(this.st==='pause'){this.pt-=dt;if(this.pt<=0)this.jumpTo(this.nx+50,0,'roof')}
+    if(cs&&!this.over){timebar(Math.max(.01,1-this.gap/560));if(this.gap<=0&&(this.st==='run'||this.st==='wait'))this.caught();if(this.gap<190&&this.st!=='fall'){this.hb-=dt;if(this.hb<=0){this.hb=.55+this.gap/400;tone(62,.16,'sine',.25);tone(55,.14,'sine',.2,.17)}}}else timebar(0)
     this.camX+=((this.px-VW*.3)-this.camX)*Math.min(1,dt*4);for(const p of this.pills)if(!p.alive)p.cr+=dt}
+  caught(){this.st='fall';this.vy=-200;this.vx=60;this.judge(null);floatText(this.px,this.ry()-200,'De roetwolk!','#c9c9d6',true);for(let i=0;i<26;i++)parts.push({x:this.px+(Math.random()-.5)*90,y:this.ry()-Math.random()*150,vx:(Math.random()-.3)*260,vy:-Math.random()*200,life:1.3,r:6+Math.random()*9,c:'#2b2933',w:true});noise(.6,.35,350);this.hurt()}
   jumpTo(x,y,what){this.st='jump';this.j0x=this.px;this.j0y=this.dy;this.j1x=x;this.j1y=y;this.jt=0;this.jd=.5;this.jh=95;this.what=what;SFX.jump()}
   pick(i){if(this.over||(this.st!=='run'&&this.st!=='wait'))return;const p=this.pills[i];if(!p)return;this.pi=i;timebar(0);this.jumpTo(p.x,p.dy,'pill')}
-  onLand(){if(this.what==='pill'){const p=this.pills[this.pi];if(this.judge(p.v)){burst(p.x,this.ry()+p.dy-20,22,SPARK,240,true);floatText(p.x,this.ry()+p.dy-150,'Hop!','#7CFFB2',true);this.st='pause';this.pt=.22}
-      else{p.alive=false;for(let i=0;i<14;i++)parts.push({x:p.x+(Math.random()-.5)*60,y:this.ry()+p.dy+Math.random()*40,vx:(Math.random()-.5)*200,vy:-Math.random()*200,life:1.2,r:5+Math.random()*5,c:'#8a3b2f',w:true});noise(.4,.3,600);this.st='fall';this.vy=-60;this.vx=0;this.hurt()}}
+  onLand(){if(this.what==='pill'){const p=this.pills[this.pi];if(this.judge(p.v)){if(this.cs())this.gap=Math.min(560,this.gap+70);burst(p.x,this.ry()+p.dy-20,22,SPARK,240,true);floatText(p.x,this.ry()+p.dy-150,'Hop!','#7CFFB2',true);this.st='pause';this.pt=.22}
+      else{p.alive=false;for(let i=0;i<14;i++)parts.push({x:p.x+(Math.random()-.5)*60,y:this.ry()+p.dy+Math.random()*40,vx:(Math.random()-.5)*200,vy:-Math.random()*200,life:1.2,r:5+Math.random()*5,c:'#8a3b2f',w:true});noise(.4,.3,600);if(this.cs())this.gap-=140;this.st='fall';this.vy=-60;this.vx=0;this.hurt()}}
     else{burst(this.px,this.ry(),10,['#fff','#eef3ff'],120,true);this.round()}}
-  respawn(){if(this.over)return;this.px=this.nx+50;this.dy=0;this.camX=this.px-VW*.3;burst(this.px,this.ry()-60,20,SPARK,200,true);this.round()}
+  respawn(){if(this.over)return;this.px=this.nx+50;this.dy=0;if(this.gap<340)this.gap=340;this.camX=this.px-VW*.3;burst(this.px,this.ry()-60,20,SPARK,200,true);this.round()}
   click(x,y){const ry=this.ry();this.pills.forEach((p,i)=>{if(!p.alive)return;const sx=p.x-this.camX,top=ry+p.dy;if(Math.abs(x-sx)<50&&y>top-40&&y<VH)this.pick(i)})}
   key(k){if(k>='1'&&k<='3')this.pick(+k-1)}
   pScreen(){return{x:this.px-this.camX,y:this.ry()+this.dy}}
   draw(dt){const ry=this.ry(),cam=this.camX;drawSky(this.t);drawLayers(cam,ry);
     for(const r of this.roofs){drawHouse(r.x-cam,r.w,ry,r.ci,Math.floor(r.x));drawChimney(r.x+r.w*.72-cam,ry,44,0,this.t+r.x)}
     this.pills.forEach((p,i)=>{if(p.alive||p.cr<.6)drawPillar(p.x-cam,ry+p.dy+(p.alive?0:p.cr*p.cr*700),p.v,i+1,!p.alive)});
-    const pose=this.st==='run'?'run':this.st==='jump'?'jump':this.st==='fall'?'fall':'stand';drawChar(this.px-cam,ry+this.dy,1,this.ph,pose);
-    drawParts(dt,cam);drawSnow(dt)}
+    const pose=this.st==='run'?'run':this.st==='jump'?'jump':this.st==='fall'?'fall':'stand';
+    if(this.cs()&&!this.over)drawSoot(this.px-this.gap-cam,ry,this.t,this.gap);
+    drawChar(this.px-cam,ry+this.dy,1,this.ph,pose);
+    drawParts(dt,cam);drawSnow(dt);if(this.cs()&&this.gap<200&&!this.over)danger(1-this.gap/200,this.t)}
 }
+function drawSoot(x,ry,t,gap){if(x<-160){const a=Math.max(0,Math.min(1,(420-gap)/200));if(a>0){X.globalAlpha=a;const g=X.createLinearGradient(0,0,90,0);g.addColorStop(0,'rgba(20,18,26,.9)');g.addColorStop(1,'rgba(20,18,26,0)');X.fillStyle=g;X.fillRect(0,0,90,VH);txt('◀ Roetwolk',70,ry-250,18,'#ddd','#000');X.globalAlpha=1}return}
+  const g=X.createLinearGradient(x-260,0,x+40,0);g.addColorStop(0,'rgba(18,16,24,.95)');g.addColorStop(1,'rgba(18,16,24,0)');X.fillStyle=g;X.fillRect(Math.min(0,x-260),0,Math.max(0,x+40-Math.min(0,x-260)),VH);
+  X.fillStyle='rgba(18,16,24,.95)';X.fillRect(-10,0,Math.max(0,x-250),VH);
+  for(let i=0;i<9;i++){const a=t*1.7+i*.8,cx=x-40+Math.cos(a)*22-i*14,cy=ry-60-i*28+Math.sin(a*1.3)*12;circ(cx,cy,46-i*2,i%2?'#24212c':'#2e2a38')}
+  const ey=ry-150+Math.sin(t*2)*6;ell(x-30,ey,13,9,'#ffd23f');ell(x+8,ey,13,9,'#ffd23f');circ(x-26,ey+1,5,'#1a1033');circ(x+12,ey+1,5,'#1a1033');
+  X.strokeStyle='#ffd23f';X.lineWidth=4;X.lineCap='round';X.beginPath();X.moveTo(x-46,ey-18);X.lineTo(x-20,ey-10);X.moveTo(x+24,ey-18);X.lineTo(x-2,ey-10);X.stroke();
+  X.beginPath();X.arc(x-10,ey+30,14,3.5,5.9);X.stroke();
+  for(let i=0;i<6;i++){const k=((t*.8+i/6)%1);circ(x+20+k*80,ry-40-i*30-k*40,4+k*6,'rgba(40,36,50,'+(1-k)*.8+')')}}
+function danger(a,t){const p=.5+.5*Math.sin(t*9);const g=X.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.35,VW/2,VH/2,Math.max(VW,VH)*.7);g.addColorStop(0,'rgba(255,0,40,0)');g.addColorStop(1,'rgba(255,0,40,'+(.18+.22*p)*a+')');X.fillStyle=g;X.fillRect(0,0,VW,VH)}
 function drawPillar(x,top,v,key,broken){const w=68;if(broken)X.globalAlpha=.7;X.fillStyle='#8a3b2f';X.fillRect(x-w/2,top,w,VH-top+20);X.fillStyle='rgba(0,0,0,.18)';for(let y=top+14,r=0;y<VH;y+=14,r++){X.fillRect(x-w/2,y,w,2);X.fillRect(x-w/2+(r%2?20:42),y-12,2,12)}X.fillStyle='rgba(0,0,0,.2)';X.fillRect(x+w/2-10,top,10,VH);
   rrect(x-w/2-6,top-8,w+12,14,3,'#5e231b');rrect(x-w/2-4,top-17,w+8,12,6,'#eef3ff');
   rrect(x-44,top+22,88,54,12,'#fffdf5');X.strokeStyle='#f4c542';X.lineWidth=4;X.beginPath();if(X.roundRect)X.roundRect(x-44,top+22,88,54,12);X.stroke();txt(String(v),x,top+50,38,'#1a1440');
   circ(x,top+92,13,'rgba(0,0,0,.45)');X.font='800 16px Nunito';X.fillStyle='#fff';X.textAlign='center';X.textBaseline='middle';X.fillText(key,x,top+93);X.globalAlpha=1}
 
 class Schoorsteen extends Level{
-  constructor(){super(2);this.typed=true;this.idx=0;this.px=HOUSES[1].x+30;this.ph=0;this.fall=[];this.gift=null;this.done=new Set();this.camX=this.px-VW*.3;this.go()}
+  constructor(){super(2);this.typed=true;this.idx=0;this.px=HOUSES[1].x+30;this.ph=0;this.fall=[];this.gift=null;this.done=new Set();this.camX=this.px-VW*.3;this.noise=0;this.noiseMax=3;this.wake=0;this.flee=0;this.quiet=0;this.go()}
+  addNoise(){this.noise++;this.quiet=0;const ne=$('#noise');noiseUpd(this);ne.classList.remove('hit');void ne.offsetWidth;ne.classList.add('hit');tone(180,.12,'square',.08);noise(.25,.25,2500);
+    const h=HOUSES[this.ci];if(this.noise>=this.noiseMax){this.wake=2.2;this.noise=0;this.flee=1;setTimeout(()=>{[880,660,880,660].forEach((f,i)=>tone(f,.14,'square',.06,i*.16))},150);floatText(h.x+h.w*.25,this.ry()+10,'Sinterklaas?!','#fff',true);this.hurt();noiseUpd(this)}
+    else floatText(h.x+h.w*.25,this.ry()+20,this.noise===1?'Hm?':'Wie is daar?','#ffd166',true)}
   ry(){return VH-215}
   go(){if(this.qm.finished(S.n)){this.over=true;this.st='done';const pass=this.passStd()&&this.lives>0;setTimeout(()=>endLevel(this,pass,pass?'Alle schoorstenen bezorgd!':'Bijna! Probeer nog eens.'),600);return}
     this.idx++;const h=HOUSES[this.idx+1];this.ci=this.idx+1;this.cx=h.x+h.w*.6;this.stopX=this.cx-75;this.st='run';this.newQ()}
-  update(dt){this.t+=dt;const lim=this.limit();
-    if(this.st==='run'){this.ph+=dt*12;this.px=Math.min(this.stopX,this.px+330*dt);if(this.px>=this.stopX){this.st='ask';this.wt=0}timebar(0)}
-    else if(this.st==='ask'){this.ph+=dt*2;if(lim){this.wt+=dt;timebar(this.wt/lim);if(this.wt>=lim){shake=6;noise(.5,.2,500);this.res(null)}}}
+  update(dt){this.t+=dt;const lim=this.limit();this.wake=Math.max(0,this.wake-dt);
+    if(this.st==='run'){const sp=this.flee?620:300;this.ph+=dt*(this.flee?16:9);this.px=Math.min(this.stopX,this.px+sp*dt);if(this.px>=this.stopX)this.flee=0;if(this.px>=this.stopX){this.st='ask';this.wt=0}timebar(0)}
+    else if(this.st==='ask'){this.ph+=dt*2;if(lim){this.wt+=dt;timebar(this.wt/lim);if(this.wt>=lim){shake=6;noise(.5,.2,500);floatText(this.cx,this.ry()-160,'Kuch kuch!','#ddd',true);this.res(null)}}}
     else if(this.st==='after'){this.ph+=dt*2;this.at-=dt;if(this.at<=0)this.go()}
     const g=this.gift;if(g){g.t+=dt/.5;const k=Math.min(1,g.t);g.x=g.sx+(g.tx-g.sx)*k;g.y=g.sy+(g.ty-g.sy)*k-Math.sin(k*Math.PI)*110;g.r+=dt*8;if(k>=1){const ry=this.ry();if(g.ok){burst(g.tx,ry-70,26,['#ffd166','#fff','#ffbe0b'],260,true);floatText(g.tx,ry-140,'Bezorgd!','#7CFFB2',true);this.done.add(g.ci)}else this.fall.push({x:g.x,y:g.y,vx:-120,vy:-380,r:g.r,c:g.c});this.gift=null}}
     this.fall=this.fall.filter(f=>{f.vy+=1100*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=dt*6;return f.y<VH+80});
     this.camX+=((this.px-VW*.3)-this.camX)*Math.min(1,dt*4)}
   submit(v){if(this.st!=='run'&&this.st!=='ask')return false;this.res(v);return true}
-  res(v){const ok=this.judge(v);timebar(0);const ry=this.ry();this.gift={sx:this.px+14,sy:ry-80,tx:this.cx,ty:ry-62,x:this.px,y:ry-80,t:0,r:0,ok,c:GC[Math.floor(Math.random()*GC.length)],ci:this.ci};if(v!==null)SFX.jump();if(!ok)this.hurt();this.st='after';this.at=.75}
+  res(v){const ok=this.judge(v);timebar(0);const ry=this.ry();if(ok){this.quiet++;if(this.quiet>=3&&this.noise>0){this.noise--;this.quiet=0;noiseUpd(this);floatText(this.px,ry-200,'Sssst... stiller','#9be7ff',true)}}else this.addNoise();this.gift={sx:this.px+14,sy:ry-80,tx:this.cx,ty:ry-62,x:this.px,y:ry-80,t:0,r:0,ok,c:GC[Math.floor(Math.random()*GC.length)],ci:this.ci};if(v!==null)SFX.jump();this.st='after';this.at=this.wake>0?1.1:.75}
   pScreen(){return{x:this.px-this.camX,y:this.ry()}}
   progText(){return Math.min(this.qm.answered,S.n)+'/'+S.n}
   draw(dt){const ry=this.ry(),cam=this.camX,lim=this.limit();drawSky(this.t);drawLayers(cam,ry);
     drawStreet(cam,ry,i=>i===this.ci&&this.st==='ask'&&lim?this.wt/lim:this.done.has(i)?.05:0);
     for(let i=0;i<HOUSES.length;i++){if(!this.done.has(i))continue;const x=HOUSES[i].x+HOUSES[i].w*.6-cam;if(x<-60||x>VW+60)continue;X.globalAlpha=.6+.4*Math.sin(this.t*4+i);txt('★',x,ry-80,24,'#ffd166');X.globalAlpha=1}
     if(this.st!=='done'){const x=this.cx-cam;X.globalAlpha=.7+.3*Math.sin(this.t*6);X.fillStyle='#ffd166';poly([x-12,ry-100,x+12,ry-100,x,ry-84],'#ffd166');X.globalAlpha=1}
+    if(this.st!=='done'){const h=HOUSES[this.ci];drawKidWindow(h,ry,cam,this.t,this.noise,this.wake)}
     drawChar(this.px-cam,ry,1,this.ph,this.st==='run'?'run':'stand');
     if(this.gift)drawGift(this.gift.x-cam,this.gift.y,34,this.gift.c,this.gift.r);for(const f of this.fall)drawGift(f.x-cam,f.y,34,f.c,f.r);
     drawParts(dt,cam);drawSnow(dt)}
 }
 
+function drawKidWindow(h,ry,cam,t,nz,wake){const n=Math.max(2,Math.round(h.w/110)),x=h.x-cam+.5*h.w/n,y=ry+28+26+23,w=56,hh=62;
+  if(wake>0){X.globalAlpha=Math.min(1,wake)*.5;circ(x,y,90,'#ffd36b');X.globalAlpha=1}
+  rrect(x-w/2-5,y-hh/2-5,w+10,hh+10,6,'#e8e2d6');rrect(x-w/2,y-hh/2,w,hh,4,wake>0?'#ffe08a':'#1c2650');
+  rrect(x-24,y+6,48,20,5,'#6b4a3a');rrect(x-22,y+2,44,14,6,wake>0?'#ff8fab':'#5b74c8');
+  const sit=wake>0,hx=x-12+(nz>=1&&!sit?Math.sin(t*8)*2:0),hy=sit?y-12:y+2;circ(hx,hy,9,'#f3c9a4');X.fillStyle='#6b3b1f';X.beginPath();X.arc(hx,hy-2,9,3.3,6.1);X.fill();
+  if(sit){circ(hx-3,hy,2,'#1a1440');circ(hx+3,hy,2,'#1a1440');ell(hx,hy+5,2.5,3,'#7a2b2b');rrect(hx-8,hy+8,16,14,4,'#ff8fab')}else{X.strokeStyle='#1a1440';X.lineWidth=1.5;X.beginPath();X.moveTo(hx-5,hy);X.lineTo(hx-1,hy);X.moveTo(hx+2,hy);X.lineTo(hx+6,hy);X.stroke()}
+  X.fillStyle='#e8e2d6';X.fillRect(x-2,y-hh/2,4,hh);
+  if(!sit){const zs=nz===0?3:nz===1?2:1;for(let i=0;i<zs;i++){const k=(t*.5+i/3)%1;X.globalAlpha=1-k;txt('z',x+12+k*24+i*4,y-20-k*44,14+k*12,'#cfe3ff');X.globalAlpha=1}}
+  else txt('!',x+18,y-hh/2-14,30,'#ff2040','#fff')}
 class Galop extends Level{
-  constructor(){super(3);this.typed=true;this.x=0;this.v=0;this.ph=0;this.obs=[];this.gifts=[];this.jh=0;this.jump=null;this.stum=0;this.stumbles=0;this.jumps=0;this.bonus=0;this.finishX=null;this.done=0;this.lastOx=0;this.active=null;this.waiting=false;this.spawnObs()}
+  constructor(){super(3);this.typed=true;this.x=0;this.v=0;this.ph=0;this.obs=[];this.gifts=[];this.jh=0;this.jump=null;this.stum=0;this.stumbles=0;this.jumps=0;this.bonus=0;this.finishX=null;this.done=0;this.lastOx=0;this.active=null;this.waiting=false;this.rec=[];this.recT=0;this.gkey='ghost_'+S.n+'_'+S.time;const gh=store.get(this.gkey,null);this.ghost=gh&&Array.isArray(gh.xs)&&typeof gh.t==='number'?gh:null;this.spawnObs()}
+  ghostX(){const g=this.ghost;if(!g||!g.xs.length)return null;const f=this.t/.25,i=Math.floor(f);if(i>=g.xs.length-1)return g.xs[g.xs.length-1]+Math.max(0,this.t-g.t)*140;return g.xs[i]+(g.xs[i+1]-g.xs[i])*(f-i)}
   ry(){return VH-175}
   sp(){return[1200,1500,1000][S.time]}
   base(){return[250,170,210][S.time]}
@@ -613,7 +660,7 @@ class Galop extends Level{
     for(let gx=(this.obs.length?this.lastOx:250)+380;gx<ox-380;gx+=340)if(Math.random()<.75)this.gifts.push({x:gx,h:Math.random()<.5?200:235,got:false,c:GC[Math.floor(Math.random()*GC.length)]});
     const o={x:ox,q:this.qm.next(),type:Math.floor(Math.random()*3),st:'open',ax:this.x,br:0};this.obs.push(o);this.lastOx=ox;this.setActive(o)}
   setActive(o){this.active=o;o.ax=this.x;this.q=o.q;this.qT=performance.now();showQ(o.q.text);padClear()}
-  update(dt){this.t+=dt;const ry=this.ry(),a=this.active;
+  update(dt){this.t+=dt;const ry=this.ry(),a=this.active;if(!this.over){this.recT+=dt;while(this.recT>=.25){this.recT-=.25;this.rec.push(Math.round(this.x))}}
     const ahead=this.obs.filter(o=>o.st==='ok').length;let tv=this.base()+Math.min(2,ahead)*140;
     this.waiting=false;if(this.stum>0){this.stum-=dt;tv=0}
     else if(a&&a.st==='open'&&!S.time&&this.x>=a.x-170){tv=0;this.waiting=true}
@@ -626,10 +673,10 @@ class Galop extends Level{
       if(o.st==='ok'&&this.x>=o.x-150){this.bigJump();o.st='gone';this.done++;this.jumps++;hudUpd(this)}
       else if(o.st==='bad'&&this.x>=o.x-70)this.trip(o);
       else if(o.st==='open'&&S.time&&this.x>=o.x-140){this.judge(null);o.st='bad';this.spawnObs();this.trip(o)}}
-    for(const g of this.gifts){if(g.got)continue;if(Math.abs(g.x-(this.x+20))<48&&this.jh+165>=g.h-10){g.got=true;this.bonus++;SFX.coin();burst(g.x,ry-g.h,16,SPARK,220,true);floatText(g.x,ry-g.h-30,'+1 bonus','#ffd166',true);hudUpd(this)}}
+    for(const g of this.gifts){if(g.got)continue;if(Math.abs(g.x-(this.x+20))<48&&this.jh+165>=g.h-10){g.got=true;this.bonus++;this.addScore(50*this.mult);SFX.coin();burst(g.x,ry-g.h,16,SPARK,220,true);floatText(g.x,ry-g.h-30,'+1 bonus','#ffd166',true);hudUpd(this)}}
     this.gifts=this.gifts.filter(g=>g.x>this.x-VW);this.obs=this.obs.filter(o=>o.x>this.x-VW||o===this.active);
     for(const o of this.obs)if(o.st==='done')o.br+=dt;
-    if(this.finishX!==null&&!this.over&&this.x>=this.finishX-60){this.over=true;flash=.5;flashCol='#ffd166';burst(VW*.28,ry-140,60,SPARK,420);SFX.win();setTimeout(()=>{this.finished=true},900);const pass=this.passStd();setTimeout(()=>endLevel(this,pass,pass?'Amerigo is bij de finish!':'Je bent er, maar nog te veel fouten. Probeer opnieuw!'),1900)}}
+    if(this.finishX!==null&&!this.over&&this.x>=this.finishX-60){this.over=true;this.finishT=this.t;this.rec.push(Math.round(this.x));if(this.passStd()){const g=this.ghost;if(!g||this.t<g.t){store.set(this.gkey,{t:this.t,xs:this.rec});if(g){this.ghostMsg='Je hebt je spook verslagen! ('+(g.t-this.t).toFixed(1).replace('.',',')+' s sneller)';setTimeout(()=>banner('Spookrace','Je hebt je spook verslagen!'),300)}else this.ghostMsg='Deze rit is nu je spook voor de volgende keer.'}else this.ghostMsg='Je spook was '+(this.t-g.t).toFixed(1).replace('.',',')+' s sneller.'}flash=.5;flashCol='#ffd166';burst(VW*.28,ry-140,60,SPARK,420);SFX.win();setTimeout(()=>{this.finished=true},900);const pass=this.passStd();setTimeout(()=>endLevel(this,pass,pass?'Amerigo is bij de finish!':'Je bent er, maar nog te veel fouten. Probeer opnieuw!'),1900)}}
   submit(v){const a=this.active;if(this.over||!a||a.st!=='open')return false;const ok=this.judge(v);a.st=ok?'ok':'bad';if(ok)floatText(a.x,this.ry()-190,'Hop!','#7CFFB2',true);this.spawnObs();return true}
   hop(){if(this.over||this.jump||this.stum>0)return;this.jump={t:0,d:.62,h:140};tone(500,.18,'square',.04,0,900)}
   bigJump(){if(this.pending){this.pending=false;setTimeout(()=>{if(!this.over)this.spawnObs()},0)}this.v=Math.max(this.v,210);this.jump={t:0,d:Math.min(1.2,Math.max(.55,320/this.v)),h:165};SFX.jump();burst(this.x,this.ry(),12,['#fff','#ffd166'],160,true)}
@@ -642,6 +689,7 @@ class Galop extends Level{
     for(const g of this.gifts){if(g.got)continue;const gx=g.x-cam;if(gx<-60||gx>VW+60)continue;const gy=ry-g.h+Math.sin(this.t*3+g.x)*5;X.globalAlpha=.3+.15*Math.sin(this.t*5+g.x);circ(gx,gy,30,'#ffd166');X.globalAlpha=1;drawGift(gx,gy,32,g.c,Math.sin(this.t*2+g.x)*.25)}
     for(const o of this.obs){const ox=o.x-cam;if(ox<-120||ox>VW+160)continue;drawObstacle(o,ox,ry,this.t)}
     if(this.v>380&&!this.over){X.strokeStyle='rgba(255,255,255,.35)';X.lineWidth=3;for(let i=0;i<8;i++){const y=ry-210+((i*67)%190),x=((i*173-this.t*this.v*1.4)%(VW+200)+VW+200)%(VW+200)-100;X.beginPath();X.moveTo(x,y);X.lineTo(x+50+this.v*.1,y);X.stroke()}}
+    const gx=this.ghostX();if(gx!==null){const sx=gx-cam;if(sx>-90&&sx<VW+90){X.save();X.globalAlpha=.36;drawRider(sx,ry,1,this.t*12,true);X.restore();X.globalAlpha=.85;txt('Jouw record',sx+10,ry-205,18,'#bfe9ff','#0a1033');X.globalAlpha=1}else{const right=sx>=VW+90;X.globalAlpha=.85;txt(right?'Spook voor je  ▶':'◀  Spook achter je',right?VW-110:110,ry-230,18,'#bfe9ff','#0a1033');X.globalAlpha=1}}
     drawRider(VW*.28,ry-this.jh,1,this.ph,this.v>25||!!this.jump);
     if(this.waiting){X.globalAlpha=.75+.25*Math.sin(this.t*5);txt('Typ het antwoord om te springen!',VW*.28+40,ry-260,22,'#fff','#1a1440');X.globalAlpha=1}
     drawParts(dt,cam);drawSnow(dt)}
@@ -660,40 +708,45 @@ function drawFinish(x,ry,t){for(const px of[x-20,x+190]){X.fillStyle='#f4f8ff';X
   for(let i=0;i<9;i++){const fx=x-10+i*22,fy=ry-170+Math.sin(t*4+i)*3;poly([fx,fy,fx+16,fy,fx+8,fy+18],i%2?'#f4c542':'#fff')}}
 
 class Storm extends Level{
-  constructor(){super(4);this.typed=true;this.hp=S.n;this.hmax=S.n;this.ch=0;this.hit=0;this.bolt=0;this.dead=0;this.fly=[];this.newQ()}
+  constructor(){super(4);this.typed=true;this.hp=S.n;this.hmax=S.n;this.ch=0;this.hit=0;this.bolt=0;this.dead=0;this.fly=[];this.qn=0;this.zap=false;this.ph2=1;this.lf=0;this.newQ()}
+  phase(){if(this.hp<=Math.min(3,Math.floor(this.hmax/3))&&this.hmax>=6)return 3;return this.hp<=this.hmax/2?2:1}
+  newQ(){this.qn++;if(this.phase()>=2&&this.qn%3===0){const t=S.tables[Math.floor(Math.random()*S.tables.length)],k=6+Math.floor(Math.random()*5),ks=kinds();this.q=mkQ(ks[Math.floor(Math.random()*ks.length)],t,k);this.qT=performance.now();showQ(this.q.text);$('#qbox').classList.add('zap');padClear();this.zap=true;this.dbl=2;tone(1400,.08,'square',.05);tone(1800,.08,'square',.05,.09)}else{this.zap=false;this.dbl=1;super.newQ()}}
   ry(){return VH-215}
   sp(){return{x:VW*.7+Math.sin(this.t*.9)*30,y:VH*.47+Math.sin(this.t*1.7)*12}}
   update(dt){this.t+=dt;this.hit=Math.max(0,this.hit-dt*2.5);this.bolt=Math.max(0,this.bolt-dt*2.2);
     if(this.dead){this.dead+=dt;if(Math.random()<.3)burst(VW*.7+(Math.random()-.5)*200,VH*.47+(Math.random()-.5)*120,6,SPARK,260)}
-    else if(!this.over){const lim=this.limit();if(lim){this.ch+=dt/lim;timebar(this.ch);if(this.ch>=1){this.ch=0;this.judge(null);this.attack()}}}
+    else if(!this.over){const ph=this.phase(),lim=this.limit()*(ph===3?.6:ph===2?.75:1);if(ph===3){this.lf-=dt;if(this.lf<=0){this.lf=1.5+Math.random()*2;this.flashBg=.5}}this.flashBg=Math.max(0,(this.flashBg||0)-dt*2);if(lim){this.ch+=dt/lim;timebar(this.ch);if(this.ch>=1){this.ch=0;this.judge(null);this.attack()}}}
     const ry=this.ry(),px=VW*.2;this.fly=this.fly.filter(g=>{g.t+=dt/.6;const k=Math.min(1,g.t);g.x=g.sx+(px+60-g.sx)*k;g.y=g.sy+(ry-50-g.sy)*k-Math.sin(k*Math.PI)*90;g.r+=dt*9;if(k>=1){burst(px+60,ry-50,12,SPARK,180);return false}return true})}
-  submit(v){if(this.over||this.dead)return false;const ok=this.judge(v);this.ch=0;if(ok){this.hp--;this.hit=1;SFX.hit();shake=5;const s=this.sp();this.fly.push({sx:s.x,sy:s.y,x:s.x,y:s.y,t:0,r:0,c:GC[Math.floor(Math.random()*GC.length)]});
-      if(this.hp<=0){this.dead=.001;this.over=true;timebar(0);flash=.8;flashCol='#ffffff';setTimeout(()=>SFX.win(),200);setTimeout(()=>endLevel(this,true,'Je hebt de Pakjesstorm verslagen!'),2300)}else this.newQ()}
+  submit(v){if(this.over||this.dead)return false;const wasZap=this.zap,ok=this.judge(v);this.ch=0;if(ok){const before=this.phase();this.hp=Math.max(0,this.hp-(wasZap?2:1));this.hit=1;SFX.hit();shake=wasZap?11:5;if(wasZap){floatText(VW*.7,VH*.47-150,'BLIKSEMSOM! ×2','#ffe14d');burst(VW*.7,VH*.47,30,['#fff7a8','#ffd23f','#fff'],320)}
+      const after=this.phase();if(this.hp>0&&after>before){setTimeout(()=>{if(this.over)return;if(after===2){banner('De storm wordt boos!','Pas op voor bliksemsommen!');SFX.thunder();flash=.5;flashCol='#ff4060'}else{banner('Eindsprint!','Nog '+this.hp+' pakjes te redden!');mTempo=140;flash=.4;flashCol='#ffd166'}},350)}const s=this.sp();this.fly.push({sx:s.x,sy:s.y,x:s.x,y:s.y,t:0,r:0,c:GC[Math.floor(Math.random()*GC.length)]});
+      if(this.hp<=0){this.dead=.001;this.over=true;mTempo=200;timebar(0);flash=.8;flashCol='#ffffff';setTimeout(()=>SFX.win(),200);setTimeout(()=>endLevel(this,true,'Je hebt de Pakjesstorm verslagen!'),2300)}else this.newQ()}
     else this.attack();return true}
-  attack(){this.bolt=1;SFX.thunder();this.hurt();if(!this.over)this.newQ()}
+  attack(){this.bolt=1;SFX.thunder();this.hurt();if(this.over)mTempo=200;if(!this.over)this.newQ()}
   progText(){return this.got+' gered'}
   pScreen(){return{x:VW*.2,y:this.ry()}}
   draw(dt){const ry=this.ry(),calm=this.dead>0;drawSky(this.t,!calm);drawLayers(this.t*14,ry);
     drawHouse(-40,VW*.46,ry,3,4);drawChimney(VW*.33,ry,50,0,this.t);
     drawChar(VW*.2,ry,1.05,this.t*3,calm?'cheer':this.bolt>.5?'fall':'stand');
     X.save();X.translate(VW*.2+62,ry);X.fillStyle='#b07a43';X.beginPath();X.moveTo(-26,0);X.quadraticCurveTo(-32,-36,-18,-50);X.lineTo(18,-50);X.quadraticCurveTo(32,-36,26,0);X.closePath();X.fill();ell(0,-50,18,6,'#4a2e14');X.restore();txt(String(this.got),VW*.2+62,ry-22,22,'#fff','#4a2e14');
-    const s=this.sp();if(!calm||this.dead<1.4)drawStorm(s.x,s.y,this.t,this.hit,this.hp/this.hmax,this.dead);
+    if(this.flashBg>0){X.globalAlpha=this.flashBg*.35;X.fillStyle='#e8e0ff';X.fillRect(0,0,VW,VH);X.globalAlpha=1}
+    const s=this.sp(),ang=calm?0:this.phase()-1;if(!calm||this.dead<1.4)drawStorm(s.x+(ang===2?Math.sin(this.t*40)*3:0),s.y,this.t*(1+ang*.4),this.hit,this.hp/this.hmax,this.dead,ang);
     for(const g of this.fly)drawGift(g.x,g.y,32,g.c,g.r);
     if(this.bolt>0){X.globalAlpha=this.bolt;X.strokeStyle='#fff7a8';X.lineWidth=7;X.lineJoin='round';X.beginPath();X.moveTo(s.x-30,s.y+60);const ex=VW*.2+10,ey=ry-70;for(let i=1;i<=7;i++){const k=i/7;X.lineTo(s.x-30+(ex-s.x+30)*k+(i<7?(Math.random()-.5)*50:0),s.y+60+(ey-s.y-60)*k)}X.stroke();X.globalAlpha=this.bolt*.25;X.fillStyle='#fff';X.fillRect(0,0,VW,VH);X.globalAlpha=1}
     if(this.limit()&&!this.over){const k=this.ch;X.globalAlpha=k*.6;X.strokeStyle='#cfc6ff';X.lineWidth=3;for(let i=0;i<5;i++){const y=ry-180+i*30,x=s.x-150-((this.t*500+i*90)%300);X.beginPath();X.moveTo(x,y);X.quadraticCurveTo(x-40,y-10,x-90,y);X.stroke()}X.globalAlpha=1}
     drawParts(dt,0);drawSnow(dt)}
 }
-function drawStorm(x,y,t,hit,frac,dead){X.save();X.translate(x+(hit?Math.sin(t*70)*9*hit:0),y);const sc=(dead?Math.max(0,1-dead/1.3):1)*.82;X.scale(sc,sc);X.globalAlpha=dead?Math.max(0,1-dead/1.3):1;
+function drawStorm(x,y,t,hit,frac,dead,ang){ang=ang||0;X.save();X.translate(x+(hit?Math.sin(t*70)*9*hit:0),y);const sc=(dead?Math.max(0,1-dead/1.3):1)*.82;X.scale(sc,sc);X.globalAlpha=dead?Math.max(0,1-dead/1.3):1;
   X.strokeStyle='rgba(200,190,255,.35)';X.lineWidth=5;X.lineCap='round';for(let i=0;i<3;i++){X.beginPath();X.arc(0,10,112+i*24,t*2.2+i*2,t*2.2+i*2+2.2);X.stroke()}
   for(let i=0;i<5;i++){const a=t*1.6+i*1.2566;drawGift(Math.cos(a)*155,10+Math.sin(a)*58,26,GC[i],a)}
-  const body=hit>.5?'#9c92cc':'#3f3760',light=hit>.5?'#b8afe6':'#554a7e';
+  if(ang){X.globalAlpha=(dead?Math.max(0,1-dead/1.3):1)*(.25+.15*Math.sin(t*6));circ(0,10,190,ang===2?'#ff2040':'#ff6a3d');X.globalAlpha=dead?Math.max(0,1-dead/1.3):1}
+  const body=hit>.5?'#9c92cc':['#3f3760','#5a2a4a','#6a1f3a'][ang],light=hit>.5?'#b8afe6':['#554a7e','#7a3a62','#8c2c50'][ang];
   [[-82,12,50],[-32,-26,64],[36,-22,58],[88,14,48],[0,26,62],[-52,38,42],[52,40,44]].forEach(([cx,cy,r])=>circ(cx,cy,r,body));
   [[-38,-42,30],[30,-38,26],[-80,-4,22]].forEach(([cx,cy,r])=>circ(cx,cy,r,light));
-  ell(-28,2,17,14,'#fff');ell(28,2,17,14,'#fff');circ(-24+Math.sin(t*2)*3,5,7.5,'#1a1033');circ(24+Math.sin(t*2)*3,5,7.5,'#1a1033');
+  const eye=ang?'#ffe14d':'#fff';ell(-28,2,17,14,eye);ell(28,2,17,14,eye);circ(-24+Math.sin(t*2)*3,5,7.5,'#1a1033');circ(24+Math.sin(t*2)*3,5,7.5,'#1a1033');
   X.strokeStyle='#1a1033';X.lineWidth=8;X.beginPath();X.moveTo(-50,-22);X.lineTo(-12,-8);X.moveTo(50,-22);X.lineTo(12,-8);X.stroke();
   X.beginPath();if(hit>.3){X.ellipse(0,46,12,9,0,0,6.28);X.fillStyle='#1a1033';X.fill()}else{X.arc(0,52,18,3.7,5.7);X.stroke()}
   X.restore();X.globalAlpha=1;
-  if(!dead){const by=y+118;rrect(x-120,by,240,22,11,'rgba(0,0,0,.55)');rrect(x-116,by+4,232*Math.max(0,frac),14,7,'#ff4d6d');txt('Pakjesstorm',x-190,by+11,20,'#fff','#1a1033')}}
+  if(!dead){const by=y+118;rrect(x-120,by,240,22,11,'rgba(0,0,0,.55)');rrect(x-116,by+4,232*Math.max(0,frac),14,7,ang===2?'#ffd23f':'#ff4d6d');X.fillStyle='rgba(255,255,255,.6)';X.fillRect(x-1,by+3,2,16);txt('Pakjesstorm',x-190,by+11,20,'#fff','#1a1033')}}
 
 /* ---------- achtergrondscène ---------- */
 class Backdrop{constructor(){this.t=0;this.cam=0}update(dt){this.t+=dt;this.cam=(this.cam+150*dt)%60000}
@@ -705,23 +758,27 @@ const BACK=new Backdrop();
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 function gameUI(on){$('#hud').classList.toggle('on',on);$('#keys').classList.toggle('hasjump',!!(scene&&scene.hop));$('#pad').classList.toggle('on',on&&!!(scene&&scene.typed));if(!on){$('#combo').classList.remove('on');$('#banner').classList.remove('on');timebar(0)}}
 const LV=[{n:'Het Pakhuis',d:'Sorteer de pakjes in de juiste zak',h:'Pakjes rollen over de band. Klik op de <em>zak met het juiste antwoord</em> of druk op 1, 2 of 3. Hier verlies je nog geen mijters: rustig opwarmen!'},
-  {n:'Over de Daken',d:'Spring op de juiste schoorsteen',h:'Je loopt over de daken. Spring op de <em>schoorsteen met het juiste antwoord</em> (klik, of druk 1, 2 of 3). Een foute schoorsteen brokkelt af en je valt in de goot!'},
-  {n:'Schoorsteenwerk',d:'Typ het antwoord, sneller dan de rook',h:'Bij elke schoorsteen <em>typ je het antwoord</em> en druk je op Enter of OK. Het pakje vliegt de schoorsteen in.'},
+  {n:'Over de Daken',d:'Spring op de juiste schoorsteen en ontsnap aan de roetwolk',h:'Je loopt over de daken. Spring op de <em>schoorsteen met het juiste antwoord</em> (klik, of druk 1, 2 of 3). Een foute schoorsteen brokkelt af en je valt in de goot!'},
+  {n:'Schoorsteenwerk',d:'Sluip langs de schoorstenen zonder iemand te wekken',h:'Sluip over de daken! In elk huis <em>slaapt een kind</em>. Typ het antwoord en het pakje glijdt de schoorsteen in. Een fout maakt <em>lawaai</em>: bij 3 keer lawaai wordt het kind wakker en verlies je een mijter. 3 juist na elkaar maakt het weer stiller.'},
   {n:"Amerigo's Galop",d:'Spring over hindernissen naar de finish',h:'Galoppeer met Amerigo naar de finish! Op elke hindernis staat een som: <em>typ het juiste antwoord</em> en Amerigo springt er vanzelf over. Fout of te laat? Dan struikelt hij en verlies je een <em>mijter</em>. Zijn je mijters op, dan stopt de galop. Tussendoor zweven <em>bonuspakjes</em>: druk op de <em>spatiebalk</em> (of de knop Spring) om ze te vangen. Hoe sneller je rekent, hoe sneller Amerigo galoppeert!'},
-  {n:'De Pakjesstorm',d:'Versla de storm en red de pakjes',h:'De Pakjesstorm blaast alle pakjes weg! Elk <em>juist antwoord</em> vangt een pakje terug. Fout? Dan slaat de bliksem in. Versla de storm!'}];
+  {n:'De Pakjesstorm',d:'Versla de storm en red de pakjes',h:'De Pakjesstorm blaast alle pakjes weg! Elk <em>juist antwoord</em> vangt een pakje terug. Fout? Dan slaat de bliksem in. Op de helft wordt de storm <em>boos</em> en gooit hij gele <em>bliksemsommen</em>: moeilijker, maar ze doen dubbel schade. Versla de storm!'}];
 const unlocked=i=>i===0||S.open||(P.stars[i-1]||0)>0;
 function infoText(){return`Tafels ${S.tables.join(', ')} · ${{m:'maaltafels',d:'deeltafels',b:'maal- en deeltafels'}[S.op]}${S.miss?' · ontbrekende factor':''} · ${S.n} sommen per level`}
-function renderMap(){let nextSet=false;$('#map').innerHTML=LV.map((l,i)=>{const u=unlocked(i),st=P.stars[i]||0;let nx='';if(u&&!st&&!nextSet){nx=' next';nextSet=true}return`<button class="lv${u?'':' lock'}${i===4?' boss':''}${nx}" data-l="${i}"${u?'':' aria-disabled="true"'}><div class="n">${u?(i===4?'!':i+1):I.lock}</div><div class="t">${l.n}</div><div class="d">${l.d}</div><div class="st">${[0,1,2].map(k=>STAR(st>k)).join('')}</div></button>`}).join('');$('#mapInfo').textContent=infoText()}
+function renderMap(){let nextSet=false;$('#map').innerHTML=LV.map((l,i)=>{const u=unlocked(i),st=P.stars[i]||0;let nx='';if(u&&!st&&!nextSet){nx=' next';nextSet=true}return`<button class="lv${u?'':' lock'}${i===4?' boss':''}${nx}" data-l="${i}"${u?'':' aria-disabled="true"'}><div class="n">${u?(i===4?'!':i+1):I.lock}</div><div class="t">${l.n}</div><div class="d">${l.d}</div><div class="st">${[0,1,2].map(k=>STAR(st>k)).join('')}</div><div class="rc">${P.best&&P.best[i]?'Record '+fmt(P.best[i]):''}</div></button>`}).join('');$('#mapInfo').textContent=infoText()}
 function toMap(){scene=BACK;paused=false;gameUI(false);renderMap();show('sMap')}
 const LEVELS=[Pakhuis,Daken,Schoorsteen,Galop,Storm];
 function startLevel(i){parts=[];scene=new LEVELS[i]();paused=true;gameUI(false);$('#iT').textContent=LV[i].n;
   let h=LV[i].h;
-  if(i===2&&S.time)h+=' Wees sneller dan de rook!';$('#iH').innerHTML=h;show('sIntro')}
+  if(i===2&&S.time)h+=' Wees sneller dan de rook!';
+  if(i===1&&S.time)h+=' Pas op: de <em>roetwolk</em> zit je achterna! Hoe sneller je rekent, hoe verder je hem voorblijft.';
+  if(i===3)h+=store.get('ghost_'+S.n+'_'+S.time,null)?' Je beste rit rijdt mee als <em>spook</em>. Kan je hem verslaan?':' Je beste rit wordt bewaard en rijdt de volgende keer mee als spook.';
+  h+=' <br><br>Hoe meer juist na elkaar en hoe sneller, hoe meer <em>punten</em>. Klop je record!';$('#iH').innerHTML=h;show('sIntro')}
 function goLevel(){ac();startMusic();show('');paused=false;scene.qT=performance.now();scene.t=0;gameUI(true);hudUpd(scene);if(scene.typed)padClear()}
-function endLevel(L,pass,msg){if(scene!==L)return;store.set('stats',ST);const st=pass?starsFor(L):0;let title=msg;
+function endLevel(L,pass,msg){if(scene!==L)return;store.set('stats',ST);const st=pass?starsFor(L):0;let title=msg;let lb=0;if(pass&&!L.noLives&&L.lives!==Infinity&&L.lives>0){lb=L.lives*200;L.score+=lb}if(!P.best)P.best=[0,0,0,0,0];const prev=P.best[L.id]||0,newRec=pass&&L.score>prev;if(newRec)P.best[L.id]=L.score;
   if(pass){P.stars[L.id]=Math.max(P.stars[L.id]||0,st);if(L.id===4){title=P.won?'De storm is weer verslagen!':'Je hebt de Grote Pakjesnacht gered!';P.won=true}store.set('prog',P);SFX.win();burst(VW/2,VH*.4,60,SPARK,420)}else SFX.lose();
+  $('#rP').innerHTML=`<div class="score">Score ${fmt(L.score)}</div>`+(newRec?(prev?'<div class="newrec">Nieuw record!</div>':'<div class="newrec">Eerste record!</div>'):`<p style="margin:0 0 6px;opacity:.85;font-weight:800">Record: ${fmt(Math.max(prev,P.best[L.id]||0))}</p>`)+(lb?`<p style="margin:0 0 4px;font-weight:800;color:#ffd166">+${fmt(lb)} mijterbonus</p>`:'')+(L.ghostMsg?`<p style="margin:0 0 4px;font-weight:900">${L.ghostMsg}</p>`:'');
   paused=true;gameUI(false);$('#rT').textContent=title;$('#rS').innerHTML=[0,1,2].map(k=>STAR(st>k)).join('');
-  const line=L.id===3?`${L.qm.right} van de ${L.qm.answered} juist · ${L.stumbles}× gestruikeld · ${L.bonus} bonuspakjes`:`${L.qm.right} van de ${L.qm.answered} juist`+(L.best>=5?` · ${L.best} na elkaar juist!`:'');$('#rL').textContent=line;
+  const line=L.id===3?`${L.qm.right} van de ${L.qm.answered} juist · ${L.stumbles}× gestruikeld · ${L.bonus} bonuspakjes`+(L.finishT?` · tijd ${L.finishT.toFixed(1).replace('.',',')} s`:''):`${L.qm.right} van de ${L.qm.answered} juist`+(L.best>=5?` · ${L.best} na elkaar juist!`:'');$('#rL').textContent=line;
   const m=L.qm.misses.slice(0,8);$('#rM').innerHTML=m.length?`<p style="margin:10px 0 0;font-weight:800">Deze sommen zijn nog lastig:</p><div class="miss">${m.map(x=>`<span>${x}</span>`).join('')}</div>`:'<p style="margin:10px 0 16px;font-weight:800">Geen enkele fout. Knap!</p>';
   const nextOk=pass&&L.id<4;$('#rB').innerHTML=`<button class="btn ghost" data-r="map">Kaart</button><button class="btn ${nextOk?'ghost':'red'}" data-r="again">Opnieuw</button>${nextOk?'<button class="btn red" data-r="next">Volgende</button>':''}`;
   show('sResult');$('#rB').dataset.l=L.id}
@@ -840,7 +897,7 @@ function toMenuTitle(){scene=BACK;paused=false;gameUI(false);show('sTitle')}
 
 /* --- leerkracht: de race --- */
 function startHostRace(){parts=[];scene=new HostRace();paused=false;show('');gameUI(true);hostHud()}
-function hostHud(){if(!CL||!scene||!scene.isHost)return;$('#lives').style.display='none';$('#bag').style.display='none';$('#combo').classList.remove('on');
+function hostHud(){if(!CL||!scene||!scene.isHost)return;$('#lives').style.display='none';$('#score').style.display='none';$('#noise').style.display='none';$('#bag').style.display='none';$('#combo').classList.remove('on');
   if(CL.mode==='cb'){$('#q').textContent='Code '+CL.code;fitQ();const n=Object.keys(CL.players).length;$('#prog').innerHTML=GIFT+'<span>'+n+' spelers</span>'}
   else{$('#prog').innerHTML=GIFT+'<span style="color:'+TEAMC[scene.turn]+'">Beurt: '+TEAMN[scene.turn]+'</span>'}}
 class HostRace{

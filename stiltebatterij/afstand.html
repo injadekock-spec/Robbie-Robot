@@ -66,6 +66,15 @@ main{padding:14px 14px 0;display:grid;gap:14px;max-width:560px;margin:0 auto}
 .pair input{font-size:28px;letter-spacing:.2em;text-align:center;text-transform:uppercase;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800}
 .hint{font-size:14px;color:var(--muted);margin:0}
 .foot{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.clock{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:15px}
+.clock.warn{background:var(--warn);color:#1a0800}
+.ph2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn.sm{min-height:40px;font-size:14px;padding:4px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--go);background:color-mix(in srgb,var(--go) 16%,transparent);font-weight:650}
+.chip.off{border-color:var(--line);background:transparent;color:var(--muted);text-decoration:line-through}
+.prow .nm small{display:block;font-size:12px;color:var(--warn);font-weight:600}
+.pendbar{text-align:center;font-size:14px;color:var(--warn);font-weight:700}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-weight:700;z-index:9}
 [hidden]{display:none!important}
 </style>
@@ -80,62 +89,109 @@ main{padding:14px 14px 0;display:grid;gap:14px;max-width:560px;margin:0 auto}
 const SB_URL='https://tkpwczonptfvaqexitaf.supabase.co',SB_KEY='sb_publishable_-yG-PMEeMZaj-y6cxErc6g_qvqB40tv';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='stiltebatterij.afstand';
+const KEY='stiltebatterij.afstand',KEYW='stiltebatterij.wakker';
 const okCode=c=>/^[A-Z0-9]{6}$/.test(c||'');
 let code=null;try{code=localStorage.getItem(KEY)}catch(e){}
 const fromHash=decodeURIComponent((location.hash||'').slice(1)).toUpperCase();
 if(okCode(fromHash)){code=fromHash;try{localStorage.setItem(KEY,code)}catch(e){}}
 if(!okCode(code))code=null;
-let S=null,lastState=0,ch=null,bc=null,client=null,subOk=false,confirmEnd=false,hello=null;
+let wakeOn=true;try{wakeOn=localStorage.getItem(KEYW)!=='0'}catch(e){}
+let S=null,lastState=0,ch=null,bc=null,client=null,subOk=false,joinedAt=0,confirmEnd=false,Q=[],seq=0,flushing=false,wasWarn=false,actx=null,wake=null,showPlay=false;
 
-function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,1800)}
-function buzz(){try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
-function send(ev,payload){try{bc&&bc.postMessage({ev,payload})}catch(e){}try{ch&&subOk&&ch.send({type:'broadcast',event:ev,payload})}catch(e){}}
-function cmd(o){buzz();send('cmd',o)}
-function connect(){
-  disconnect();if(!code)return;const topic='stilte-'+code;
-  try{bc=new BroadcastChannel(topic);bc.onmessage=e=>{if(e.data&&e.data.ev==='state')gotState(e.data.payload)}}catch(e){}
-  try{if(window.supabase&&supabase.createClient){client=client||supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-    ch=client.channel(topic,{config:{broadcast:{self:false}}});ch.on('broadcast',{event:'state'},m=>gotState(m.payload)).subscribe(st=>{subOk=st==='SUBSCRIBED';if(subOk)send('hello',{});conn()})}}catch(e){}
-  send('hello',{});clearInterval(hello);hello=setInterval(()=>{send('hello',{});conn()},10000);conn();
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2000)}
+function buzz(n){try{navigator.vibrate&&navigator.vibrate(n||15)}catch(e){}}
+function unlockAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();actx.state!=='running'&&actx.resume()}catch(e){}}
+function ping(){if(!actx)return;try{[0,.25,.5].forEach((w,i)=>{const t=actx.currentTime+w,o=actx.createOscillator(),g=actx.createGain();o.frequency.value=[660,880,1320][i];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.35)})}catch(e){}}
+async function keepAwake(){if(!wakeOn||document.hidden||!code)return;try{if(navigator.wakeLock&&(!wake||wake.released))wake=await navigator.wakeLock.request('screen')}catch(e){}}
+
+/* ---------- verbinding ---------- */
+function join(fresh){
+  if(!code)return;const topic='stilte-'+code;
+  try{if(!bc){bc=new BroadcastChannel(topic);bc.onmessage=e=>{if(e.data&&e.data.ev==='state')gotState(e.data.payload)}}}catch(e){}
+  try{if(window.supabase&&supabase.createClient){
+    client=client||supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+    if(ch){try{client.removeChannel(ch)}catch(e){}}
+    if(fresh){try{client.realtime.disconnect()}catch(e){}}
+    subOk=false;joinedAt=Date.now();
+    const c=client.channel(topic,{config:{broadcast:{self:false,ack:true}}});ch=c;
+    c.on('broadcast',{event:'state'},m=>gotState(m.payload)).subscribe(st=>{if(ch!==c)return;subOk=st==='SUBSCRIBED';if(subOk){hello();flush()}conn()})}}catch(e){}
+  hello();conn();
 }
-function disconnect(){try{ch&&client&&client.removeChannel(ch)}catch(e){}try{bc&&bc.close()}catch(e){}ch=null;bc=null;subOk=false;clearInterval(hello)}
+function leave(){try{ch&&client&&client.removeChannel(ch)}catch(e){}try{bc&&bc.close()}catch(e){}ch=null;bc=null;subOk=false}
+function hello(){try{bc&&bc.postMessage({ev:'hello',payload:{}})}catch(e){}try{ch&&subOk&&ch.send({type:'broadcast',event:'hello',payload:{}})}catch(e){}}
+function cmd(o){buzz();unlockAudio();o.cid=Date.now().toString(36)+'-'+(seq++)+Math.random().toString(36).slice(2,5);o.at=Date.now();Q.push(o);flush()}
+async function flush(){
+  for(const o of Q){try{bc&&bc.postMessage({ev:'cmd',payload:o})}catch(e){}}
+  if(flushing)return;flushing=true;
+  try{
+    Q=Q.filter(o=>Date.now()-o.at<60000);
+    while(Q.length&&ch){
+      const o=Q[0];let r='error';try{r=await ch.send({type:'broadcast',event:'cmd',payload:o})}catch(e){}
+      if(r==='ok')Q.shift();else{join(true);break}
+    }
+  }finally{flushing=false;pending()}
+}
+function pending(){const e=$('#pend');if(e)e.hidden=!Q.length}
+function watch(){
+  if(!code||document.hidden)return;
+  const stale=Date.now()-lastState>12000,st=ch&&ch.state;
+  if(window.supabase&&(!(st==='joined'||(st==='joining'&&Date.now()-joinedAt<12000))||(stale&&Date.now()-joinedAt>10000)))join(stale);
+  else hello();
+  if(Q.length)flush();conn();
+}
+setInterval(watch,5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;keepAwake();if(code){if(Date.now()-lastState>6000)join(true);else hello()}});
+window.addEventListener('online',()=>code&&join(true));
+window.addEventListener('pageshow',()=>code&&Date.now()-lastState>6000&&join(true));
+
 let lastSig='',down=false,pend=false;
 function gotState(p){if(!p||typeof p!=='object')return;S=p;lastState=Date.now();conn();
+  if(p.warn&&!wasWarn){buzz([300,150,300,150,600]);ping();toast(`Nog ${p.gameMin} minuten!`)}wasWarn=!!p.warn;
   const sig=JSON.stringify(Object.assign({},p,{charge:0,loud:0}));
   if(sig===lastSig&&$('#stat')){$('#stat').outerHTML=statHTML();return}
   lastSig=sig;if(down){pend=true;$('#stat')&&($('#stat').outerHTML=statHTML());return}render()}
-function conn(){const c=$('#conn'),t=$('#connT');const fresh=Date.now()-lastState<25000;
-  c.className='conn '+(!code?'':fresh?'ok':'bad');t.textContent=!code?'Niet gekoppeld':fresh?'Verbonden':'Zoekt het digibord…'}
-setInterval(conn,3000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code){send('hello',{});setTimeout(()=>{if(Date.now()-lastState>8000)connect()},2500)}});
+function conn(){const c=$('#conn'),t=$('#connT');const fresh=Date.now()-lastState<12000;
+  c.className='conn '+(!code?'':fresh?'ok':'bad');t.textContent=!code?'Niet gekoppeld':fresh?'Verbonden':'Opnieuw verbinden…'}
+setInterval(conn,2000);
 
+/* ---------- weergave ---------- */
 const hearts=(n,max)=>Array.from({length:max},(_,i)=>`<svg class="${i<n?'':'e'}"><use href="#hrt"/></svg>`).join('');
+function statHTML(){const lesson=S.lesson,ph=S.phase;
+  return `<div class="card" id="stat"><div class="stat">${lesson?`<div class="pct">${S.charge}<small>%</small></div>`:''}<div class="meta"><b>${esc(S.group||'')}</b><span>${lesson?(ph==='werken'?(S.loud?'Zelfstandig werken · te luid':'Zelfstandig werken · stil'):ph==='instructie'?'Instructie':'Pauze'):S.trial?'Spelletjes uitproberen':S.pupils&&S.pupils.length?'Les afgerond':'Geen les bezig'}</span></div>
+   ${lesson?`<div class="bar" style="grid-column:2"><i class="${S.loud&&ph==='werken'?'loud':''}" style="width:${S.charge}%"></i><em style="left:${S.goal}%"></em></div>`:''}</div>
+   ${S.end?`<div class="clock${S.warn?' warn':''}">${S.warn?`<b>Nog ${S.left} min</b> · tijd om af te ronden en het spel te starten`:`Einde les ${esc(S.end)} · nog ${S.left} min`}</div>`:''}</div>`}
+function playHTML(open){const n=S.pupils.filter(p=>p.pl).length;
+  return `<div class="card"><div class="ph2"><h2>Wie speelt mee? ${n} van ${S.pupils.length}</h2><button class="btn ghost sm" data-c="playopen">${open?'Klaar':'Aanpassen'}</button></div>${open?`<p class="hint">Tik op een naam om die leerling niet (of toch) te laten meespelen.</p><div class="chips">${S.pupils.map(p=>`<button class="chip${p.pl?'':' off'}" data-c="play" data-id="${esc(p.id)}" data-on="${p.pl?0:1}">${esc(p.n)}${p.l<=0?' ·  geen levens':''}</button>`).join('')}</div>`:''}</div>`}
 function render(){
   const a=$('#app');
   if(!code){a.innerHTML=`<div class="card pair"><h2>Koppelen</h2><p class="hint">Scan de QR-code op het digibord (Lerarenpaneel → Smartphone koppelen), of typ de code die erbij staat.</p><input id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="CODE" aria-label="Code"><button class="btn go" data-c="pair">Koppelen</button></div>`;return}
   if(!S){a.innerHTML=`<div class="card"><div class="empty">Verbinden met het digibord…<br><br>Staat de Stiltebatterij open op het digibord? Dan verschijnt alles hier vanzelf.</div></div>${foot()}`;return}
-  const lesson=S.lesson,ph=S.phase,ov=S.ov;
+  const lesson=S.lesson,ph=S.phase,ov=S.ov,hasP=S.pupils&&S.pupils.length;
   let h=statHTML();
+  if(!lesson&&hasP)h+=playHTML(true);
   if(ov&&(S.btns||[]).length){h+=`<div class="card board"><h2>Op het digibord</h2>${S.title?`<div class="t">${esc(S.title)}</div>`:''}<div class="blist">${S.btns.map(b=>`<button class="btn ${/^(v:y|v:t|v:8|g:ok|g:go|g:next|spin:|g:again|g:nx)/.test(b.k)?'go':/^(g:bad|v:0)/.test(b.k)?'warn':'ghost'}" data-c="click" data-k="${esc(b.k)}"${b.dis?' disabled':''}>${esc(b.t)}</button>`).join('')}</div></div>`}
   else if(ov&&S.title){h+=`<div class="card board"><h2>Op het digibord</h2><div class="t">${esc(S.title)}</div></div>`}
   if(lesson){
     h+=`<div class="seg">${[['instructie','Instructie'],['werken','Werken'],['pauze','Pauze']].map(([p,t])=>`<button class="${ph===p?'on':''}${p==='werken'?' w':''}" data-c="phase" data-p="${p}">${t}</button>`).join('')}</div>`;
     h+=`<div class="acts"><button class="btn pri" data-c="stil"${ov?' disabled':''}>Stille start</button><button class="btn pri" data-c="denk"${ov?' disabled':''}>Denktijd</button><button class="btn pri" data-c="luister"${ov?' disabled':''}>Luister&shy;check</button></div>`;
-    h+=`<div class="card"><h2>Levens</h2>${S.pupils.length?`<div class="blist">${S.pupils.map(p=>`<div class="prow${p.l<=0?' out':''}"><span class="nr">${p.nr}</span><span class="nm">${esc(p.n)}</span><span class="hearts">${hearts(p.l,S.lives)}</span><span class="lb"><button data-c="life" data-id="${esc(p.id)}" data-d="-1" aria-label="Leven afnemen">−</button><button data-c="life" data-id="${esc(p.id)}" data-d="1" aria-label="Leven teruggeven">+</button></span></div>`).join('')}</div>`:'<div class="empty">Geen leerlingen in deze les.</div>'}</div>`;
+    h+=`<div class="card"><h2>Levens</h2>${hasP?`<div class="blist">${S.pupils.map(p=>`<div class="prow${p.l<=0?' out':''}"><span class="nr">${p.nr}</span><span class="nm">${esc(p.n)}${p.pl?'':'<small>speelt niet mee</small>'}</span><span class="hearts">${hearts(p.l,S.lives)}</span><span class="lb"><button data-c="life" data-id="${esc(p.id)}" data-d="-1" aria-label="Leven afnemen">−</button><button data-c="life" data-id="${esc(p.id)}" data-d="1" aria-label="Leven teruggeven">+</button></span></div>`).join('')}</div>`:'<div class="empty">Geen leerlingen in deze les.</div>'}</div>`;
+    if(hasP)h+=playHTML(showPlay);
     if(S.secret)h+=`<div class="card"><h2>Geheime leerling</h2><div class="secret" id="secret">Houd ingedrukt om te zien</div></div>`;
     h+=`<button class="btn ${confirmEnd?'warn':'ghost'}" data-c="end"${ov?' disabled':''}>${confirmEnd?'Zeker? Tik nog eens om af te ronden':'Les afronden'}</button>`;
-  }else if(!ov){h+=`<div class="card"><div class="empty">Er is nog geen les bezig. Start de les op het digibord, daarna kan je hier alles bedienen.</div></div>`}
-  a.innerHTML=h+foot();
+  }else if(!ov&&!hasP){h+=`<div class="card"><div class="empty">Er is nog geen les bezig. Start de les op het digibord, daarna kan je hier alles bedienen.</div></div>`}
+  a.innerHTML=h+foot();pending();
 }
-function statHTML(){const lesson=S.lesson,ph=S.phase;return `<div class="card" id="stat"><div class="stat"><div class="pct">${lesson?S.charge:'–'}<small>${lesson?'%':''}</small></div><div class="meta"><b>${esc(S.group||'')}</b><span>${lesson?(ph==='werken'?(S.loud?'Zelfstandig werken · te luid':'Zelfstandig werken · stil'):ph==='instructie'?'Instructie':'Pauze'):S.trial?'Spelletjes uitproberen':'Geen les bezig'}</span></div>
-   ${lesson?`<div class="bar" style="grid-column:2"><i class="${S.loud&&ph==='werken'?'loud':''}" style="width:${S.charge}%"></i><em style="left:${S.goal}%"></em></div>`:''}</div></div>`}
-const foot=()=>`<div class="foot"><button class="btn ghost" data-c="unpair" style="min-height:44px;font-size:14px">Ontkoppelen (code ${esc(code)})</button></div>`;
+const foot=()=>`<div class="pendbar" id="pend" hidden>Wordt verzonden…</div><div class="foot"><button class="btn ghost sm" data-c="wake">${wakeOn?'Scherm blijft aan':'Scherm mag uitgaan'}</button><button class="btn ghost sm" data-c="reconnect">Opnieuw verbinden</button><button class="btn ghost sm" data-c="unpair">Ontkoppelen (${esc(code)})</button></div>`;
 
 document.addEventListener('click',e=>{
+  unlockAudio();keepAwake();
   const b=e.target.closest('[data-c]');if(!b||b.disabled)return;const c=b.dataset.c;
-  if(c==='pair'){const v=($('#codeIn').value||'').trim().toUpperCase();if(!okCode(v)){toast('Een code heeft 6 tekens');return}code=v;try{localStorage.setItem(KEY,code)}catch(e){}S=null;connect();render();return}
-  if(c==='unpair'){disconnect();code=null;S=null;try{localStorage.removeItem(KEY)}catch(e){}history.replaceState(null,'',location.pathname);render();conn();return}
+  if(c==='pair'){const v=($('#codeIn').value||'').trim().toUpperCase();if(!okCode(v)){toast('Een code heeft 6 tekens');return}code=v;try{localStorage.setItem(KEY,code)}catch(e){}S=null;join(false);render();keepAwake();return}
+  if(c==='unpair'){leave();code=null;S=null;try{localStorage.removeItem(KEY)}catch(e){}history.replaceState(null,'',location.pathname);render();conn();return}
+  if(c==='reconnect'){toast('Opnieuw verbinden…');join(true);return}
+  if(c==='wake'){wakeOn=!wakeOn;try{localStorage.setItem(KEYW,wakeOn?'1':'0')}catch(e){}if(!wakeOn&&wake){try{wake.release()}catch(e){}}else keepAwake();render();return}
+  if(c==='playopen'){showPlay=!showPlay;render();return}
+  if(c==='play'){const on=b.dataset.on==='1';cmd({a:'play',id:b.dataset.id,on});const p=S&&S.pupils.find(x=>x.id===b.dataset.id);if(p){p.pl=on;render()}return}
   if(c==='phase'){cmd({a:'phase',p:b.dataset.p});if(S){S.phase=b.dataset.p;render()}return}
   if(c==='stil'||c==='denk'||c==='luister'){cmd({a:c});return}
   if(c==='click'){cmd({a:'click',k:b.dataset.k});return}
@@ -147,7 +203,7 @@ document.addEventListener('pointerdown',e=>{down=true;if(e.target.closest('#secr
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{show(false);setTimeout(()=>{down=false;if(pend){pend=false;render()}},60)}));
 document.addEventListener('contextmenu',e=>{if(e.target.closest('#secret'))e.preventDefault()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codeIn'){const b=document.querySelector('[data-c=pair]');b&&b.click()}});
-render();if(code)connect();
+render();if(code){join(false);keepAwake()}
 }
 </script>
 </body>

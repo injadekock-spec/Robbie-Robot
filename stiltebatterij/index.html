@@ -260,6 +260,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 .prow.hl{outline:3px solid var(--go)}
 .prow .nr{font-weight:800;text-align:center}
 .prow .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:650;color:var(--muted);cursor:pointer;margin-right:6px;min-height:24px}.pchip.on{border-color:var(--go);color:var(--go2)}
 .prow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .lbtn{display:flex;gap:4px}
 .lbtn button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);font-size:22px;font-weight:700;cursor:pointer}
@@ -361,7 +362,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 <script>
 {
 const KEY='stiltebatterij.v1';
-const DEF={reflexHelp:true,sens:10,werkMin:15,goal:80,stilleStart:true,denkSec:30,show:'nummers',lives:3,regenMin:10,gameMin:5,superGoal:5};
+const DEF={reflexHelp:true,micId:'',lesMin:50,endSignal:'beide',sens:8,werkMin:15,goal:80,stilleStart:true,denkSec:30,show:'nummers',lives:3,regenMin:10,gameMin:5,superGoal:5};
 let D=null;
 try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!D||typeof D!=='object')D={};
@@ -390,10 +391,15 @@ const A={ctx:null,an:null,buf:null,stream:null,ok:false,sim:false,simVal:-62};
 function ensureCtx(){try{if(!A.ctx)A.ctx=new (window.AudioContext||window.webkitAudioContext)();A.ctx.resume()}catch(e){}}
 async function micStart(){
   try{
-    A.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const base={echoCancellation:false,noiseSuppression:false,autoGainControl:false};
+    try{A.stream=await navigator.mediaDevices.getUserMedia({audio:S.micId?Object.assign({deviceId:{exact:S.micId}},base):base})}
+    catch(e){if(!S.micId)throw e;A.stream=await navigator.mediaDevices.getUserMedia({audio:base})}
+    try{A.ctx.state!=='running'&&A.ctx.resume()}catch(e){}
     const src=A.ctx.createMediaStreamSource(A.stream);A.an=A.ctx.createAnalyser();A.an.fftSize=2048;src.connect(A.an);A.buf=new Float32Array(A.an.fftSize);A.ok=true;return true;
   }catch(e){A.ok=false;return false}
 }
+async function fillMics(){const s=document.getElementById('micSel');if(!s)return;try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');const cur=A.stream&&A.stream.getAudioTracks()[0]?A.stream.getAudioTracks()[0].getSettings().deviceId:S.micId;s.innerHTML=ds.map((d,i)=>`<option value="${esc(d.deviceId)}"${d.deviceId===cur?' selected':''}>${esc(d.label||'Microfoon '+(i+1))}</option>`).join('')||'<option>Geen microfoon gevonden</option>'}catch(e){}}
+async function switchMic(id){S.micId=id;save();if(A.sim||!L)return;micStop();const ok=await micStart();if(!ok){toast('Deze microfoon werkt niet','warn');return}togglePanel(false);calibrate()}
 function micStop(){try{A.stream&&A.stream.getTracks().forEach(t=>t.stop())}catch(e){}A.stream=null;A.an=null;A.ok=false}
 function readLevel(){
   if(A.sim)return A.simVal+(Math.random()*3-1.5);
@@ -420,7 +426,7 @@ function setRow(key,lab,ctrl,hint){return `<div class="srow${ctrl.includes('type
 function sel(key,opts){return `<select data-set="${key}">${opts.map(([v,t])=>`<option value="${v}"${String(S[key])===String(v)?' selected':''}>${t}</option>`).join('')}</select>`}
 function settingsHTML(live){
   return [
-    `<div class="srow full"><span>Soepelheid van de meter <output id="v-sens">${S.sens}</output><br><span class="hint">Lager is strenger. Begin rond 10 en stel bij in de les.</span></span><input type="range" min="4" max="24" step="1" value="${S.sens}" data-set="sens"></div>`,
+    `<div class="srow full"><span>Soepelheid van de meter <output id="v-sens">${S.sens}</output><br><span class="hint">Lager is strenger. In het lerarenpaneel zie je bij Meting of geroep boven de grens komt.</span></span><input type="range" min="2" max="24" step="1" value="${S.sens}" data-set="sens"></div>`,
     `<div class="srow full"><span>Doel om het spel te verdienen <output id="v-goal">${S.goal}%</output></span><input type="range" min="50" max="100" step="5" value="${S.goal}" data-set="goal"></div>`,
     setRow('werkMin','Minuten stil werken voor een volle batterij',sel('werkMin',[[8,'8 min'],[10,'10 min'],[12,'12 min'],[15,'15 min'],[20,'20 min'],[25,'25 min'],[30,'30 min']]),'Bonussen tellen er nog bij.'),
     setRow('stilleStart','Stille start bij elke instructie',`<input type="checkbox" data-set="stilleStart"${S.stilleStart?' checked':''}>`,'Hoe sneller het stil is, hoe groter de bonus'),
@@ -428,6 +434,7 @@ function settingsHTML(live){
     setRow('show','Leerlingen op het bord',sel('show',[['nummers','Nummers'],['namen','Namen'],['verborgen','Verborgen']]),'Namen zie je altijd in het lerarenpaneel'),
     live?'':setRow('lives','Levens per leerling',sel('lives',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']])),
     setRow('regenMin','Leven terugverdienen na',sel('regenMin',[[0,'Uit'],[5,'5 min'],[10,'10 min'],[15,'15 min']]),'Zonder nieuw leven te verliezen'),
+    setRow('endSignal','Signaal voor het einde van de les',sel('endSignal',[['beide','Op het bord en op de gsm'],['gsm','Alleen op de gsm']]),'Komt zoveel minuten voor het einde als de speltijd'),
     setRow('gameMin','Speltijd',sel('gameMin',[[3,'3 min'],[5,'5 min'],[7,'7 min'],[10,'10 min']])),
     setRow('superGoal','Superlading: grote beloning na',sel('superGoal',[[0,'Uit'],[3,'3 spellen'],[5,'5 spellen'],[8,'8 spellen'],[10,'10 spellen']]),'Jij kiest de grote beloning')
   ].join('');
@@ -466,6 +473,7 @@ function renderBadges(){
   if(L.secret)h+=`<span class="badge"><svg><use href="#i-eye"/></svg>Geheime leerling actief</span>`;
   if(A.sim)h+=`<span class="badge">Testmodus</span>`;
   if(D.remoteCode&&RT.seen&&Date.now()-RT.seen<30000)h+=`<span class="badge">Smartphone verbonden</span>`;
+  if(L.warned&&!L.done&&S.endSignal==='beide')h+=`<span class="badge" style="background:var(--warn);color:#1a0800">Laatste ${S.gameMin} minuten</span>`;
   if($('#badges').innerHTML!==h)$('#badges').innerHTML=h;
 }
 function renderTokens(){
@@ -492,17 +500,19 @@ function boardTick(above,now){
   $('#mcard').classList.toggle('off',!measuring);
   const mb=measuring?(above?'Te luid':'Stil genoeg'):'Meter in rust';
   if($('#mB').textContent!==mb)$('#mB').textContent=mb;
-  const mn=measuring?'Boven de lijn telt als te luid, maar pas als het langer dan 2 seconden duurt.':'De meter telt pas mee bij zelfstandig werken, de stille start of de denktijd.';
+  const mn=measuring?'Komt het geluid een paar seconden telkens boven de lijn, dan wordt het oranje. Een korte uitschieter telt niet.':'De meter telt pas mee bij zelfstandig werken, de stille start of de denktijd.';
   if($('#mN').textContent!==mn)$('#mN').textContent=mn;
   $('#simbox').hidden=!A.sim;
   renderBadges();
 }
-function setPhase(p){if(!L||L.done)return;const prev=L.phase;L.phase=p;L.loud=false;L.aboveSince=null;renderBoard();if(p==='instructie'&&prev!=='instructie'&&S.stilleStart&&!ovOpen)stilleStart()}
+function setPhase(p){if(!L||L.done)return;const prev=L.phase;L.phase=p;L.loud=false;L.noise=0;renderBoard();if(p==='instructie'&&prev!=='instructie'&&S.stilleStart&&!ovOpen)stilleStart()}
 
 /* ---------- main loop ---------- */
+let tickN=0;
 setInterval(()=>{
   const now=performance.now(),dt=Math.min(.5,(now-lastT)/1000);lastT=now;
-  if(D.remoteCode&&(++RT.n)%5===0)pushState();
+  if(D.remoteCode&&(++RT.n)%5===0)pushState(RT.n%40===0);
+  if(RT.n%100===0)rtWatch();
   if(!L)return;
   const raw=readLevel();lvl=lvl<-99?raw:lvl*.55+raw*.45;
   const above=lvl>L.base+S.sens;
@@ -510,9 +520,12 @@ setInterval(()=>{
   if(T&&T.measure&&T.step)T.step(dt,above);
   else if(T&&T.measure){T.t+=dt;if(T.type==='cal')T.samples.push(raw);else{if(above){T.above+=dt;T.run+=dt;T.longest=Math.max(T.longest,T.run)}else T.run=0}
     if(T.t>=T.dur){const x=T;T=null;x.res(x)}else if(T.upd)T.upd(T)}
-  if(above){L.belowSince=null;if(L.aboveSince==null)L.aboveSince=now}else{L.aboveSince=null;if(L.belowSince==null)L.belowSince=now}
-  if(!L.loud&&L.aboveSince!=null&&now-L.aboveSince>2000){L.loud=true;L.loudSince=now;if(L.phase==='werken'&&!ovOpen)beep(240,.2,'triangle',.07)}
-  if(L.loud&&L.belowSince!=null&&now-L.belowSince>1200)L.loud=false;
+  L.noise=Math.max(0,Math.min(100,(L.noise||0)+(above?40:-25)*dt));
+  if(!L.loud&&L.noise>=60){L.loud=true;L.loudSince=now;if(L.phase==='werken'&&!ovOpen)beep(240,.2,'triangle',.07)}
+  if(L.loud&&L.noise<=15)L.loud=false;
+  if(A.ok&&!A.sim&&lvl<-99){L.silentFor=(L.silentFor||0)+dt}else L.silentFor=0;
+  if((++tickN%5)===0&&$('#panel').classList.contains('open'))mdiag();
+  if(L.endAt&&!L.warned&&!L.done&&Date.now()>=L.endAt-S.gameMin*60000)endWarn();
   if(L.phase==='werken'&&!ovOpen&&!L.done){const rate=100/(S.werkMin*60);L.st.work+=dt;
     if(!L.loud){L.charge=Math.min(100,L.charge+rate*dt);L.st.quiet+=dt;checkGoal()}else if(now-L.loudSince>4000)L.charge=Math.max(0,L.charge-rate*2*dt)}
   if(S.regenMin>0&&!L.done){const t=Date.now();for(const p of L.pupils){if(p.lives<S.lives&&t-p.last>=S.regenMin*60000){p.lives++;p.last=t;if(S.show!=='verborgen')toast(`${label(p)} verdiende een leven terug`);renderTokens();if($('#panel').classList.contains('open'))renderPanel()}}}
@@ -537,17 +550,32 @@ async function calibrate(){
   await wait(600);if(id!==flow)return;
   const r=await new Promise(res=>{T={measure:true,type:'cal',t:0,dur:6,samples:[],above:0,run:0,longest:0,res,upd:x=>ringSet('rc',x.t/6,Math.ceil(6-x.t))}});
   if(id!==flow)return;
-  const s=r.samples.slice().sort((a,b)=>a-b);L.base=s.length?s[Math.floor(s.length*.4)]:-60;
+  const s=r.samples.slice().sort((a,b)=>a-b);L.base=s.length?s[Math.floor(s.length*.25)]:-60;
   setOv(`<h2>Klaar</h2><p class="lead">De meter is afgesteld. Veel succes!</p>`);beep(880,.2);
   await wait(1300);if(id===flow){closeOv();setPhase(L.phase||'instructie')}
 }
+
+function mdiag(){const e=document.getElementById('mdiag');if(!e||!L)return;
+  if(A.sim){e.textContent='Testmodus: geen microfoon.';return}
+  if(A.ctx&&A.ctx.state!=='running'){e.textContent='Het geluid staat op pauze in de browser. Tik ergens op het scherm.';return}
+  if((L.silentFor||0)>3){e.textContent='De microfoon geeft geen geluid. Kies een andere microfoon of kijk of hij niet gedempt is.';return}
+  const nu=Math.round(lvl),b=Math.round(L.base),g=Math.round(L.base+S.sens);
+  e.innerHTML=`Nu <b>${nu} dB</b> · stilte ${b} dB · grens <b>${g} dB</b><br>${nu>g?'Boven de grens: dit telt als lawaai.':'Onder de grens.'} Laat de klas even praten: dan moet "nu" duidelijk boven de grens komen. Lukt dat niet, schuif de soepelheid lager.`}
+function fmtTime(ms){const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function parseTime(v){const m=/^(\d{1,2}):(\d{2})$/.exec(v||'');if(!m)return null;const d=new Date();d.setHours(+m[1],+m[2],0,0);return d.getTime()>Date.now()?d.getTime():null}
+function defaultEnd(){const t=Date.now()+S.lesMin*60000,d=new Date(t);d.setSeconds(0,0);d.setMinutes(Math.ceil(d.getMinutes()/5)*5);return fmtTime(d.getTime())}
+function endWarn(){L.warned=true;if(S.endSignal==='beide'){chime();toast(`Nog ${S.gameMin} minuten: tijd om af te ronden`,'warn')}renderBadges();pushState(true)}
+function plays(p){return p.play!=null?p.play:p.lives>0}
+function setPlay(id,on){const p=L&&L.pupils.find(x=>x.id===id);if(!p)return;p.play=on==null?!plays(p):!!on;if(L.teams)ensureTeams(true);const e=$('#playbox');if(e)e.innerHTML=playBoxHTML();if($('#panel').classList.contains('open'))renderPanel();pushState(true)}
+function playBoxHTML(){if(!L)return'';const n=L.pupils.filter(plays).length;
+  return `<p class="small">Speelt mee: <b>${n}</b> van ${L.pupils.length}. <button class="btn ghost" data-act="playedit" style="min-height:36px;padding:4px 12px;margin-left:6px">${L.playEdit?'Klaar':'Aanpassen'}</button></p>${L.playEdit?`<div class="chips">${L.pupils.map(p=>`<button class="chip${plays(p)?'':' off'}" data-act="playtog" data-id="${esc(p.id)}">${esc(p.name)}${p.lives<=0?' (geen levens)':''}</button>`).join('')}</div>`:''}`}
 
 /* ---------- stille start ---------- */
 async function stilleStart(){
   if(!L||L.done||ovOpen)return;const id=openOv('dark');beep(700,.15);
   setOv(`<h2>Stille start</h2><p class="lead">Iedereen klaar en stil. Zodra het 5 seconden stil is, begint de uitleg.</p>${ring('rs','5')}<p class="small">Hoe sneller het stil is, hoe groter de bonus.</p><button class="btn ghost" data-act="closeov">Overslaan</button>`);
   await wait(400);if(id!==flow)return;
-  const r=await new Promise(res=>{const x={measure:true,type:'ss',t:0,q:0,res,step:(dt,above)=>{x.t+=dt;x.q=above?0:x.q+dt;ringSet('rs',Math.min(1,x.q/5),Math.max(0,Math.ceil(5-x.q)),above);if(x.q>=5||x.t>=45){T=null;res(x)}}};T=x});
+  const r=await new Promise(res=>{const x={measure:true,type:'ss',t:0,q:0,res,ab:0,step:(dt,above)=>{x.t+=dt;if(above){x.ab+=dt;if(x.ab>.35)x.q=0}else{x.ab=0;x.q+=dt}ringSet('rs',Math.min(1,x.q/5),Math.max(0,Math.ceil(5-x.q)),above);if(x.q>=5||x.t>=45){T=null;res(x)}}};T=x});
   if(id!==flow)return;
   L.st.ssN++;const ok=r.q>=5,secs=Math.round(r.t);
   let n=0,msg='';
@@ -623,7 +651,7 @@ function resultScreen(o){
   lastRes=o;
   if(o.trial){const gs=Object.entries(GAMES).map(([k,g])=>`<button class="gm" data-act="game" data-g="${k}" id="gm-${k}"><b>${g.name}</b><span>${g.desc}</span></button>`).join('');
     setOv(`<h2 style="font-size:clamp(36px,5vw,64px)">Spelletjes uitproberen</h2><p class="lead">Kies een spel om het te bekijken. Er wordt niets bewaard en de microfoon staat uit: bij de draak boots je het geluid na met een schuifbalk.</p><div class="games">${gs}</div><div class="row" style="justify-content:center"><button class="btn xl go" data-act="spin">Laat het toeval kiezen</button><button class="btn xl ghost" data-act="home">Terug naar start</button></div>`);return}
-  const outLine=o.out.length?`<p class="small">${o.out.length} ${o.out.length===1?'leerling doet':'leerlingen doen'} tijdens het spel een stille taak. <button class="btn ghost" data-act="showout" style="min-height:36px;padding:4px 12px;margin-left:6px">Toon wie</button><span id="outlist"></span></p>`:'';
+  const outLine=L&&L.pupils.length?`<div id="playbox" style="display:grid;gap:10px;justify-items:center">${playBoxHTML()}</div>`:'';
   const games=Object.entries(GAMES).map(([k,g])=>`<button class="gm" data-act="game" data-g="${k}" id="gm-${k}"><b>${g.name}</b><span>${g.desc}</span></button>`).join('');
   setOv(`<div class="minibatt${o.won?'':' bad'}"><i style="width:${Math.max(3,o.pct)}%"></i></div>
   <h2>${o.won?'Spelletje verdiend!':'Net niet'}</h2>
@@ -639,13 +667,15 @@ function renderPanel(hl){
   if(!L){$('#panel').innerHTML='';return}
   const t=Date.now();
   const rows=L.pupils.map(p=>{const back=p.lives<S.lives&&S.regenMin>0?Math.max(1,Math.ceil((S.regenMin*60000-(t-p.last))/60000)):0;
-    return `<div class="prow${hl===p.id?' hl':''}" id="pr-${esc(p.id)}"><span class="nr">${p.nr}</span><span class="nm">${esc(p.name)}<small>${p.lives<=0?'Geen levens: stille taak bij het spel':''}${back?`${p.lives<=0?' · ':''}leven terug over ${back} min`:''}</small></span><span class="hearts">${Array.from({length:S.lives},(_,i)=>heart(i<p.lives)).join('')}</span><span class="lbtn"><button data-act="life" data-d="-1" data-id="${esc(p.id)}" aria-label="Leven afnemen">−</button><button data-act="life" data-d="1" data-id="${esc(p.id)}" aria-label="Leven teruggeven">+</button></span></div>`}).join('');
+    return `<div class="prow${hl===p.id?' hl':''}" id="pr-${esc(p.id)}"><span class="nr">${p.nr}</span><span class="nm">${esc(p.name)}<small><button class="pchip${plays(p)?' on':''}" data-act="playtog" data-id="${esc(p.id)}">${plays(p)?'speelt mee':'speelt niet mee'}</button>${back?` leven terug over ${back} min`:''}</small></span><span class="hearts">${Array.from({length:S.lives},(_,i)=>heart(i<p.lives)).join('')}</span><span class="lbtn"><button data-act="life" data-d="-1" data-id="${esc(p.id)}" aria-label="Leven afnemen">−</button><button data-act="life" data-d="1" data-id="${esc(p.id)}" aria-label="Leven teruggeven">+</button></span></div>`}).join('');
   $('#panel').innerHTML=`<div class="ph"><h2>Lerarenpaneel</h2><button class="btn ghost" data-act="panel">Sluiten</button></div>
   <div class="psec"><h3>Geheime leerling</h3>${L.secret?`<div class="secret" data-hold="1" id="secret">Houd ingedrukt om te zien</div>`:'<div class="hint">Geen leerlingen in deze groep.</div>'}<div class="row"><button class="btn ghost" data-act="newsecret">Iemand anders kiezen</button></div></div>
   <div class="psec"><h3>Levens</h3><div class="plist">${rows||'<div class="hint">Geen leerlingen aanwezig.</div>'}</div></div>
   <div class="psec"><h3>Smartphone</h3><div class="row"><button class="btn ghost" data-act="pair">Smartphone koppelen</button><span class="hint">${esc(rtStatusText())}</span></div></div>
-  <div class="psec"><h3>Meting</h3><div class="row"><button class="btn ghost" data-act="recal">Opnieuw ijken</button>${A.sim?'<span class="hint">Testmodus: geen microfoon</span>':''}</div></div>
+  <div class="psec"><h3>Einde van de les</h3><label>Les eindigt om <input type="time" id="endAtP" value="${L.endAt?fmtTime(L.endAt):''}"></label><span class="hint">${L.endAt?`Signaal om ${fmtTime(L.endAt-S.gameMin*60000)}, ${S.gameMin} minuten voor het einde.`:'Geen eindtijd: geen signaal.'}</span></div>
+  <div class="psec"><h3>Meting</h3>${A.sim?'':'<label>Microfoon <select id="micSel"><option>Even zoeken…</option></select></label>'}<div class="hint" id="mdiag"></div><div class="row"><button class="btn ghost" data-act="recal">Opnieuw ijken</button></div></div>
   <div class="psec"><h3>Instellingen</h3><div class="sets">${settingsHTML(true)}</div></div>`;
+  fillMics();mdiag();
   if(hl){const e=document.getElementById('pr-'+hl);e&&e.scrollIntoView({block:'center'})}
 }
 function togglePanel(on,hl){const p=$('#panel');const o=on===undefined?!p.classList.contains('open'):on;if(o)renderPanel(hl);p.classList.toggle('open',o)}
@@ -715,7 +745,7 @@ const DRAGON=`<svg class="dragon" viewBox="-50 0 490 260" aria-hidden="true">
 </g>
 <g class="zz" fill="#e9e4ff" font-family="Archivo,sans-serif" font-weight="800"><text x="176" y="122" font-size="26">z</text><text x="198" y="94" font-size="34">z</text><text x="226" y="62" font-size="46">Z</text></g>
 </svg>`;
-function players(){return L?L.pupils.filter(p=>p.lives>0):[]}
+function players(){return L?L.pupils.filter(plays):[]}
 function ensureTeams(force){if(!L)return;if(!L.teams||force){const ps=shuffle(players()),old=L.teams;L.teams=[{name:'Team Bliksem',m:[],score:force&&old?old[0].score:0},{name:'Team Stroom',m:[],score:force&&old?old[1].score:0}];ps.forEach((p,i)=>L.teams[i%2].m.push(p.name))}}
 function teamsHTML(){return `<div class="teams">${L.teams.map((t,i)=>`<div class="team t${i}"><b>${esc(t.name)}</b><span class="tscore">${t.score}</span><small>${t.m.map(esc).join(', ')||'Verdeel de groep zelf in twee'}</small></div>`).join('')}</div>`}
 function curGroup(){return(L&&D.groups.find(x=>x.id===L.gid))||grp()}
@@ -858,27 +888,35 @@ function rtStop(){try{RT.ch&&RT.client&&RT.client.removeChannel(RT.ch)}catch(e){
 function rtStart(){
   if(!D.remoteCode)return;if(RT.code===D.remoteCode)return;rtStop();RT.code=D.remoteCode;const topic='stilte-'+RT.code;
   try{RT.bc=new BroadcastChannel(topic);RT.bc.onmessage=e=>e.data&&rtIn(e.data.ev,e.data.payload)}catch(e){}
-  try{if(window.supabase&&supabase.createClient){RT.client=RT.client||supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-    RT.ch=RT.client.channel(topic,{config:{broadcast:{self:false}}});
-    RT.ch.on('broadcast',{event:'cmd'},m=>rtIn('cmd',m.payload)).on('broadcast',{event:'hello'},m=>rtIn('hello',m.payload)).subscribe(st=>{RT.ok=st==='SUBSCRIBED';remoteBadge();if(RT.ok)pushState(true)})}}catch(e){}
+  rtJoin();
 }
+function rtJoin(){
+  if(!RT.code)return;const topic='stilte-'+RT.code;
+  try{if(window.supabase&&supabase.createClient){RT.client=RT.client||supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+    if(RT.ch){try{RT.client.removeChannel(RT.ch)}catch(e){}}RT.ok=false;RT.joinedAt=Date.now();
+    const ch=RT.client.channel(topic,{config:{broadcast:{self:false}}});RT.ch=ch;
+    ch.on('broadcast',{event:'cmd'},m=>rtIn('cmd',m.payload)).on('broadcast',{event:'hello'},m=>rtIn('hello',m.payload)).subscribe(st=>{if(RT.ch!==ch)return;RT.ok=st==='SUBSCRIBED';remoteBadge();if(RT.ok)pushState(true)})}}catch(e){}
+}
+function rtWatch(){if(!D.remoteCode||!window.supabase||!RT.code)return;const st=RT.ch&&RT.ch.state;if(!(st==='joined'||(st==='joining'&&Date.now()-RT.joinedAt<15000)))rtJoin()}
 function rtSend(ev,payload){try{RT.bc&&RT.bc.postMessage({ev,payload})}catch(e){}try{RT.ch&&RT.ok&&RT.ch.send({type:'broadcast',event:ev,payload})}catch(e){}}
-function rtIn(ev,p){RT.seen=Date.now();if(ev==='hello'){remoteBadge();pushState(true)}if(ev==='cmd')remoteCmd(p)}
+function rtIn(ev,p){RT.seen=Date.now();if(ev==='cmd'&&p&&p.cid){RT.ids=RT.ids||[];if(RT.ids.includes(p.cid))return;RT.ids.push(p.cid);if(RT.ids.length>300)RT.ids.splice(0,100)}if(ev==='hello'){remoteBadge();pushState(true)}if(ev==='cmd')remoteCmd(p)}
 function rtStatusText(){if(!D.remoteCode)return'Nog niet gekoppeld';if(RT.seen&&Date.now()-RT.seen<30000)return'Smartphone verbonden';if(!window.supabase)return'Geen verbinding met de server: de smartphone kan niet koppelen';return RT.ok?'Klaar: wacht op je smartphone':'Verbinden met de server…'}
 function remoteBadge(){const e=document.getElementById('rtStat');if(e)e.textContent=rtStatusText();renderBadges()}
 const btnKey=b=>b.dataset.act+':'+(b.dataset.g||b.dataset.v||'');
-const btnText=b=>[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='KBD')).map(n=>n.textContent.replace(/\s+/g,' ').trim()).filter(Boolean).join(' · ').slice(0,48);
+const btnText=b=>b.classList.contains('gm')&&b.querySelector('b')?b.querySelector('b').textContent.trim():[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='KBD')).map(n=>n.textContent.replace(/\s+/g,' ').trim()).filter(Boolean).join(' · ').slice(0,48);
 function remoteState(){
   const g=L?(D.groups.find(x=>x.id===L.gid)||grp()):grp(),seen=new Set(),btns=[];
   if(ovOpen)for(const b of document.querySelectorAll('#ov [data-act]')){const a=b.dataset.act;if(!REMOTE_ACTS.includes(a))continue;if(a==='g'&&/^(k\d|coin)$/.test(b.dataset.g||''))continue;const k=btnKey(b);if(seen.has(k))continue;seen.add(k);btns.push({k,t:btnText(b),dis:!!b.disabled})}
   const tEl=ovOpen?($('#ov h2')||$('#ov .verdict')||$('#ov .ghead b')):null;
   const sp=L&&L.secret?L.pupils.find(p=>p.id===L.secret):null;
   return{v:1,lesson:!!(L&&!L.done),trial:!!(L&&L.trial),group:g?g.name:'',phase:L?L.phase:null,charge:L?Math.floor(L.charge):0,goal:S.goal,loud:!!(L&&L.loud),ov:ovOpen,title:tEl?tEl.textContent.trim().slice(0,80):'',btns,lives:+S.lives,
-    pupils:L&&!L.done?L.pupils.map(p=>({id:p.id,nr:p.nr,n:p.name,l:p.lives})):[],secret:sp?sp.name:''};
+    pupils:L&&!L.trial?L.pupils.map(p=>({id:p.id,nr:p.nr,n:p.name,l:p.lives,pl:plays(p)})):[],secret:sp&&!L.done?sp.name:'',
+    end:L&&L.endAt&&!L.done?fmtTime(L.endAt):'',left:L&&L.endAt&&!L.done?Math.max(0,Math.ceil((L.endAt-Date.now())/60000)):null,warn:!!(L&&L.warned&&!L.done),gameMin:+S.gameMin};
 }
 function pushState(force){if(!D.remoteCode||!(RT.bc||RT.ok))return;const st=remoteState(),j=JSON.stringify(st);if(!force&&j===RT.last)return;RT.last=j;RT.lastSent=Date.now();rtSend('state',st)}
 function remoteCmd(c){
   if(!c||typeof c!=='object')return;const a=String(c.a||'');
+  if(a==='play'&&L&&!L.trial){setPlay(String(c.id),c.on);return}
   if(a==='click'){const b=[...document.querySelectorAll('#ov [data-act]')].find(x=>REMOTE_ACTS.includes(x.dataset.act)&&btnKey(x)===String(c.k));if(b&&!b.disabled)b.click()}
   else if(L&&!L.done){
     if(a==='phase'&&['instructie','werken','pauze'].includes(c.p)&&!ovOpen)setPhase(c.p);
@@ -926,31 +964,38 @@ const ACT={
  game:b=>startGame(b.dataset.g),spin:()=>spin(),
  g:b=>{curGame&&curGame.on(b.dataset.g,b)},
  backres:()=>{clearInterval(gameIv);stopGame();flow++;if(lastRes)resultScreen(lastRes)},
+ playedit:()=>{if(!L)return;L.playEdit=!L.playEdit;const e=$('#playbox');if(e)e.innerHTML=playBoxHTML()},
+ playtog:b=>setPlay(b.dataset.id),
  showout:()=>{const e=$('#outlist');if(e&&L)e.textContent=' '+L.pupils.filter(p=>p.lives<=0).map(p=>S.show==='namen'?p.name:'nr '+p.nr).join(', ')},
  home:()=>goHome()
 };
 function drawAttend(g){
   setOv(`<h2 style="font-size:clamp(36px,5vw,64px)">Wie is er vandaag?</h2><p class="lead">Tik op wie afwezig is.</p>
   <div class="chips">${g.pupils.map(p=>`<button class="chip" data-act="chip" data-id="${esc(p.id)}" aria-pressed="true">${esc(p.name)}</button>`).join('')||'<span class="small">Deze groep heeft nog geen leerlingen. Je kan ook zonder starten.</span>'}</div>
+  <label style="justify-items:center">Les eindigt om <input type="time" id="endAt" value="${defaultEnd()}" style="width:auto;font-size:22px;text-align:center"></label>
   <div class="row" style="justify-content:center"><button class="btn xl go" data-act="startmic">Microfoon aanzetten en starten</button><button class="btn xl ghost" data-act="startsim">Uitproberen zonder microfoon</button></div>
   <p class="small">Je browser vraagt toestemming voor de microfoon. Er wordt niets opgenomen: alleen het geluidsniveau wordt gemeten.</p><button class="btn ghost" data-act="home">Annuleren</button>`);
 }
 async function startLesson(sim){
-  const g=grp();ensureCtx();
+  const g=grp();ensureCtx();const endAt=parseTime(($('#endAt')||{}).value);if(endAt){S.lesMin=Math.max(10,Math.min(120,Math.round((endAt-Date.now())/60000)));save()}
   if(!sim){setOv(`<h2>Microfoon</h2><p class="lead">Geef toestemming in de melding van je browser.</p>`);const ok=await micStart();if(!ok){sim=true;toast('Geen toegang tot de microfoon: testmodus staat aan','warn')}}
   A.sim=sim;if(sim)A.simVal=-62;$('#sim').value=-62;
   const present=g.pupils.filter(p=>!absent.has(p.id));
   L={gid:g.id,charge:0,phase:'instructie',base:-60,pupils:present.map(p=>({id:p.id,name:p.name,nr:g.pupils.indexOf(p)+1,lives:+S.lives,last:Date.now()})),
-     secret:present.length?pick(present).id:null,loud:false,aboveSince:null,belowSince:null,loudSince:0,nextFlits:0,goalHit:false,done:false,
+     secret:present.length?pick(present).id:null,loud:false,noise:0,loudSince:0,endAt,warned:false,goalHit:false,done:false,
      st:{ssOk:0,ssN:0,denkOk:0,denkN:0,luister:[],quiet:0,work:0}};
   lvl=-100;showBoard(true);renderBoard();closeOv();calibrate();
 }
+document.addEventListener('pointerdown',()=>{try{A.ctx&&A.ctx.state==='suspended'&&A.ctx.resume()}catch(e){}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f)f(b,e)});
 document.addEventListener('submit',e=>{if(e.target.id==='hlf'){e.preventDefault();const v=parseInt($('#hlin').value,10);$('#hlin').value='';curGame&&curGame.guess&&curGame.guess(v)}});
 function onInput(e){
   const t=e.target;
   if(t.id==='gname'){grp().name=t.value.slice(0,40);save();$('#groups .gcard.on b')&&($('#groups .gcard.on b').textContent=grp().name);$('#gtitle').textContent=grp().name;return}
   if(t.id==='gpupils'){setPupils(grp(),t.value);save();const s=$('#groups .gcard.on span');s&&(s.textContent=grp().pupils.length+' leerlingen');return}
+  if(t.id==='micSel'){if(e.type==='change')switchMic(t.value);return}
+  if(t.id==='endAtP'){if(e.type!=='change'||!L)return;L.endAt=parseTime(t.value);L.warned=false;if(L.endAt&&Date.now()>=L.endAt-S.gameMin*60000)L.warned=true;renderPanel();renderBadges();pushState(true);return}
+  if(t.id==='endAt')return;
   if(t.id==='sim'||t.id==='sim2'){A.simVal=+t.value;const o=$('#sim');if(o)o.value=t.value;return}
   const k=t.dataset.set;if(!k)return;
   S[k]=t.type==='checkbox'?t.checked:(isNaN(+t.value)?t.value:+t.value);save();
@@ -958,7 +1003,7 @@ function onInput(e){
   if(L){renderBoard();if(k==='show'||k==='regenMin')renderPanel()}
   else renderStats();
 }
-document.addEventListener('input',onInput);document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')onInput(e)});
+document.addEventListener('input',onInput);document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox'||e.target.type==='time')onInput(e)});
 const holdOn=e=>{const z=e.target.closest('.dz');if(z&&curGame&&curGame.hit){e.preventDefault();curGame.hit(z.dataset.side);return}const s=e.target.closest('[data-hold]');if(!s||!L)return;e.preventDefault();const p=L.pupils.find(x=>x.id===L.secret);s.textContent=p?p.name:'?';s.classList.add('shown')};
 const holdOff=()=>{const s=$('#secret');if(s&&s.classList.contains('shown')){s.textContent='Houd ingedrukt om te zien';s.classList.remove('shown')}};
 document.addEventListener('pointerdown',holdOn);document.addEventListener('pointerup',holdOff);document.addEventListener('pointercancel',holdOff);document.addEventListener('pointerleave',holdOff);

@@ -498,11 +498,12 @@ function scoreUpd(L){const sc=$('#score');if(L&&L.id<5){sc.style.display='flex';
 function noiseUpd(L){const ne=$('#noise');if(L&&L.noiseMax){ne.style.display='flex';ne.innerHTML=NOISEI+'<span>Lawaai</span>'+Array.from({length:L.noiseMax},(_,i)=>`<i class="${i<L.noise?'on'+(i+1):''}" style="height:${10+i*6}px"></i>`).join('')}else ne.style.display='none'}
 function hudUpd(L){scoreUpd(L);noiseUpd(L);const bg=$('#bag'),bn=L.qm.bag.length;if(L.id<3&&bn){bg.style.display='flex';bg.innerHTML=SACK+'<span>Foutenzak '+bn+'</span>';if(bg.dataset.n!=String(bn)){bg.classList.remove('hit');void bg.offsetWidth;bg.classList.add('hit')}bg.dataset.n=bn}else bg.style.display='none';const lv=$('#lives');if(L.noLives)lv.style.display='none';else{lv.style.display='flex';lv.innerHTML=L.lives===Infinity?MITRE+'<span>∞</span>':MITRE.repeat(Math.max(0,L.lives))}$('#prog').innerHTML=GIFT+'<span>'+L.progText()+'</span>';fitQ();
   const c=$('#combo');if(L.streak>=3){c.textContent=L.streak+' op rij!'+(L.mult>1&&L.id<5?'  ×'+L.mult:'');c.classList.add('on','pop');setTimeout(()=>c.classList.remove('pop'),150)}else c.classList.remove('on')}
-function padClear(){typed='';$('#ans').textContent='?'}
-function padKey(k){if(!scene||!scene.typed||paused)return;if(k==='jump'){if(scene.hop)scene.hop();return}SFX.tick();
+function padClear(){if(autoT){clearTimeout(autoT);autoT=null}typed='';$('#ans').textContent='?'}
+let autoT=null;
+function padKey(k){if(!scene||!scene.typed||paused)return;if(k==='jump'){if(scene.hop)scene.hop();return}if(autoT){if(k!=='ok')return;clearTimeout(autoT);autoT=null}SFX.tick();
   if(k==='del')typed=typed.slice(0,-1);
   else if(k==='ok'){if(!typed)return;const v=parseInt(typed,10);const before=scene.qm.right;if(scene.submit(v)){const a=$('#ans');const good=scene.qm.right>before;a.classList.remove('bad','good');void a.offsetWidth;a.classList.add(good?'good':'bad');setTimeout(()=>a.classList.remove('good','bad'),350);typed='';a.textContent='?'}return}
-  else if(typed.length<3)typed+=k;$('#ans').textContent=typed||'?'}
+  else if(typed.length<3){typed+=k;const need=scene.q&&typeof scene.q.ans==='number'?String(scene.q.ans).length:9;if(typed.length>=need){autoT=setTimeout(()=>{autoT=null;padKey('ok')},150)}}$('#ans').textContent=typed||'?'}
 $('#keys').innerHTML=['1','2','3','4','5','6','7','8','9','0'].map(k=>`<button data-k="${k}">${k}</button>`).join('')+'<button class="jump" data-k="jump" id="kJump">Spring</button><button class="del" data-k="del" aria-label="Wis">⌫</button><button class="ok" data-k="ok">OK</button>';
 $('#keys').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();padKey(b.dataset.k)});
 

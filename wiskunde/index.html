@@ -84,6 +84,7 @@ i.en{font-size:.45em}
 .chip small{font:700 14px/1.2 Nunito,sans-serif;color:var(--mut)}
 .chip.yes{background:var(--green);color:#fff}.chip.yes small{color:#e8f5ee}
 .chip.no{opacity:.55}
+.chip.lab{background:none;font-size:clamp(22px,2.2vw,30px);color:var(--mut);align-self:center;min-width:0}
 .chip.x{opacity:.45;text-decoration:line-through;border-color:#e9b3bc}
 button.chip{cursor:pointer;min-height:64px}button.chip:hover:not(:disabled){border-color:var(--gold)}
 button.chip:disabled{cursor:default}
@@ -259,18 +260,18 @@ function genPair(level){
 function newU(a,b,c,d){const L=lcm(b,d);U={a,b,c,d,L,k1:L/b,k2:L/d,rc:1,fresh:false}}
 function uSteps(){
   const{a,b,c,d,L,k1,k2}=U,mx=Math.max(b,d),mn=Math.min(b,d),ch=[];
-  for(let v=mx;v<=L;v+=mx)ch.push(`<span class="chip ${v===L?'yes':'no'}">${v}<small>${v===L?`✓ ook in de tafel van ${mn}`:`niet in de tafel van ${mn}`}</small></span>`);
+  for(let v=mx;v<=L;v+=mx)ch.push(`<span class="chip ${v===L?'yes':'no'}">${v}<small>${v===L?'✓':'✗'}</small></span>`);
   const w=k1>1?{x:a,y:b,k:k1}:{x:c,y:d,k:k2};
   return[
-    `<div class="expr">${F(a,b)}<i class="en">en</i>${F(c,d)}</div><p class="txt c">Gelijknamig maken = zorgen dat beide breuken <b>dezelfde noemer</b> krijgen.<br>Dat doen we altijd in 3 stappen.</p>`,
-    st(1,'Zoek de gemeenschappelijke noemer.',`<p class="txt">Zeg de tafel van de <b>grootste</b> noemer (${mx}) op, tot je een getal vindt dat ook in de tafel van ${mn} zit.</p><div class="chips">${ch.join('')}</div><p class="txt">De nieuwe noemer is <b class="hl">${L}</b>.</p>`),
-    st(2,'Hoeveel keer?',`<p class="txt">Laat de breuk staan en vermenigvuldig de <b>noemer</b>, tot je de gemeenschappelijke noemer ${L} krijgt.</p><div class="steps">${EQ(a,b,QM,L,'',`noemer × ${k1} →`)}${EQ(c,d,QM,L,'',`noemer × ${k2} →`)}</div><p class="txt">${b} × <span class="hl">${k1}</span> = ${L} en ${d} × <span class="hl">${k2}</span> = ${L}</p>`),
-    st(3,'Teller ook!',`<p class="txt">Wat je met de noemer doet, doe je ook met de <b>teller</b>.</p><div class="steps">${EQ(a,b,a*k1,L,`teller × ${k1} →`,`noemer × ${k1} →`,'t')}${EQ(c,d,c*k2,L,`teller × ${k2} →`,`noemer × ${k2} →`,'t')}</div>`),
-    `<div class="ok"><div class="chain">${F(a,b)}<i>=</i>${F(a*k1,L,'hl')}<i class="en">en</i>${F(c,d)}<i>=</i>${F(c*k2,L,'hl')}</div></div>${L<=30?`<div class="strips">${strip(F(a,b,'s'),[[0,a/b,'c1']],[[L,'fine'],[b,'']])}${strip(F(c,d,'s'),[[0,c/d,'c2']],[[L,'fine'],[d,'']])}</div>`:''}<p class="txt c">Evenveel chocolade als daarnet, maar nu in even grote stukjes${SING[L]?`: ${SING[L]}`:''}.</p>`,
-    `<p class="sh">Opgelet voor deze 2 fouten</p><div class="errs">
-      <div class="err-c"><span class="x">✗</span><div class="chain sm">${F(w.x,w.y)}<i>=</i>${F(w.x,L,'bad')}</div><p>Teller vergeten. Wat je onder doet, doe je ook boven!</p></div>
-      <div class="err-c"><span class="x">✗</span><div class="chain sm">${F(w.x,w.y)}<i>=</i>${F(w.x+L-w.y,L,'bad')}</div><p>Opgeteld (+ ${L-w.y}) in plaats van vermenigvuldigd.</p></div>
-      <div class="err-c good"><span class="x">✓</span><div class="chain sm">${F(w.x,w.y)}<i>=</i>${F(w.x*w.k,L,'hl')}</div><p>Teller én noemer × ${w.k}.</p></div></div>`
+    `<div class="expr">${F(a,b)}<i class="en">en</i>${F(c,d)}</div>`,
+    st(1,'Zoek de noemer',`<div class="chips"><span class="chip lab">tafel van ${mx}</span>${ch.join('')}</div>`),
+    st(2,'Hoeveel keer?',`<div class="steps">${EQ(a,b,QM,L,'',`noemer × ${k1} →`)}${EQ(c,d,QM,L,'',`noemer × ${k2} →`)}</div>`),
+    st(3,'Teller ook!',`<div class="steps">${EQ(a,b,a*k1,L,`teller × ${k1} →`,`noemer × ${k1} →`,'t')}${EQ(c,d,c*k2,L,`teller × ${k2} →`,`noemer × ${k2} →`,'t')}</div>`),
+    `<div class="ok"><div class="chain">${F(a,b)}<i>=</i>${F(a*k1,L,'hl')}<i class="en">en</i>${F(c,d)}<i>=</i>${F(c*k2,L,'hl')}</div></div>${L<=30?`<div class="strips">${strip(F(a,b,'s'),[[0,a/b,'c1']],[[L,'fine'],[b,'']])}${strip(F(c,d,'s'),[[0,c/d,'c2']],[[L,'fine'],[d,'']])}</div>`:''}`,
+    `<p class="sh">Opgelet!</p><div class="errs">
+      <div class="err-c"><span class="x">✗</span><div class="chain sm">${F(w.x,w.y)}<i>=</i>${F(w.x,L,'bad')}</div><p>teller vergeten</p></div>
+      <div class="err-c"><span class="x">✗</span><div class="chain sm">${F(w.x,w.y)}<i>=</i>${F(w.x+L-w.y,L,'bad')}</div><p>+ ${L-w.y} in plaats van × ${w.k}</p></div>
+      <div class="err-c good"><span class="x">✓</span><div class="chain sm">${F(w.x,w.y)}<i>=</i>${F(w.x*w.k,L,'hl')}</div><p>teller én noemer × ${w.k}</p></div></div>`
   ];
 }
 function uitlegHTML(){

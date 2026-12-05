@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De Wiskundefabriek</title>
+<script>
+/* ================= INSTELLINGEN ================= */
+/* Zelfde Supabase-project, klassen en leerkrachtaccount als Robbie in Robotland.
+   Alleen de anon / publishable key: NOOIT de service_role- of secret key (deze map is openbaar). */
+window.WISKUNDE_CONFIG = {
+  supabaseUrl:     "https://tkpwczonptfvaqexitaf.supabase.co",
+  supabaseAnonKey: "sb_publishable_-yG-PMEeMZaj-y6cxErc6g_qvqB40tv",
+  klascode:        ""    // optioneel: vaste klascode voor deze pagina
+};
+/* ================================================ */
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustig en heel duidelijk; één ding tegelijk, grote cijfers, vriendelijke feedback voor 10-11-jarigen
+   IDEA: de chocoladefabriek van Piet: elke juiste opgave levert een chocoladeletter op
+   PICTURE: de opgave zelf, groot, met de 3 stappen als genummerde panelen en de verdiende letters bovenaan
+   COLOUR and TYPE: wijnrood veld, witte kaart, melkchocolade + karamel, groen voor juist, rood voor fout; Baloo 2 + Nunito
+   LAYOUT: bovenbalk met letters, één werkkaart; hulpkaart rechts op brede schermen, eronder op smalle */
+:root{color-scheme:dark;--bg:#5c0d1f;--bg2:#2b0510;--red:#c8102e;--gold:#f2b632;--gold2:#ffe08a;--choc:#3a2016;--ink:#2a1410;--mut:#75574c;--line:#ecd9cc;--pink:#fdf0f2;--c1:#6b3a1f;--c2:#d99a55;--green:#2f8f5b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#7d1128,var(--bg) 55%,var(--bg2));background-attachment:fixed;color:#fff;font:18px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.btn{border:0;border-radius:14px;min-height:48px;padding:8px 20px;font-weight:800;background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b57f12}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b57f12}
+.btn.big{font-family:'Baloo 2',system-ui,sans-serif;font-size:22px;min-height:56px;padding:6px 28px}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.green{background:var(--green);color:#fff;box-shadow:0 4px 0 #1d5c3a}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{flex:1}.c{text-align:center}
+/* bars */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px max(3vw,12px)}
+.top h1{font-size:clamp(22px,2.4vw,30px)}
+.letters{display:flex;gap:5px;flex-wrap:wrap}
+.lt{width:40px;height:48px;border-radius:8px;display:grid;place-items:center;font:800 26px/1 'Baloo 2',system-ui,sans-serif;border:2px dashed #ffffff55;color:#ffffff55}
+.lt.on{border:0;background:linear-gradient(180deg,#8a5030,var(--c1) 55%,#4e2914);color:var(--gold2);box-shadow:inset 0 3px 0 #ffffff26,0 3px 0 #0005;animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.25) rotate(-6deg)}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px}
+.card{background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 18px 50px #0007;padding:clamp(18px,2.6vw,34px)}
+/* home */
+.hero{padding:clamp(24px,4vw,48px) 0 18px}
+.hero h1{font-size:clamp(40px,5.4vw,66px)}
+.hero p{font-size:20px;color:#f6d3d9;margin:.4em 0 0;max-width:46em}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mode{all:unset;cursor:pointer;background:#fff;color:var(--ink);border-radius:24px;padding:24px;box-shadow:0 14px 36px #0006;display:flex;flex-direction:column;gap:8px;border-top:10px solid var(--k)}
+.mode:focus-visible{outline:4px solid var(--gold2);outline-offset:4px}
+.mode h2{font-size:34px}.mode p{margin:0;color:var(--mut);font-weight:700}
+.mode .who{display:inline-block;align-self:flex-start;background:var(--k);color:#fff;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:800}
+.mode .go{margin-top:auto;font:800 20px 'Baloo 2',system-ui,sans-serif;color:var(--red)}
+.tnote{margin-top:22px;color:#f6d3d9;font-size:16px}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;margin:0 .06em}
+.fr>span{padding:0 .14em}
+.fr>span:first-child{border-bottom:.07em solid currentColor;padding-bottom:.04em}
+.fr>span:last-child{padding-top:.06em}
+.fr.s{font-size:1.15em;margin:2px .1em}
+.hl{color:var(--red)}.fr.bad{color:#b0a39b;text-decoration:line-through}
+.expr,.task{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:clamp(54px,6vw,96px);margin:4px 0}
+.task{font-size:clamp(46px,5vw,80px)}
+.expr i,.task i,.chain i{font-style:normal;color:var(--mut);margin:0 .12em}
+i.en{font-size:.45em}
+.chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.15em;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:clamp(40px,4.2vw,66px)}
+.chain.sm{font-size:clamp(32px,3vw,46px)}
+.txt{font-size:clamp(20px,2vw,27px);font-weight:700;margin:6px 0}
+/* steps & strips (uitleg) */
+.stp{margin-top:18px}.stp.nw{animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.st{display:flex;gap:16px;align-items:flex-start}
+.sn{flex:none;width:50px;height:50px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 27px/1 'Baloo 2',system-ui,sans-serif;margin-top:2px}
+.sb{flex:1}
+.sh{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:clamp(26px,2.6vw,38px);line-height:1.15;margin:4px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;align-items:flex-start}
+.chip{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:6px 14px;border-radius:14px;background:#f3e6dc;font:800 clamp(30px,3vw,42px)/1.1 'Baloo 2',system-ui,sans-serif;color:var(--ink);border:3px solid transparent}
+.chip small{font:700 14px/1.2 Nunito,sans-serif;color:var(--mut)}
+.chip.yes{background:var(--green);color:#fff}.chip.yes small{color:#e8f5ee}
+.chip.no{opacity:.55}
+.chip.x{opacity:.45;text-decoration:line-through;border-color:#e9b3bc}
+button.chip{cursor:pointer;min-height:64px}button.chip:hover:not(:disabled){border-color:var(--gold)}
+button.chip:disabled{cursor:default}
+.muls{font:800 clamp(30px,3vw,44px)/1.2 'Baloo 2',system-ui,sans-serif;margin:6px 0;display:flex;align-items:center;gap:.3em;flex-wrap:wrap}
+.step{display:inline-grid;grid-template-columns:auto auto auto;grid-template-areas:"t t t" "a e b" "u u u";align-items:center;justify-items:center;column-gap:.25em;line-height:1.1;font-size:clamp(36px,3.6vw,56px)}
+.step .t{grid-area:t}.step .u{grid-area:u}.step .a{grid-area:a}.step .b{grid-area:b}
+.step .e{grid-area:e;font-style:normal;color:var(--mut);font-family:'Baloo 2',system-ui,sans-serif;font-weight:800}
+.step .t,.step .u{font-size:.5em;color:var(--red);font-weight:800;white-space:nowrap;font-family:Nunito,sans-serif}
+.steps{display:flex;flex-wrap:wrap;gap:14px 60px;align-items:center;margin:6px 0}
+.strips{display:grid;gap:12px;margin:12px 0;max-width:1000px}
+.srow{display:grid;grid-template-columns:clamp(70px,8vw,120px) minmax(0,1fr);align-items:center;gap:14px}
+.slab{text-align:right;font-size:clamp(28px,2.8vw,42px)}
+.strip{position:relative;height:clamp(46px,5.5vh,64px);border-radius:10px;background:#f6ece4;box-shadow:inset 0 0 0 3px #c9a98f;overflow:hidden}
+.sg{position:absolute;top:0;bottom:0}
+.sg.c1{background:linear-gradient(180deg,#8a5030,var(--c1) 55%,#4e2914)}
+.sg.c2{background:linear-gradient(180deg,#e9b878,var(--c2) 55%,#b97a3a)}
+.ln{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#2a1410}
+.ln.fine{width:2px;margin-left:-1px;background:#fff9;box-shadow:0 0 0 1px #2a141055;animation:cut .7s ease-out both}
+@keyframes cut{from{transform:scaleY(0)}}
+.ok{background:#e8f5ee;border-left:10px solid var(--green);border-radius:12px;padding:12px 18px}
+.errs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.err-c{background:var(--pink);border-radius:16px;padding:14px;text-align:center;position:relative}
+.err-c.good{background:#e8f5ee}
+.err-c p{margin:6px 0 0;font-weight:700;font-size:clamp(17px,1.6vw,21px)}
+.err-c .x{position:absolute;top:8px;left:12px;font:800 30px/1 'Baloo 2',system-ui,sans-serif;color:var(--red)}.err-c.good .x{color:var(--green)}
+.ubar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+#ucount{flex:1;text-align:center;color:var(--mut);font-weight:700}
+/* oefenen */
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.help{background:#ffffff14;border-radius:20px;padding:18px;position:sticky;top:12px}
+.help h3{font-size:24px;margin-bottom:8px}
+.help ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.help li{display:flex;gap:10px}.help li b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-family:'Baloo 2',system-ui,sans-serif}
+.help small{display:block;color:#f6d3d9;font-size:15px}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-weight:800;flex-wrap:wrap}
+.pst{border:2px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:14px}
+.pst.cur{border-color:var(--gold);background:#fffaf0}
+.pst.done{background:#f7fbf8;border-color:#cfe8da}
+.pst h3{font-size:clamp(22px,2.2vw,30px);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pst h3 .sn{width:38px;height:38px;font-size:22px;margin:0}
+.pst.done h3 .sn{background:var(--green)}
+.pst p{margin:4px 0;font-weight:700;font-size:19px}
+.num{width:2.6em;text-align:center;font:800 1em/1 'Baloo 2',system-ui,sans-serif;border:3px solid var(--line);border-radius:12px;padding:2px 4px;color:var(--ink);background:#fff}
+.num.bad{border-color:var(--red);background:#fde1e6}
+.num:disabled{background:#eef6f1;border-color:#cfe8da;color:var(--green)}
+.fin{display:inline-flex;flex-direction:column;align-items:center;gap:4px;vertical-align:middle}
+.fin hr{width:100%;min-width:2.4em;border:0;border-top:.09em solid var(--ink);margin:0}
+.free{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3em 1em;font:800 clamp(40px,4.4vw,68px)/1 'Baloo 2',system-ui,sans-serif;margin:16px 0}
+.free .pair{display:inline-flex;align-items:center;gap:.25em}
+.free i{font-style:normal;color:var(--mut)}
+.msg{margin-top:12px;border-radius:14px;padding:12px 16px;font-weight:800;font-size:clamp(18px,1.8vw,22px)}
+.msg.no{background:#fde1e6;color:#8d0a20}.msg.ok{background:#e8f5ee;color:#1d5c3a}.msg.tip{background:#fff3cf;color:#6a4a00}
+.msg .fr.s{font-size:1.05em}
+.win{text-align:center;padding:10px 0}
+.win h2{font-size:clamp(34px,4vw,52px);color:var(--green)}
+.mc{display:grid;gap:10px;margin-top:12px}
+.mc button{text-align:left;min-height:56px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:19px;padding:8px 16px}
+.mc button:hover{border-color:var(--gold)}
+.mc button.no{border-color:var(--red);background:#fde1e6}
+.paks{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:14px 0}
+.pak{position:relative;border:0;cursor:pointer;background:var(--k);border-radius:16px;padding:20px 18px;box-shadow:0 7px 0 #0003;font-size:clamp(36px,3.6vw,54px)}
+.pak::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;margin-left:-6px;background:var(--gold)}
+.pak::after{content:"";position:absolute;top:50%;left:0;right:0;height:12px;margin-top:-6px;background:var(--gold)}
+.pak .tag{position:relative;z-index:1;display:block;background:#fff;color:var(--ink);border-radius:12px;padding:.04em .26em}
+.pak:disabled{opacity:.3;cursor:default}
+.slots{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font:800 clamp(34px,3.4vw,50px)/1 'Baloo 2',system-ui,sans-serif;min-height:110px}
+.slot{min-width:90px;min-height:100px;border:3px dashed var(--line);border-radius:14px;display:grid;place-items:center}
+.slots i{font-style:normal;color:var(--mut)}
+@media(max-width:980px){.lay{grid-template-columns:1fr}.help{position:static}.modes{grid-template-columns:1fr}.errs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* app: namen, tabs, juf */
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.nm{display:flex;align-items:center;gap:10px;min-height:64px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:800 21px/1.1 'Baloo 2',system-ui,sans-serif;padding:8px 14px;box-shadow:0 5px 0 #0003;text-align:left}
+.nm span{font-size:28px}.nm:hover{outline:3px solid var(--gold)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.codecard{display:flex;flex-wrap:wrap;gap:12px;align-items:center;max-width:620px}
+.code{font:800 34px/1 'Baloo 2',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;width:9em;padding:10px 14px;border:3px solid var(--line);border-radius:14px;color:var(--ink)}
+.me{background:#ffffff1f;border-radius:999px;padding:6px 14px;font-weight:800}
+.sync{font-size:14px;color:#cfe8da;font-weight:700}.sync.bad{color:#ffb3bf}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{border:0;border-radius:999px;min-height:46px;padding:6px 18px;font:800 18px 'Baloo 2',system-ui,sans-serif;background:#ffffff26;color:#fff}
+.tabs button small{font:700 14px Nunito,sans-serif;opacity:.85;margin-left:4px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.tabs button:disabled{opacity:.45;cursor:default}
+.login{display:grid;gap:12px;max-width:460px}
+.login label{display:grid;gap:4px;font-weight:800}
+.login input{font:600 18px Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink)}
+.dtop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+.dtop label{display:flex;gap:8px;align-items:center;font-weight:800}
+.dtop select{font:700 17px Nunito,sans-serif;border-radius:10px;border:0;padding:8px 10px;min-height:44px;color:var(--ink)}
+.linkrow{color:#f6d3d9;font-size:15px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.linkrow code{background:#0003;border-radius:8px;padding:3px 8px;overflow-wrap:anywhere}
+.btn.small{min-height:38px;padding:4px 12px;font-size:15px}
+.sumrow{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:4px 0 12px;font-size:17px}
+.sumrow b{font:800 24px 'Baloo 2',system-ui,sans-serif;color:var(--gold2)}.sumrow .red b{color:#ff9fb0}
+.dcard{padding:18px}
+.dh{font-size:22px;margin-bottom:8px}
+.fsums{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fsum{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:6px 12px;font-weight:700;min-height:42px}
+.fsum b{color:var(--red);font-size:19px}.fsum.on{border-color:var(--red);background:#fde1e6}
+.dbulk{margin:14px 0 8px;font-size:15px}
+.dt{width:100%;border-collapse:collapse;font-size:15px}
+.dt th{text-align:left;color:var(--mut);font-size:13px;padding:6px 8px;border-bottom:2px solid var(--line)}
+.dt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.dt tr.vast td{background:#fde1e6}
+.dt tr.idle td:first-child{opacity:.55}
+.fcs{max-width:300px}
+.fc{display:inline-block;background:#f3e6dc;border-radius:8px;padding:1px 7px;margin:2px;font-size:13px;font-weight:700}
+.fc.on{background:#fde1e6;color:var(--red)}
+.badge{display:inline-block;border-radius:8px;padding:1px 7px;font-size:12px;font-weight:800}
+.badge.ok{background:#e8f5ee;color:#1d5c3a}.badge.no{background:var(--red);color:#fff}
+.seg2{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.seg2 button{border:0;background:#fff;color:var(--ink);font-weight:800;padding:6px 10px;min-height:38px;font-size:14px}
+.seg2 button[aria-pressed=true]{background:var(--c1);color:#fff}
+.tg{border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:800;min-height:38px;padding:4px 12px;color:var(--ink)}
+.tg[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.tg:disabled{opacity:.8;cursor:default}
+.muted{color:var(--mut)}.small{font-size:14px}
+.scroll{overflow-x:auto}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="btn ghost" data-a="home" id="homeBtn" hidden>Terug</button>
+  <h1 id="ttl">De Wiskundefabriek</h1>
+  <span id="who"></span><span id="sync" class="sync" hidden></span>
+  <span class="sp"></span>
+  <div class="letters" id="letters" aria-label="Verdiende chocoladeletters"></div>
+</header>
+<div class="wrap" id="app"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gcd=(a,b)=>b?gcd(b,a%b):a, lcm=(a,b)=>a/gcd(a,b)*b;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const F=(n,d,c='')=>`<span class="fr ${c}"><span>${n}</span><span>${d}</span></span>`;
+const STEP=(a,b,c,d,op,k)=>`<span class="step"><span class="t">${op} ${k} →</span><span class="a">${F(a,b)}</span><i class="e">=</i><span class="b">${F(c,d)}</span><span class="u">${op} ${k} →</span></span>`;
+const SING={2:'helften',3:'derden',4:'vierden',5:'vijfden',6:'zesden',8:'achtsten',9:'negenden',10:'tienden',12:'twaalfden',14:'veertienden',15:'vijftienden',18:'achttienden',20:'twintigsten',21:'eenentwintigsten',24:'vierentwintigsten',30:'dertigsten'};
+const st=(n,h,b)=>`<div class="st"><span class="sn">${n}</span><div class="sb"><p class="sh">${h}</p>${b}</div></div>`;
+function strip(label,segs,lines){
+  const ln=lines.map(([d,c])=>d>1&&d<=40?Array.from({length:d-1},(_,k)=>`<i class="ln ${c||''}" style="left:${((k+1)/d*100).toFixed(3)}%"></i>`).join(''):'').join('');
+  return `<div class="srow"><div class="slab">${label}</div><div class="strip">${segs.map(([a,b,c])=>`<span class="sg ${c}" style="left:${(a*100).toFixed(3)}%;width:${((b-a)*100).toFixed(3)}%"></span>`).join('')}${ln}</div></div>`;
+}
+const reduced=(n,d)=>n>0&&n<d&&gcd(n,d)===1;
+const num=(n,d)=>{for(let t=0;t<50;t++){const x=rnd(1,d-1);if(reduced(x,d))return x}return 1};
+
+/* ---------- pairs by level ---------- */
+const PAIRS={
+  1:[[2,4],[2,6],[3,6],[2,8],[4,8],[3,9],[5,10],[4,12],[6,12],[3,12],[2,10]],
+  2:[[2,3],[2,5],[3,4],[3,5],[4,5],[2,7],[3,7]],
+  3:[[4,6],[6,8],[6,9],[4,10],[8,12],[6,10],[10,4],[9,6]]
+};
+function genPair(level){
+  const [x,y]=shuf(pick(PAIRS[level]));
+  const a=num(0,x),c=num(0,y),L=lcm(x,y);
+  return{a,b:x,c,d:y,L,k1:L/x,k2:L/y};
+}
+
+/* ---------- uitleg ---------- */
+function newU(a,b,c,d){const L=lcm(b,d);U={a,b,c,d,L,k1:L/b,k2:L/d,rc:1,fresh:false}}
+function uSteps(){
+  const{a,b,c,d,L,k1,k2}=U,mx=Math.max(b,d),mn=Math.min(b,d),ch=[];
+  for(let v=mx;v<=L;v+=mx)ch.push(`<span class="chip ${v===L?'yes':'no'}">${v}<small>${v===L?`✓ ook in de tafel van ${mn}`:`niet in de tafel van ${mn}`}</small></span>`);
+  const w=k1>1?{x:a,y:b,k:k1}:{x:c,y:d,k:k2};
+  return[
+    `<div class="expr">${F(a,b)}<i class="en">en</i>${F(c,d)}</div><p class="txt c">Gelijknamig maken = zorgen dat beide breuken <b>dezelfde noemer</b> krijgen.<br>Dat doen we altijd in 3 stappen.</p>`,
+    st(1,'Zoek de gemeenschappelijke noemer.',`<p class="txt">Zeg de tafel van de <b>grootste</b> noemer (${mx}) op, tot je een getal vindt dat ook in de tafel van ${mn} zit.</p><div class="chips">${ch.join('')}</div><p class="txt">De nieuwe noemer is <b class="hl">${L}</b>.</p>`),
+    st(2,'Hoeveel keer?',`<p class="txt">Met welk getal moet je elke noemer vermenigvuldigen om ${L} te krijgen?</p><div class="muls">${b} × <span class="hl">${k1}</span> = ${L}</div><div class="muls">${d} × <span class="hl">${k2}</span> = ${L}</div>`),
+    st(3,'Teller ook!',`<p class="txt">Wat je met de noemer doet, doe je ook met de teller.</p><div class="steps">${STEP(a,b,a*k1,L,'×',k1)}${STEP(c,d,c*k2,L,'×',k2)}</div>`),
+    `<div class="ok"><div class="chain">${F(a,b)}<i>=</i>${F(a*k1,L,'hl')}<i class="en">en</i>${F(c,d)}<i>=</i>${F(c*k2,L,'hl')}</div></div>${L<=30?`<div class="strips">${strip(F(a,b,'s'),[[0,a/b,'c1']],[[L,'fine'],[b,'']])}${strip(F(c,d,'s'),[[0,c/d,'c2']],[[L,'fine'],[d,'']])}</div>`:''}<p class="txt c">Evenveel chocolade als daarnet, maar nu in even grote stukjes${SING[L]?`: ${SING[L]}`:''}.</p>`,
+    `<p class="sh">Opgelet voor deze 2 fouten</p><div class="errs">
+      <div class="err-c"><span class="x">✗</span><div class="chain sm">${F(w.x,w.y)}<i>=</i>${F(w.x,L,'bad')}</div><p>Teller vergeten. Wat je onder doet, doe je ook boven!</p></div>
+      <div class="err-c"><span class="x">✗</span><div class="chain sm">${F(w.x,w.y)}<i>=</i>${F(w.x+L-w.y,L,'bad')}</div><p>Opgeteld (+ ${L-w.y}) in plaats van vermenigvuldigd.</p></div>
+      <div class="err-c good"><span class="x">✓</span><div class="chain sm">${F(w.x,w.y)}<i>=</i>${F(w.x*w.k,L,'hl')}</div><p>Teller én noemer × ${w.k}.</p></div></div>`
+  ];
+}
+function uitlegHTML(){
+  const s=uSteps();
+  return `<div class="card" id="ucard">${s.slice(0,U.rc).map((h,i)=>`<section class="stp${U.fresh&&i===U.rc-1?' nw':''}">${h}</section>`).join('')}
+  <div class="ubar"><button class="btn ghost big" data-a="uprev" style="color:var(--ink)" ${U.rc===1?'disabled':''}>Vorige</button><span id="ucount">stap ${U.rc} van ${s.length}</span>
+  ${U.rc<s.length?'<button class="btn big" data-a="unext">Volgende stap</button>':'<button class="btn big" data-a="unew">Ander voorbeeld</button>'}</div></div>`;
+}
+function afterU(){if(U.fresh&&U.rc>1){const el=document.querySelector('#ucard .stp:last-of-type');el&&el.scrollIntoView({behavior:'smooth',block:'center'})}U.fresh=false}
+
+/* ---------- oefenen: bouwstenen ---------- */
+function mkItem(level,mode){return{...genPair(level),mode,stage:1,wrong:[],v:{},bad:[],msg:'',mt:'',first:true,done:false}}
+const inp=(it,k,dis,lab)=>`<input class="num${it.bad.includes(k)?' bad':''}" data-k="${k}" inputmode="numeric" maxlength="3" autocomplete="off" value="${esc(it.v[k]??'')}" ${dis?'disabled':''} aria-label="${lab}">`;
+const msgHTML=it=>it.msg?`<div class="msg ${it.mt}" role="status">${it.msg}</div>`:'';
+const pst=(n,h,body,state)=>`<div class="pst ${state}"><h3><span class="sn">${state==='done'?'✓':n}</span>${h}</h3>${body}</div>`;
+function helpBody(it){
+  const{a,b,c,d,L,k1,k2}=it,mx=Math.max(b,d),mn=Math.min(b,d),s=it.stage;
+  let h='';
+  const ch=[];for(let j=1;j<=6;j++){const v=mx*j;ch.push(`<button class="chip ${s>1&&v===L?'yes':it.wrong.includes(v)?'x':''}" data-a="chip" data-v="${v}" ${s>1||it.wrong.includes(v)?'disabled':''}>${v}</button>`)}
+  h+=pst(1,'Zoek de gemeenschappelijke noemer',`<p>Dit is de tafel van <b>${mx}</b>. Klik op het eerste getal dat ook in de tafel van <b>${mn}</b> zit.</p><div class="chips">${ch.join('')}</div>${s>1?`<p>De nieuwe noemer is <b class="hl">${L}</b>.</p>`:''}`,s===1?'cur':'done');
+  if(s>=2)h+=pst(2,'Hoeveel keer?',`<p>Met welk getal vermenigvuldig je de noemer om ${L} te krijgen?</p><div class="muls">${b} × ${inp(it,'k1',s>2,`${b} maal hoeveel is ${L}`)} = ${L}</div><div class="muls">${d} × ${inp(it,'k2',s>2,`${d} maal hoeveel is ${L}`)} = ${L}</div>${s===2?'<button class="btn big" data-a="c2" data-primary>Controleer</button>':''}`,s===2?'cur':'done');
+  if(s>=3)h+=pst(3,'Teller ook!',`<p>Wat je met de noemer doet, doe je ook met de teller.</p><div class="muls">${a} × ${k1} = ${inp(it,'t1',s>3,`${a} maal ${k1}`)}</div><div class="muls">${c} × ${k2} = ${inp(it,'t2',s>3,`${c} maal ${k2}`)}</div>${s===3?'<button class="btn big" data-a="c3" data-primary>Controleer</button>':''}`,s===3?'cur':'done');
+  return h;
+}
+const val=(it,k)=>{const n=parseInt(it.v[k],10);return Number.isFinite(n)?n:null};
+function diag(a,b,x,y){
+  if(x===null||y===null)return'leeg';
+  if(y<b||y%b!==0)return'noemer';
+  const k=y/b;if(x===a*k)return'ok';
+  if(x===a)return'teller';
+  if(x-a===y-b)return'plus';
+  return'fout';
+}
+function diagMsg(r,a,b,x,y){
+  return{noemer:`${y} zit niet in de tafel van ${b}. Bij ${F(a,b,'s')} kan dat dus niet.`,
+    teller:`Bij ${F(a,b,'s')} veranderde je de noemer, maar niet de teller. Wat je onder doet, doe je ook boven!`,
+    plus:`Bij ${F(a,b,'s')} heb je iets bijgeteld. Bij gelijknamig maken moet je <u>vermenigvuldigen</u>.`,
+    fout:`Bij ${F(a,b,'s')} klopt de teller niet: ${b} × ${y/b} = ${y}, dus ook ${a} × ${y/b}.`}[r]||'';
+}
+
+/* ---------- uitdaging: bouwstenen ---------- */
+const PCOL=['#c8102e','#2c6fbb','#2f8f5b','#e46a1f','#7b4bb7'];
+function genC(type){
+  const base={type,v:{},bad:[],msg:'',mt:'',first:true,done:false,order:[]};
+  if(type===1){ // drie breuken
+    for(;;){const L=pick([12,12,18,20,24,24]);const ds=[];for(let x=2;x<L;x++)if(L%x===0)ds.push(x);
+      const bs=shuf(ds).slice(0,3);if(bs.reduce((a,x)=>lcm(a,x),1)!==L)continue;
+      const fr=bs.map(b=>({a:num(0,b),b}));
+      return{...base,fr,L,tip:`Zoek een getal dat in de tafel van ${bs.join(', ')} zit. Begin bij de tafel van de grootste noemer.`};}
+  }
+  if(type===2){ // rangschikken
+    for(;;){const ds=[2,3,4,5,6,8,10,12];const fr=[];const seen=new Set();
+      for(let g=0;g<40&&fr.length<3;g++){const b=pick(ds),a=num(0,b),v=a/b;if(seen.has(v)||fr.some(f=>f.b===b))continue;seen.add(v);fr.push({a,b,v})}
+      if(fr.length<3)continue;const L=fr.reduce((x,f)=>lcm(x,f.b),1);if(L>24)continue;
+      return{...base,fr,L,tip:`Maak eerst alle drie gelijknamig met noemer ${L}. Dan vergelijk je de tellers.`};}
+  }
+  if(type===3){ // midden
+    for(;;){const ds=[2,3,4,5,6];const b=pick(ds),d=pick(ds);if(b===d)continue;const a=num(0,b),c=num(0,d);if(a*d>=c*b)continue;
+      const mn=a*d+c*b,md=2*b*d,g=gcd(mn,md);if(md/g>24)continue;
+      return{...base,a,b,c,d,mn:mn/g,md:md/g,tip:`Maak eerst gelijknamig. Ligt er geen teller tussen? Maak de noemer dan nog eens 2 keer zo groot.`};}
+  }
+  if(type===4){ // Piets fout
+    const p=genPair(pick([2,3]));const kind=pick(['teller','plus','ok']);
+    const w=(x,y,k)=>kind==='teller'?x:kind==='plus'?x+p.L-y:x*k;
+    return{...base,...p,kind,w1:w(p.a,p.b,p.k1),w2:w(p.c,p.d,p.k2),tried:[]};
+  }
+  // type 5: aanvullen tot 1
+  for(;;){const p=genPair(pick([1,2,3]));if(p.L>20)continue;const A=p.a*p.k1,Cc=p.c*p.k2,R=p.L-A-Cc;if(R<1)continue;
+    return{...base,...p,R,tip:`Maak alles gelijknamig met noemer ${p.L}. Hoeveel ${SING[p.L]||'stukjes'} zijn samen 1 geheel?`};}
+}
+function cTask(it){
+  if(it.type===1)return `<h3 class="sh">Maak deze drie breuken gelijknamig.</h3><div class="free">${it.fr.map((f,i)=>`<span class="pair">${F(f.a,f.b)}<i>=</i><span class="fin">${inp(it,'n'+i,it.done,'teller')}<hr>${inp(it,'d'+i,it.done,'noemer')}</span></span>`).join('')}</div>`;
+  if(it.type===2){const placed=it.order.map(i=>it.fr[i]);
+    return `<h3 class="sh">Zet de breuken van <span class="hl">klein naar groot</span>.</h3><p class="txt">Klik ze aan in de juiste volgorde. Reken eerst op je kladblad!</p><div class="paks">${it.fr.map((f,i)=>`<button class="pak" style="--k:${PCOL[i]}" data-a="ord" data-i="${i}" ${it.order.includes(i)||it.done?'disabled':''}><span class="tag">${F(f.a,f.b)}</span></button>`).join('')}</div><div class="slots">${[0,1,2].map(j=>`<span class="slot">${placed[j]?F(placed[j].a,placed[j].b):''}</span>`).join('<i>&lt;</i>')}</div>${it.order.length&&!it.done?'<p class="c"><button class="btn ghost" data-a="ordreset" style="color:var(--ink)">Opnieuw</button></p>':''}`}
+  if(it.type===3)return `<h3 class="sh">Welke breuk ligt precies in het midden tussen ${F(it.a,it.b,'s')} en ${F(it.c,it.d,'s')}?</h3><div class="free"><span class="pair">${F(it.a,it.b)}<i>…</i><span class="fin">${inp(it,'n',it.done,'teller')}<hr>${inp(it,'d',it.done,'noemer')}</span><i>…</i>${F(it.c,it.d)}</span></div>`;
+  if(it.type===4){const opts=[['teller','Piet vergat de teller te vermenigvuldigen.'],['plus','Piet telde iets bij in plaats van te vermenigvuldigen.'],['ok','Piet deed alles juist!']];
+    return `<h3 class="sh">Piet maakte ${F(it.a,it.b,'s')} en ${F(it.c,it.d,'s')} gelijknamig. Wat vind jij ervan?</h3><div class="free"><span class="pair">${F(it.a,it.b)}<i>=</i>${F(it.w1,it.L)}</span><span class="pair">${F(it.c,it.d)}<i>=</i>${F(it.w2,it.L)}</span></div>${it.done?'':`<div class="mc">${opts.map(([k,t])=>`<button data-a="mc" data-v="${k}" class="${it.tried.includes(k)?'no':''}" ${it.tried.includes(k)?'disabled':''}>${t}</button>`).join('')}</div>`}`}
+  return `<h3 class="sh">Welke breuk ontbreekt, zodat het samen precies 1 is?</h3><div class="free"><span class="pair">${F(it.a,it.b)}<i>+</i>${F(it.c,it.d)}<i>+</i><span class="fin">${inp(it,'n',it.done,'teller')}<hr><span style="padding:2px 4px">${it.L}</span></span><i>=</i>1</span></div>`;
+}
+function cExpl(it){
+  if(it.type===1)return `<div class="steps" style="justify-content:center">${it.fr.map(f=>STEP(f.a,f.b,f.a*it.L/f.b,it.L,'×',it.L/f.b)).join('')}</div>`;
+  if(it.type===2){const so=it.fr.slice().sort((x,y)=>x.v-y.v);return `<div class="chain sm">${so.map(f=>`${F(f.a,f.b)}<span style="font-size:.6em;color:var(--mut)">(${F(f.a*it.L/f.b,it.L)})</span>`).join('<i>&lt;</i>')}</div>`}
+  if(it.type===3){const L=lcm(it.b,it.d),A=it.a*L/it.b,Cc=it.c*L/it.d,dbl=(A+Cc)%2!==0||Cc-A<2,M=dbl?2*L:L,A2=dbl?2*A:A,C2=dbl?2*Cc:Cc;
+    return `<div class="chain sm">${F(A2,M)}<i>&lt;</i>${F((A2+C2)/2,M,'hl')}<i>&lt;</i>${F(C2,M)}</div><p class="txt c">${F(it.a,it.b,'s')} = ${F(A2,M,'s')} en ${F(it.c,it.d,'s')} = ${F(C2,M,'s')}. In het midden ligt ${F((A2+C2)/2,M,'s')}${gcd((A2+C2)/2,M)>1?` = ${F(it.mn,it.md,'s')}`:''}.</p>`}
+  if(it.type===4)return `<p class="txt c">Zo is het juist:</p><div class="steps" style="justify-content:center">${STEP(it.a,it.b,it.a*it.k1,it.L,'×',it.k1)}${STEP(it.c,it.d,it.c*it.k2,it.L,'×',it.k2)}</div>`;
+  return `<div class="chain sm">${F(it.a*it.k1,it.L)}<i>+</i>${F(it.c*it.k2,it.L)}<i>+</i>${F(it.R,it.L,'hl')}<i>=</i>${F(it.L,it.L)}<i>=</i>1</div>`;
+}
+
+function freeBody(it,noHelp,act){
+  const{a,b,c,d}=it;
+  return `<p class="txt c">Maak de twee breuken gelijknamig.</p><div class="free"><span class="pair">${F(a,b)}<i>=</i><span class="fin">${inp(it,'n1',false,'teller eerste breuk')}<hr>${inp(it,'d1',false,'noemer eerste breuk')}</span></span><span class="pair">${F(c,d)}<i>=</i><span class="fin">${inp(it,'n2',false,'teller tweede breuk')}<hr>${inp(it,'d2',false,'noemer tweede breuk')}</span></span></div>
+  <div class="row">${noHelp?'':'<button class="btn ghost" data-a="tohelp" style="color:var(--ink)">Ik wil hulp (3 stappen)</button>'}<span class="sp"></span><button class="btn big" data-a="${act||'cfree'}" data-primary>Controleer</button></div>`;
+}
+const twoSteps=it=>`<div class="steps" style="justify-content:center">${STEP(it.a,it.b,it.a*it.k1,it.L,'×',it.k1)}${STEP(it.c,it.d,it.c*it.k2,it.L,'×',it.k2)}</div>`;
+function winBody(it,extra=''){
+  return `<div class="win"><h2>${pick(['Goed zo!','Super!','Knap gedaan!','Helemaal juist!'])} Een nieuwe chocoladeletter!</h2>${twoSteps(it)}${extra}<button class="btn big green" data-a="pnext" data-primary>Volgende opgave →</button></div>`;
+}
+
+/* ---------- instellingen & server ---------- */
+const CFG=window.WISKUNDE_CONFIG||{};
+const SB_URL=String(CFG.supabaseUrl||'').trim().replace(/\/+$/,''),SB_KEY=String(CFG.supabaseAnonKey||'').trim();
+const SYNC=!!(SB_URL&&SB_KEY);
+const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+const URLCODE=(()=>{try{return normCode(new URLSearchParams(location.search).get('klas'))}catch(e){return''}})();
+const SKEY='wiskundefabriek';
+let store={};try{store=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){}
+const saveStore=()=>{try{localStorage.setItem(SKEY,JSON.stringify(store))}catch(e){}};
+const klasCode=()=>normCode(CFG.klascode)||URLCODE||store.klascode||'';
+async function rpc(fn,args,token){
+  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(token||SB_KEY)},body:JSON.stringify(args||{})});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const er=new Error((j&&j.message)||'fout');er.status=r.status;throw er}
+  return j;
+}
+
+/* ---------- onderdelen (later uit te breiden) ---------- */
+const MODULES=[{id:'gelijknamig',groep:'Breuken',titel:'Gelijknamig maken',info:'Breuken dezelfde noemer geven, in 3 stappen.'}];
+const FT={teller:'Teller vergeten',plus:'Opgeteld i.p.v. ×',noemer:'Noemer niet in de tafel',ongelijk:'Noemers niet gelijk',tafel:'Verkeerd getal in de tafel',keer:'Fout bij "hoeveel keer?"',reken:'Rekenfout',uit:'Fout in de uitdaging'};
+const OEF_LV=[1,1,2,2,3,3,3],TOETS_LV=[2,3,3],UIT_T=[1,4,2,5,3,1,4,3];
+
+/* ---------- toestand ---------- */
+const S={view:'start',mod:'gelijknamig',klas:null,msg:'',back:'start'};
+let U=null,me=null,srv={route:'hulp',uitdaging:false},G=null,R={};
+let syncOk=true,pushT=0,pushing=false,again=false;
+let T=null; /* leerkracht */
+const newG=()=>({v:1,fase:null,oefen:{i:0,solved:0,first:0,more:false},toets:{i:0,klaar:false,geslaagd:false},uit:{i:0,solved:0},fouten:{},hulp:0,huidig:null,laatste:null,log:[],open:false});
+function fixG(g){const d=newG();g=g&&typeof g==='object'?g:{};for(const k in d)if(!(k in g)||typeof g[k]!==typeof d[k])g[k]=d[k];for(const k of['oefen','toets','uit'])g[k]={...d[k],...g[k]};return g}
+const pairStr=it=>`${it.a}/${it.b} en ${it.c}/${it.d}`;
+
+function push(){if(!SYNC||!me)return;clearTimeout(pushT);pushT=setTimeout(pushNow,600)}
+async function pushNow(){
+  clearTimeout(pushT);if(!SYNC||!me)return;if(pushing){again=true;return}
+  pushing=true;const who=me;
+  try{const r=await rpc('wk_bewaren',{p_code:klasCode(),p_leerling:who.id,p_onderdeel:S.mod,p_gegevens:G});syncOk=true;
+    if(me===who&&r&&(r.route!==srv.route||r.uitdaging!==srv.uitdaging)){srv={route:r.route,uitdaging:!!r.uitdaging};if(S.view==='werk')render()}}
+  catch(e){syncOk=false;pushT=setTimeout(pushNow,10000)}
+  pushing=false;syncIcon();if(again){again=false;push()}
+}
+function syncIcon(){const el=$('#sync');if(el){el.hidden=!(SYNC&&me);el.textContent=syncOk?'Bewaard':'Niet bewaard: geen verbinding';el.className='sync'+(syncOk?'':' bad')}}
+setInterval(()=>{if(S.view==='werk'&&me&&SYNC&&document.visibilityState==='visible')pushNow()},20000);
+function fout(s){G.fouten[s]=(G.fouten[s]||0)+1;if(G.huidig)G.huidig.f++;G.laatste={s,o:G.huidig?G.huidig.o:'',t:Date.now()};G.log.push({s,o:G.laatste.o,t:Date.now()});G.log=G.log.slice(-12);push()}
+function begin(o,fase){G.huidig={o,f:0,t:Date.now(),fase};push()}
+
+/* ---------- huidige opgaven ---------- */
+function curO(){if(!R.o||R.o.idx!==G.oefen.i){const lv=OEF_LV[G.oefen.i]||pick([2,3]);R.o={...mkItem(lv,G.oefen.i<3?'help':'free'),idx:G.oefen.i};begin(pairStr(R.o),'oefen')}return R.o}
+function curT(){if(!R.t||R.t.idx!==G.toets.i){R.t={...mkItem(TOETS_LV[G.toets.i]||3,'free'),idx:G.toets.i};begin(pairStr(R.t),'toets')}return R.t}
+function cStr(it){if(it.type===1)return'drie breuken: '+it.fr.map(f=>f.a+'/'+f.b).join(', ');if(it.type===2)return'rangschikken: '+it.fr.map(f=>f.a+'/'+f.b).join(', ');if(it.type===3)return`midden tussen ${it.a}/${it.b} en ${it.c}/${it.d}`;if(it.type===4)return`fout van Piet: ${it.a}/${it.b} en ${it.c}/${it.d}`;return`aanvullen tot 1: ${it.a}/${it.b} + ${it.c}/${it.d}`}
+function curC(){if(!R.c||R.c.idx!==G.uit.i){R.c={...genC(UIT_T[G.uit.i]||pick([1,2,3,4,5])),idx:G.uit.i};begin(cStr(R.c),'uit')}return R.c}
+const uitOpen=()=>srv.uitdaging||G.toets.geslaagd||G.open;
+const toetsTab=()=>srv.route==='snel'&&!G.toets.klaar;
+
+/* ---------- algemeen ---------- */
+function setLetters(word,n){$('#letters').innerHTML=word?[...word].map((ch,i)=>`<span class="lt${i<n?' on':''}">${i<n?ch:''}</span>`).join(''):''}
+function go(view){S.view=view;render();window.scrollTo(0,0)}
+function render(){
+  const v=S.view;$('#homeBtn').hidden=v==='start';
+  $('#homeBtn').textContent=v==='werk'?'Stoppen':v==='uitleg'&&S.back==='dash'?'Terug naar overzicht':'Terug';
+  const mod=MODULES.find(m=>m.id===S.mod);
+  $('#ttl').textContent=v==='werk'?`${mod.titel}`:v==='uitleg'?`Uitleg: ${mod.titel.toLowerCase()}`:v==='dash'?'Overzicht voor de juf':'De Wiskundefabriek';
+  $('#who').innerHTML=v==='werk'&&me?`<span class="me">${esc(me.symbool)} ${esc(me.naam)}</span>`:'';syncIcon();
+  if(v==='werk'){setLetters(G.fase==='uit'?'KAMPIOEN':G.fase==='oefen'?'BREUKEN':'',G.fase==='uit'?Math.min(G.uit.solved,8):Math.min(G.oefen.solved,7))}else setLetters('',0);
+  const h={start:startHTML,modules:modulesHTML,werk:werkHTML,uitleg:uitlegHTML,juf:jufHTML,dash:dashHTML}[v]();
+  $('#app').innerHTML=h;
+  if(v==='uitleg')afterU();if(v==='werk')focusFirst();
+}
+function focusFirst(){const el=[...document.querySelectorAll('#app input.num:not([disabled])')].find(i=>!i.value)||document.querySelector('#app input.num:not([disabled])');if(el)el.focus({preventScroll:true})}
+
+/* ---------- start: klascode en namen ---------- */
+function startHTML(){
+  const foot=`<div class="foot"><button class="btn ghost" data-a="uitleg">Uitleg voor het digibord</button><button class="btn ghost" data-a="juf">Voor de juf of meester</button></div>`;
+  if(!SYNC)return `<section class="hero"><h1>De Wiskundefabriek</h1><p>Oefen wiskunde en verdien chocoladeletters.</p></section><div class="card"><p class="txt">Er is geen databank ingesteld: je voortgang blijft op dit toestel.</p><button class="btn big" data-a="local">Oefenen op dit toestel</button></div>${foot}`;
+  if(!klasCode())return `<section class="hero"><h1>De Wiskundefabriek</h1><p>Tik de klascode in die je van de juf kreeg.</p></section><div class="card codecard"><input id="kc" class="code" maxlength="6" autocomplete="off" aria-label="Klascode" placeholder="KLASCODE"><button class="btn big" data-a="kcode" data-primary>Verder</button>${S.msg?`<p class="msg no">${esc(S.msg)}</p>`:''}</div>${foot}`;
+  if(!S.klas){loadKlas();return `<section class="hero"><h1>De Wiskundefabriek</h1><p>Even de klaslijst ophalen…</p></section>${foot}`}
+  const ls=S.klas.leerlingen||[];
+  return `<section class="hero"><h1>De Wiskundefabriek</h1><p>Klas ${esc(S.klas.klas.naam)}: tik op je naam.</p></section>
+  <div class="names">${ls.map(l=>`<button class="nm" data-a="pick" data-id="${esc(l.id)}"><span>${esc(l.symbool)}</span>${esc(l.naam)}</button>`).join('')}</div>
+  ${ls.length?'':'<p class="txt">In deze klas staan nog geen leerlingen.</p>'}
+  ${S.msg?`<p class="msg no">${esc(S.msg)}</p>`:''}${URLCODE||CFG.klascode?'':`<p class="foot"><button class="btn ghost" data-a="kother">Andere klascode</button></p>`}${foot}`;
+}
+async function loadKlas(){
+  try{const d=await rpc('wk_klas',{p_code:klasCode()});
+    if(!d){if(!URLCODE&&!CFG.klascode){store.klascode='';saveStore()}S.msg='Die klascode ken ik niet. Probeer het nog eens.';S.klas=null;if(!URLCODE&&!CFG.klascode)return render();S.klas={klas:{naam:'?'},leerlingen:[]}}else{S.klas=d;S.msg=''}}
+  catch(e){S.msg=e.status===404?'De databank is nog niet klaar. Juf: voer supabase-wiskunde.sql uit.':'Ik krijg geen verbinding. Probeer het zo nog eens.';S.klas={klas:{naam:''},leerlingen:[]}}
+  if(S.view==='start')render();
+}
+function modulesHTML(){
+  return `<section class="hero"><h1>Hoi ${esc(me.naam)}!</h1><p>Waar ga je vandaag mee aan de slag?</p></section><div class="modes">${MODULES.map(m=>`<button class="mode" style="--k:var(--c1)" data-a="mod" data-v="${m.id}"><span class="who">${esc(m.groep)}</span><h2>${esc(m.titel)}</h2><p>${esc(m.info)}</p><span class="go">Start →</span></button>`).join('')}</div>`;
+}
+async function openMod(id){
+  S.mod=id;R={};
+  if(!SYNC||!me){G=fixG(store.local&&store.local[id]);srv={route:'hulp',uitdaging:false}}
+  else{
+    $('#app').innerHTML='<div class="card"><p class="txt">Even je voortgang ophalen…</p></div>';
+    try{const d=await rpc('wk_laden',{p_code:klasCode(),p_leerling:me.id,p_onderdeel:id});G=fixG(d.gegevens);srv={route:d.route,uitdaging:!!d.uitdaging};syncOk=true}
+    catch(e){G=fixG(null);srv={route:'hulp',uitdaging:false};syncOk=false}
+  }
+  if(!G.fase)G.fase=srv.route==='snel'?'toets':'oefen';
+  if(G.fase==='toets'&&!toetsTab())G.fase='oefen';
+  if(G.fase==='uit'&&!uitOpen())G.fase='oefen';
+  go('werk');
+}
+
+/* ---------- werkscherm leerling ---------- */
+const help=`<aside class="help"><h3>Hulpkaart</h3><ol><li><b>1</b><div>Zoek de noemer<small>Tafel van de grootste noemer, tot je een getal vindt dat ook in de andere tafel zit.</small></div></li><li><b>2</b><div>Hoeveel keer?<small>noemer × ? = nieuwe noemer</small></div></li><li><b>3</b><div>Teller ook!<small>teller × hetzelfde getal</small></div></li></ol></aside>`;
+function werkHTML(){
+  const tabs=`<div class="tabs" role="tablist">
+   <button data-a="fase" data-v="oefen" aria-pressed="${G.fase==='oefen'}">Oefenen <small>${Math.min(G.oefen.solved,7)}/7</small></button>
+   ${toetsTab()||G.fase==='toets'?`<button data-a="fase" data-v="toets" aria-pressed="${G.fase==='toets'}">Toon het me!</button>`:''}
+   <button data-a="fase" data-v="uit" aria-pressed="${G.fase==='uit'}" ${uitOpen()?'':'disabled'}>Uitdaging ${uitOpen()?`<small>${Math.min(G.uit.solved,8)}/8</small>`:'<small>op slot</small>'}</button></div>`;
+  const body=G.fase==='toets'?toetsHTML():G.fase==='uit'?uitHTML():oefenHTML();
+  return tabs+body;
+}
+function oefenHTML(){
+  if(G.oefen.i>=7&&!G.oefen.more)return `<div class="lay"><div class="card win"><h2>Proficiat! Je hebt alle letters van BREUKEN!</h2><p class="txt">${G.oefen.first} van de 7 opgaven had je in één keer juist.</p>${uitOpen()?`<p class="txt">De <b>uitdaging</b> staat voor jou open!</p><div class="row" style="justify-content:center"><button class="btn big" data-a="fase" data-v="uit">Naar de uitdaging</button><button class="btn ghost big" data-a="pmore" style="color:var(--ink)">Nog meer oefenen</button></div>`:`<p class="txt">Oefen nog wat verder. Je juf kan de uitdaging voor jou openzetten.</p><button class="btn big" data-a="pmore">Nog meer oefenen</button>`}</div>${help}</div>`;
+  const it=curO();
+  const body=it.done?winBody(it,it.tipL?`<p class="msg tip">${it.tipL}</p>`:''):`<div class="task">${F(it.a,it.b)}<i class="en">en</i>${F(it.c,it.d)}</div>${it.mode==='help'?helpBody(it):freeBody(it)}${msgHTML(it)}`;
+  return `<div class="lay"><div class="card"><div class="meta"><span>Opgave ${G.oefen.i+1}${G.oefen.i<7?' van 7':''}</span><span>${it.mode==='help'?'Met hulp':'Zelf'}</span></div>${body}</div>${help}</div>`;
+}
+function toetsHTML(){
+  if(R.tRes==='ok')return `<div class="card win"><h2>Toon het me: gelukt!</h2><p class="txt">3 van de 3 juist, zonder fouten. De uitdaging staat voor jou open.</p><button class="btn big green" data-a="fase" data-v="uit" data-primary>Naar de uitdaging →</button></div>`;
+  if(R.tRes==='no'){const it=R.t;return `<div class="card"><h2 class="sh">Dat was nog niet helemaal juist.</h2><p class="txt">Zo moest het:</p>${twoSteps(it)}${msgHTML(it)}<p class="txt">Geen probleem! Je oefent eerst nog even met de 3 stappen.</p><button class="btn big" data-a="fase" data-v="oefen" data-primary>Verder met oefenen →</button></div>`}
+  if(!R.tGo&&G.toets.i===0)return `<div class="card"><h2 class="sh">Toon het me!</h2><p class="txt">Je krijgt 3 opgaven, zonder hulp. Heb je ze alle 3 juist, zonder één fout? Dan mag je meteen naar de uitdaging.</p><p class="txt">Neem je tijd en reken op je kladblad.</p><button class="btn big" data-a="tgo" data-primary>Ik ben klaar, start!</button></div>`;
+  const it=curT();
+  return `<div class="card"><div class="meta"><span>Toon het me: opgave ${G.toets.i+1} van 3</span><span>Zonder hulp</span></div><div class="task">${F(it.a,it.b)}<i class="en">en</i>${F(it.c,it.d)}</div>${freeBody(it,true,'tcheck')}${it.msg&&it.mt==='tip'?msgHTML(it):''}</div>`;
+}
+function uitHTML(){
+  if(G.uit.i>=8&&!G.uit.more)return `<div class="card win"><h2>Je bent een echte KAMPIOEN!</h2><p class="txt">Je hebt alle 8 uitdagingen opgelost.</p><button class="btn big" data-a="cmore">Nog meer uitdagingen</button></div>`;
+  const it=curC();const canCheck=!it.done&&it.type!==2&&it.type!==4;
+  return `<div class="card"><div class="meta"><span>Uitdaging ${G.uit.i+1}${G.uit.i<8?' van 8':''}</span>${it.tip&&!it.done?'<button class="btn ghost" data-a="ctip" style="color:var(--ink);min-height:40px">Tip</button>':''}</div>${cTask(it)}
+  ${it.done?`<div class="win"><h2>${pick(['Knap!','Sterk gedaan!','Kampioenenwerk!'])}</h2>${cExpl(it)}<button class="btn big green" data-a="cnext" data-primary>Volgende uitdaging →</button></div>`:''}
+  ${canCheck?'<div class="row"><span class="sp"></span><button class="btn big" data-a="ccheck" data-primary>Controleer</button></div>':''}${it.done?'':msgHTML(it)}</div>`;
+}
+
+/* ---------- controleren ---------- */
+function award(it){it.done=true;G.oefen.solved++;if(it.first)G.oefen.first++;G.huidig=null;push()}
+function evalFree(it){
+  const n1=val(it,'n1'),d1=val(it,'d1'),n2=val(it,'n2'),d2=val(it,'d2');it.bad=[];
+  if([n1,d1,n2,d2].includes(null))return{empty:true};
+  const r1=diag(it.a,it.b,n1,d1),r2=diag(it.c,it.d,n2,d2),m=[],kinds=new Set();
+  if(d1!==d2){m.push('De twee noemers moeten <u>gelijk</u> zijn.');it.bad.push('d1','d2');kinds.add('ongelijk')}
+  const kind=r=>r==='fout'?'reken':r;
+  if(r1!=='ok'){m.push(diagMsg(r1,it.a,it.b,n1,d1));it.bad.push(r1==='noemer'?'d1':'n1');kinds.add(kind(r1))}
+  if(r2!=='ok'){m.push(diagMsg(r2,it.c,it.d,n2,d2));it.bad.push(r2==='noemer'?'d2':'n2');kinds.add(kind(r2))}
+  return{ok:!m.length,m:[...new Set(m)],kinds:[...kinds],big:d1>it.L};
+}
+function checkFree(it){
+  const r=evalFree(it);
+  if(r.empty){it.msg='Vul eerst alle vakjes in.';it.mt='tip';return}
+  if(r.ok){if(r.big)it.tipL=`Juist! Het kan ook met een kleinere noemer: ${it.L}. Die is het handigst.`;it.msg='';return award(it)}
+  r.kinds.forEach(fout);it.first=false;it.msg=r.m.join('<br>')+'<br><small>Lukt het niet? Klik op "Ik wil hulp".</small>';it.mt='no';
+}
+function checkToets(it){
+  const r=evalFree(it);
+  if(r.empty){it.msg='Vul eerst alle vakjes in.';it.mt='tip';return}
+  if(r.ok){G.toets.i++;G.huidig=null;if(G.toets.i>=3){G.toets.klaar=true;G.toets.geslaagd=true;R.tRes='ok'}push();return}
+  r.kinds.forEach(fout);G.toets.klaar=true;G.toets.geslaagd=false;it.msg=r.m.join('<br>');it.mt='no';R.tRes='no';push();
+}
+function check2(it){
+  const k1=val(it,'k1'),k2=val(it,'k2');it.bad=[];const m=[];
+  if(k1===null||k2===null){it.msg='Vul beide vakjes in.';it.mt='tip';return}
+  if(k1!==it.k1){it.bad.push('k1');m.push(`${it.b} × ${k1} = ${it.b*k1}, en dat is niet ${it.L}. Tel verder in de tafel van ${it.b}.`)}
+  if(k2!==it.k2){it.bad.push('k2');m.push(`${it.d} × ${k2} = ${it.d*k2}, en dat is niet ${it.L}. Tel verder in de tafel van ${it.d}.`)}
+  if(m.length){fout('keer');it.first=false;it.msg=m.join('<br>');it.mt='no';return}
+  it.stage=3;it.msg='Juist! Nu de tellers.';it.mt='ok';
+}
+function check3(it){
+  const t1=val(it,'t1'),t2=val(it,'t2');it.bad=[];const m=[];let vergeten=false;
+  if(t1===null||t2===null){it.msg='Vul beide vakjes in.';it.mt='tip';return}
+  if(t1!==it.a*it.k1){it.bad.push('t1');if(t1===it.a)vergeten=true;m.push(t1===it.a?`Je liet de teller ${it.a} hetzelfde. Je moet hem ook × ${it.k1} doen!`:`${it.a} × ${it.k1} is niet ${t1}. Reken nog eens na.`)}
+  if(t2!==it.c*it.k2){it.bad.push('t2');if(t2===it.c)vergeten=true;m.push(t2===it.c?`Je liet de teller ${it.c} hetzelfde. Je moet hem ook × ${it.k2} doen!`:`${it.c} × ${it.k2} is niet ${t2}. Reken nog eens na.`)}
+  if(m.length){fout(vergeten?'teller':'reken');it.first=false;it.msg=m.join('<br>');it.mt='no';return}
+  it.msg='';award(it);
+}
+function chip(it,v){
+  const mn=Math.min(it.b,it.d);
+  if(v===it.L){it.stage=2;it.msg=`Goed zo! ${it.L} zit in de tafel van ${Math.max(it.b,it.d)} én in de tafel van ${mn}.`;it.mt='ok';return}
+  it.first=false;
+  if(v%mn===0){it.msg=`${v} zit in beide tafels, maar er is een kleiner getal. Kijk nog eens!`;it.mt='tip';return}
+  fout('tafel');it.wrong.push(v);it.msg=`${v} zit niet in de tafel van ${mn}. Probeer het volgende getal.`;it.mt='no';
+}
+function cAward(it){it.done=true;G.uit.solved++;it.msg='';G.huidig=null;push()}
+function cWrong(it,msg){it.msg=msg;it.mt='no';fout('uit')}
+function cCheck(it){
+  it.bad=[];
+  if(it.type===1){
+    const r=it.fr.map((f,i)=>({f,x:val(it,'n'+i),y:val(it,'d'+i),i}));
+    if(r.some(o=>o.x===null||o.y===null)){it.msg='Vul eerst alle vakjes in.';it.mt='tip';return}
+    const m=[];if(new Set(r.map(o=>o.y)).size>1){m.push('Alle drie de noemers moeten gelijk zijn.');r.forEach(o=>it.bad.push('d'+o.i))}
+    r.forEach(o=>{const d=diag(o.f.a,o.f.b,o.x,o.y);if(d!=='ok'){m.push(diagMsg(d,o.f.a,o.f.b,o.x,o.y));it.bad.push((d==='noemer'?'d':'n')+o.i)}});
+    if(m.length)return cWrong(it,[...new Set(m)].join('<br>'));
+    return cAward(it);
+  }
+  if(it.type===3){const x=val(it,'n'),y=val(it,'d');if(x===null||!y){it.msg='Vul teller en noemer in.';it.mt='tip';return}
+    if(x*it.md===y*it.mn)return cAward(it);
+    it.bad=['n','d'];return cWrong(it,x*it.b<=it.a*y?'Jouw breuk is te klein.':(x*it.d>=it.c*y?'Jouw breuk is te groot.':'Die ligt er wel tussen, maar niet precies in het midden.'))}
+  if(it.type===5){const x=val(it,'n');if(x===null){it.msg='Vul de teller in.';it.mt='tip';return}
+    if(x===it.R)return cAward(it);it.bad=['n'];return cWrong(it,`Nog niet juist. Hoeveel ${SING[it.L]||'stukjes'} heb je al?`)}
+}
+
+/* ---------- leerkracht ---------- */
+function jufHTML(){
+  return `<section class="hero"><h1>Voor de juf of meester</h1><p>Meld je aan met je leerkrachtaccount (hetzelfde als in Robbie in Robotland).</p></section>
+  <div class="card login"><label>E-mailadres<input id="je" type="email" autocomplete="username"></label><label>Wachtwoord<input id="jp" type="password" autocomplete="current-password"></label><button class="btn big" data-a="login" data-primary>Aanmelden</button>${S.msg?`<p class="msg no">${esc(S.msg)}</p>`:''}</div>`;
+}
+async function auth(body,grant){
+  const r=await fetch(SB_URL+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.access_token)throw new Error('login');return j;
+}
+async function tcall(fn,args){
+  try{return await rpc(fn,args,T.tok)}
+  catch(e){if(e.status!==401||!T.ref)throw e;const j=await auth({refresh_token:T.ref},'refresh_token');T.tok=j.access_token;T.ref=j.refresh_token;saveT();return rpc(fn,args,T.tok)}
+}
+function saveT(){try{sessionStorage.setItem(SKEY+'-juf',JSON.stringify({tok:T.tok,ref:T.ref}))}catch(e){}}
+async function login(){
+  const email=($('#je').value||'').trim(),password=$('#jp').value||'';if(!email||!password)return;
+  try{const j=await auth({email,password},'password');T={tok:j.access_token,ref:j.refresh_token,klassen:[],code:'',data:null,sort:'naam',filter:'',when:0};saveT();await startDash()}
+  catch(e){S.msg='Aanmelden lukte niet. Kijk je e-mailadres en wachtwoord na.';render()}
+}
+async function startDash(){
+  try{const r=await fetch(SB_URL+'/rest/v1/klassen?select=naam,code&order=naam',{headers:{apikey:SB_KEY,Authorization:'Bearer '+T.tok}});T.klassen=r.ok?await r.json():[]}catch(e){T.klassen=[]}
+  if(!T.code)T.code=(T.klassen.find(k=>k.code===klasCode())||T.klassen[0]||{}).code||klasCode();
+  S.msg='';go('dash');poll();
+}
+async function poll(){
+  clearTimeout(T&&T.pt);if(!T||S.view!=='dash')return;
+  try{T.data=await tcall('wk_overzicht',{p_code:T.code,p_onderdeel:S.mod});T.err='';T.when=Date.now()}
+  catch(e){T.err=e.status===403||e.status===401?'Dit account staat niet in de lijst leerkrachten.':'Geen verbinding: ik probeer het opnieuw.'}
+  if(S.view==='dash'&&!document.querySelector('#app .busy'))render();
+  T.pt=setTimeout(poll,5000);
+}
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?'net nu':s<3600?Math.round(s/60)+' min geleden':Math.round(s/3600)+' u geleden'};
+function stat(l){
+  const g=l.gegevens||{},h=g.huidig,now=Date.now(),act=l.bijgewerkt?now-Date.parse(l.bijgewerkt):Infinity;
+  const fouten=g.fouten||{},nf=Object.values(fouten).reduce((a,b)=>a+b,0);
+  const actief=act<10*60e3;
+  const vast=!!(h&&actief&&(h.f>=3||now-h.t>5*60e3));
+  let waar='Nog niet gestart';
+  if(g.fase==='oefen')waar=`Oefenen ${Math.min(g.oefen.solved,7)}/7`+(g.oefen.i>=7?' · klaar':'');
+  if(g.fase==='toets')waar=`Toon het me ${g.toets.i}/3`;
+  if(g.fase==='uit')waar=`Uitdaging ${Math.min(g.uit.solved,8)}/8`;
+  return{g,h,fouten,nf,actief,vast,waar,started:!!g.fase};
+}
+function dashHTML(){
+  if(!T)return jufHTML();
+  const d=T.data,mods=MODULES.map(m=>`<option value="${m.id}" ${m.id===S.mod?'selected':''}>${esc(m.groep)}: ${esc(m.titel)}</option>`).join('');
+  const kl=T.klassen.map(k=>`<option value="${esc(k.code)}" ${k.code===T.code?'selected':''}>${esc(k.naam)}</option>`).join('');
+  const link=location.origin+location.pathname+'?klas='+encodeURIComponent(T.code);
+  let head=`<div class="dtop"><label>Klas <select data-a="dklas">${kl||`<option>${esc(T.code)}</option>`}</select></label><label>Onderdeel <select data-a="dmod">${mods}</select></label><span class="sp"></span><button class="btn ghost" data-a="uitleg">Uitleg op het digibord</button><button class="btn ghost" data-a="logout">Afmelden</button></div>
+  <p class="linkrow">Link voor de leerlingen: <code>${esc(link)}</code> <button class="btn ghost small" data-a="copy" data-v="${esc(link)}">Kopieer</button></p>`;
+  if(T.err)head+=`<p class="msg no">${esc(T.err)}</p>`;
+  if(!d)return head+'<div class="card"><p class="txt">Overzicht ophalen…</p></div>';
+  const rows=d.leerlingen.map(l=>({l,s:stat(l)}));
+  const cnt=(f)=>rows.filter(f).length;
+  const sum={};rows.forEach(({s})=>{for(const[k,v]of Object.entries(s.fouten))if(v>0){sum[k]=sum[k]||{n:0,tot:0};sum[k].n++;sum[k].tot+=v}});
+  const sumHTML=Object.entries(sum).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<button class="fsum${T.filter===k?' on':''}" data-a="filter" data-v="${k}"><b>${v.n}</b> lln · ${esc(FT[k]||k)} <small>(${v.tot}×)</small></button>`).join('')||'<span class="muted">Nog geen fouten.</span>';
+  let list=rows.slice();
+  if(T.filter)list=list.filter(r=>(r.s.fouten[T.filter]||0)>0);
+  if(T.sort==='hulp')list.sort((a,b)=>(b.s.vast-a.s.vast)||(b.s.nf-a.s.nf));
+  const tr=list.map(({l,s})=>{const g=s.g,lt=g.laatste;
+    const fc=Object.entries(s.fouten).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="fc${k===T.filter?' on':''}">${esc(FT[k]||k)} <b>${v}</b></span>`).join('')||'<span class="muted">geen</span>';
+    const toets=g.toets&&g.toets.klaar?(g.toets.geslaagd?'<span class="badge ok">toets ✓</span>':'<span class="badge no">toets ✗</span>'):'';
+    const vast=s.vast?`<span class="badge no">${s.h.f>=3?'zit vast':'al '+Math.round((Date.now()-s.h.t)/60000)+' min bezig'}</span>`:'';
+    const nu=s.h&&s.actief?`<small class="muted">nu: ${esc(s.h.o)}</small>`:'';
+    return `<tr class="${s.vast?'vast':''}${s.started&&!s.actief?' idle':''}"><td><b>${esc(l.symbool)} ${esc(l.naam)}</b>${g.hulp?`<br><small class="muted">${g.hulp}× hulp gevraagd</small>`:''}</td>
+    <td><div class="seg2"><button data-a="route" data-id="${esc(l.id)}" data-v="hulp" aria-pressed="${l.route==='hulp'}">Met hulp</button><button data-a="route" data-id="${esc(l.id)}" data-v="snel" aria-pressed="${l.route==='snel'}">Snel</button></div></td>
+    <td>${esc(s.waar)} ${toets} ${vast}<br>${nu}</td><td class="fcs">${fc}</td>
+    <td>${lt?`${esc(FT[lt.s]||lt.s)}<br><small class="muted">${esc(lt.o)} · ${ago(lt.t)}</small>`:'<span class="muted">–</span>'}</td>
+    <td><button class="tg" data-a="uit" data-id="${esc(l.id)}" aria-pressed="${!!(l.uitdaging||(g.toets&&g.toets.geslaagd)||g.open)}" ${(g.toets&&g.toets.geslaagd)||g.open?'disabled title="Zelf verdiend"':''}>${l.uitdaging||(g.toets&&g.toets.geslaagd)||g.open?'open':'dicht'}</button></td>
+    <td><button class="btn ghost small" data-a="wis" data-id="${esc(l.id)}" data-n="${esc(l.naam)}">Wissen</button></td></tr>`}).join('');
+  return head+`<div class="sumrow"><span><b>${cnt(r=>r.s.g.fase==='oefen')}</b> oefenen</span><span><b>${cnt(r=>r.s.g.fase==='toets')}</b> toon-het-me</span><span><b>${cnt(r=>r.s.g.fase==='uit')}</b> uitdaging</span><span class="${cnt(r=>r.s.vast)?'red':''}"><b>${cnt(r=>r.s.vast)}</b> zitten vast</span><span><b>${cnt(r=>!r.s.started)}</b> nog niet gestart</span><span class="sp"></span><small class="muted">Bijgewerkt ${new Date(T.when).toLocaleTimeString('nl-BE')}</small></div>
+  <div class="card dcard"><h3 class="dh">Welke fouten komen het meest voor?</h3><div class="fsums">${sumHTML}${T.filter?'<button class="btn ghost small" data-a="filter" data-v="">Toon iedereen</button>':''}</div>
+  <div class="row dbulk"><span class="muted">Hele klas:</span><button class="btn ghost small" data-a="allroute" data-v="hulp">Iedereen met hulp</button><button class="btn ghost small" data-a="allroute" data-v="snel">Iedereen snel</button><button class="btn ghost small" data-a="alluit" data-v="1">Uitdaging voor iedereen open</button><button class="btn ghost small" data-a="alluit" data-v="0">Uitdaging dicht</button><span class="sp"></span><label class="muted"><input type="checkbox" data-a="sort" ${T.sort==='hulp'?'checked':''}> Eerst wie hulp nodig heeft</label></div>
+  <div class="scroll"><table class="dt"><thead><tr><th>Leerling</th><th>Route</th><th>Waar?</th><th>Fouten</th><th>Laatste fout</th><th>Uitdaging</th><th></th></tr></thead><tbody>${tr}</tbody></table></div>
+  <p class="muted small">Met hulp: 7 oefenopgaven, de eerste 3 met hulp in 3 stappen. Snel: eerst de toon-het-me-toets (3 opgaven zonder hulp en zonder fouten); lukt die, dan gaat de uitdaging vanzelf open. Wie bij het oefenen 5 van de 7 in één keer juist heeft, krijgt de uitdaging ook vanzelf. "Zit vast": 3 fouten op dezelfde opgave of langer dan 5 minuten bezig.</p></div>`;
+}
+async function tset(id,route,uit){
+  try{await tcall('wk_instellen',{p_code:T.code,p_onderdeel:S.mod,p_leerling:id,p_route:route,p_uitdaging:uit});}catch(e){T.err='Opslaan lukte niet. Probeer het nog eens.'}
+  poll();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT')return;const a=b.dataset.a;
+  if(a==='sort'){T.sort=b.checked?'hulp':'naam';render();return}
+  switch(a){
+    case'home':
+      if(S.view==='werk'){pushNow();me=null;G=null;R={};S.view='start';render()}
+      else if(S.view==='uitleg'&&S.back==='dash'&&T){S.back='start';go('dash');poll()}
+      else if(S.view==='dash'||S.view==='juf'){go('start')}
+      else if(S.view==='modules'){me=null;go('start')}
+      else go('start');
+      break;
+    case'kcode':{const c=normCode(($('#kc')||{}).value);if(c.length<4)return;store.klascode=c;saveStore();S.klas=null;S.msg='';render();break}
+    case'kother':store.klascode='';saveStore();S.klas=null;render();break;
+    case'pick':{const l=S.klas.leerlingen.find(x=>x.id===b.dataset.id);if(!l)return;me=l;if(MODULES.length===1)openMod(MODULES[0].id);else go('modules');break}
+    case'local':me=null;openMod(MODULES[0].id);break;
+    case'mod':openMod(b.dataset.v);break;
+    case'uitleg':S.back=S.view==='dash'?'dash':'start';if(!U)newU(1,4,5,6);U.rc=1;go('uitleg');break;
+    case'juf':S.msg='';if(T)startDash();else go('juf');break;
+    case'login':login();break;
+    case'logout':clearTimeout(T.pt);T=null;try{sessionStorage.removeItem(SKEY+'-juf')}catch(er){}go('start');break;
+    case'unext':U.rc++;U.fresh=true;render();break;
+    case'uprev':if(U.rc>1)U.rc--;render();break;
+    case'unew':{const p=genPair(pick([2,3,3]));newU(p.a,p.b,p.c,p.d);render();window.scrollTo(0,0);break}
+    case'fase':{const v=b.dataset.v;if(v==='uit'&&!uitOpen())return;if(v==='toets'&&!toetsTab()&&G.fase!=='toets')return;
+      if(G.fase==='toets'&&v!=='toets'&&R.tRes)R.tRes=null;G.fase=v;push();render();window.scrollTo(0,0);break}
+    case'chip':chip(curO(),+b.dataset.v);render();break;
+    case'c2':check2(curO());render();break;
+    case'c3':check3(curO());render();break;
+    case'cfree':checkFree(curO());render();break;
+    case'tohelp':{const it=curO();it.mode='help';it.stage=1;it.first=false;it.msg='';it.bad=[];G.hulp++;push();render();break}
+    case'pnext':G.oefen.i++;if(G.oefen.i===7&&G.oefen.first>=5)G.open=true;push();render();window.scrollTo(0,0);break;
+    case'pmore':G.oefen.more=true;push();render();break;
+    case'tgo':R.tGo=true;render();break;
+    case'tcheck':checkToets(curT());render();break;
+    case'ctip':{const it=curC();it.msg=it.tip;it.mt='tip';it.first=false;render();break}
+    case'ccheck':cCheck(curC());render();break;
+    case'ord':{const it=curC();it.order.push(+b.dataset.i);if(it.order.length===3){const ok=it.order.every((x,j)=>j===0||it.fr[it.order[j-1]].v<it.fr[x].v);if(ok)cAward(it);else cWrong(it,'Nog niet juist. Klik op Opnieuw en maak ze eerst gelijknamig op je kladblad.')}render();break}
+    case'ordreset':{const it=curC();it.order=[];it.msg='';render();break}
+    case'mc':{const it=curC();if(b.dataset.v===it.kind)cAward(it);else{it.tried.push(b.dataset.v);cWrong(it,'Kijk nog eens goed: reken zelf na hoe het juist moet.')}render();break}
+    case'cnext':G.uit.i++;push();render();window.scrollTo(0,0);break;
+    case'cmore':G.uit.more=true;push();render();break;
+    case'filter':T.filter=b.dataset.v;render();break;
+    case'route':tset(b.dataset.id,b.dataset.v,null);break;
+    case'uit':tset(b.dataset.id,null,b.getAttribute('aria-pressed')!=='true');break;
+    case'allroute':tset(null,b.dataset.v,null);break;
+    case'alluit':tset(null,null,b.dataset.v==='1');break;
+    case'wis':if(b.dataset.c){tcall('wk_wissen',{p_code:T.code,p_onderdeel:S.mod,p_leerling:b.dataset.id}).catch(()=>{}).then(poll)}else{b.dataset.c='1';b.textContent='Zeker?';b.classList.add('busy');setTimeout(()=>{b.classList.remove('busy')},4000)}break;
+    case'copy':try{navigator.clipboard.writeText(b.dataset.v).then(()=>{b.textContent='Gekopieerd'},()=>{})}catch(er){}break;
+  }
+});
+document.addEventListener('change',e=>{
+  const a=e.target.dataset&&e.target.dataset.a;if(!a||!T)return;
+  if(a==='dklas'){T.code=e.target.value;T.data=null;T.filter='';render();poll()}
+  if(a==='dmod'){S.mod=e.target.value;T.data=null;render();poll()}
+});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||S.view!=='werk')return;
+  const it=G.fase==='oefen'?curO():G.fase==='toets'?curT():curC();it.v[k]=e.target.value.replace(/\D/g,'');if(e.target.value!==it.v[k])e.target.value=it.v[k]});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const p=document.querySelector('#app [data-primary]:not([disabled])');if(p){e.preventDefault();p.click()}return}
+  if(S.view==='uitleg'&&!e.target.matches('input')){if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();const n=document.querySelector('[data-a=unext]');n&&n.click()}else if(e.key==='ArrowLeft'){const p=document.querySelector('[data-a=uprev]');p&&!p.disabled&&p.click()}}
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&me)pushNow()});
+/* lokaal (zonder databank) bewaren */
+setInterval(()=>{if(!SYNC&&G){store.local=store.local||{};store.local[S.mod]=G;saveStore()}},3000);
+try{const j=JSON.parse(sessionStorage.getItem(SKEY+'-juf')||'null');if(j&&j.tok&&SYNC){T={tok:j.tok,ref:j.ref,klassen:[],code:'',data:null,sort:'naam',filter:'',when:0}}}catch(e){}
+render();
+
+}
+</script>
+</body>
+</html>

@@ -111,6 +111,13 @@ button.chip:disabled{cursor:default}
 .err-c .x{position:absolute;top:8px;left:12px;font:800 30px/1 'Baloo 2',system-ui,sans-serif;color:var(--red)}.err-c.good .x{color:var(--green)}
 .ubar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
 #ucount{flex:1;text-align:center;color:var(--mut);font-weight:700}
+.nb{display:inline-block;border:.07em solid var(--red);background:#fde1e6;border-radius:.16em;padding:0 .12em;line-height:1}
+.qm{color:#b9aaa1}
+.nb:has(input){border:0;background:none;padding:0}
+.step.eq{row-gap:.08em}
+.step .u .num{font-size:1.7em;width:2em;margin:0 .1em;vertical-align:middle}
+.step .a .num,.step .b .num{font-size:.8em;width:2.2em}
+.pst .step{font-size:clamp(34px,3.4vw,52px)}
 /* oefenen */
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
 .help{background:#ffffff14;border-radius:20px;padding:18px;position:sticky;top:12px}
@@ -225,6 +232,8 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const F=(n,d,c='')=>`<span class="fr ${c}"><span>${n}</span><span>${d}</span></span>`;
 const STEP=(a,b,c,d,op,k)=>`<span class="step"><span class="t">${op} ${k} →</span><span class="a">${F(a,b)}</span><i class="e">=</i><span class="b">${F(c,d)}</span><span class="u">${op} ${k} →</span></span>`;
+const EQ=(a,b,top,L,t,u,hl='n')=>{const bx=(x,on)=>on?`<span class="nb">${x}</span>`:x;return `<span class="step eq"><span class="t">${t}</span><span class="a">${F(bx(a,hl==='t'),bx(b,hl==='n'))}</span><i class="e">=</i><span class="b">${F(bx(top,hl==='t'),bx(L,hl==='n'))}</span><span class="u">${u}</span></span>`};
+const QM='<span class="qm">?</span>';
 const SING={2:'helften',3:'derden',4:'vierden',5:'vijfden',6:'zesden',8:'achtsten',9:'negenden',10:'tienden',12:'twaalfden',14:'veertienden',15:'vijftienden',18:'achttienden',20:'twintigsten',21:'eenentwintigsten',24:'vierentwintigsten',30:'dertigsten'};
 const st=(n,h,b)=>`<div class="st"><span class="sn">${n}</span><div class="sb"><p class="sh">${h}</p>${b}</div></div>`;
 function strip(label,segs,lines){
@@ -255,8 +264,8 @@ function uSteps(){
   return[
     `<div class="expr">${F(a,b)}<i class="en">en</i>${F(c,d)}</div><p class="txt c">Gelijknamig maken = zorgen dat beide breuken <b>dezelfde noemer</b> krijgen.<br>Dat doen we altijd in 3 stappen.</p>`,
     st(1,'Zoek de gemeenschappelijke noemer.',`<p class="txt">Zeg de tafel van de <b>grootste</b> noemer (${mx}) op, tot je een getal vindt dat ook in de tafel van ${mn} zit.</p><div class="chips">${ch.join('')}</div><p class="txt">De nieuwe noemer is <b class="hl">${L}</b>.</p>`),
-    st(2,'Hoeveel keer?',`<p class="txt">Met welk getal moet je elke noemer vermenigvuldigen om ${L} te krijgen?</p><div class="muls">${b} × <span class="hl">${k1}</span> = ${L}</div><div class="muls">${d} × <span class="hl">${k2}</span> = ${L}</div>`),
-    st(3,'Teller ook!',`<p class="txt">Wat je met de noemer doet, doe je ook met de teller.</p><div class="steps">${STEP(a,b,a*k1,L,'×',k1)}${STEP(c,d,c*k2,L,'×',k2)}</div>`),
+    st(2,'Hoeveel keer?',`<p class="txt">Laat de breuk staan en vermenigvuldig de <b>noemer</b>, tot je de gemeenschappelijke noemer ${L} krijgt.</p><div class="steps">${EQ(a,b,QM,L,'',`noemer × ${k1} →`)}${EQ(c,d,QM,L,'',`noemer × ${k2} →`)}</div><p class="txt">${b} × <span class="hl">${k1}</span> = ${L} en ${d} × <span class="hl">${k2}</span> = ${L}</p>`),
+    st(3,'Teller ook!',`<p class="txt">Wat je met de noemer doet, doe je ook met de <b>teller</b>.</p><div class="steps">${EQ(a,b,a*k1,L,`teller × ${k1} →`,`noemer × ${k1} →`,'t')}${EQ(c,d,c*k2,L,`teller × ${k2} →`,`noemer × ${k2} →`,'t')}</div>`),
     `<div class="ok"><div class="chain">${F(a,b)}<i>=</i>${F(a*k1,L,'hl')}<i class="en">en</i>${F(c,d)}<i>=</i>${F(c*k2,L,'hl')}</div></div>${L<=30?`<div class="strips">${strip(F(a,b,'s'),[[0,a/b,'c1']],[[L,'fine'],[b,'']])}${strip(F(c,d,'s'),[[0,c/d,'c2']],[[L,'fine'],[d,'']])}</div>`:''}<p class="txt c">Evenveel chocolade als daarnet, maar nu in even grote stukjes${SING[L]?`: ${SING[L]}`:''}.</p>`,
     `<p class="sh">Opgelet voor deze 2 fouten</p><div class="errs">
       <div class="err-c"><span class="x">✗</span><div class="chain sm">${F(w.x,w.y)}<i>=</i>${F(w.x,L,'bad')}</div><p>Teller vergeten. Wat je onder doet, doe je ook boven!</p></div>
@@ -282,8 +291,8 @@ function helpBody(it){
   let h='';
   const ch=[];for(let j=1;j<=6;j++){const v=mx*j;ch.push(`<button class="chip ${s>1&&v===L?'yes':it.wrong.includes(v)?'x':''}" data-a="chip" data-v="${v}" ${s>1||it.wrong.includes(v)?'disabled':''}>${v}</button>`)}
   h+=pst(1,'Zoek de gemeenschappelijke noemer',`<p>Dit is de tafel van <b>${mx}</b>. Klik op het eerste getal dat ook in de tafel van <b>${mn}</b> zit.</p><div class="chips">${ch.join('')}</div>${s>1?`<p>De nieuwe noemer is <b class="hl">${L}</b>.</p>`:''}`,s===1?'cur':'done');
-  if(s>=2)h+=pst(2,'Hoeveel keer?',`<p>Met welk getal vermenigvuldig je de noemer om ${L} te krijgen?</p><div class="muls">${b} × ${inp(it,'k1',s>2,`${b} maal hoeveel is ${L}`)} = ${L}</div><div class="muls">${d} × ${inp(it,'k2',s>2,`${d} maal hoeveel is ${L}`)} = ${L}</div>${s===2?'<button class="btn big" data-a="c2" data-primary>Controleer</button>':''}`,s===2?'cur':'done');
-  if(s>=3)h+=pst(3,'Teller ook!',`<p>Wat je met de noemer doet, doe je ook met de teller.</p><div class="muls">${a} × ${k1} = ${inp(it,'t1',s>3,`${a} maal ${k1}`)}</div><div class="muls">${c} × ${k2} = ${inp(it,'t2',s>3,`${c} maal ${k2}`)}</div>${s===3?'<button class="btn big" data-a="c3" data-primary>Controleer</button>':''}`,s===3?'cur':'done');
+  if(s>=2)h+=pst(2,'Hoeveel keer?',`<p>Laat de breuk staan. Met welk getal vermenigvuldig je de <b>noemer</b> om ${L} te krijgen?</p><div class="steps">${EQ(a,b,QM,L,'',`noemer × ${inp(it,'k1',s>2,`${b} maal hoeveel is ${L}`)} →`)}${EQ(c,d,QM,L,'',`noemer × ${inp(it,'k2',s>2,`${d} maal hoeveel is ${L}`)} →`)}</div>${s===2?'<button class="btn big" data-a="c2" data-primary>Controleer</button>':''}`,s===2?'cur':'done');
+  if(s>=3)h+=pst(3,'Teller ook!',`<p>Wat je met de noemer doet, doe je ook met de <b>teller</b>. Vul de nieuwe teller in.</p><div class="steps">${EQ(a,b,inp(it,'t1',s>3,`${a} maal ${k1}`),L,`teller × ${k1} →`,`noemer × ${k1} →`,'t')}${EQ(c,d,inp(it,'t2',s>3,`${c} maal ${k2}`),L,`teller × ${k2} →`,`noemer × ${k2} →`,'t')}</div>${s===3?'<button class="btn big" data-a="c3" data-primary>Controleer</button>':''}`,s===3?'cur':'done');
   return h;
 }
 const val=(it,k)=>{const n=parseInt(it.v[k],10);return Number.isFinite(n)?n:null};

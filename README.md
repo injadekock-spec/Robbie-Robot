@@ -10,6 +10,7 @@ Leerapps voor het basisonderwijs met Robbie Robot als gids. Elke app staat in ee
 | Robbie's Schaakkasteel | [`schaken/`](schaken/) | sterke denkers vanaf 7 jaar |
 | Stiltebatterij | [`stiltebatterij/`](stiltebatterij/) | leerkracht, 5de en 6de leerjaar |
 | De Grote Pakjesnacht (Sinterklaas, maal- en deeltafels) | [`pakjesnacht/`](pakjesnacht/) | 2de – 6de leerjaar, ook als klasrace op het digibord |
+| De Wiskundefabriek (breuken: gelijknamig maken, uit te breiden) | [`wiskunde/`](wiskunde/) | 5de en 6de leerjaar, met live overzicht voor de juf |
 
 ## Online zetten (GitHub Pages)
 
@@ -62,3 +63,18 @@ Een hulpmiddel voor de leerkracht op het digibord: bij zelfstandig werken meet d
 - Groepen, leerlingennamen, instellingen en de lesgeschiedenis blijven in de browser van dat toestel (localStorage). Niets gaat naar Supabase of naar deze map.
 - Bediening via smartphone: koppel je gsm met de QR-code (Lerarenpaneel → Smartphone koppelen). De gsm opent `stiltebatterij/afstand.html` en praat met het digibord via Supabase Realtime Broadcast (geen tabellen, er wordt niets opgeslagen; de leerlingennamen gaan wel even over die verbinding). `supabase.js` (supabase-js 2.119.0) en `qrcode.js` (qrcode-generator 1.4.4, MIT) staan in de map zelf.
 - Voor de rest geen Supabase nodig. Zonder microfoon kan je alles uitproberen met *Uitproberen zonder microfoon*.
+
+## De Wiskundefabriek (wiskunde) instellen
+
+Gebruikt **hetzelfde Supabase-project, dezelfde klassen, klascodes, leerlingen en hetzelfde leerkrachtaccount** als de andere apps.
+
+1. De databank is klaar: [`wiskunde/supabase-wiskunde.sql`](wiskunde/supabase-wiskunde.sql) werd uitgevoerd. Alleen bij een nieuw Supabase-project voer je het opnieuw uit, na het Robotland-script.
+2. Geef de kinderen de link `…/wiskunde/?klas=ABC123` (met je eigen klascode). Ze tikken gewoon hun naam aan: er is geen geheime code.
+3. **Voor de juf** (onderaan het startscherm) → aanmelden. Je ziet live, om de 5 seconden bijgewerkt:
+   - per leerling waar hij zit, welke fouten hij maakt (per soort) en wie vastzit (3 fouten op dezelfde opgave of langer dan 5 minuten bezig),
+   - bovenaan welke fouten het meest voorkomen; klik op een fout om alleen die leerlingen te zien.
+4. **Route per leerling:** *Met hulp* (7 oefenopgaven, de eerste 3 met hulp in 3 stappen) of *Snel* (eerst de toon-het-me-toets: 3 opgaven zonder hulp en zonder fouten; lukt die, dan gaat de uitdaging open; bij één fout gaat het kind oefenen met hulp).
+5. De uitdaging gaat ook vanzelf open voor wie bij het oefenen 5 van de 7 in één keer juist heeft. Je kan ze ook zelf openzetten, per leerling of voor de hele klas.
+6. **Uitleg voor het digibord** staat op het startscherm en in het overzicht.
+
+Een nieuw onderdeel toevoegen: in `wiskunde/index.html` een regel bij `MODULES` met eigen oefeningen. Per onderdeel komt er in de databank een eigen rij per leerling (kolom `onderdeel`), dus voortgang en fouten blijven per onderdeel apart.

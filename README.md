@@ -11,6 +11,8 @@ Leerapps voor het basisonderwijs met Robbie Robot als gids. Elke app staat in ee
 | Stiltebatterij | [`stiltebatterij/`](stiltebatterij/) | leerkracht, 5de en 6de leerjaar |
 | De Grote Pakjesnacht (Sinterklaas, maal- en deeltafels) | [`pakjesnacht/`](pakjesnacht/) | 2de – 6de leerjaar, ook als klasrace op het digibord |
 | De Wiskundefabriek (breuken: gelijknamig maken, uit te breiden) | [`wiskunde/`](wiskunde/) | 5de en 6de leerjaar, met live overzicht voor de juf |
+| De lichtjesfabriek (kerst: patronen en herhaling) | [`lichtjesfabriek/`](lichtjesfabriek/) | 2de leerjaar |
+| De cadeaumachine (kerst: als-dan-anders) | [`cadeaumachine/`](cadeaumachine/) | 2de leerjaar |
 
 ## Online zetten (GitHub Pages)
 
@@ -78,3 +80,10 @@ Gebruikt **hetzelfde Supabase-project, dezelfde klassen, klascodes, leerlingen e
 6. **Uitleg voor het digibord** staat op het startscherm en in het overzicht.
 
 Een nieuw onderdeel toevoegen: in `wiskunde/index.html` een regel bij `MODULES` met eigen oefeningen. Per onderdeel komt er in de databank een eigen rij per leerling (kolom `onderdeel`), dus voortgang en fouten blijven per onderdeel apart.
+
+## De lichtjesfabriek en De cadeaumachine (kerst)
+
+Twee apps voor de computerhoek van het kersthoekenwerk in het 2de leerjaar. Geen Supabase en geen klascode: de voortgang (sterren per niveau) blijft in de browser van het toestel. Onderaan de kaart staat "opnieuw beginnen" om de voortgang op dat toestel te wissen. De 🔊-knop leest de opdracht voor met de Nederlandse stem van de chromebook.
+
+- `…/lichtjesfabriek/`: 16 niveaus in 6 delen (slinger afmaken, fout zoeken, code volgen, code kort maken, code verbeteren, eigen slinger).
+- `…/cadeaumachine/`: 13 niveaus in 5 delen (sorteer zelf, stel de machine in, raad de geheime regel, uitdaging met EN, jouw geheime regel met z'n tweeën). Dit is de kerstversie van de geplande app A7 De als-dan-machine.

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robbie's Kerstrit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, speels kerstverhaal voor 8-jarigen, korte zinnen
+   IDEA: een besneeuwd bordspel waarop Robbie cadeaus rondbrengt
+   PICTURE: het speelbord zelf; op de kaart een kerstboom die versierd raakt
+   COLOUR+TYPE: dennengroen, kerstrood, sneeuwwit, goud; Fredoka
+   LAYOUT: bord links, programmastrook rechts; stapelt onder 820px */
+:root{color-scheme:light dark;--bg:light-dark(#e9f3ee,#0b231b);--card:light-dark(#fff,#123629);--ink:light-dark(#173b2f,#eaf4ee);--soft:light-dark(#557568,#a9c4b7);--line:light-dark(#d3e3da,#285646);--green:#156244;--red:#d62839;--gold:#f2b632;--snow:#f6fafd}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:not-allowed;opacity:.4}
+.btn{background:var(--green);color:#fff;padding:12px 22px;font-weight:600;min-height:48px;box-shadow:0 4px 0 #0b3a28}
+.btn.red{background:var(--red);box-shadow:0 4px 0 #8f1622}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);border:2px solid var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="robbie" viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="27" ry="5" fill="#000" opacity=".16"/><rect x="45" y="60" width="10" height="6" fill="#3d72ad"/><rect x="27" y="62" width="46" height="28" rx="10" fill="#4f8fd6"/><rect x="38" y="68" width="24" height="13" rx="4" fill="#cfe6ff"/><circle cx="44" cy="74.5" r="3" fill="#d62839"/><circle cx="56" cy="74.5" r="3" fill="#f2b632"/><rect x="20" y="28" width="60" height="36" rx="14" fill="#6aa8ea"/><rect x="27" y="35" width="46" height="23" rx="10" fill="#18324a"/><circle cx="40" cy="45" r="5" fill="#7ff0ff"/><circle cx="60" cy="45" r="5" fill="#7ff0ff"/><path d="M42 52q8 5 16 0" stroke="#7ff0ff" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M21 29C28 8 56 0 73 7C82 11 87 17 88 22L80 29Z" fill="#d62839"/><path d="M60 6C70 6 79 10 82 18" stroke="#ff6b78" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="17" y="25" width="66" height="10" rx="5" fill="#fff"/><circle cx="88" cy="23" r="7" fill="#fff"/></symbol>
+ <symbol id="gift" viewBox="0 0 100 100"><ellipse cx="50" cy="87" rx="30" ry="5" fill="#000" opacity=".15"/><rect x="23" y="44" width="54" height="41" rx="4" fill="#d62839"/><rect x="19" y="34" width="62" height="14" rx="3" fill="#ef3e50"/><rect x="45" y="34" width="10" height="51" fill="#f2b632"/><path d="M50 34C38 16 24 25 36 34ZM50 34C62 16 76 25 64 34Z" fill="#f2b632"/></symbol>
+ <symbol id="house" viewBox="0 0 100 100"><ellipse cx="50" cy="90" rx="38" ry="5" fill="#000" opacity=".15"/><rect x="62" y="16" width="10" height="22" fill="#8a4b2a"/><rect x="60" y="13" width="14" height="5" rx="2" fill="#fff"/><rect x="20" y="47" width="60" height="41" fill="#f3d9a4"/><path d="M10 50L50 17L90 50Z" fill="#b23a2b"/><path d="M13 49L50 19L87 49" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="45" y="63" width="15" height="25" rx="2" fill="#6b3b1f"/><rect x="26" y="58" width="13" height="13" rx="2" fill="#f2b632"/><path d="M32.5 58v13M26 64.5h13" stroke="#b5791a" stroke-width="1.6"/></symbol>
+ <symbol id="snowman" viewBox="0 0 100 100"><ellipse cx="50" cy="91" rx="24" ry="4" fill="#000" opacity=".14"/><circle cx="50" cy="70" r="20" fill="#fff" stroke="#c6d7e3" stroke-width="2"/><circle cx="50" cy="39" r="14" fill="#fff" stroke="#c6d7e3" stroke-width="2"/><rect x="38" y="49" width="24" height="6" rx="3" fill="#d62839"/><rect x="41" y="13" width="18" height="14" rx="2" fill="#22302a"/><rect x="34" y="25" width="32" height="4" rx="2" fill="#22302a"/><circle cx="45" cy="36" r="2" fill="#22302a"/><circle cx="55" cy="36" r="2" fill="#22302a"/><path d="M50 40l11 3-11 3z" fill="#f08a24"/><circle cx="50" cy="65" r="2.2" fill="#22302a"/><circle cx="50" cy="74" r="2.2" fill="#22302a"/></symbol>
+ <symbol id="fir" viewBox="0 0 100 100"><ellipse cx="50" cy="91" rx="26" ry="4" fill="#000" opacity=".14"/><rect x="45" y="76" width="10" height="14" fill="#6b3b1f"/><path d="M50 8L72 40H60L80 76H20L40 40H28Z" fill="#1f7a4d"/><path d="M50 8L72 40H60L50 26L40 40H28Z" fill="#2a9461"/><path d="M40 40l4 4 6-5 6 5 4-4M28 76l8-5 7 4 7-5 7 5 7-4 8 5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M12 2.5L21 12h-5.5v9.5h-7V12H3Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></symbol>
+</svg>
+
+<style>
+#start{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 50% 0,#1f7a55,#0c3a29 70%);color:#fff;position:relative;overflow:hidden}
+#start .flake{position:absolute;color:#fff;opacity:.6;animation:fall linear infinite;top:-20px;font-size:14px}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+.hero{position:relative;text-align:center;max-width:560px;display:grid;gap:18px;justify-items:center}
+.hero svg.big{width:min(230px,52vw);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hero h1{font-size:clamp(38px,7vw,58px);font-weight:700}
+.hero p{margin:0;font-size:19px;color:#d9efe4}
+.namebox{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.namebox input{font:inherit;font-size:18px;padding:12px 16px;border-radius:14px;border:3px solid #fff;min-width:220px;flex:1 1 220px;max-width:320px;color:#173b2f;background:#fff}
+.namebox .btn{background:var(--red);box-shadow:0 4px 0 #8f1622}
+.small{font-size:15px;color:#bfe0d0;background:none;text-decoration:underline;padding:8px}
+</style>
+<section id="start">
+ <div id="flakes" aria-hidden="true"></div>
+ <div class="hero">
+  <svg class="big" viewBox="0 0 100 100" aria-hidden="true"><use href="#robbie"/></svg>
+  <h1>Robbie's Kerstrit</h1>
+  <p>Het is bijna kerstmis! Robbie moet overal cadeaus rondbrengen. Programmeer jij zijn weg?</p>
+  <form class="namebox" id="nameForm">
+   <label for="nm" hidden>Je voornaam</label>
+   <input id="nm" maxlength="24" placeholder="Je voornaam (voor je diploma)" autocomplete="off">
+   <button class="btn" type="submit">Start ▸</button>
+  </form>
+  <button class="small" id="newPlayer" hidden>Nieuwe speler? Begin opnieuw</button>
+ </div>
+</section>
+
+<style>
+#map{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1180px;margin:auto}
+.mapgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.treecard{background:linear-gradient(#0e3d2c,#145c43);border-radius:24px;padding:18px;color:#fff;text-align:center}
+.treecard svg{width:100%;height:auto;display:block}
+.treecard p{margin:6px 0 0;color:#cfe9dc}
+.o{animation:pop .5s ease-out}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}}
+.o{transform-box:fill-box;transform-origin:center}
+.maphead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.maphead h2{font-size:clamp(30px,4vw,42px)}
+.tot{font-size:20px;font-weight:600;color:var(--gold);background:#173b2f;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.code{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 20px}
+.code span{width:38px;height:46px;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;font-size:24px;font-weight:700;background:var(--card)}
+.code span.on{border:2px solid var(--red);background:var(--red);color:#fff}
+.lbl{font-size:15px;color:var(--soft);margin:0}
+.lvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lv{background:var(--card);border:2px solid var(--line);padding:12px 14px;text-align:left;display:grid;gap:2px;min-height:96px;box-shadow:0 3px 0 var(--line)}
+.lv b{font-size:26px;color:var(--green)}
+:root[data-theme=dark] .lv b{color:#7fd6a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lv b{color:#7fd6a8}}
+.lv span{font-weight:500}
+.lv i{font-style:normal;color:var(--gold);letter-spacing:2px}
+.lv.done{border-color:var(--gold)}
+.lv:not(:disabled):hover{transform:translateY(-2px)}
+.lv:disabled i::before{content:"🔒 "}
+.dipbtn{margin-top:18px}
+@media(max-width:760px){.mapgrid{grid-template-columns:1fr}.treecard{max-width:320px;margin:auto}}
+</style>
+<section id="map" hidden>
+ <div class="maphead"><h2 id="hi">Hallo!</h2><span class="tot" id="tot">★ 0 / 30</span></div>
+ <div class="mapgrid">
+  <div class="treecard">
+   <svg viewBox="0 0 200 230" aria-label="Kerstboom met versiering">
+    <rect x="88" y="196" width="24" height="26" rx="3" fill="#6b3b1f"/>
+    <path d="M100 22L150 92H128L172 152H146L188 204H12L54 152H28L72 92H50Z" fill="#1f7a4d"/>
+    <path d="M100 22L150 92H128L100 56L72 92H50Z" fill="#2a9461"/>
+    <path id="star" d="M100 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="rgba(255,255,255,.25)"/>
+    <g id="orn"></g>
+   </svg>
+   <p id="treeTxt">Elke opdracht hangt een bal in de boom.</p>
+  </div>
+  <div>
+   <p class="lbl">Geheim codewoord</p>
+   <div class="code" id="letters"></div>
+   <div class="lvls" id="lvls"></div>
+   <button class="btn red dipbtn" id="dipBtn" hidden>Bekijk je diploma 🎓</button>
+  </div>
+ </div>
+</section>
+
+<style>
+#play{padding:16px max(3vw,12px) 28px;max-width:1240px;margin:auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.top h2{font-size:clamp(24px,3vw,32px);flex:1}
+.say{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 16px;margin-bottom:14px}
+.say svg{width:56px;height:56px;flex:none}
+.say p{margin:0;font-size:18px}
+.say.bad{border-color:var(--red);background:light-dark(#fff0f1,#3a1a1e)}
+.say.good{border-color:var(--gold)}
+.playgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+.boardwrap{background:linear-gradient(#0e3d2c,#145c43);border-radius:24px;padding:clamp(10px,1.6vw,18px);display:grid;place-items:center}
+.board{position:relative;display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));width:min(100%,calc(var(--w)*76px));aspect-ratio:var(--w)/var(--h);background:var(--snow);border-radius:14px;overflow:hidden;box-shadow:inset 0 -6px 0 #d9e7f1}
+.c{border:1px solid #e1ecf4;display:grid;place-items:center;position:relative}
+.c:nth-child(odd){background:#fbfdff}
+.c svg{width:88%;height:88%}
+.g{display:grid;place-items:center;width:100%;height:100%;transition:transform .3s,opacity .3s}
+.g.got{transform:scale(0) rotate(40deg);opacity:0}
+#rob{position:absolute;width:calc(100% / var(--w));height:calc(100% / var(--h));transition:left .32s ease-in-out,top .32s ease-in-out;z-index:2;display:grid;place-items:center}
+#rob.no{transition:none}
+#rob svg{width:96%;height:96%}
+#rob.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7%) rotate(-8deg)}40%,80%{transform:translateX(7%) rotate(8deg)}}
+#rob.joy{animation:joy .7s 2}
+@keyframes joy{50%{transform:translateY(-22%) rotate(8deg)}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;display:grid;gap:14px}
+.panel h3{margin:0;font-size:19px;display:flex;justify-content:space-between;gap:8px}
+.panel h3 small{font-weight:400;color:var(--soft);font-size:15px;white-space:nowrap}
+.prog{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-content:flex-start;background:light-dark(#f1f7f4,#0d2a20);border-radius:16px;padding:10px}
+.empty{margin:auto;color:var(--soft);font-size:15px;text-align:center}
+.chip{display:flex;align-items:center;background:#4f8fd6;color:#fff;border-radius:12px;box-shadow:0 3px 0 #2f6aa8;position:relative}
+.chip button{background:none;color:#fff;min-height:44px}
+.chip .rot{width:44px;display:grid;place-items:center}
+.chip .rot svg{width:26px;height:26px;transition:transform .2s}
+.chip .n{padding:0 2px 0 10px;font-weight:700;font-size:18px}
+.chip .x{position:absolute;top:-8px;right:-8px;width:22px;height:22px;min-height:0;border-radius:50%;background:#173b2f;font-size:14px;line-height:1;display:grid;place-items:center;padding:0}
+.chip.now{background:var(--gold);color:#173b2f;box-shadow:0 3px 0 #b5791a;transform:translateY(-3px)}
+.chip.now button{color:#173b2f}
+.chip.bad{background:var(--red);box-shadow:0 3px 0 #8f1622}
+.cnt{display:flex;align-items:center;gap:10px;justify-content:center;background:light-dark(#fff6e0,#3a2f12);border-radius:14px;padding:8px}
+.cnt b{font-size:28px;width:38px;text-align:center}
+.cnt button{width:44px;height:44px;background:var(--gold);color:#173b2f;font-size:24px;font-weight:700}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);gap:8px;justify-content:center}
+.pad button{background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #0b3a28}
+.pad button svg{width:34px;height:34px}
+.pad [data-d=u]{grid-column:2}.pad [data-d=l]{grid-column:1;grid-row:2}.pad [data-d=d]{grid-column:2;grid-row:2}.pad [data-d=r]{grid-column:3;grid-row:2}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts .go{grid-column:1/-1;font-size:22px;min-height:58px}
+@media(max-width:820px){.playgrid{grid-template-columns:1fr}}
+</style>
+<section id="play" hidden>
+ <div class="top"><button class="btn ghost" id="toMap">◂ Kaart</button><h2 id="ltitle">Level</h2></div>
+ <div class="say" id="say"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#robbie"/></svg><p id="sayT"></p></div>
+ <div class="playgrid">
+  <div class="boardwrap"><div class="board" id="board"></div></div>
+  <div class="panel">
+   <h3>Jouw code <small id="info"></small></h3>
+   <div class="prog" id="prog"></div>
+   <div class="cnt" id="cnt"><span>Hoeveel keer?</span><button id="minus" aria-label="Minder">−</button><b id="cv">1</b><button id="plus" aria-label="Meer">+</button></div>
+   <div class="pad">
+    <button data-d="u" aria-label="Omhoog"><svg viewBox="0 0 24 24"><use href="#arr"/></svg></button>
+    <button data-d="l" aria-label="Links"><svg viewBox="0 0 24 24" style="transform:rotate(270deg)"><use href="#arr"/></svg></button>
+    <button data-d="d" aria-label="Omlaag"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><use href="#arr"/></svg></button>
+    <button data-d="r" aria-label="Rechts"><svg viewBox="0 0 24 24" style="transform:rotate(90deg)"><use href="#arr"/></svg></button>
+   </div>
+   <div class="acts">
+    <button class="btn red go" id="go">▶ Start</button>
+    <button class="btn ghost" id="undo">↶ Terug</button>
+    <button class="btn ghost" id="clear">Alles wissen</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(8,30,22,.7);display:grid;place-items:center;padding:16px;z-index:10}
+.mbox{background:var(--card);border-radius:28px;padding:28px 24px;max-width:440px;width:100%;text-align:center;display:grid;gap:12px;border:4px solid var(--gold);animation:pop .4s}
+.mbox .st{font-size:52px;color:var(--gold);letter-spacing:6px;line-height:1}
+.mbox .letter{font-size:15px;color:var(--soft)}
+.mbox .letter b{display:inline-grid;place-items:center;width:52px;height:60px;background:var(--red);color:#fff;border-radius:12px;font-size:34px;margin:6px auto 0}
+.mbox .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#dip{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--bg)}
+.dipl{background:#fffdf5;color:#173b2f;max-width:640px;width:100%;border-radius:20px;padding:clamp(24px,5vw,48px);text-align:center;border:10px solid var(--green);outline:4px dashed var(--red);outline-offset:-22px;display:grid;gap:10px}
+.dipl svg{width:120px;height:120px;margin:auto}
+.dipl h2{font-size:clamp(32px,6vw,48px);color:var(--red)}
+.dipl .who{font-size:clamp(28px,5vw,40px);font-weight:700;border-bottom:3px solid #173b2f;padding-bottom:4px;margin:0 10%}
+.dipl p{margin:0;font-size:18px}
+.dipl .word{font-size:30px;font-weight:700;letter-spacing:8px;color:var(--green)}
+@media print{body *{visibility:hidden}#dip,#dip *{visibility:visible}#dip{position:absolute;inset:0}.noprint{display:none!important}}
+</style>
+<div class="modal" id="win" hidden>
+ <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="wT">
+  <h2 id="wT">Gelukt!</h2>
+  <div class="st" id="wS">★★★</div>
+  <p id="wM" style="margin:0"></p>
+  <div class="letter">Je vond een letter van het codewoord:<br><b id="wL">K</b></div>
+  <div class="row"><button class="btn ghost" id="again">Nog eens</button><button class="btn" id="next">Volgende ▸</button></div>
+ </div>
+</div>
+<section id="dip" hidden>
+ <div>
+  <div class="dipl">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#robbie"/></svg>
+   <h2>Diploma Kerstprogrammeur</h2>
+   <p>Robbie bracht alle cadeaus rond dankzij</p>
+   <div class="who" id="dName"></div>
+   <p>Behaalde sterren: <b id="dStars"></b></p>
+   <p>Geheim codewoord</p>
+   <div class="word">KERSTKRANS</div>
+   <p id="dDate" style="color:#557568;font-size:15px"></p>
+  </div>
+  <div class="noprint" style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap"><button class="btn ghost" id="dBack">◂ Terug naar de kaart</button><button class="btn" id="dPrint">Afdrukken</button></div>
+ </div>
+</section>
+
+<script type="application/json" id="lv">[
+{"t":"Rechtdoor","say":"Help! Breng het cadeau naar het huisje. Klik op de pijlen en druk dan op Start.","m":["......","R..G.H","......"]},
+{"t":"Om de hoek","say":"Dennenbomen staan in de weg. Daar kan Robbie niet door!","m":["R..G..","BBBBB.",".....H"]},
+{"t":"Twee cadeaus","say":"Twee cadeaus! Neem ze allebei mee voor je naar het huisje gaat.","m":["R.B...","..B.G.","G.B...","....B.","..H..."]},
+{"t":"Sneeuwmannen","say":"Pas op voor de sneeuwmannen! Volg eerst de weg met je vinger op het scherm.","m":["R..S..",".S.S.G",".S...S","GS.S..","...S.H"]},
+{"t":"Drie cadeaus","say":"Drie cadeaus! Welke haal je eerst? De kortste code geeft 3 sterren.","m":["..G...S",".S.S...","R.S.G.S",".S..S..","G..S..H"]},
+{"t":"Foutje van de elf","say":"Elf Fien schreef deze code, maar er zit één foutje in. Druk op Start, kijk waar het misgaat en klik op de foute pijl om hem te draaien.","m":["R...B","BBB.B","G...B",".BBBB","...H."],"pre":[["r",1],["r",1],["r",1],["d",1],["d",1],["l",1],["l",1],["r",1],["d",1],["d",1],["r",1],["r",1],["r",1]]},
+{"t":"Herhaal!","say":"Nieuw: het herhaalblok! Kies eerst hoeveel keer, klik dan op een pijl. Je hebt maar een paar blokjes.","m":["R.......G","BBBBBBBB.","H........"],"loop":true},
+{"t":"Slingerweg","say":"Tel goed hoeveel stappen Robbie telkens moet zetten.","m":["R....S..","SSSS.S..","G....S..",".SSSSS..","......GH"],"loop":true},
+{"t":"Elf Fien telde fout","say":"Elf Fien heeft verkeerd geteld. Zoek het blokje met het foute getal. Klik op het getal om het te veranderen.","m":["R.....B","BBBBB.B","......G",".BBBBBB","H......"],"loop":true,"pre":[["r",5],["d",2],["r",1],["l",5],["d",2]]},
+{"t":"De grote kersttocht","say":"De laatste rit voor kerstmis! Haal alle cadeaus op met zo weinig mogelijk blokjes.","m":["R..S....G",".S.S.SSS.",".S...S...","GSSS.S.S.",".....S.SH"],"loop":true}
+]</script>
+<script>
+{
+const LV=JSON.parse(document.getElementById('lv').textContent);
+const WORD='KERSTKRANS',D={u:[0,-1],r:[1,0],d:[0,1],l:[-1,0]},ORD=['u','r','d','l'],ROT={u:0,r:90,d:180,l:270};
+const $=s=>document.querySelector(s),KEY='robbie-kerstrit-v1';
+let S={name:'',st:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.st)S=v}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cellAt=(L,x,y)=>x<0||y<0||x>=L.w||y>=L.h?null:L.m[y][x];
+const free=(L,x,y)=>{const c=cellAt(L,x,y);return c!==null&&c!=='S'&&c!=='B'};
+function solve(L){
+ const full=(1<<L.g.length)-1,dist=new Map(),dq=[[L.s[0],L.s[1],0,4,0]];dist.set([L.s[0],L.s[1],0,4].join(),0);
+ while(dq.length){
+  const [x,y,m,pd,c]=dq.shift();
+  if(c>dist.get([x,y,m,pd].join()))continue;
+  if(x===L.e[0]&&y===L.e[1]&&m===full)return c;
+  ORD.forEach((d,i)=>{
+   const nx=x+D[d][0],ny=y+D[d][1];if(!free(L,nx,ny))return;
+   const gi=L.gi[nx+','+ny],nm=gi===undefined?m:m|(1<<gi),nc=c+(L.loop&&i===pd?0:1),k=[nx,ny,nm,i].join();
+   if(dist.has(k)&&dist.get(k)<=nc)return;dist.set(k,nc);
+   if(nc===c)dq.unshift([nx,ny,nm,i,nc]);else dq.push([nx,ny,nm,i,nc]);
+  });
+ }
+ return 99;
+}
+LV.forEach(L=>{L.h=L.m.length;L.w=L.m[0].length;L.g=[];L.gi={};
+ L.m.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='R')L.s=[x,y];if(c==='H')L.e=[x,y];if(c==='G'){L.gi[x+','+y]=L.g.length;L.g.push([x,y])}}));
+ L.par=solve(L);L.max=L.loop?L.par+2:0;});
+window.__LV=LV;
+
+const use=id=>`<svg viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
+const arr=d=>`<svg viewBox="0 0 24 24" style="transform:rotate(${ROT[d]}deg)"><use href="#arr"/></svg>`;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function show(id){['start','map','play','dip'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
+
+/* sneeuw op startscherm */
+$('#flakes').innerHTML=Array.from({length:26},(_,i)=>`<span class="flake" style="left:${(i*37)%100}%;animation-duration:${7+(i*13)%9}s;animation-delay:-${(i*7)%11}s">❄</span>`).join('');
+
+function initStart(){
+ $('#nm').value=S.name||'';$('#newPlayer').hidden=!S.name;show('start');
+}
+$('#nameForm').addEventListener('submit',e=>{e.preventDefault();S.name=$('#nm').value.trim()||'Kerstprogrammeur';save();showMap()});
+$('#newPlayer').addEventListener('click',()=>{S={name:'',st:{}};save();initStart();$('#nm').focus()});
+
+const ORN=[[100,48,'#d62839'],[84,78,'#f2b632'],[116,82,'#4f8fd6'],[74,118,'#f2f2f2'],[100,112,'#d62839'],[128,124,'#f2b632'],[60,160,'#4f8fd6'],[92,150,'#d62839'],[124,162,'#f2f2f2'],[150,184,'#f2b632']];
+function showMap(){
+ show('map');$('#hi').textContent='Hallo '+S.name+'!';
+ const done=LV.filter((_,i)=>S.st[i]).length,tot=LV.reduce((a,_,i)=>a+(S.st[i]||0),0);
+ $('#tot').textContent=`★ ${tot} / ${LV.length*3}`;
+ $('#letters').innerHTML=[...WORD].map((ch,i)=>`<span class="${S.st[i]?'on':''}">${S.st[i]?ch:''}</span>`).join('');
+ $('#lvls').innerHTML=LV.map((L,i)=>{const open=i===0||S.st[i-1],s=S.st[i]||0;
+  return `<button class="lv${s?' done':''}" data-i="${i}" ${open?'':'disabled'}><b>${i+1}</b><span>${L.t}</span><i>${stars(s)}</i></button>`}).join('');
+ $('#orn').innerHTML=ORN.map(([x,y,c],i)=>S.st[i]?`<circle class="o" cx="${x}" cy="${y}" r="${S.st[i]===3?10:8}" fill="${S.st[i]===3?'#f2b632':c}" stroke="#fff" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="3 3"/>`).join('');
+ $('#star').setAttribute('fill',done===LV.length?'#f2b632':'rgba(255,255,255,.25)');
+ $('#treeTxt').textContent=done===LV.length?'Je boom is helemaal versierd!':`Nog ${LV.length-done} ballen tot de ster gaat stralen.`;
+ $('#dipBtn').hidden=done<LV.length;
+}
+$('#lvls').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)openLevel(+b.dataset.i)});
+$('#dipBtn').addEventListener('click',showDip);
+
+/* ---------- spelen ---------- */
+let L,li=0,prog=[],cnt=1,running=false;
+function say(t,cls=''){$('#sayT').textContent=t;$('#say').className='say '+cls}
+function openLevel(i){
+ li=i;L=LV[i];prog=(L.pre||[]).map(([d,n])=>({d,n}));cnt=1;$('#cv').textContent=1;running=false;
+ show('play');$('#ltitle').textContent=`Level ${i+1} · ${L.t}`;say(L.say);
+ $('#cnt').hidden=!L.loop;
+ const b=$('#board');b.style.setProperty('--w',L.w);b.style.setProperty('--h',L.h);
+ b.innerHTML=L.m.map((r,y)=>[...r].map((c,x)=>`<div class="c">${c==='S'?use('snowman'):c==='B'?use('fir'):c==='H'?use('house'):c==='G'?`<span class="g" data-k="${x},${y}">${use('gift')}</span>`:''}</div>`).join('')).join('')+`<div id="rob">${use('robbie')}</div>`;
+ reset();renderProg();
+}
+function place(x,y,instant){const r=$('#rob');if(instant){r.classList.add('no')}
+ r.style.left=x*100/L.w+'%';r.style.top=y*100/L.h+'%';if(instant){void r.offsetWidth;r.classList.remove('no')}}
+function reset(){place(L.s[0],L.s[1],true);document.querySelectorAll('.g').forEach(g=>g.classList.remove('got'));$('#rob').className=''}
+function renderProg(){
+ $('#prog').innerHTML=prog.length?prog.map((c,i)=>`<div class="chip" data-i="${i}">${L.loop?`<button class="n" data-a="n" aria-label="Aantal keer">${c.n}×</button>`:''}<button class="rot" data-a="rot" aria-label="Draai pijl">${arr(c.d)}</button><button class="x" data-a="x" aria-label="Verwijder blokje">×</button></div>`).join(''):'<p class="empty">Nog geen blokjes.<br>Klik op een pijl!</p>';
+ $('#info').textContent=L.loop?`blokjes: ${prog.length} van ${L.max}`:`blokjes: ${prog.length}`;
+ const full=L.loop&&prog.length>=L.max;
+ document.querySelectorAll('.pad button').forEach(b=>b.disabled=running||full);
+ ['#go','#undo','#clear','#minus','#plus'].forEach(s=>$(s).disabled=running);
+}
+function add(d){
+ if(running)return;
+ if(L.loop&&prog.length>=L.max){say('Je blokjes zijn op! Gebruik het herhaalblok: zet een groter getal bij één pijl.','bad');return}
+ prog.push({d,n:L.loop?cnt:1});reset();renderProg();
+ const p=$('#prog');p.scrollTop=p.scrollHeight;
+}
+document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)add(b.dataset.d)});
+$('#prog').addEventListener('click',e=>{
+ if(running)return;const b=e.target.closest('button');if(!b)return;const i=+b.closest('.chip').dataset.i,c=prog[i];
+ if(b.dataset.a==='rot')c.d=ORD[(ORD.indexOf(c.d)+1)%4];
+ if(b.dataset.a==='n')c.n=c.n%9+1;
+ if(b.dataset.a==='x')prog.splice(i,1);
+ reset();renderProg();
+});
+$('#minus').addEventListener('click',()=>{cnt=Math.max(1,cnt-1);$('#cv').textContent=cnt});
+$('#plus').addEventListener('click',()=>{cnt=Math.min(9,cnt+1);$('#cv').textContent=cnt});
+$('#undo').addEventListener('click',()=>{if(!running&&prog.length){prog.pop();reset();renderProg()}});
+$('#clear').addEventListener('click',()=>{if(!running){prog=[];reset();renderProg();say(L.say)}});
+$('#toMap').addEventListener('click',()=>{running=false;showMap()});
+document.addEventListener('keydown',e=>{
+ if($('#play').hidden||!$('#win').hidden)return;
+ const k={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];
+ if(k){e.preventDefault();add(k)}else if(e.key==='Enter'&&document.activeElement===document.body)run();
+});
+$('#go').addEventListener('click',run);
+
+async function run(){
+ if(running)return;
+ if(!prog.length){say('Er staan nog geen blokjes in je code. Klik eerst op de pijlen!','bad');return}
+ reset();running=true;renderProg();say('Robbie vertrekt…');
+ const chips=[...document.querySelectorAll('.chip')],lvl=li;
+ let x=L.s[0],y=L.s[1],got=new Set();
+ await wait(250);
+ for(let i=0;i<prog.length;i++){
+  chips.forEach(c=>c.classList.remove('now'));chips[i].classList.add('now');
+  for(let k=0;k<prog[i].n;k++){
+   await wait(340);if(!running||lvl!==li)return;
+   const nx=x+D[prog[i].d][0],ny=y+D[prog[i].d][1],c=cellAt(L,nx,ny);
+   if(!free(L,nx,ny)){
+    $('#rob').classList.add('shake');chips[i].classList.add('bad');
+    say(c===null?'Oei! Robbie loopt van het bord af. Welk blokje is fout?':`Boem! Robbie botst tegen een ${c==='S'?'sneeuwman':'dennenboom'}. Pas het rode blokje aan.`,'bad');
+    return stop();
+   }
+   x=nx;y=ny;place(x,y);
+   const g=document.querySelector(`.g[data-k="${x},${y}"]`);if(g&&!got.has(x+','+y)){got.add(x+','+y);setTimeout(()=>g.classList.add('got'),180)}
+  }
+ }
+ await wait(420);if(!running||lvl!==li)return;
+ chips.forEach(c=>c.classList.remove('now'));
+ const miss=L.g.length-got.size,home=x===L.e[0]&&y===L.e[1];
+ if(miss>0){say(`Robbie vergat nog ${miss} cadeau${miss>1?'s':''}. Pas je code aan.`,'bad');return stop()}
+ if(!home){say('Alle cadeaus mee, maar Robbie staat nog niet bij het huisje.','bad');return stop()}
+ $('#rob').classList.add('joy');say('Hoera! Alle cadeaus zijn bezorgd!','good');
+ await wait(700);stop();win();
+}
+function stop(){running=false;renderProg()}
+function win(){
+ const n=prog.length,s=n<=L.par?3:n<=L.par+2?2:1;
+ S.st[li]=Math.max(S.st[li]||0,s);save();
+ $('#wS').textContent=stars(s);
+ $('#wM').textContent=s===3?(L.pre?'Super speurwerk! Je vond de fout.':'Perfect! Korter kan niet.'):`Gelukt met ${n} blokjes! Lukt het met ${L.par}? Dan krijg je 3 sterren.`;
+ $('#wL').textContent=WORD[li];
+ $('#next').textContent=li<LV.length-1?'Volgende ▸':'Naar de kerstboom ▸';
+ $('#win').hidden=false;$('#next').focus();
+}
+$('#again').addEventListener('click',()=>{$('#win').hidden=true;openLevel(li)});
+$('#next').addEventListener('click',()=>{$('#win').hidden=true;li<LV.length-1?openLevel(li+1):showMap()});
+
+function showDip(){
+ show('dip');$('#dName').textContent=S.name;
+ $('#dStars').textContent=`${LV.reduce((a,_,i)=>a+(S.st[i]||0),0)} van de ${LV.length*3}`;
+ $('#dDate').textContent=new Date().toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'});
+}
+$('#dBack').addEventListener('click',showMap);
+$('#dPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+S.name?showMap():initStart();
+}
+</script>
+</body>
+</html>

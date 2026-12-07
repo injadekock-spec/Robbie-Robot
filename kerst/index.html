@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robbie's Kerstwerkplaats</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm kersthuis voor 8-jarigen, weinig tekst
+   IDEA: de werkplaats van de Kerstman met drie werktafels
+   PICTURE: drie grote tegels met elk een eigen tekening
+   COLOUR+TYPE: nachtgroen, kerstrood, goud, sneeuwwit; Fredoka
+   LAYOUT: titel boven, drie tegels naast elkaar; speelt in dezelfde pagina */
+:root{--night:#0c3a29;--red:#d62839;--gold:#f2b632;--snow:#f6fafd}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:17px/1.45 Fredoka,"Trebuchet MS",system-ui,sans-serif;color:#173b2f;background:var(--night);overflow-x:clip}
+button,a{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#home{min-height:100vh;padding:clamp(24px,4vw,48px) max(4vw,16px);background:radial-gradient(circle at 50% -10%,#1f7a55,var(--night) 65%);color:#fff;position:relative;overflow:hidden}
+.fl{position:absolute;top:-20px;opacity:.55;animation:fall linear infinite;font-size:14px;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+.head{display:flex;align-items:center;gap:18px;justify-content:center;text-align:center;flex-wrap:wrap;position:relative;margin-bottom:clamp(20px,3vw,36px)}
+.head svg{width:96px;height:96px;flex:none;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.head h1{margin:0;font-size:clamp(34px,5.5vw,52px);line-height:1.05}
+.head p{margin:4px 0 0;color:#d4ecdf;font-size:19px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);max-width:1180px;margin:auto;position:relative}
+.card{background:var(--snow);color:#173b2f;border-radius:26px;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.card:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pic{height:170px;display:grid;place-items:center;position:relative}
+.pic svg{width:100%;height:100%}
+.body{padding:16px 20px 20px;display:grid;gap:6px;flex:1}
+.body h2{margin:0;font-size:26px;line-height:1.1}
+.body p{margin:0;color:#3f5d51;font-size:16px}
+.go{margin-top:auto;justify-self:start;background:var(--red);color:#fff;border-radius:14px;padding:10px 18px;font-weight:600;box-shadow:0 4px 0 #8f1622}
+.badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#173b2f;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+@media(max-width:820px){.cards{grid-template-columns:1fr;max-width:520px}.pic{height:140px}}
+</style>
+<section id="home">
+ <div id="flakes" aria-hidden="true"></div>
+ <div class="head">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="27" ry="5" fill="#000" opacity=".2"/><rect x="45" y="60" width="10" height="6" fill="#3d72ad"/><rect x="27" y="62" width="46" height="28" rx="10" fill="#4f8fd6"/><rect x="38" y="68" width="24" height="13" rx="4" fill="#cfe6ff"/><circle cx="44" cy="74.5" r="3" fill="#d62839"/><circle cx="56" cy="74.5" r="3" fill="#f2b632"/><rect x="20" y="28" width="60" height="36" rx="14" fill="#6aa8ea"/><rect x="27" y="35" width="46" height="23" rx="10" fill="#18324a"/><circle cx="40" cy="45" r="5" fill="#7ff0ff"/><circle cx="60" cy="45" r="5" fill="#7ff0ff"/><path d="M42 52q8 5 16 0" stroke="#7ff0ff" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M21 29C28 8 56 0 73 7C82 11 87 17 88 22L80 29Z" fill="#d62839"/><rect x="17" y="25" width="66" height="10" rx="5" fill="#fff"/><circle cx="88" cy="23" r="7" fill="#fff"/></svg>
+  <div><h1>Robbie's Kerstwerkplaats</h1><p>Kies een spel. Je mag altijd wisselen!</p></div>
+ </div>
+ <div class="cards">
+  <button class="card" data-app="kerstrit">
+   <div class="pic" style="background:#e9f3ee">
+    <span class="badge">Begin hier</span>
+    <svg viewBox="0 0 300 170" aria-hidden="true">
+     <g fill="#fff" stroke="#d6e4dc"><rect x="30" y="35" width="240" height="110" rx="10"/></g>
+     <path d="M30 90H270M90 35V145M150 35V145M210 35V145" stroke="#e1ecf4" stroke-width="2"/>
+     <path d="M60 62H120V118H240" stroke="#f2b632" stroke-width="6" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/>
+     <g transform="translate(160 50)"><path d="M20 4L36 30H26L40 54H0L14 30H4Z" fill="#1f7a4d"/></g>
+     <g transform="translate(103 96)"><rect x="4" y="12" width="30" height="22" rx="3" fill="#d62839"/><rect x="2" y="6" width="34" height="8" rx="2" fill="#ef3e50"/><rect x="16" y="6" width="6" height="28" fill="#f2b632"/></g>
+     <g transform="translate(222 92)"><rect x="4" y="18" width="32" height="22" fill="#f3d9a4"/><path d="M0 20L20 2L40 20Z" fill="#b23a2b"/><rect x="16" y="26" width="8" height="14" fill="#6b3b1f"/></g>
+     <g transform="translate(38 42) scale(.42)"><rect x="27" y="62" width="46" height="28" rx="10" fill="#4f8fd6"/><rect x="20" y="28" width="60" height="36" rx="14" fill="#6aa8ea"/><rect x="27" y="35" width="46" height="23" rx="10" fill="#18324a"/><circle cx="40" cy="45" r="5" fill="#7ff0ff"/><circle cx="60" cy="45" r="5" fill="#7ff0ff"/><path d="M21 29C28 8 56 0 73 7C82 11 87 17 88 22L80 29Z" fill="#d62839"/><rect x="17" y="25" width="66" height="10" rx="5" fill="#fff"/></g>
+    </svg>
+   </div>
+   <div class="body"><h2>Robbie's Kerstrit</h2><p>Programmeer Robbie met pijlen en breng alle cadeaus naar het huisje. Klaar? Probeer niveau 2!</p><span class="go">Spelen ▸</span></div>
+  </button>
+  <button class="card" data-app="lichtjesfabriek">
+   <div class="pic" style="background:#13294b">
+    <svg viewBox="0 0 300 170" aria-hidden="true">
+     <path d="M10 50Q150 110 290 50" stroke="#2e7d32" stroke-width="4" fill="none"/>
+     <g id="bulbs"></g>
+     <g fill="#fff" opacity=".7"><circle cx="40" cy="130" r="2"/><circle cx="120" cy="150" r="2.5"/><circle cx="230" cy="135" r="2"/><circle cx="270" cy="150" r="1.5"/><circle cx="180" cy="20" r="1.5"/></g>
+    </svg>
+   </div>
+   <div class="body"><h2>De lichtjesfabriek</h2><p>Maak kerstslingers af, zoek foute lampjes en maak lange codes kort met herhaal.</p><span class="go">Spelen ▸</span></div>
+  </button>
+  <button class="card" data-app="cadeaumachine">
+   <div class="pic" style="background:#1e3f66">
+    <svg viewBox="0 0 300 170" aria-hidden="true">
+     <rect x="0" y="120" width="300" height="50" fill="#e8f0f6"/>
+     <rect x="115" y="18" width="70" height="56" rx="10" fill="#b3261e"/><rect x="115" y="18" width="70" height="9" rx="4" fill="#f2b632"/>
+     <circle cx="150" cy="52" r="17" fill="#fff"/><text x="150" y="60" text-anchor="middle" font-size="22" font-weight="700" fill="#b3261e" font-family="Fredoka,sans-serif">?</text>
+     <path d="M130 76Q95 95 70 120M170 76Q205 95 230 120" stroke="#cfd8e3" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 12"/>
+     <g transform="translate(30 104)"><rect x="0" y="10" width="70" height="22" rx="7" fill="#d84343"/><path d="M-6 38H78" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/></g>
+     <g transform="translate(205 86)"><path d="M0 20L32 2L64 20Z" fill="#5d4037"/><rect x="6" y="19" width="52" height="30" fill="#a0693d"/></g>
+     <g transform="translate(136 86)"><rect x="2" y="8" width="24" height="18" rx="3" fill="#43a047"/><rect x="11" y="8" width="6" height="18" fill="#f2b632"/></g>
+    </svg>
+   </div>
+   <div class="body"><h2>De cadeaumachine</h2><p>Sorteer cadeaus met regels: als het rood is EN een bal, dan naar de slee. Raad de geheime regel!</p><span class="go">Spelen ▸</span></div>
+  </button>
+ </div>
+</section>
+
+<style>
+#playbox{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--night)}
+.bar{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;background:var(--night);color:#fff}
+.bar button{background:var(--gold);color:#173b2f;border:0;border-radius:12px;padding:8px 16px;font-weight:600;cursor:pointer;min-height:42px}
+.bar span{font-weight:600;font-size:18px}
+#frame{flex:1;width:100%;border:0;background:#fff}
+</style>
+<section id="playbox" hidden>
+ <div class="bar"><button id="back">◂ Kies een ander spel</button><span id="appName"></span></div>
+ <iframe id="frame" title="Spel"></iframe>
+</section>
+
+<script>
+{
+const APPS={
+ kerstrit:{name:"Robbie's Kerstrit",url:'../kerstrit/'},
+ lichtjesfabriek:{name:'De lichtjesfabriek',url:'../lichtjesfabriek/?niveau=3'},
+ cadeaumachine:{name:'De cadeaumachine',url:'../cadeaumachine/?niveau=3'}
+};
+/* optioneel: ?klas=2 geeft de versies voor het 2de leerjaar */
+if(/[?&]klas=2/.test(location.search)){APPS.lichtjesfabriek.url='../lichtjesfabriek/';APPS.cadeaumachine.url='../cadeaumachine/'}
+const $=s=>document.querySelector(s);
+const cols=['#e53935','#43a047','#fdd835','#1e88e5'];
+$('#bulbs').innerHTML=Array.from({length:9},(_,i)=>{const x=22+i*32,y=50+Math.sin(Math.PI*x/300)*30*1.0;
+ return `<g transform="translate(${x} ${y})"><rect x="-4" y="-2" width="8" height="8" fill="#455a64"/><ellipse cx="0" cy="16" rx="9" ry="12" fill="${cols[i%4]}"/><ellipse cx="-3" cy="12" rx="2.5" ry="4" fill="#fff" opacity=".5"/></g>`}).join('');
+$('#flakes').innerHTML=Array.from({length:24},(_,i)=>`<span class="fl" style="left:${(i*41)%100}%;animation-duration:${8+(i*13)%9}s;animation-delay:-${(i*7)%11}s">❄</span>`).join('');
+let current='';
+function open(id){const a=APPS[id];if(!a)return;current=id;$('#appName').textContent=a.name;
+ if($('#frame').dataset.app!==id){$('#frame').src=a.url;$('#frame').dataset.app=id}
+ $('#home').hidden=true;$('#playbox').hidden=false;location.hash=id;setTimeout(()=>{try{$('#frame').focus()}catch(e){}},300)}
+function home(){$('#playbox').hidden=true;$('#home').hidden=false;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>open(c.dataset.app)));
+$('#back').addEventListener('click',home);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(APPS[h])open(h);else home()});
+const h=location.hash.slice(1);if(APPS[h])open(h);
+}
+</script>
+</body>
+</html>

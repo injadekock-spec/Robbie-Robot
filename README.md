@@ -13,6 +13,7 @@ Leerapps voor het basisonderwijs met Robbie Robot als gids. Elke app staat in ee
 | De Wiskundefabriek (breuken: gelijknamig maken, uit te breiden) | [`wiskunde/`](wiskunde/) | 5de en 6de leerjaar, met live overzicht voor de juf |
 | De lichtjesfabriek (kerst: patronen en herhaling) | [`lichtjesfabriek/`](lichtjesfabriek/) | 2de leerjaar |
 | De cadeaumachine (kerst: als-dan-anders) | [`cadeaumachine/`](cadeaumachine/) | 2de leerjaar |
+| Robbie's Kerstrit (kerst: algoritmes, debuggen, herhaling) | [`kerstrit/`](kerstrit/) | 3de leerjaar |
 
 ## Online zetten (GitHub Pages)
 

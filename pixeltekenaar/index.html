@@ -79,6 +79,8 @@ button:focus-visible{outline:4px solid var(--inkt);outline-offset:3px}
 .paneel p,.paneel ul{margin:0 0 6px}
 .paneel ul{padding-left:20px}
 .paneel .sluit{margin-top:14px;padding:10px 22px;border:3px solid var(--inkt);border-radius:14px;background:var(--geel);font-weight:800}
+.niv.kerst{background:#fdeaea;border-color:var(--rood)}
+.niv.kerst .nr{color:var(--rood);width:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -92,7 +94,7 @@ button:focus-visible{outline:4px solid var(--inkt);outline-offset:3px}
 var KL={w:{h:"#FFFFFF",n:"wit"},r:{h:"#C8282D",n:"rood"},b:{h:"#5BB5D8",n:"blauw"},g:{h:"#F4C430",n:"geel"},n:{h:"#5DBB46",n:"groen"},z:{h:"#2F3A45",n:"zwart"}};
 var PAL=["r","b","g","n","z","w"];
 var DONKER={r:1,n:1,z:1};
-var GETAL=["nul","één","twee","drie","vier","vijf","zes","zeven","acht"];
+var GETAL=["nul","één","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf"];
 function P(naam,rijen){return {naam:naam,rijen:rijen.map(function(s){return s.replace(/\./g,"w").split("");})};}
 var NIV=[
  {size:5,pics:[
@@ -106,8 +108,17 @@ var NIV=[
  {size:8,pics:[
   P("Robbie",["...rr...","...zz...","bbbbbbbb","bgbbbbgb","bbbbbbbb","bbzzzzbb","bbbbbbbb",".z....z."]),
   P("een paddenstoel",["..rrrr..",".rr.rrr.","rrrrr.rr","r.rrrrrr","..gggg..","..gggg..","..gggg..","nnnnnnnn"]),
-  P("een vis",["........","..ggg..g",".gggg.gg","gzggggg.",".gggg.gg","..ggg..g","n......n","nn....nn"])]}
+  P("een vis",["........","..ggg..g",".gggg.gg","gzggggg.",".gggg.gg","..ggg..g","n......n","nn....nn"])]},
+ {size:10,kerst:1,pics:[
+  P("een kerstboom",["....gg....","....nn....","...nnnn...","...nrnn...","..nnnnnn..","..nnnbnn..",".nnrnnnnn.",".nnnnnngn.","nnnbnnnnrn","....zz...."]),
+  P("een sneeuwman",["bbbbzzbbbb","bbbzzzzbbb","bbzzzzzzbb","bbbwwwwbbb","bbbzwwzbbb","bbbwrrwbbb","bbrrrrrrbb","bbwwzzwwbb","bwwwwwwwwb","wwwwzzwwww"]),
+  P("een cadeau",["..r....r..","...r..r...","....rr....","bbbbggbbbb","bbbbggbbbb","gggggggggg","bbbbggbbbb","bbbbggbbbb","bbbbggbbbb","bbbbggbbbb"])]},
+ {size:12,kerst:1,pics:[
+  P("een sneeuwvlok",["bbbbbwwbbbbb","bbbwbwwbwbbb","bbbbwwwwbbbb","bwbbbwwbbbwb","bbwbbwwbbwbb","wwwwwwwwwwww","wwwwwwwwwwww","bbwbbwwbbwbb","bwbbbwwbbbwb","bbbbwwwwbbbb","bbbwbwwbwbbb","bbbbbwwbbbbb"]),
+  P("een kerstbal",[".....zz.....","....gggg....","...rrrrrr...","..rrrrrrrr..",".rwrrrrrrrr.",".rrrrrrrrrr.",".gggggggggg.",".rrnrrnrrnr.",".rrrrrrrrrr.","..rrrrrrrr..","...rrrrrr...","....rrrr...."]),
+  P("een kerstsok",["bbwwwwwwbbbb","bbwwwwwwbbbb","bbrrrrrrbbbb","bbrrnnrrbbbb","bbrrrrrrbbbb","bbrnnrrrbbbb","bbrrrrrrbbbb","bbrrrrrrrrbb","bbrrrrrrrrrb","bbrrrrrrrrgg","bbbrrrrrrrgg","bbbbbbbbbbbb"])]}
 ];
+var KERSTICOON=["..g..",".nnn.","nnrnn",".nbn.","..z.."].map(function(s){return s.replace(/\./g,"w").split("");});
 var app=document.getElementById("app"), live=document.getElementById("live");
 
 /* ---------- hulpjes ---------- */
@@ -230,9 +241,10 @@ function teken(){
       var ic=m[0]==="teken"?chip({n:3,c:"r"},"","tabindex=-1 style=\"--cel:40px;pointer-events:none\"")+I.pijlp+miniGrid(NIV[0].pics[0].rijen,7):miniGrid(NIV[0].pics[0].rijen,7)+I.pijlp+chip({n:3,c:"r"},"","tabindex=-1 style=\"--cel:40px;pointer-events:none\"");
       h+='<div class="regel"><div class="icoon" aria-hidden="true">'+ic+'</div><div class="niveaus">';
       for(var n=0;n<3;n++)h+='<button class="niv" data-a="start" data-m="'+m[0]+'" data-n="'+n+'" aria-label="'+m[1]+', niveau '+(n+1)+'"><span class="nr">'+(n+1)+'</span>'+miniGrid(NIV[n].pics[0].rijen,n===2?4:n===1?5:6)+ster(sterren[m[0]][n],"st")+'</button>';
+      for(var k=3;k<NIV.length;k++)h+='<button class="niv kerst" data-a="start" data-m="'+m[0]+'" data-n="'+k+'" aria-label="'+m[1]+', kerstniveau '+(k-2)+'"><span class="nr">'+(k===3?"K1":"K2")+'</span>'+miniGrid(KERSTICOON,7)+ster(sterren[m[0]][k],"st")+'</button>';
       h+='</div></div>';
     });
-    h+='<button class="regel vrij" data-a="vrij" aria-label="Zelf tekenen en de code schrijven"><div class="icoon" aria-hidden="true">'+I.potlood+miniGrid(leegRaster(5).map(function(r,i){return r.map(function(c,j){return (i+j)%3===0?"b":c;});}),7)+I.pijlp+chip({n:2,c:"b"},"","tabindex=-1 style=\"--cel:40px;pointer-events:none\"")+'</div><div class="niveaus" style="align-items:center">'+I.duo.replace('<svg','<svg width="40" height="40"')+'</div></button>';
+    h+='<button class="regel vrij" data-a="vrij" aria-label="Zelf tekenen en de code schrijven"><div class="icoon" aria-hidden="true">'+I.potlood+miniGrid(leegRaster(5).map(function(r,i){return r.map(function(c,j){return (i+j)%3===0?"b":c;});}),7)+I.pijlp+chip({n:2,c:"b"},"","tabindex=-1 style=\"--cel:40px;pointer-events:none\"").replace("<button","<span").replace("</button>","</span>")+'</div><div class="niveaus" style="align-items:center">'+I.duo.replace('<svg','<svg width="40" height="40"')+'</div></button>';
     h+='</div></div>';
   }
   else if(st.scherm==="teken"){
@@ -258,7 +270,7 @@ function teken(){
     h=kop()+'<div class="werk">'+bord({cel:cel3,verf:true,code:false})+'</div><div class="onder">'+palet()+'<div class="groep"><button class="groot klein wit" data-a="wisalles" aria-label="Alles wissen">'+I.wis+'</button><button class="groot" data-a="vrijverder" aria-label="Nu de code schrijven">'+I.pijl+'</button></div></div>';
   }
   else if(st.scherm==="ster"){
-    h=kop()+'<div class="scene">'+robbie("blij","groot")+ster(true,"ster")+'<div class="groep"><button class="groot wit" data-a="home" aria-label="Naar het begin">'+I.huis+'</button>'+(st.niveau<2?'<button class="groot" data-a="start" data-m="'+st.scherm2+'" data-n="'+(st.niveau+1)+'" aria-label="Volgend niveau">'+I.pijl+'</button>':'')+'</div></div>';
+    h=kop()+'<div class="scene">'+robbie("blij","groot")+ster(true,"ster")+'<div class="groep"><button class="groot wit" data-a="home" aria-label="Naar het begin">'+I.huis+'</button>'+(st.niveau<2||(st.niveau>=3&&st.niveau<NIV.length-1)?'<button class="groot" data-a="start" data-m="'+st.scherm2+'" data-n="'+(st.niveau+1)+'" aria-label="Volgend niveau">'+I.pijl+'</button>':'')+'</div></div>';
   }
   app.innerHTML=h; st.nieuw=-1;
   var bd=app.querySelector(".bord.verf"); if(bd) koppelVerf(bd);
@@ -372,7 +384,7 @@ function toonInfo(){
   '<h3>Drie manieren van spelen</h3><ul>'+
   '<li><b>Teken wat de code zegt:</b> naast elke rij staat een code, bv. 2 wit, 1 rood. De leerling kleurt het rooster in. Drie tekeningen per niveau, daarna een ster. Niveau 1 is een rooster van 5 bij 5 met één kleur, niveau 2 van 6 bij 6 met twee kleuren, niveau 3 van 8 bij 8.</li>'+
   '<li><b>Schrijf de code bij de tekening:</b> de omgekeerde richting. De leerling kiest een kleur en tikt hoeveel vakjes. Robbie tekent de code meteen mee, zodat de leerling ziet of ze klopt.</li>'+
-  '<li><b>Zelf tekenen (gele kaart):</b> een eigen tekening maken, de code schrijven en de code doorgeven aan een klasgenoot, die de tekening namaakt zonder het origineel te zien.</li></ul>'+
+  '<li><b>Kerstniveaus K1 en K2 (rode knoppen, vanaf het 3de leerjaar):</b> kersttekeningen op een rooster van 10 bij 10 en 12 bij 12, met veel kleurwissels per rij. Drie tekeningen per niveau.</li><li><b>Zelf tekenen (gele kaart):</b> een eigen tekening maken, de code schrijven en de code doorgeven aan een klasgenoot, die de tekening namaakt zonder het origineel te zien.</li></ul>'+
   '<h3>Doelen (leerlijn 1e graad)</h3><ul><li>Een algoritme door middel van codes en symbolen representeren en communiceren.</li><li>Onderzoeken hoe een algoritme kan worden weergegeven door middel van symbolen.</li><li>Geven van een reeks instructies met symbolen, letters en getallen.</li></ul>'+
   '<h3>Tips</h3><ul><li>1e leerjaar: start met Teken wat de code zegt, niveau 1 en 2. Schrijf de code past beter in het 2e leerjaar.</li>'+
   '<li>Tik op een code om ze te horen. Laat de leerling de code ook hardop lezen: twee wit, één rood, twee wit.</li>'+

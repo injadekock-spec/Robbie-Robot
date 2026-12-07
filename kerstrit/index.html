@@ -35,6 +35,7 @@ button:disabled{cursor:not-allowed;opacity:.4}
  <symbol id="house" viewBox="0 0 100 100"><ellipse cx="50" cy="90" rx="38" ry="5" fill="#000" opacity=".15"/><rect x="62" y="16" width="10" height="22" fill="#8a4b2a"/><rect x="60" y="13" width="14" height="5" rx="2" fill="#fff"/><rect x="20" y="47" width="60" height="41" fill="#f3d9a4"/><path d="M10 50L50 17L90 50Z" fill="#b23a2b"/><path d="M13 49L50 19L87 49" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="45" y="63" width="15" height="25" rx="2" fill="#6b3b1f"/><rect x="26" y="58" width="13" height="13" rx="2" fill="#f2b632"/><path d="M32.5 58v13M26 64.5h13" stroke="#b5791a" stroke-width="1.6"/></symbol>
  <symbol id="snowman" viewBox="0 0 100 100"><ellipse cx="50" cy="91" rx="24" ry="4" fill="#000" opacity=".14"/><circle cx="50" cy="70" r="20" fill="#fff" stroke="#c6d7e3" stroke-width="2"/><circle cx="50" cy="39" r="14" fill="#fff" stroke="#c6d7e3" stroke-width="2"/><rect x="38" y="49" width="24" height="6" rx="3" fill="#d62839"/><rect x="41" y="13" width="18" height="14" rx="2" fill="#22302a"/><rect x="34" y="25" width="32" height="4" rx="2" fill="#22302a"/><circle cx="45" cy="36" r="2" fill="#22302a"/><circle cx="55" cy="36" r="2" fill="#22302a"/><path d="M50 40l11 3-11 3z" fill="#f08a24"/><circle cx="50" cy="65" r="2.2" fill="#22302a"/><circle cx="50" cy="74" r="2.2" fill="#22302a"/></symbol>
  <symbol id="fir" viewBox="0 0 100 100"><ellipse cx="50" cy="91" rx="26" ry="4" fill="#000" opacity=".14"/><rect x="45" y="76" width="10" height="14" fill="#6b3b1f"/><path d="M50 8L72 40H60L80 76H20L40 40H28Z" fill="#1f7a4d"/><path d="M50 8L72 40H60L50 26L40 40H28Z" fill="#2a9461"/><path d="M40 40l4 4 6-5 6 5 4-4M28 76l8-5 7 4 7-5 7 5 7-4 8 5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="turn" viewBox="0 0 24 24"><path d="M6 21v-7a6 6 0 0 1 6-6h4" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M15 2.5l6.5 5.5-6.5 5.5z" fill="currentColor"/></symbol>
  <symbol id="arr" viewBox="0 0 24 24"><path d="M12 2.5L21 12h-5.5v9.5h-7V12H3Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -93,9 +94,14 @@ button:disabled{cursor:not-allowed;opacity:.4}
 .lv:not(:disabled):hover{transform:translateY(-2px)}
 .lv:disabled i::before{content:"🔒 "}
 .dipbtn{margin-top:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:var(--card);border:2px solid var(--line);padding:10px 18px;font-weight:600;min-height:48px}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+.tabs button small{display:block;font-weight:400;font-size:14px;opacity:.85}
 @media(max-width:760px){.mapgrid{grid-template-columns:1fr}.treecard{max-width:320px;margin:auto}}
 </style>
 <section id="map" hidden>
+ <div class="tabs" id="tabs"><button data-t="1">Niveau 1 · Sneeuwpad<small>om te starten</small></button><button data-t="2">Niveau 2 · Sneeuwstorm ⚡<small>voor wie meer uitdaging wil</small></button></div>
  <div class="maphead"><h2 id="hi">Hallo!</h2><span class="tot" id="tot">★ 0 / 30</span></div>
  <div class="mapgrid">
   <div class="treecard">
@@ -136,7 +142,11 @@ button:disabled{cursor:not-allowed;opacity:.4}
 .g.got{transform:scale(0) rotate(40deg);opacity:0}
 #rob{position:absolute;width:calc(100% / var(--w));height:calc(100% / var(--h));transition:left .32s ease-in-out,top .32s ease-in-out;z-index:2;display:grid;place-items:center}
 #rob.no{transition:none}
-#rob svg{width:96%;height:96%}
+#rob>svg{width:96%;height:96%}
+#nose{position:absolute;inset:0;transition:transform .3s;pointer-events:none}
+#nose svg{position:absolute;left:50%;top:-3%;width:34%;height:34%;transform:translateX(-50%);color:var(--gold);filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.num{position:absolute;right:6%;top:4%;background:#173b2f;color:#fff;font-size:clamp(12px,1.6vw,18px);width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;line-height:1}
+.g{position:relative}
 #rob.shake{animation:shake .45s}
 @keyframes shake{20%,60%{transform:translateX(-7%) rotate(-8deg)}40%,80%{transform:translateX(7%) rotate(8deg)}}
 #rob.joy{animation:joy .7s 2}
@@ -161,6 +171,8 @@ button:disabled{cursor:not-allowed;opacity:.4}
 .pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);gap:8px;justify-content:center}
 .pad button{background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #0b3a28}
 .pad button svg{width:34px;height:34px}
+.pad.turn{grid-template-columns:repeat(3,86px);grid-template-rows:86px}
+.pad.turn button{grid-row:1!important;grid-column:auto!important;font-size:13px;line-height:1.1;gap:2px;padding:6px 2px}
 .pad [data-d=u]{grid-column:2}.pad [data-d=l]{grid-column:1;grid-row:2}.pad [data-d=d]{grid-column:2;grid-row:2}.pad [data-d=r]{grid-column:3;grid-row:2}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .acts .go{grid-column:1/-1;font-size:22px;min-height:58px}
@@ -175,11 +187,16 @@ button:disabled{cursor:not-allowed;opacity:.4}
    <h3>Jouw code <small id="info"></small></h3>
    <div class="prog" id="prog"></div>
    <div class="cnt" id="cnt"><span>Hoeveel keer?</span><button id="minus" aria-label="Minder">−</button><b id="cv">1</b><button id="plus" aria-label="Meer">+</button></div>
-   <div class="pad">
+   <div class="pad" id="padA">
     <button data-d="u" aria-label="Omhoog"><svg viewBox="0 0 24 24"><use href="#arr"/></svg></button>
     <button data-d="l" aria-label="Links"><svg viewBox="0 0 24 24" style="transform:rotate(270deg)"><use href="#arr"/></svg></button>
     <button data-d="d" aria-label="Omlaag"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><use href="#arr"/></svg></button>
     <button data-d="r" aria-label="Rechts"><svg viewBox="0 0 24 24" style="transform:rotate(90deg)"><use href="#arr"/></svg></button>
+   </div>
+   <div class="pad turn" id="padT" hidden>
+    <button data-d="tl"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#turn"/></svg>draai links</button>
+    <button data-d="f"><svg viewBox="0 0 24 24"><use href="#arr"/></svg>vooruit</button>
+    <button data-d="tr"><svg viewBox="0 0 24 24"><use href="#turn"/></svg>draai rechts</button>
    </div>
    <div class="acts">
     <button class="btn red go" id="go">▶ Start</button>
@@ -220,11 +237,12 @@ button:disabled{cursor:not-allowed;opacity:.4}
   <div class="dipl">
    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#robbie"/></svg>
    <h2>Diploma Kerstprogrammeur</h2>
+   <p id="dTier" style="font-weight:600"></p>
    <p>Robbie bracht alle cadeaus rond dankzij</p>
    <div class="who" id="dName"></div>
    <p>Behaalde sterren: <b id="dStars"></b></p>
    <p>Geheim codewoord</p>
-   <div class="word">KERSTKRANS</div>
+   <div class="word" id="dWord">KERSTKRANS</div>
    <p id="dDate" style="color:#557568;font-size:15px"></p>
   </div>
   <div class="noprint" style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap"><button class="btn ghost" id="dBack">◂ Terug naar de kaart</button><button class="btn" id="dPrint">Afdrukken</button></div>
@@ -243,83 +261,100 @@ button:disabled{cursor:not-allowed;opacity:.4}
 {"t":"Elf Fien telde fout","say":"Elf Fien heeft verkeerd geteld. Zoek het blokje met het foute getal. Klik op het getal om het te veranderen.","m":["R.....B","BBBBB.B","......G",".BBBBBB","H......"],"loop":true,"pre":[["r",5],["d",2],["r",1],["l",5],["d",2]]},
 {"t":"De grote kersttocht","say":"De laatste rit voor kerstmis! Haal alle cadeaus op met zo weinig mogelijk blokjes.","m":["R..S....G",".S.S.SSS.",".S...S...","GSSS.S.S.",".....S.SH"],"loop":true}
 ]</script>
+<script type="application/json" id="lv2">[
+{"t":"Op volgorde","say":"Moeilijker: de cadeaus hebben een nummer. Haal ze op in de goede volgorde: eerst 1, dan 2, dan 3. Robbie mag niet op een ander cadeau stappen.","m":["R....3..",".BBB.B..",".B2..B..",".B.BBB..","1.....H."],"loop":true},
+{"t":"Pakjesslalom","say":"Weer in de goede volgorde, en met nog minder blokjes. Denk eerst na, programmeer dan.","m":["1..S..3.",".S.S.S..",".S...S.S",".S.S.S..","R..S2..H"],"loop":true},
+{"t":"Sneeuwstorm","say":"Vier cadeaus en bijna geen blokjes. Welke volgorde is het slimst?","m":["R.S.G...S","..S.SS.S.","G.......G","SS.S.SS.S","...S..G.H"],"loop":true},
+{"t":"Robbie draait!","say":"Nieuw: Robbie draait! De gele pijl toont waar hij naartoe kijkt. Vooruit is één stap in die richting. Draaien doet Robbie op zijn plek. Tip: draai in je hoofd met Robbie mee!","m":["R...B","BBB.B","BBB.B","BBBGH"],"loop":true,"turn":true},
+{"t":"Zigzag","say":"Links en rechts zijn voor Robbie anders als hij naar beneden kijkt. Draai goed mee!","m":["R..BBB","BB....","BBBB..","BBBB.G","H....."],"loop":true,"turn":true},
+{"t":"Omhoog kijken","say":"Robbie kijkt nu naar boven. Haal beide cadeaus op.","m":["G..B.",".B.B.",".B..G",".BBB.","R...H"],"loop":true,"turn":true,"dir":"u"},
+{"t":"Elf Fien draaide fout","say":"Elf Fien schreef deze code, maar Robbie draait één keer de verkeerde kant op. Zoek de foute draai en klik erop om hem te veranderen.","m":["R..B...","BB.B.B.","BB.B.B.","BB.B.BG","BB...BH"],"loop":true,"turn":true,"pre":[["f",2],["tr",1],["f",4],["tl",1],["f",2],["tr",1],["f",4],["tr",1],["f",2],["tr",1],["f",4]]},
+{"t":"Draaien op volgorde","say":"Draaien én de cadeaus in de goede volgorde ophalen. Robbie kijkt naar boven.","m":["2...B",".BB.B","1.B3.",".BB.B","R...H"],"loop":true,"turn":true,"dir":"u"},
+{"t":"Twee foutjes","say":"Deze keer zitten er twee foutjes in de code van Elf Fien. Zoek ze allebei!","m":[".....GB",".BBBB.B",".BG...B",".B.BBBB","RB....H"],"loop":true,"turn":true,"dir":"u","pre":[["f",4],["tr",1],["f",5],["tr",1],["f",2],["tr",1],["f",2],["tl",1],["f",2],["tr",1],["f",4]]},
+{"t":"De grote sneeuwstorm","say":"De laatste rit van het moeilijke niveau. Laat zien wat je kunt!","m":["R..B..G",".B.B.B.",".B...B.",".BBB.B.","G....BH"],"loop":true,"turn":true}
+]</script>
 <script>
 {
-const LV=JSON.parse(document.getElementById('lv').textContent);
-const WORD='KERSTKRANS',D={u:[0,-1],r:[1,0],d:[0,1],l:[-1,0]},ORD=['u','r','d','l'],ROT={u:0,r:90,d:180,l:270};
 const $=s=>document.querySelector(s),KEY='robbie-kerstrit-v1';
-let S={name:'',st:{}};
-try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.st)S=v}catch(e){}
+const LVS={1:JSON.parse($('#lv').textContent),2:JSON.parse($('#lv2').textContent)};
+const WORDS={1:'KERSTKRANS',2:'SNEEUWSTER'},TNAME={1:'Sneeuwpad',2:'Sneeuwstorm'};
+const D={u:[0,-1],r:[1,0],d:[0,1],l:[-1,0]},ORD=['u','r','d','l'],ROT={u:0,r:90,d:180,l:270},TURN=['f','tl','tr'];
+let S={name:'',st:{},st2:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.st){S=v;if(!S.st2)S.st2={}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tier=/[?&]niveau=2/.test(location.search)?2:1,LV=LVS[tier],WORD=WORDS[tier];
+const ST=()=>tier===2?S.st2:S.st;
+function setTier(t){tier=t;LV=LVS[t];WORD=WORDS[t]}
+
 const cellAt=(L,x,y)=>x<0||y<0||x>=L.w||y>=L.h?null:L.m[y][x];
-const free=(L,x,y)=>{const c=cellAt(L,x,y);return c!==null&&c!=='S'&&c!=='B'};
+const popc=m=>{let n=0;while(m){n+=m&1;m>>=1}return n};
+function step(L,x,y,m){const c=cellAt(L,x,y);if(c===null)return{fail:'off'};if(c==='S'||c==='B')return{fail:c};
+ const gi=L.gi[x+','+y];if(gi!==undefined&&!(m>>gi&1)){if(L.ord&&gi!==popc(m))return{fail:'order',need:popc(m)};m|=1<<gi}return{m}}
 function solve(L){
- const full=(1<<L.g.length)-1,dist=new Map(),dq=[[L.s[0],L.s[1],0,4,0]];dist.set([L.s[0],L.s[1],0,4].join(),0);
- while(dq.length){
-  const [x,y,m,pd,c]=dq.shift();
-  if(c>dist.get([x,y,m,pd].join()))continue;
+ const full=(1<<L.g.length)-1,cmds=L.turn?TURN:ORD,K=a=>a.join(),dist=new Map();
+ const s0=[L.s[0],L.s[1],ORD.indexOf(L.dir),0,-1];dist.set(K(s0),0);const dq=[[...s0,0]];
+ while(dq.length){const [x,y,f,m,last,c]=dq.shift();if(c>dist.get(K([x,y,f,m,last])))continue;
   if(x===L.e[0]&&y===L.e[1]&&m===full)return c;
-  ORD.forEach((d,i)=>{
-   const nx=x+D[d][0],ny=y+D[d][1];if(!free(L,nx,ny))return;
-   const gi=L.gi[nx+','+ny],nm=gi===undefined?m:m|(1<<gi),nc=c+(L.loop&&i===pd?0:1),k=[nx,ny,nm,i].join();
-   if(dist.has(k)&&dist.get(k)<=nc)return;dist.set(k,nc);
-   if(nc===c)dq.unshift([nx,ny,nm,i,nc]);else dq.push([nx,ny,nm,i,nc]);
-  });
- }
- return 99;
-}
-LV.forEach(L=>{L.h=L.m.length;L.w=L.m[0].length;L.g=[];L.gi={};
- L.m.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='R')L.s=[x,y];if(c==='H')L.e=[x,y];if(c==='G'){L.gi[x+','+y]=L.g.length;L.g.push([x,y])}}));
- L.par=solve(L);L.max=L.loop?L.par+2:0;});
-window.__LV=LV;
+  cmds.forEach((cmd,ci)=>{let nx=x,ny=y,nf=f,nm=m;
+   if(cmd==='tl')nf=(f+3)%4;else if(cmd==='tr')nf=(f+1)%4;
+   else{const d=L.turn?ORD[f]:cmd;nx=x+D[d][0];ny=y+D[d][1];const r=step(L,nx,ny,m);if(r.fail)return;nm=r.m}
+   const nc=c+(L.loop&&ci===last?0:1),k=K([nx,ny,nf,nm,ci]);if(dist.has(k)&&dist.get(k)<=nc)return;dist.set(k,nc);
+   if(nc===c)dq.unshift([nx,ny,nf,nm,ci,nc]);else dq.push([nx,ny,nf,nm,ci,nc])})}
+ return 99}
+[1,2].forEach(t=>LVS[t].forEach(L=>{L.h=L.m.length;L.w=L.m[0].length;L.g=[];L.gi={};L.dir=L.dir||'r';
+ L.m.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='R')L.s=[x,y];if(c==='H')L.e=[x,y];
+  if(c==='G'){L.gi[x+','+y]=L.g.length;L.g.push([x,y])}if(c>='1'&&c<='9'){L.ord=true;L.gi[x+','+y]=+c-1;L.g[+c-1]=[x,y]}}));
+ L.par=solve(L);L.max=L.loop?L.par+(t===2?1:2):0}));
+window.__LVS=LVS;
 
 const use=id=>`<svg viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
-const arr=d=>`<svg viewBox="0 0 24 24" style="transform:rotate(${ROT[d]}deg)"><use href="#arr"/></svg>`;
+const icon=d=>d==='tl'?`<svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#turn"/></svg>`:d==='tr'?`<svg viewBox="0 0 24 24"><use href="#turn"/></svg>`:`<svg viewBox="0 0 24 24" style="transform:rotate(${d==='f'?0:ROT[d]}deg)"><use href="#arr"/></svg>`;
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function show(id){['start','map','play','dip'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
 
-/* sneeuw op startscherm */
 $('#flakes').innerHTML=Array.from({length:26},(_,i)=>`<span class="flake" style="left:${(i*37)%100}%;animation-duration:${7+(i*13)%9}s;animation-delay:-${(i*7)%11}s">❄</span>`).join('');
-
-function initStart(){
- $('#nm').value=S.name||'';$('#newPlayer').hidden=!S.name;show('start');
-}
+function initStart(){$('#nm').value=S.name||'';$('#newPlayer').hidden=!S.name;show('start')}
 $('#nameForm').addEventListener('submit',e=>{e.preventDefault();S.name=$('#nm').value.trim()||'Kerstprogrammeur';save();showMap()});
-$('#newPlayer').addEventListener('click',()=>{S={name:'',st:{}};save();initStart();$('#nm').focus()});
+$('#newPlayer').addEventListener('click',()=>{S={name:'',st:{},st2:{}};save();initStart();$('#nm').focus()});
 
 const ORN=[[100,48,'#d62839'],[84,78,'#f2b632'],[116,82,'#4f8fd6'],[74,118,'#f2f2f2'],[100,112,'#d62839'],[128,124,'#f2b632'],[60,160,'#4f8fd6'],[92,150,'#d62839'],[124,162,'#f2f2f2'],[150,184,'#f2b632']];
 function showMap(){
- show('map');$('#hi').textContent='Hallo '+S.name+'!';
- const done=LV.filter((_,i)=>S.st[i]).length,tot=LV.reduce((a,_,i)=>a+(S.st[i]||0),0);
+ show('map');const st=ST();$('#hi').textContent='Hallo '+S.name+'!';
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.t===tier));
+ const done=LV.filter((_,i)=>st[i]).length,tot=LV.reduce((a,_,i)=>a+(st[i]||0),0);
  $('#tot').textContent=`★ ${tot} / ${LV.length*3}`;
- $('#letters').innerHTML=[...WORD].map((ch,i)=>`<span class="${S.st[i]?'on':''}">${S.st[i]?ch:''}</span>`).join('');
- $('#lvls').innerHTML=LV.map((L,i)=>{const open=i===0||S.st[i-1],s=S.st[i]||0;
+ $('#letters').innerHTML=[...WORD].map((ch,i)=>`<span class="${st[i]?'on':''}">${st[i]?ch:''}</span>`).join('');
+ $('#lvls').innerHTML=LV.map((L,i)=>{const open=i===0||st[i-1],s=st[i]||0;
   return `<button class="lv${s?' done':''}" data-i="${i}" ${open?'':'disabled'}><b>${i+1}</b><span>${L.t}</span><i>${stars(s)}</i></button>`}).join('');
- $('#orn').innerHTML=ORN.map(([x,y,c],i)=>S.st[i]?`<circle class="o" cx="${x}" cy="${y}" r="${S.st[i]===3?10:8}" fill="${S.st[i]===3?'#f2b632':c}" stroke="#fff" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="3 3"/>`).join('');
+ $('#orn').innerHTML=ORN.map(([x,y,c],i)=>st[i]?`<circle class="o" cx="${x}" cy="${y}" r="${st[i]===3?10:8}" fill="${st[i]===3?'#f2b632':c}" stroke="#fff" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="3 3"/>`).join('');
  $('#star').setAttribute('fill',done===LV.length?'#f2b632':'rgba(255,255,255,.25)');
  $('#treeTxt').textContent=done===LV.length?'Je boom is helemaal versierd!':`Nog ${LV.length-done} ballen tot de ster gaat stralen.`;
  $('#dipBtn').hidden=done<LV.length;
 }
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setTier(+b.dataset.t);showMap()}});
 $('#lvls').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)openLevel(+b.dataset.i)});
 $('#dipBtn').addEventListener('click',showDip);
 
 /* ---------- spelen ---------- */
-let L,li=0,prog=[],cnt=1,running=false;
+let L,li=0,prog=[],cnt=1,running=false,ang=0;
 function say(t,cls=''){$('#sayT').textContent=t;$('#say').className='say '+cls}
 function openLevel(i){
  li=i;L=LV[i];prog=(L.pre||[]).map(([d,n])=>({d,n}));cnt=1;$('#cv').textContent=1;running=false;
- show('play');$('#ltitle').textContent=`Level ${i+1} · ${L.t}`;say(L.say);
- $('#cnt').hidden=!L.loop;
+ show('play');$('#ltitle').textContent=`${TNAME[tier]} ${i+1} · ${L.t}`;say(L.say);
+ $('#cnt').hidden=!L.loop;$('#padA').hidden=!!L.turn;$('#padT').hidden=!L.turn;
  const b=$('#board');b.style.setProperty('--w',L.w);b.style.setProperty('--h',L.h);
- b.innerHTML=L.m.map((r,y)=>[...r].map((c,x)=>`<div class="c">${c==='S'?use('snowman'):c==='B'?use('fir'):c==='H'?use('house'):c==='G'?`<span class="g" data-k="${x},${y}">${use('gift')}</span>`:''}</div>`).join('')).join('')+`<div id="rob">${use('robbie')}</div>`;
+ b.innerHTML=L.m.map((r,y)=>[...r].map((c,x)=>{const k=x+','+y,g=L.gi[k];
+  return `<div class="c">${c==='S'?use('snowman'):c==='B'?use('fir'):c==='H'?use('house'):g!==undefined?`<span class="g" data-k="${k}">${use('gift')}${L.ord?`<b class="num">${g+1}</b>`:''}</span>`:''}</div>`}).join('')).join('')
+  +`<div id="rob">${use('robbie')}${L.turn?`<span id="nose"><svg viewBox="0 0 24 24"><use href="#arr"/></svg></span>`:''}</div>`;
  reset();renderProg();
 }
-function place(x,y,instant){const r=$('#rob');if(instant){r.classList.add('no')}
+function place(x,y,instant){const r=$('#rob');if(instant)r.classList.add('no');
  r.style.left=x*100/L.w+'%';r.style.top=y*100/L.h+'%';if(instant){void r.offsetWidth;r.classList.remove('no')}}
-function reset(){place(L.s[0],L.s[1],true);document.querySelectorAll('.g').forEach(g=>g.classList.remove('got'));$('#rob').className=''}
+function setNose(a,instant){const n=$('#nose');if(!n)return;if(instant)n.style.transition='none';n.style.transform=`rotate(${a}deg)`;if(instant){void n.offsetWidth;n.style.transition=''}}
+function reset(){place(L.s[0],L.s[1],true);ang=ROT[L.dir];setNose(ang,true);document.querySelectorAll('.g').forEach(g=>g.classList.remove('got'));$('#rob').className=''}
 function renderProg(){
- $('#prog').innerHTML=prog.length?prog.map((c,i)=>`<div class="chip" data-i="${i}">${L.loop?`<button class="n" data-a="n" aria-label="Aantal keer">${c.n}×</button>`:''}<button class="rot" data-a="rot" aria-label="Draai pijl">${arr(c.d)}</button><button class="x" data-a="x" aria-label="Verwijder blokje">×</button></div>`).join(''):'<p class="empty">Nog geen blokjes.<br>Klik op een pijl!</p>';
+ $('#prog').innerHTML=prog.length?prog.map((c,i)=>`<div class="chip" data-i="${i}">${L.loop?`<button class="n" data-a="n" aria-label="Aantal keer">${c.n}×</button>`:''}<button class="rot" data-a="rot" aria-label="Verander blokje">${icon(c.d)}</button><button class="x" data-a="x" aria-label="Verwijder blokje">×</button></div>`).join(''):'<p class="empty">Nog geen blokjes.<br>Klik op een pijl!</p>';
  $('#info').textContent=L.loop?`blokjes: ${prog.length} van ${L.max}`:`blokjes: ${prog.length}`;
  const full=L.loop&&prog.length>=L.max;
  document.querySelectorAll('.pad button').forEach(b=>b.disabled=running||full);
@@ -327,14 +362,15 @@ function renderProg(){
 }
 function add(d){
  if(running)return;
- if(L.loop&&prog.length>=L.max){say('Je blokjes zijn op! Gebruik het herhaalblok: zet een groter getal bij één pijl.','bad');return}
+ if(L.loop&&prog.length>=L.max){say('Je blokjes zijn op! Gebruik het herhaalblok: zet een groter getal bij één blokje.','bad');return}
  prog.push({d,n:L.loop?cnt:1});reset();renderProg();
  const p=$('#prog');p.scrollTop=p.scrollHeight;
 }
-document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)add(b.dataset.d)});
+document.querySelectorAll('.pad').forEach(pad=>pad.addEventListener('click',e=>{const b=e.target.closest('button');if(b)add(b.dataset.d)}));
 $('#prog').addEventListener('click',e=>{
  if(running)return;const b=e.target.closest('button');if(!b)return;const i=+b.closest('.chip').dataset.i,c=prog[i];
- if(b.dataset.a==='rot')c.d=ORD[(ORD.indexOf(c.d)+1)%4];
+ const cyc=L.turn?TURN:ORD;
+ if(b.dataset.a==='rot')c.d=cyc[(cyc.indexOf(c.d)+1)%cyc.length];
  if(b.dataset.a==='n')c.n=c.n%9+1;
  if(b.dataset.a==='x')prog.splice(i,1);
  reset();renderProg();
@@ -346,7 +382,7 @@ $('#clear').addEventListener('click',()=>{if(!running){prog=[];reset();renderPro
 $('#toMap').addEventListener('click',()=>{running=false;showMap()});
 document.addEventListener('keydown',e=>{
  if($('#play').hidden||!$('#win').hidden)return;
- const k={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];
+ const k=(L.turn?{ArrowUp:'f',ArrowLeft:'tl',ArrowRight:'tr'}:{ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'})[e.key];
  if(k){e.preventDefault();add(k)}else if(e.key==='Enter'&&document.activeElement===document.body)run();
 });
 $('#go').addEventListener('click',run);
@@ -355,26 +391,28 @@ async function run(){
  if(running)return;
  if(!prog.length){say('Er staan nog geen blokjes in je code. Klik eerst op de pijlen!','bad');return}
  reset();running=true;renderProg();say('Robbie vertrekt…');
- const chips=[...document.querySelectorAll('.chip')],lvl=li;
- let x=L.s[0],y=L.s[1],got=new Set();
+ const chips=[...document.querySelectorAll('.chip')],lvl=li,lv=L;
+ let x=L.s[0],y=L.s[1],f=ORD.indexOf(L.dir),m=0;
  await wait(250);
  for(let i=0;i<prog.length;i++){
   chips.forEach(c=>c.classList.remove('now'));chips[i].classList.add('now');
   for(let k=0;k<prog[i].n;k++){
-   await wait(340);if(!running||lvl!==li)return;
-   const nx=x+D[prog[i].d][0],ny=y+D[prog[i].d][1],c=cellAt(L,nx,ny);
-   if(!free(L,nx,ny)){
+   await wait(340);if(!running||lv!==L)return;
+   const cmd=prog[i].d;
+   if(cmd==='tl'||cmd==='tr'){f=(f+(cmd==='tl'?3:1))%4;ang+=cmd==='tl'?-90:90;setNose(ang);continue}
+   const d=L.turn?ORD[f]:cmd,nx=x+D[d][0],ny=y+D[d][1],r=step(L,nx,ny,m);
+   if(r.fail){
     $('#rob').classList.add('shake');chips[i].classList.add('bad');
-    say(c===null?'Oei! Robbie loopt van het bord af. Welk blokje is fout?':`Boem! Robbie botst tegen een ${c==='S'?'sneeuwman':'dennenboom'}. Pas het rode blokje aan.`,'bad');
+    say(r.fail==='off'?'Oei! Robbie loopt van het bord af. Welk blokje is fout?':r.fail==='order'?`Stop! Eerst cadeau ${r.need+1} ophalen. Robbie mag niet op een ander cadeau stappen.`:`Boem! Robbie botst tegen een ${r.fail==='S'?'sneeuwman':'dennenboom'}. Pas het rode blokje aan.`,'bad');
     return stop();
    }
-   x=nx;y=ny;place(x,y);
-   const g=document.querySelector(`.g[data-k="${x},${y}"]`);if(g&&!got.has(x+','+y)){got.add(x+','+y);setTimeout(()=>g.classList.add('got'),180)}
+   const before=m;m=r.m;x=nx;y=ny;place(x,y);
+   if(m!==before){const g=document.querySelector(`.g[data-k="${x},${y}"]`);if(g)setTimeout(()=>g.classList.add('got'),180)}
   }
  }
- await wait(420);if(!running||lvl!==li)return;
+ await wait(420);if(!running||lv!==L)return;
  chips.forEach(c=>c.classList.remove('now'));
- const miss=L.g.length-got.size,home=x===L.e[0]&&y===L.e[1];
+ const miss=L.g.length-popc(m),home=x===L.e[0]&&y===L.e[1];
  if(miss>0){say(`Robbie vergat nog ${miss} cadeau${miss>1?'s':''}. Pas je code aan.`,'bad');return stop()}
  if(!home){say('Alle cadeaus mee, maar Robbie staat nog niet bij het huisje.','bad');return stop()}
  $('#rob').classList.add('joy');say('Hoera! Alle cadeaus zijn bezorgd!','good');
@@ -382,8 +420,8 @@ async function run(){
 }
 function stop(){running=false;renderProg()}
 function win(){
- const n=prog.length,s=n<=L.par?3:n<=L.par+2?2:1;
- S.st[li]=Math.max(S.st[li]||0,s);save();
+ const n=prog.length,s=n<=L.par?3:n<=L.par+2?2:1,st=ST();
+ st[li]=Math.max(st[li]||0,s);save();
  $('#wS').textContent=stars(s);
  $('#wM').textContent=s===3?(L.pre?'Super speurwerk! Je vond de fout.':'Perfect! Korter kan niet.'):`Gelukt met ${n} blokjes! Lukt het met ${L.par}? Dan krijg je 3 sterren.`;
  $('#wL').textContent=WORD[li];
@@ -394,8 +432,9 @@ $('#again').addEventListener('click',()=>{$('#win').hidden=true;openLevel(li)});
 $('#next').addEventListener('click',()=>{$('#win').hidden=true;li<LV.length-1?openLevel(li+1):showMap()});
 
 function showDip(){
- show('dip');$('#dName').textContent=S.name;
- $('#dStars').textContent=`${LV.reduce((a,_,i)=>a+(S.st[i]||0),0)} van de ${LV.length*3}`;
+ const st=ST();show('dip');$('#dName').textContent=S.name;
+ $('#dTier').textContent='Niveau '+tier+' · '+TNAME[tier];$('#dWord').textContent=WORD;
+ $('#dStars').textContent=`${LV.reduce((a,_,i)=>a+(st[i]||0),0)} van de ${LV.length*3}`;
  $('#dDate').textContent=new Date().toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'});
 }
 $('#dBack').addEventListener('click',showMap);

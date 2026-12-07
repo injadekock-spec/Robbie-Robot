@@ -427,7 +427,7 @@ let cur=null;
 function startLevel(i){
   const L=LEVELS[i];
   cur={i,L,mode:L.t,en:!!L.en,bins:{slee:[],mag:[]},item:null,errors:0,busy:false,slot:0,
-       build:{c:[null,null],dan:'slee'},showRule:null,seen:0,streak:0,won:false};
+       build:{c:[null,null],dan:'slee'},showRule:null,seen:0,streak:0,won:false,tips:0};
   $('lvTag').textContent='Niveau '+(i+1);$('lvName').textContent=NAMES[L.t==='duo'?'duo':L.t];
   if(L.t==='volg'){cur.queue=volgQueue(L.rule,L.n);cur.showRule=L.rule;
     say('say','Lees de regel. Klik op de pijl: naar de slee of naar het magazijn?');nextItem()}
@@ -462,6 +462,18 @@ function nextItem(){
 }
 
 function renderAll(){renderSide();renderStage();renderArrows()}
+/* tips: elke tip verklapt iets meer */
+const PLUR={doos:'pakjes',bal:'kerstballen',sok:'kerstsokken',ster:'sterren'};
+function tipText(n){
+  const r=cur.mode==='maak'?cur.L.rule:cur.secret,en=r.c.length>1,plek=DNAAM[r.dan],kc=r.c.find(c=>c.a==='kleur'),c0=r.c[0];
+  const t=[
+    cur.mode==='maak'?`Kijk naar de cadeaus bij ${plek} op het briefje. Wat hebben ze allemaal hetzelfde?`:`Kijk alleen naar de cadeaus die naar ${plek} gingen. Wat hebben ze allemaal hetzelfde?`,
+    en?'De regel gaat over twee dingen: een kleur EN een soort cadeau.':(c0.a==='kleur'?'Let op de kleur. De soort cadeau maakt niet uit.':'Let op de soort cadeau. De kleur maakt niet uit.'),
+    en?`De kleur is ${KNAAM[kc.v]}. Welke soort cadeau hoort erbij? En gaat het naar de slee of naar het magazijn?`:`Kijk goed naar ${c0.a==='kleur'?'de '+ADJ[c0.v]+' cadeaus':'de '+PLUR[c0.v]}. Waar gaan die naartoe?`];
+  return t[Math.min(n,t.length-1)];
+}
+const tipLabel=()=>`🙋 Tip ${Math.min(cur.tips+1,3)} van 3`;
+const tipBtn=()=>`<button class="btn plain" id="tipBtn" style="width:100%">${tipLabel()}</button>`;
 function renderArrows(){
   const m=cur.mode;let h='';
   if((m==='volg'||m==='raad'||m==='duo-raad')&&!cur.won&&cur.item&&!cur.guessing)
@@ -472,14 +484,14 @@ function renderArrows(){
 function renderSide(){
   const m=cur.mode;let h='';
   if(m==='volg')h=ruleCard(cur.L.rule)+`<div class="streak">Nog ${cur.queue.length+(cur.item?1:0)} cadeaus</div>`;
-  if(m==='maak'){h=orderCard()+builder('Jouw regel')+`<button class="btn go" id="run">▶ Start de band</button>`}
+  if(m==='maak'){h=orderCard()+builder('Jouw regel')+`<button class="btn go" id="run">▶ Start de band</button>`+tipBtn()}
   if(m==='raad'||m==='duo-raad'){
     if(cur.guessing){h=builder('Welke regel is het?')+`<div style="display:flex;gap:10px"><button class="btn go" id="checkGuess">✔ Controleer</button>
-      <button class="btn plain" id="backBtn">Nog kijken</button></div>`}
+      <button class="btn plain" id="backBtn">Nog kijken</button></div>`+tipBtn()}
     else{h=`<div class="rule"><div class="ttl">De regel van de machine</div><div class="hidden-rule">❓🔒❓</div></div>
       <div class="streak">Goed voorspeld na elkaar: ${[0,1,2].map(k=>`<span class="${k<cur.streak?'on':''}"></span>`).join('')}</div>
       <button class="btn gold" id="knowBtn" ${cur.seen<4?'disabled':''}>💡 Ik weet de regel!</button>
-      ${cur.seen<4?`<div class="streak">Kijk eerst naar ${4-cur.seen} cadeau${4-cur.seen===1?'':'s'}.</div>`:''}`}
+      ${cur.seen<4?`<div class="streak">Kijk eerst naar ${4-cur.seen} cadeau${4-cur.seen===1?'':'s'}.</div>`:''}`+(cur.seen>=2&&!cur.won?tipBtn():'')}
   }
   if(m==='duo-maak')h=builder('Jouw geheime regel')+`<button class="btn gold" id="hideBtn">🙈 Verstop de regel</button>`;
   $('sideBox').innerHTML=h;
@@ -490,9 +502,11 @@ function renderSide(){
     say('say','Maak de regel die jij denkt. Druk dan op Controleer.');renderAll()};
   if($('backBtn'))$('backBtn').onclick=()=>{cur.guessing=false;say('say','Kijk nog naar een paar cadeaus. Voorspel waar ze naartoe gaan.');renderAll()};
   if($('checkGuess'))$('checkGuess').onclick=checkGuess;
+  if($('tipBtn'))$('tipBtn').onclick=()=>{const t='Tip: '+tipText(cur.tips);say('say',t);try{speak(t)}catch(e){}
+    cur.tips=Math.min(3,cur.tips+1);if(cur.tips>=3)$('tipBtn').textContent='🙋 Laatste tip nog eens';else $('tipBtn').textContent=tipLabel()};
   if($('hideBtn'))$('hideBtn').onclick=()=>{
     const c=cur.build.c.filter(Boolean);if(!c.length){say('say','Kies eerst een kleur of een soort voor je regel.');sBad();return}
-    cur.secret={c,dan:cur.build.dan};cur.en=c.length>1;cur.mode='duo-raad';cur.seen=0;cur.streak=0;cur.bins={slee:[],mag:[]};
+    cur.secret={c,dan:cur.build.dan};cur.en=c.length>1;cur.mode='duo-raad';cur.seen=0;cur.tips=0;cur.streak=0;cur.bins={slee:[],mag:[]};
     say('say','Speler 2 mag nu komen! Voorspel waar elk cadeau naartoe gaat. Raad dan de geheime regel.');nextItem();renderAll();speak($('say').textContent)};
 }
 function orderCard(){
@@ -545,7 +559,7 @@ async function checkGuess(){
   if(!r){say('say','Vul eerst het vakje met het vraagteken.');sBad();return}
   if(sameRule(r,cur.secret)){cur.won=true;cur.guessing=false;cur.showRule=cur.secret;
     $('sideBox').innerHTML=ruleCard(cur.secret,'De geheime regel was');$('trayBox').innerHTML='';renderArrows();
-    win(cur.seen<=6?2:1,'Jij hebt de geheime regel gevonden!');return}
+    win(cur.seen<=6&&cur.tips<2?2:1,'Jij hebt de geheime regel gevonden!');return}
   // tegenvoorbeeld zoeken
   const ex=shuffle(ALL.slice()).find(it=>dest(it,r)!==dest(it,cur.secret));
   sBad();cur.busy=true;cur.item=Object.assign({},ex);renderStage();

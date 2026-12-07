@@ -362,7 +362,7 @@ function animateTo(it,d){
     const pts=d==='slee'?[[MX,MY,1.25],[318,150,1],[230,205,.9],[tx,ty,.62]]:[[MX,MY,1.25],[442,150,1],[530,200,.9],[tx,ty,.62]];
     const m=$('mover');m.innerHTML=itemG(it.s,COL[it.k]);
     const T=fast?380:700,t0=performance.now();
-    function f(now){let p=Math.min(1,(now-t0)/T);const seg=p*3,i=Math.min(2,Math.floor(seg)),q=seg-i;
+    function f(now){let p=Math.max(0,Math.min(1,(now-t0)/T));const seg=p*3,i=Math.min(2,Math.floor(seg)),q=seg-i;
       const a=pts[i],b=pts[i+1],x=a[0]+(b[0]-a[0])*q,y=a[1]+(b[1]-a[1])*q,sc=a[2]+(b[2]-a[2])*q;
       m.setAttribute('transform',`translate(${x} ${y}) scale(${sc})`);
       if(p<1)requestAnimationFrame(f);else{cur.moving=false;cur.bins[d].push(Object.assign({},it));res()}}

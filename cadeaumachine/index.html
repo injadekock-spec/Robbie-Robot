@@ -172,12 +172,13 @@ const SNAAM={doos:'pakje',bal:'kerstbal',sok:'kerstsok',ster:'ster'};
 const KLEUREN=['R','G','B','Y'], SOORTEN=['doos','bal','sok','ster'];
 const ALL=[];KLEUREN.forEach(k=>SOORTEN.forEach(s=>ALL.push({k,s})));
 const DNAAM={slee:'de slee',mag:'het magazijn'};
-const KEY='cadeaumachine-v1';
+const L3=/[?&]niveau=3/.test(location.search);
+const KEY=L3?'cadeaumachine-l3-v1':'cadeaumachine-v1';
 const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-const LEVELS=[
+const LEVELS_L2=[
  {t:'volg',rule:{c:[{a:'kleur',v:'R'}],dan:'slee'},n:6},
  {t:'volg',rule:{c:[{a:'soort',v:'bal'}],dan:'slee'},n:6},
  {t:'volg',rule:{c:[{a:'kleur',v:'B'}],dan:'mag'},n:6},
@@ -192,13 +193,33 @@ const LEVELS=[
  {t:'maak',rule:{c:[{a:'kleur',v:'G'},{a:'soort',v:'ster'}],dan:'slee'},en:true},
  {t:'duo',en:true}
 ];
-const SECT=[
+const LEVELS_L3=[
+ {t:'volg',rule:{c:[{a:'kleur',v:'R'},{a:'soort',v:'bal'}],dan:'slee'},n:8,en:true},
+ {t:'volg',rule:{c:[{a:'kleur',v:'B'},{a:'soort',v:'ster'}],dan:'mag'},n:8,en:true},
+ {t:'maak',rule:{c:[{a:'kleur',v:'G'},{a:'soort',v:'ster'}],dan:'slee'},en:true},
+ {t:'maak',rule:{c:[{a:'kleur',v:'Y'},{a:'soort',v:'sok'}],dan:'mag'},en:true},
+ {t:'raad',rule:{c:[{a:'soort',v:'sok'}],dan:'mag'}},
+ {t:'raad',rule:{c:[{a:'kleur',v:'G'}],dan:'slee'}},
+ {t:'raad',rule:{c:[{a:'kleur',v:'R'},{a:'soort',v:'doos'}],dan:'slee'},en:true},
+ {t:'raad',rule:{c:[{a:'kleur',v:'B'},{a:'soort',v:'bal'}],dan:'mag'},en:true},
+ {t:'duo',en:true}
+];
+const LEVELS=L3?LEVELS_L3:LEVELS_L2;
+const SECT_L2=[
  {naam:'Sorteer zelf',ic:'👐',lv:[0,1,2]},
  {naam:'Stel de machine in',ic:'⚙️',lv:[3,4,5]},
  {naam:'Raad de geheime regel',ic:'🕵️',lv:[6,7,8,9]},
  {naam:'Uitdaging: twee dingen',ic:'🧠',lv:[10,11]},
  {naam:'Jouw geheime regel (met z\'n tweeën)',ic:'🤝',lv:[12]}
 ];
+const SECT_L3=[
+ {naam:'Sorteer zelf: twee dingen',ic:'👐',lv:[0,1]},
+ {naam:'Stel de machine in: twee dingen',ic:'⚙️',lv:[2,3]},
+ {naam:'Raad de geheime regel',ic:'🕵️',lv:[4,5]},
+ {naam:'Raad de geheime regel: twee dingen',ic:'🧠',lv:[6,7]},
+ {naam:'Jouw geheime regel (met z\'n tweeën)',ic:'🤝',lv:[8]}
+];
+const SECT=L3?SECT_L3:SECT_L2;
 const NAMES={volg:'Sorteer zelf',maak:'Stel de machine in',raad:'Raad de geheime regel',duo:'Jouw geheime regel'};
 
 let prog={done:{}};
@@ -271,6 +292,7 @@ function robbie(){return `<svg viewBox="0 0 120 140" aria-label="Robbie">
  <circle cx="50" cy="121" r="5" fill="#e53935"/><circle cx="70" cy="121" r="5" fill="#43a047"/>
 </svg>`}
 document.querySelectorAll('.rob').forEach(r=>r.innerHTML=robbie());
+if(L3){document.querySelectorAll('h1').forEach(h=>h.textContent+=' · 3de leerjaar');document.title+=' · 3de leerjaar'}
 
 /* ---------- geluid en spraak ---------- */
 let soundOn=true,AC=null;

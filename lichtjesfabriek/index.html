@@ -165,11 +165,12 @@ g.lit{animation:twinkle 1.6s infinite}
 /* ---------- basis ---------- */
 const COL={R:'#e53935',G:'#43a047',Y:'#fdd835',B:'#1e88e5'};
 const NAAM={R:'rood',G:'groen',Y:'geel',B:'blauw'};
-const KEY='lichtjesfabriek-v1';
+const L3=/[?&]niveau=3/.test(location.search);
+const KEY=L3?'lichtjesfabriek-l3-v1':'lichtjesfabriek-v1';
 const MAXBODY=6, MAXLAMP=16;
 const $=id=>document.getElementById(id);
 
-const LEVELS=[
+const LEVELS_L2=[
  {t:'verder',unit:['R','G'],len:8,shown:4},
  {t:'verder',unit:['R','G','Y'],len:9,shown:4},
  {t:'verder',unit:['B','B','Y'],len:9,shown:5},
@@ -187,6 +188,23 @@ const LEVELS=[
  {t:'debug',unit:['R','R','G','B'],len:12,given:{rep:3,body:['R','G','B']}},
  {t:'vrij'}
 ];
+const LEVELS_L3=[
+ {t:'verder',unit:['R','G','G','Y'],len:12,shown:5},
+ {t:'verder',unit:['B','Y','R','Y','G'],len:15,shown:6},
+ {t:'fout',unit:['R','B','Y','B'],len:12,wrong:{2:'B',6:'R',9:'Y'}},
+ {t:'fout',unit:['G','R','R','G','Y'],len:15,wrong:{3:'R',8:'R',12:'G'}},
+ {t:'volg',code:{rep:3,body:['R','Y','B','Y','G']}},
+ {t:'volg',code:{rep:4,body:['G','B','B','R']}},
+ {t:'kort',unit:['R','G','R','Y'],len:16},
+ {t:'kort',unit:['B','Y','G','Y','R'],len:15},
+ {t:'kort',unit:['G','R'],len:16},
+ {t:'kort',unit:['Y','Y','B','Y','Y','R'],len:12},
+ {t:'debug',unit:['R','Y','B','Y'],len:12,given:{rep:4,body:['R','Y','B']}},
+ {t:'debug',unit:['G','G','R','B','R'],len:15,given:{rep:3,body:['G','R','G','B','R']}},
+ {t:'debug',unit:['B','R','Y'],len:15,given:{rep:4,body:['B','R','Y','B','R','Y']}},
+ {t:'vrij'}
+];
+const LEVELS=L3?LEVELS_L3:LEVELS_L2;
 const TYPES={
  verder:{naam:'Maak de slinger af',ic:'🎨',uitleg:'Maak de slinger af. Kies een kleur en klik op een leeg lampje.',
    tip:'Zeg de kleuren hardop. Welk stukje komt steeds terug? Kijk naar de gekleurde vakjes.'},
@@ -224,6 +242,7 @@ function robbie(){return `<svg viewBox="0 0 120 140" aria-label="Robbie">
  <circle cx="50" cy="121" r="5" fill="#e53935"/><circle cx="70" cy="121" r="5" fill="#43a047"/>
 </svg>`}
 document.querySelectorAll('.rob').forEach(r=>r.innerHTML=robbie());
+if(L3){document.querySelectorAll('h1').forEach(h=>h.textContent+=' · 3de leerjaar');document.title+=' · 3de leerjaar'}
 
 /* ---------- geluid en spraak ---------- */
 let soundOn=true, AC=null;

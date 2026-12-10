@@ -784,8 +784,8 @@ function focusBar(p,fit){
 }
 function modeButtons(p,none,rec){
   const th=THEMES[curTheme()], dis=none?'disabled':'', it=[];
-  if(th.ex&&isOn(th.ex)){const d=TEXDEF[th.ex], r=p.records[th.ex+'|'+recKey(p)];
-    it.push(`<div><button class="btn big themebtn" data-a="tex" data-g="${th.ex}" ${dis}>${d.e} ${d.n}</button>
+  for(const id of themeExIds()){const d=TEXDEF[id], r=p.records[id+'|'+recKey(p)];
+    it.push(`<div><button class="btn big themebtn" data-a="tex" data-g="${id}" ${dis}>${d.e} ${d.n}</button>
       <div class="recline">${th.e} ${d.d}${r?` Record: <b>${r} ⭐</b>`:''}</div></div>`)}
   if(isOn('race')) it.push(`<div><button class="btn big yellow" data-a="race" ${dis}>🚀 Raketrace!</button>
       <div class="recline">${rec?`Jouw record met deze tafels: <b>${rec} ⭐</b>`:'Nog geen record met deze tafels. Zet er een neer!'}</div></div>`);
@@ -1409,7 +1409,7 @@ function renderArcade(){
    <div class="row nowrap" style="margin-bottom:14px"><div>${robbie('happy',70)}</div>
      <div class="bubble grow">${p.tickets?`Kies één spel. Je speelt ${CATCH_SEC} seconden. Haal jij goud?`:'Je tickets zijn op. Oefen verder om er een te verdienen!'}</div></div>
    <div class="games">${arcadeGames().map(g=>{const b=p.best[g.id]||0;return `<div class="card gcard">
-      ${g.th?`<div class="ttag">${THEMES[g.th].e} Nieuw: ${THEMES[g.th].n}</div>`:''}<div class="ge">${g.e}</div><h3>${g.n}</h3>
+      ${g.th&&THEMES[g.th]?`<div class="ttag">${THEMES[g.th].e} Nieuw: ${THEMES[g.th].n}</div>`:''}<div class="ge">${g.e}</div><h3>${g.n}</h3>
       <div class="muted" style="font-size:16px;min-height:60px">${g.d}</div>
       <div style="font-size:15px;margin:8px 0">🥉 ${g.m[0]} · 🥈 ${g.m[1]} · 🥇 ${g.m[2]}</div>
       <div style="font-size:17px;font-weight:600;margin-bottom:10px">Jouw record: ${b} ${medalOf(g,b)}</div>
@@ -1573,10 +1573,13 @@ function endArcade(){
    Een nieuw spel toevoegen (ook voor de maandelijkse voorstellen):
    - Oefenvorm: zet een definitie in TEXDEF en de code in TEX[id]
      (init, begin, step, eventueel key/answer). De vorm verschijnt
-     tijdens het thema dat in TEXDEF[id].th staat (THEMES[th].ex).
+     tijdens het thema in TEXDEF[id].th ('*' = het hele jaar). Een thema
+     mag meerdere oefenvormen hebben.
    - Bonusspel: zet een definitie in TBON en de code in ARC[id]
      (init, step, eventueel tap/start). Het verschijnt in de speelhoek
-     tijdens zijn thema (THEMES[th].bon).
+     tijdens zijn thema (TBON th, '*' = het hele jaar).
+   - Het portaal toont nieuwe spelletjes vanzelf (optList leest TEXDEF
+     en TBON). THEMES[th].ex/.bon zijn enkel het eerste spel van het thema.
    - Elk spel krijgt een eigen id; de juf kan elk id uitzetten in het
      portaal (opties.uit).
    ===================================================================== */
@@ -1615,7 +1618,7 @@ function setOpt(x){
 }
 function themeStrip(){
   const id=curTheme(), t=THEMES[id]; if(!t.msg) return '';
-  const nw=[t.ex&&isOn(t.ex)?TEXDEF[t.ex].n:'',t.bon&&isOn(t.bon)&&arcadeGames().some(g=>g.id===t.bon)?gameOf(t.bon).n:''].filter(Boolean);
+  const nw=[...themeExIds().map(x=>TEXDEF[x].n),...arcadeGames().filter(g=>g.th&&g.th!=='*').map(g=>g.n)];
   return `<div class="themestrip">${t.e} <b>${t.msg}</b>${nw.length?` <span>Nieuw: ${nw.map(esc).join(' en ')}</span>`:''}</div>`;
 }
 const shuf=x=>{for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
@@ -1963,7 +1966,9 @@ const TBON=[
  {id:'masker',  th:'carnaval',e:'🎭',n:'Zoek het verschil',  d:'Eén figuurtje heeft een net iets andere kleur. Vind jij het?',h:'Tik op het figuurtje dat anders is!',r:'verschillen gevonden',m:[10,16,22]},
  {id:'bij',     th:'lente',   e:'🐝',n:'Bijtjesvlucht',      d:'Vlieg tussen de bloemen door en verzamel stuifmeel.',h:'Tik (of spatie) om omhoog te vliegen!',r:'punten gevlogen',m:[8,15,22]},
  {id:'strandbal',th:'zomer',  e:'🏐',n:'Strandbal hooghouden',d:'Tik de bal omhoog en laat hem niet in het zand vallen.',h:'Tik op de bal!',r:'keer hooggehouden',m:[15,28,40]}];
-function arcadeGames(){const th=curTheme();return [...TBON.filter(g=>g.th===th&&isOn(g.id)),...GAMES.filter(g=>isOn(g.id))]}
+/* een spel met th:'*' staat het hele jaar in de speelhoek of het menu */
+function arcadeGames(){const th=curTheme();return [...TBON.filter(g=>(g.th===th||g.th==='*')&&isOn(g.id)),...GAMES.filter(g=>isOn(g.id))]}
+function themeExIds(){const th=curTheme();return Object.keys(TEXDEF).filter(id=>(TEXDEF[id].th===th||TEXDEF[id].th==='*')&&isOn(id)&&TEX[id])}
 const arcadeOn=()=>arcadeGames().length>0;
 function arcCanvas(){
   const f=C.f; f.innerHTML=''; f.style.cssText='touch-action:none';
@@ -2089,7 +2094,7 @@ function optList(){
 }
 function optEditor(){
   const O=ovOptEdit||ovOpt, uit=O.uit||[], now=themeByDate(new Date()), L=optList(), dirty=!!ovOptEdit;
-  const ck=([id,l,th])=>`<label class="optck"><input type="checkbox" data-a="optt" data-id="${id}" ${uit.includes(id)?'':'checked'}> ${l}${th?` <span class="ttag">${THEMES[th].e} ${THEMES[th].n}</span>`:''}</label>`;
+  const ck=([id,l,th])=>`<label class="optck"><input type="checkbox" data-a="optt" data-id="${id}" ${uit.includes(id)?'':'checked'}> ${l}${th?` <span class="ttag">${th==='*'?'📅 hele jaar':THEMES[th].e+' '+THEMES[th].n}</span>`:''}</label>`;
   return `<div class="card tedit" style="margin-bottom:14px">
     <div class="lbl">🎮 Thema en spelletjes</div>
     <div class="row" style="gap:10px;margin-bottom:6px"><b>Thema</b><select id="osel">${[['auto',`📅 Automatisch (nu: ${THEMES[now].e} ${THEMES[now].n})`],...Object.entries(THEMES).map(([id,t])=>[id,`${t.e} ${t.n}`])]

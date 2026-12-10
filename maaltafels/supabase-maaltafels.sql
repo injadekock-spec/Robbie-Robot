@@ -31,6 +31,11 @@ create table if not exists public.maaltafels_klas (
   bijgewerkt   timestamptz not null default now()
 );
 
+-- 1c. Thema en spelletjes per klas ---------------------------------------
+--    opties = {"thema":"auto"|"ruimte"|"kerst"|"winter"|"carnaval"|"lente"|"zomer",
+--              "uit":[id's van uitgezette spelletjes], "dier":true|false}
+alter table public.maaltafels_klas add column if not exists opties jsonb not null default '{}'::jsonb;
+
 -- 2. Beveiliging -----------------------------------------------------------
 --    Leerlingen kunnen NIETS rechtstreeks lezen of schrijven: alleen via de
 --    functies hieronder, met klascode + prentjescode. De leerkracht beheert alles.
@@ -71,12 +76,22 @@ returns jsonb language sql stable security definer set search_path = public as $
     '{}'::jsonb);
 $$;
 
+-- Thema en spelletjes van de klas van deze leerling
+create or replace function public.mt_opties(p_leerling uuid)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select coalesce(
+    (select k.opties from public.maaltafels_klas k
+      join public.leerlingen l on l.klas_id = k.klas_id where l.id = p_leerling),
+    '{}'::jsonb);
+$$;
+
 -- 4. Functies voor de leerlingen -------------------------------------------
 -- Klaslijst ophalen met de klascode (zonder voortgang)
 create or replace function public.mt_klas(p_code text)
 returns json language sql stable security definer set search_path = public as $$
   select json_build_object(
-    'klas', json_build_object('id', k.id, 'naam', k.naam),
+    'klas', json_build_object('id', k.id, 'naam', k.naam,
+      'opties', coalesce((select kt.opties from public.maaltafels_klas kt where kt.klas_id = k.id), '{}'::jsonb)),
     'leerlingen', coalesce((
         select json_agg(json_build_object('id', l.id, 'naam', l.naam, 'symbool', l.symbool,
                  'heeft_code', exists (select 1 from public.maaltafels m
@@ -108,7 +123,7 @@ begin
   end if;
   return json_build_object('ok', true, 'gegevens',
     (select gegevens from public.maaltafels where leerling_id = p_leerling),
-    'tafels', public.mt_tafels(p_leerling));
+    'tafels', public.mt_tafels(p_leerling), 'opties', public.mt_opties(p_leerling));
 end;
 $$;
 
@@ -135,7 +150,8 @@ begin
     return json_build_object('ok', false, 'fout', 'foute_code');
   end if;
   update public.maaltafels set mislukt = 0, geblokkeerd_tot = null where leerling_id = p_leerling;
-  return json_build_object('ok', true, 'gegevens', r.gegevens, 'tafels', public.mt_tafels(p_leerling));
+  return json_build_object('ok', true, 'gegevens', r.gegevens, 'tafels', public.mt_tafels(p_leerling),
+    'opties', public.mt_opties(p_leerling));
 end;
 $$;
 
@@ -156,7 +172,7 @@ begin
   if not found then
     return json_build_object('ok', false, 'fout', 'foute_code');
   end if;
-  return json_build_object('ok', true, 'tafels', public.mt_tafels(p_leerling));
+  return json_build_object('ok', true, 'tafels', public.mt_tafels(p_leerling), 'opties', public.mt_opties(p_leerling));
 end;
 $$;
 
@@ -173,7 +189,8 @@ begin
              'heeft_code', m.pin_hash is not null, 'gegevens', coalesce(m.gegevens, '{}'::jsonb),
              'bijgewerkt', m.bijgewerkt,
              'instellingen', coalesce(m.instellingen, '{}'::jsonb),
-             'klas_instellingen', coalesce(kt.instellingen, '{}'::jsonb)) order by l.volgorde, l.naam)
+             'klas_instellingen', coalesce(kt.instellingen, '{}'::jsonb),
+             'klas_opties', coalesce(kt.opties, '{}'::jsonb)) order by l.volgorde, l.naam)
     from public.leerlingen l
     join public.klassen k on k.id = l.klas_id
     left join public.maaltafels m on m.leerling_id = l.id
@@ -223,6 +240,26 @@ begin
 end;
 $$;
 
+-- Thema en spelletjes instellen voor de klas
+create or replace function public.mt_opties_zetten(p_code text, p_opties jsonb)
+returns void language plpgsql security definer set search_path = public as $$
+declare v_klas uuid;
+begin
+  if not public.rr_is_leerkracht() then
+    raise exception 'alleen voor leerkrachten' using errcode = '42501';
+  end if;
+  if p_opties is null or jsonb_typeof(p_opties) <> 'object' or length(p_opties::text) > 4000 then
+    raise exception 'ongeldige opties';
+  end if;
+  select id into v_klas from public.klassen where code = upper(trim(p_code));
+  if v_klas is null then
+    raise exception 'onbekende klas';
+  end if;
+  insert into public.maaltafels_klas as k (klas_id, opties) values (v_klas, p_opties)
+  on conflict (klas_id) do update set opties = excluded.opties, bijgewerkt = now();
+end;
+$$;
+
 -- 6. Rechten -----------------------------------------------------------------
 revoke all on function public.mt_hash(uuid, text) from public, anon, authenticated;
 revoke all on function public.mt_in_klas(text, uuid) from public, anon, authenticated;
@@ -234,6 +271,8 @@ revoke all on function public.mt_overzicht(text) from public, anon, authenticate
 revoke all on function public.mt_code_wissen(uuid) from public, anon, authenticated;
 revoke all on function public.mt_tafels(uuid) from public, anon, authenticated;
 revoke all on function public.mt_tafels_zetten(text, uuid, jsonb) from public, anon, authenticated;
+revoke all on function public.mt_opties(uuid) from public, anon, authenticated;
+revoke all on function public.mt_opties_zetten(text, jsonb) from public, anon, authenticated;
 grant execute on function public.mt_klas(text) to anon, authenticated;
 grant execute on function public.mt_code_kiezen(text, uuid, text) to anon, authenticated;
 grant execute on function public.mt_laden(text, uuid, text) to anon, authenticated;
@@ -241,3 +280,4 @@ grant execute on function public.mt_bewaren(text, uuid, text, jsonb) to anon, au
 grant execute on function public.mt_overzicht(text) to authenticated;
 grant execute on function public.mt_code_wissen(uuid) to authenticated;
 grant execute on function public.mt_tafels_zetten(text, uuid, jsonb) to authenticated;
+grant execute on function public.mt_opties_zetten(text, jsonb) to authenticated;

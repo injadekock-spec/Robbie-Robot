@@ -29,7 +29,7 @@ body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);
   background:var(--bg2);min-height:100dvh;overflow-x:hidden;user-select:none}
 html{background:var(--bg2)}
 body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(ellipse at 20% 0%,#2a3d8f 0%,transparent 55%),linear-gradient(180deg,var(--bg1),var(--bg2))}
+  background:radial-gradient(ellipse at 20% 0%,var(--bg3,#2a3d8f) 0%,transparent 55%),linear-gradient(180deg,var(--bg1),var(--bg2))}
 #stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 #stars i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:tw 3s infinite alternate}
 @keyframes tw{to{opacity:.15}}
@@ -221,6 +221,57 @@ h1,h2,h3{margin:0;font-weight:700}
 .tcell.s0{background:#eef0fb;color:#9aa0c3}
 .tedit select{font:inherit;font-size:18px;padding:8px 10px;border-radius:12px;border:3px solid var(--line);background:#fff;color:var(--ink);max-width:100%}
 .tlink{background:none;color:var(--purple);font-weight:600;font-size:16px;padding:0;text-align:left;text-decoration:underline}
+#stars .fx{position:absolute;top:-40px;animation:fxfall linear infinite;opacity:.75}
+@keyframes fxfall{to{transform:translateY(112vh) rotate(260deg)}}
+.themestrip{background:rgba(255,255,255,.14);color:#fff;border-radius:16px;padding:8px 14px;margin-bottom:12px;font-size:17px}
+.themestrip span{opacity:.9}
+.btn.themebtn{background:var(--th,#8a6cff);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.ttag{display:inline-block;background:#f3efff;color:var(--ink);border-radius:10px;padding:1px 8px;font-size:13px;font-weight:600;vertical-align:middle}
+.gcard .ttag{margin-bottom:4px}
+.daycard.todo{border:3px solid var(--teal)}
+.chips.mini{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chips.mini span{background:#eef0fb;border-radius:9px;padding:2px 7px;font-size:14px;font-weight:700}
+.pet{line-height:1;min-width:96px;text-align:center}
+.pet.happy{animation:petbob 1.6s ease-in-out infinite}
+.pet.sleepy{filter:saturate(.7);opacity:.85}
+@keyframes petbob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.wobble{animation:wob .9s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wob{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.zoo{font-size:24px;margin-top:8px;letter-spacing:4px}
+.petbig{font-size:90px;line-height:1.1}
+.modal #petname{text-align:center}
+.optcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.optcols{grid-template-columns:1fr}}
+.optck{display:flex;align-items:center;gap:8px;font-size:17px;padding:4px 0;cursor:pointer;flex-wrap:wrap}
+.optck input{width:22px;height:22px;accent-color:var(--teal)}
+.lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.lanes div{border-right:2px dashed rgba(255,255,255,.14)}.lanes div:last-child{border:0}
+#gifts{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 10px;will-change:transform}
+.gift{background:#fff;border-radius:16px;text-align:center;font-size:clamp(24px,6vw,38px);font-weight:700;padding:2px 0 6px;box-shadow:0 4px 0 rgba(0,0,0,.25);border-top:14px solid var(--gc)}
+.gift.ok{background:var(--green);color:#fff}.gift.bad{background:var(--coral);color:#fff}
+.slee{position:absolute;bottom:6px;font-size:60px;line-height:1;transform:translateX(-50%) scaleX(-1);transition:left .14s}
+.mgrid{display:grid;gap:8px;width:min(100%,calc(100dvh - 230px));aspect-ratio:1}
+.mgrid.mem{grid-template-columns:repeat(4,1fr);aspect-ratio:4/3;width:min(100%,calc((100dvh - 250px)*1.33))}
+@media(max-width:520px){.mgrid.mem{grid-template-columns:repeat(3,1fr);aspect-ratio:3/4}}
+.mcard{border-radius:14px;font-size:clamp(16px,3.6vw,28px);font-weight:700;background:linear-gradient(#d9efff,#9fd0ff);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.2);padding:0;min-width:0}
+.mcard.open{background:#fff}.mcard.done{background:#d9f8e3;opacity:.75}
+.mcell{background:rgba(255,255,255,.92);border-radius:16px;font-size:clamp(22px,6vw,50px);padding:0;display:grid;place-items:center;min-width:0;min-height:0}
+.mcell.shake,.egg.wrong{animation:shake .4s}
+.balloon{position:absolute;left:0;top:0;width:70px;height:86px;border-radius:50% 50% 46% 46%;display:grid;place-items:center;font-size:27px;font-weight:700;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset -8px -8px 0 rgba(0,0,0,.15);cursor:pointer;touch-action:none;will-change:transform}
+.balloon:after{content:'';position:absolute;bottom:-26px;left:50%;width:2px;height:26px;background:rgba(255,255,255,.6)}
+.balloon.popped{background:transparent!important;box-shadow:none;font-size:46px}.balloon.popped:after{display:none}
+.egrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(100%,calc((100dvh - 250px)*1.05))}
+@media(max-width:520px){.egrid{grid-template-columns:repeat(3,1fr);width:min(100%,calc((100dvh - 250px)*.6))}}
+.egg{aspect-ratio:.8;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;font-size:clamp(22px,4.6vw,36px);font-weight:700;color:var(--ink);padding:0;min-width:0;box-shadow:inset -6px -8px 0 rgba(0,0,0,.1),0 4px 0 rgba(0,0,0,.25);background-image:radial-gradient(circle at 30% 28%,rgba(255,255,255,.75) 0 7%,transparent 8%),radial-gradient(circle at 68% 62%,rgba(255,255,255,.5) 0 6%,transparent 7%)}
+.egg.new{animation:pop .3s}.egg.hatched{background:#fff7c2!important;font-size:clamp(30px,6vw,48px)}.egg.right{outline:5px solid var(--green)}
+.cone{width:120px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+#scoops{display:flex;flex-direction:column-reverse;align-items:center}
+.scoop{width:86px;height:34px;border-radius:44px 44px 30px 30px;margin-top:-10px;box-shadow:inset -6px -6px 0 rgba(0,0,0,.1);animation:pop .3s}
+.scoop.sprinkle{background-image:radial-gradient(circle,#ff5d73 0 2px,transparent 3px),radial-gradient(circle,#2ec4b6 0 2px,transparent 3px)!important;background-size:14px 12px,18px 14px}
+.scoop.drop{animation:dropoff .4s forwards}
+@keyframes dropoff{to{transform:translate(60px,120px) rotate(40deg);opacity:0}}
+.waffle{width:0;height:0;border-left:40px solid transparent;border-right:40px solid transparent;border-top:96px solid #d99a4e;margin-top:-6px}
+.scoopn{color:#fff;font-weight:700;font-size:20px;margin-bottom:6px}
 /* overlay */
 .overlay{position:fixed;inset:0;background:rgba(10,15,40,.75);display:none;place-items:center;z-index:50;padding:16px}
 .overlay.on{display:grid}
@@ -319,7 +370,7 @@ async function pushNow(keepalive){
   if(pushing){pushAgain=true;return}
   pushing=true;
   try{const r=await rpc('mt_bewaren',{p_code:klasCode(),p_leerling:s0.id,p_pin:s0.pin,p_gegevens:p},null,keepalive);
-    setSync(r&&r.ok?'ok':'err'); if(r&&r.ok&&sess===s0&&'tafels' in r) setJufT(r.tafels)}
+    setSync(r&&r.ok?'ok':'err'); if(r&&r.ok&&sess===s0&&'tafels' in r) setJufT(r.tafels); if(r&&r.ok&&sess===s0&&'opties' in r) setOpt(r.opties)}
   catch(e){setSync('err'); if(sess===s0) pushT=setTimeout(pushNow,15000)}
   pushing=false;
   if(pushAgain){pushAgain=false; if(sess===s0) schedulePush()}
@@ -387,8 +438,10 @@ function ensure(p){ if(!p) return p;
   p.best=p.best||{}; if(p.catchBest&&!p.best.catch) p.best.catch=p.catchBest; return p }
 const coins=p=>(p.stars||0)-(p.spent||0);
 function addFuel(p,n){
+  feedPet(p,n);
   const today=dk(new Date()); if(p.tkDay.d!==today) p.tkDay={d:today,n:0};
   p.fuel+=n; let got=0;
+  if(!arcadeOn()){if(p.fuel>FUEL_MAX)p.fuel=FUEL_MAX;return 0}
   while(p.fuel>=FUEL_MAX&&p.tkDay.n<TK_DAY&&p.tickets<TK_STORE){p.fuel-=FUEL_MAX;p.tickets++;p.tkDay.n++;got++}
   if(p.fuel>FUEL_MAX) p.fuel=FUEL_MAX;
   return got }
@@ -404,7 +457,8 @@ const BADGES=[
  {id:'s3',e:'🔥',t:'3 dagen op rij'},{id:'s5',e:'💪',t:'5 dagen op rij'},{id:'s10',e:'👑',t:'10 dagen op rij'},
  {id:'bolt',e:'⚡',t:'Een bliksemtafel'},{id:'bolt5',e:'🌩️',t:'5 bliksemtafels'},
  {id:'catch',e:'🎮',t:'Beloningsspel gespeeld'},{id:'gold',e:'🥇',t:'Goud in een spel'},
- {id:'duel',e:'🏁',t:'Wedstrijd gewonnen'},{id:'duel5',e:'🛸',t:'Wedstrijd niveau 5'},{id:'gate',e:'🌀',t:'20 ⭐ in de Poortenvlucht'},{id:'boss',e:'👾',t:'Bugbot verslagen'},{id:'boss5',e:'🎓',t:"5 diploma's"}];
+ {id:'duel',e:'🏁',t:'Wedstrijd gewonnen'},{id:'duel5',e:'🛸',t:'Wedstrijd niveau 5'},{id:'gate',e:'🌀',t:'20 ⭐ in de Poortenvlucht'},{id:'boss',e:'👾',t:'Bugbot verslagen'},{id:'boss5',e:'🎓',t:"5 diploma's"},
+ {id:'dag',e:'📅',t:'Dagopdracht gedaan'},{id:'dag10',e:'🗓️',t:'10 dagopdrachten'},{id:'thema',e:'🎉',t:'Themaspel gespeeld'},{id:'hatch',e:'🐣',t:'Ei uitgekomen'},{id:'zoo',e:'🦁',t:'Diertje volgroeid'}];
 
 /* ---------- Hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -413,7 +467,8 @@ const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Strin
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const P=()=>ensure(store.players[store.current]);
 function show(id){for(const g of ['s-game','s-catch']) if(g!==id) $('#'+g).innerHTML='';
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');window.scrollTo(0,0)}
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');window.scrollTo(0,0);
+  if((id==='s-result'||id==='s-menu')&&pendingPet) setTimeout(petPop,900)}
 
 function robbie(mood='happy',size=110,cls='',look){
   if(look===undefined){const cp=store.players[store.current];look=cp&&cp.look}
@@ -493,7 +548,7 @@ function streak(p){const d=new Date();if(!p.days[dk(d)])d.setDate(d.getDate()-1)
 function weekRounds(p){const d=new Date();let s=0;for(let i=0;i<7;i++){s+=p.days[dk(d)]||0;d.setDate(d.getDate()-1)}return s}
 
 /* ---------- Sterrenhemel ---------- */
-(function(){let h='';for(let i=0;i<70;i++)h+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;${Math.random()<.2?'width:3px;height:3px':''}"></i>`;$('#stars').innerHTML=h})();
+function starsDefault(){let h='';for(let i=0;i<70;i++)h+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;${Math.random()<.2?'width:3px;height:3px':''}"></i>`;$('#stars').innerHTML=h}
 
 /* ---------- Scherm: spelers ---------- */
 let managing=false;
@@ -544,7 +599,7 @@ async function renderKlas(){
     return;
   }
   if(!d){ if(!FIXCODE){store.klascode='';save()} return renderCodeAsk('Die klascode ken ik niet. Probeer het nog eens.') }
-  klas=d;
+  klas=d; setOpt(d.klas&&d.klas.opties);
   const ls=d.leerlingen||[];
   $('#s-players').innerHTML=heroHTML(ls.length?`Klas ${esc(d.klas.naam)}: wie gaat er oefenen?`:'In deze klas staan nog geen leerlingen.')+`
    <div class="players">${ls.map(l=>`<button class="pcard" data-a="kpick" data-id="${l.id}">
@@ -581,7 +636,7 @@ function askPin(l,msg){
   pinModal(`${esc(l.symbool)} ${esc(l.naam)}`,msg||'Tik je geheime code van 3 prentjes.',async pin=>{
     $('#pinsub').textContent='Even geduld…';
     let r; try{r=await rpc('mt_laden',{p_code:klasCode(),p_leerling:l.id,p_pin:pin})}catch(e){return askPin(l,'Geen verbinding. Probeer het nog eens.')}
-    if(r&&r.ok) return adopt(l,r.gegevens,pin,r.tafels);
+    if(r&&r.ok){setOpt(r.opties); return adopt(l,r.gegevens,pin,r.tafels)}
     if(r&&r.fout==='geen_code'){l.heeft_code=false;return choosePin(l)}
     askPin(l,r&&r.fout==='geblokkeerd'?'Te veel foute pogingen. Wacht 2 minuutjes.':'Dat klopt niet. Probeer opnieuw of vraag het aan de juf.');
   });
@@ -592,7 +647,7 @@ function choosePin(l,msg){
       if(pin1!==pin2) return choosePin(l,'Dat was niet dezelfde code. Kies opnieuw 3 prentjes.');
       $('#pinsub').textContent='Even geduld…';
       let r; try{r=await rpc('mt_code_kiezen',{p_code:klasCode(),p_leerling:l.id,p_pin:pin1})}catch(e){return choosePin(l,'Geen verbinding. Probeer het nog eens.')}
-      if(r&&r.ok) return adopt(l,r.gegevens,pin1,r.tafels);
+      if(r&&r.ok){setOpt(r.opties); return adopt(l,r.gegevens,pin1,r.tafels)}
       if(r&&r.fout==='code_bestaat'){l.heeft_code=true;return askPin(l,'Je hebt al een code. Tik die in.')}
       choosePin(l,'Dat lukte niet. Probeer het nog eens.');
     });
@@ -636,6 +691,7 @@ async function loadOverview(){
   catch(e){teacherTok=null;return teacherModal(e.status===403||e.status===401?'Dit account staat niet in de lijst leerkrachten.':'Dat lukte niet. Probeer het nog eens.')}
   rows=rows||[];
   ovKlasT=cleanT(rows[0]&&rows[0].klas_instellingen);
+  if(rows.length) ovOpt=cleanOpt(rows[0].klas_opties); ovOptEdit=null;
   ovRows=rows.map(r=>{const p=r.gegevens&&r.gegevens.days?r.gegevens:mkPlayer(r.id,r.naam,r.symbool);
     p.id=r.id;p.name=r.naam;p.avatar=r.symbool;p._code=!!r.heeft_code;p._own=cleanT(r.instellingen);return ensure(p)});
   if(ovSel!=='klas'&&!ovRows.some(p=>p.id===ovSel)) ovSel='klas';
@@ -726,6 +782,22 @@ function focusBar(p,fit){
     <div class="muted" style="font-size:16px">Oefen ze tot ze groen zijn op je snelheidskaart en versla Bugbot. Met ${left===1?'dat diploma':"al die diploma's"} mag je ze weer mengen met de tafels die je al kent.</div>
     <div class="chips">${all.map(k=>`<span class="${p.diplomas[k]?'done':''}">${tLbl(k)} ${p.diplomas[k]?'🎓':bossIsOpen(p,k[0],+k.slice(1))?'👾':'⏳'}</span>`).join('')}</div></div></div></div>`;
 }
+function modeButtons(p,none,rec){
+  const th=THEMES[curTheme()], dis=none?'disabled':'', it=[];
+  for(const id of themeExIds()){const d=TEXDEF[id], r=p.records[id+'|'+recKey(p)];
+    it.push(`<div><button class="btn big themebtn" data-a="tex" data-g="${id}" ${dis}>${d.e} ${d.n}</button>
+      <div class="recline">${th.e} ${d.d}${r?` Record: <b>${r} ⭐</b>`:''}</div></div>`)}
+  if(isOn('race')) it.push(`<div><button class="btn big yellow" data-a="race" ${dis}>🚀 Raketrace!</button>
+      <div class="recline">${rec?`Jouw record met deze tafels: <b>${rec} ⭐</b>`:'Nog geen record met deze tafels. Zet er een neer!'}</div></div>`);
+  it.push(`<div><button class="btn big teal" data-a="practice" ${dis}>🐢 Rustig oefenen</button>
+      <div class="recline">${PRACTICE_N} sommen, zonder klok</div></div>`);
+  if(isOn('duel')) it.push(`<div><button class="btn big purple" data-a="duel" ${dis}>🏁 Wedstrijd tegen Bugbot</button>
+      <div class="recline">Niveau ${p.duelLv||1}: wie heeft eerst ${DUEL_GOAL} sommen juist?</div></div>`);
+  if(isOn('gates')) it.push(`<div><button class="btn big orange" data-a="gates" ${dis}>🌀 Poortenvlucht</button>
+      <div class="recline">${p.records['gate|'+recKey(p)]?`Jouw record met deze tafels: <b>${p.records['gate|'+recKey(p)]} ⭐</b>`:'Vlieg door de poort met het juiste antwoord'}</div></div>`);
+  let h=''; for(let i=0;i<it.length;i+=2) h+=`<div class="grid2" style="margin-top:${i?14:16}px">${it[i]}${it[i+1]||''}</div>`;
+  return h;
+}
 function renderMenu(){
   const p=P(); if(!p) return renderPlayers();
   addFuel(p,0);
@@ -748,7 +820,9 @@ function renderMenu(){
     <button class="btn ghost" data-a="shop">⭐ ${coins(p)}</button>
     <button class="btn ghost" data-a="sound">${store.sound?'🔊':'🔇'}</button>
     <button class="btn ghost" data-a="players">👥 Wissel</button></div>
+  ${themeStrip()}
   ${focusBar(p,fit)}
+  ${dayPetCards(p)}
   <div class="grid2">
    <div class="card">
      <div class="lbl">Vandaag</div>
@@ -781,20 +855,9 @@ function renderMenu(){
         <div class="seg">${[[60,'1 minuut'],[120,'2 minuten']].map(([v,l])=>`<button class="${p.dur===v?'on':''}" data-a="dur" data-v="${v}">${l}</button>`).join('')}</div></div>
     </div>
   </div>
+  ${modeButtons(p,none,rec)}
   <div class="grid2" style="margin-top:16px">
-    <div><button class="btn big yellow" data-a="race" ${none?'disabled':''}>🚀 Raketrace!</button>
-      <div class="recline">${rec?`Jouw record met deze tafels: <b>${rec} ⭐</b>`:'Nog geen record met deze tafels. Zet er een neer!'}</div></div>
-    <div><button class="btn big teal" data-a="practice" ${none?'disabled':''}>🐢 Rustig oefenen</button>
-      <div class="recline">${PRACTICE_N} sommen, zonder klok</div></div>
-  </div>
-  <div class="grid2" style="margin-top:14px">
-    <div><button class="btn big purple" data-a="duel" ${none?'disabled':''}>🏁 Wedstrijd tegen Bugbot</button>
-      <div class="recline">Niveau ${p.duelLv||1}: wie heeft eerst ${DUEL_GOAL} sommen juist?</div></div>
-    <div><button class="btn big orange" data-a="gates" ${none?'disabled':''}>🌀 Poortenvlucht</button>
-      <div class="recline">${p.records['gate|'+recKey(p)]?`Jouw record met deze tafels: <b>${p.records['gate|'+recKey(p)]} ⭐</b>`:'Vlieg door de poort met het juiste antwoord'}</div></div>
-  </div>
-  <div class="grid2" style="margin-top:16px">
-    <div class="card">
+    ${arcadeOn()?`    <div class="card">
       <div class="lbl">🎮 Robbie's speelhoek</div>
       <div class="row nowrap"><div>${robbie('happy',52)}</div>
         <div class="grow"><div style="font-size:16px;font-weight:600">⛽ Brandstof voor de jetpack: ${p.fuel}/${FUEL_MAX}</div>
@@ -802,6 +865,7 @@ function renderMenu(){
         <div class="muted" style="font-size:15px">${fuelMsg}</div></div></div>
       <button class="btn big ${p.tickets?'coral':''}" style="margin-top:12px;font-size:22px" data-a="catch" ${p.tickets?'':'disabled'}>${p.tickets?'🎟️'.repeat(p.tickets)+' Kies een spel!':'🔒 Eerst oefenen voor een ticket'}</button>
     </div>
+`:''}
     <div class="card">
       <div class="lbl">👾 Eindbaas Bugbot</div>
       <div class="row nowrap" style="margin-bottom:10px"><div>${bugbot('grin',52)}</div>
@@ -830,6 +894,7 @@ function buildPool(p){
 function nextFact(){
   const due=G.retry.findIndex(r=>r.at<=G.q);
   if(due>-1) return G.retry.splice(due,1)[0].f;
+  if(G.queue&&G.queue.length) return G.queue.shift();
   const p=P(), recent=G.recent;
   let cand=G.pool.filter(f=>!recent.includes(f.k)); if(!cand.length) cand=G.pool;
   const ws=cand.map(f=>WEIGHT[factLevel(p.facts[f.k])]);
@@ -838,9 +903,12 @@ function nextFact(){
   return cand[cand.length-1];
 }
 function startGame(mode){
-  const p=P(); fitChoice(p); if(!p.tables.length||!buildPool(p).length){return}
+  const p=P(); let queue=null;
+  if(mode==='dagmix'){const dm=dagmixToday(p); if(!dm) return; save();
+    queue=shuf(dm.list.map(x=>({op:x[0],t:x[1],n:x[2],k:fkey(x[0],x[1],x[2])})))}
+  else{fitChoice(p); if(!p.tables.length||!buildPool(p).length){return}}
   const rk=shopItem('rocket',p.look.rocket);
-  G={mode,pool:buildPool(p),score:0,combo:0,q:0,log:[],retry:[],recent:[],input:'',lock:true,
+  G={mode,pool:queue?queue.slice():buildPool(p),queue,n:queue?queue.length:PRACTICE_N,base:queue?queue.length:PRACTICE_N,score:0,combo:0,q:0,log:[],retry:[],recent:[],input:'',lock:true,
      rec:mode==='race'?(p.records[recKey(p)]||0):0,dur:p.dur*1000,end:0,raf:0,cur:null,hit:-1};
   const s=$('#s-game');
   s.innerHTML=`
@@ -853,11 +921,11 @@ function startGame(mode){
      <div class="ghead">
        <button class="quit" data-a="quit" aria-label="Stoppen">✕</button>
        ${mode==='race'?`<div class="timer" id="timer"><div id="tbar"></div><span id="tsec"></span></div>`
-         :`<div class="dots" id="dots">${Array.from({length:PRACTICE_N},()=>'<i></i>').join('')}</div>`}
+         :`<div class="dots" id="dots">${Array.from({length:G.n},()=>'<i></i>').join('')}</div>`}
        <div class="combo" id="combo"></div>
        <div class="score" id="score">0 ⭐</div>
      </div>
-     <div class="grobbie"><div id="rb">${robbie('happy',58)}</div><div class="bubble grow" id="say">Klaar voor de start?</div></div>
+     <div class="grobbie"><div id="rb">${robbie('happy',58)}</div><div class="bubble grow" id="say">${mode==='dagmix'?'📅 Je dagopdracht: al je tafels door elkaar!':'Klaar voor de start?'}</div></div>
      <div class="qcard" id="qc"><div class="q" id="q">&nbsp;</div><div class="fix" id="fix"></div></div>
      ${padHTML()}
    </div>`;
@@ -885,7 +953,7 @@ function ask(){
   G.recent.push(G.cur.k); if(G.recent.length>3) G.recent.shift();
   $('#qc').className='qcard'; $('#fix').textContent='';
   drawQ();
-  if(G.mode==='practice'){const d=$('#dots').children;if(d[G.q])d[G.q].className='cur'}
+  if(G.mode==='practice'||G.mode==='dagmix'){const dd=$('#dots');while(dd.children.length<G.n)dd.appendChild(document.createElement('i'));const d=dd.children;if(d[G.q])d[G.q].className='cur'}
 }
 function answerOf(f){return f.op==='m'?f.n*f.t:f.n}
 function qText(f){return f.op==='m'?`${f.n} × ${f.t}`:`${f.n*f.t} : ${f.t}`}
@@ -903,6 +971,7 @@ function check(){
   if(!G) return;
   if(G.mode==='boss') return bossCheck(false);
   if(G.mode==='duel') return duelCheck();
+  if(G.mode==='tex') return TEX[G.tex].answer&&TEX[G.tex].answer();
   const g=G;
   G.lock=true;
   const f=G.cur, ms=performance.now()-G.t0, ok=Number(G.input)===answerOf(f), p=P();
@@ -920,19 +989,19 @@ function check(){
     setRobbie(fast||G.combo%5===0?'wow':'happy','bounce',msg);
   }else{
     st.last=0; G.combo=0; sBad();
-    G.retry.push({f,at:G.q+3});
+    if(G.mode==='dagmix'){if(G.n<30){G.queue.push(f);G.n++}} else G.retry.push({f,at:G.q+3});
     $('#qc').className='qcard bad';
     $('#fix').textContent=`${qText(f)} = ${answerOf(f)}`;
     setRobbie('think','shake',rnd(['Oei, bijna! Kijk goed:','Niet erg! Onthoud:','Probeer het te onthouden:']));
   }
-  if(G.mode==='practice'){$('#dots').children[G.q].className=ok?'ok':'bad'}
+  if(G.mode==='practice'||G.mode==='dagmix'){const d=$('#dots').children[G.q];if(d)d.className=ok?'ok':'bad'}
   G.q++;
   updateHud();
   save();
   setTimeout(()=>{
     if(G!==g) return;
     if(G.mode==='race'&&performance.now()>=G.end) return;
-    if(G.mode==='practice'&&G.q>=PRACTICE_N){finish();return}
+    if((G.mode==='practice'&&G.q>=PRACTICE_N)||(G.mode==='dagmix'&&G.q>=G.n)){finish();return}
     G.lock=false; ask();
   }, ok?260:1500);
 }
@@ -942,7 +1011,7 @@ function updateHud(){
   $('#rocket').style.bottom=`calc(${Math.min(G.score/TRACK_MAX,1)*100}% - 20px)`;
   PLANETS.forEach((pl,i)=>{if(G.score>=pl.at){const el=$('#pl'+i);if(!el.classList.contains('hit')){el.classList.add('hit');if(i>G.hit){G.hit=i;$('#say').textContent=`Je bent voorbij ${pl.n}! ${pl.e}`}}}});
 }
-function quitGame(){if(!G)return;cancelAnimationFrame(G.raf);G.lock=true;G=null;renderMenu()}
+function quitGame(){if(!G)return;cancelAnimationFrame(G.raf);G.lock=true;G.over=true;G=null;renderMenu()}
 
 /* ---------- Einde ronde ---------- */
 function finish(){
@@ -958,6 +1027,11 @@ function finish(){
     if(G.score>prev){p.records[recKey(p)]=G.score;if(prev>0){newRec=true;give('rec')}}
     PLANETS.forEach((pl,i)=>{if(G.score>=pl.at)give('p'+i)});
   }
+  let dagNew=false, firstOk=0;
+  if(G.mode==='dagmix'&&G.log.length){const seen=new Set();
+    G.log.forEach(l=>{if(!seen.has(l.k)){seen.add(l.k);if(l.ok)firstOk++}});
+    const dm=p.dagmix; if(dm&&dm.d===today&&!dm.done){dm.done=true;dagNew=true;p.stars+=10;p.dagN=(p.dagN||0)+1;give('dag');if(p.dagN>=10)give('dag10');feedPet(p,40)}
+    if(dm) dm.best=Math.max(dm.best||0,firstOk)}
   if((p.days[today]||0)>=DAY_GOAL) give('goal');
   const s=streak(p); if(s>=3)give('s3'); if(s>=5)give('s5'); if(s>=10)give('s10');
   const bc=boltCount(p); if(bc>=1)give('bolt'); if(bc>=5)give('bolt5');
@@ -977,13 +1051,15 @@ function finish(){
       :prev&&G.score<prev?`<div class="muted" style="font-size:19px">Nog <b>${prev-G.score+1}</b> ⭐ meer en je verbreekt je record (${prev})!</div>`
       :prev&&G.score===prev?`<div class="muted" style="font-size:19px">Precies je record! Volgende keer 1 ⭐ meer?</div>`
       :`<div class="muted" style="font-size:19px">Je eerste record staat er! Kan je het morgen verbreken?</div>`;
-  }else head=`<div class="muted" style="font-size:19px">${okc} van de ${PRACTICE_N} sommen juist.</div>`;
+  }else if(G.mode==='dagmix') head=`<div class="muted" style="font-size:19px"><b>${firstOk} van de ${G.base}</b> sommen meteen juist.</div>
+     ${dagNew?`<div class="newrec" style="margin-top:8px;background:var(--teal);color:#fff">📅 Dagopdracht gedaan! +10 ⭐${petOn()?' en extra voer':''}</div>`:''}`;
+  else head=`<div class="muted" style="font-size:19px">${okc} van de ${PRACTICE_N} sommen juist.</div>`;
 
   $('#s-result').innerHTML=`
    <div class="card res">
      <div>${robbie(newRec||reached>=2?'wow':'happy',100,'bounce')}</div>
      <div class="big">${G.score} ⭐</div>
-     <div class="planet">${reached>=0?`Je raket vloog tot <b>${PLANETS[reached].n}</b> ${PLANETS[reached].e}`:'Je raket is opgestegen! 🚀'}</div>
+     <div class="planet">${G.mode==='dagmix'?'📅 Dagopdracht':reached>=0?`Je raket vloog tot <b>${PLANETS[reached].n}</b> ${PLANETS[reached].e}`:'Je raket is opgestegen! 🚀'}</div>
      ${head}
      <div class="stats"><div>${okc}/${G.log.length}<small>juist</small></div><div>${avg?avg.toFixed(1).replace('.',','):'–'} s<small>gemiddeld per som</small></div></div>
      <div class="muted" style="font-size:17px">⛽ +${okc} brandstof voor Robbie's jetpack</div>
@@ -995,11 +1071,11 @@ function finish(){
    </div>
    ${p.tickets?`<button class="btn big coral" style="margin-top:16px" data-a="catch">🎮 Naar de speelhoek ${'🎟️'.repeat(p.tickets)}</button>`:''}
    <div class="grid2" style="margin-top:16px">
-     <button class="btn big yellow" data-a="${G.mode==='race'?'race':'practice'}">${G.mode==='race'?'🚀 Nog een race!':'🐢 Nog eens oefenen'}</button>
+     <button class="btn big yellow" data-a="${G.mode==='race'?'race':G.mode==='dagmix'?'dagmix':'practice'}">${G.mode==='race'?'🚀 Nog een race!':G.mode==='dagmix'?'📅 Nog eens':'🐢 Nog eens oefenen'}</button>
      <button class="btn big" data-a="menu">🏠 Menu</button>
    </div>`;
   show('s-result');
-  if(newRec||earned.length||tk){sFan();confetti()}
+  if(newRec||earned.length||tk||dagNew){sFan();confetti()}
   G=null;
 }
 function confetti(){
@@ -1273,7 +1349,7 @@ function bossEnd(win){
     const first=!p.diplomas[k]; bonus=first?35:10;
     p.diplomas[k]=Math.max(p.diplomas[k]||0,lives);
     if(first&&p.tickets<TK_STORE+1){p.tickets++;extraTk=1}
-    give('boss'); if(Object.keys(p.diplomas).length>=5) give('boss5');
+    give('boss'); if(Object.keys(p.diplomas).length>=5) give('boss5'); if(first) feedPet(p,50);
     if(focusBefore&&!openFocusOf(jufT,p).length){unlocked=true;
       /* alle nieuwe tafels gekend: meteen mengen met alles wat mag */
       p.op='m'; const f=fitChoice(p); if(f){p.tables=f.allT.slice(); if(f.okOp.x){p.op='x';p.tables=fitChoice(p).allT.slice()}}}
@@ -1321,7 +1397,7 @@ const GAMES=[
  {id:'catch',e:'⭐',n:'Sterrenvanger',d:'Vlieg met de jetpack, vang sterren en ontwijk meteorieten.',h:'Sleep of tik om Robbie te sturen. Vang ⭐ en 🌟, ontwijk ☄️!',r:'sterren gevangen',m:[20,35,50]},
  {id:'whack',e:'🐛',n:'Bugs meppen',d:'Tik de bugs van Bugbot weg. Maar pas op: niet op Robbie!',h:'Tik op 🐛 (+1) en 🐞 (+3). Niet op Robbie tikken!',r:'punten met bugs meppen',m:[20,32,44]},
  {id:'memo',e:'🧠',n:"Robbie's geheugen",d:'Onthoud de lichtjes en tik ze na. De reeks wordt steeds langer.',h:'Kijk goed naar de lichtjes…',r:'lichtjes op rij onthouden',m:[5,7,9]}];
-const gameOf=id=>GAMES.find(g=>g.id===id);
+const gameOf=id=>gameOfAny(id);
 const MEDALS=['🥉','🥈','🥇'];
 const medalOf=(g,sc)=>{let m='';g.m.forEach((v,i)=>{if(sc>=v)m=MEDALS[i]});return m};
 let C=null;
@@ -1332,8 +1408,8 @@ function renderArcade(){
      <div class="who" style="font-size:22px">${'🎟️'.repeat(p.tickets)||'🔒'}</div></div>
    <div class="row nowrap" style="margin-bottom:14px"><div>${robbie('happy',70)}</div>
      <div class="bubble grow">${p.tickets?`Kies één spel. Je speelt ${CATCH_SEC} seconden. Haal jij goud?`:'Je tickets zijn op. Oefen verder om er een te verdienen!'}</div></div>
-   <div class="games">${GAMES.map(g=>{const b=p.best[g.id]||0;return `<div class="card gcard">
-      <div class="ge">${g.e}</div><h3>${g.n}</h3>
+   <div class="games">${arcadeGames().map(g=>{const b=p.best[g.id]||0;return `<div class="card gcard">
+      ${g.th&&THEMES[g.th]?`<div class="ttag">${THEMES[g.th].e} Nieuw: ${THEMES[g.th].n}</div>`:''}<div class="ge">${g.e}</div><h3>${g.n}</h3>
       <div class="muted" style="font-size:16px;min-height:60px">${g.d}</div>
       <div style="font-size:15px;margin:8px 0">🥉 ${g.m[0]} · 🥈 ${g.m[1]} · 🥇 ${g.m[2]}</div>
       <div style="font-size:17px;font-weight:600;margin-bottom:10px">Jouw record: ${b} ${medalOf(g,b)}</div>
@@ -1341,7 +1417,7 @@ function renderArcade(){
   show('s-arcade');
 }
 function startArcade(id){
-  const p=P(), g=gameOf(id); if(!p||!g||!p.tickets) return;
+  const p=P(), g=gameOf(id); if(!p||!g||!p.tickets||!ARC[id]) return;
   p.tickets--; if(!p.badges.includes('catch')) p.badges.push('catch'); save();
   $('#s-catch').innerHTML=`
    <div class="ghead"><button class="quit" data-a="catchQuit" aria-label="Stoppen">✕</button>
@@ -1351,10 +1427,10 @@ function startArcade(id){
    <div class="field" id="field"></div>`;
   show('s-catch');
   C={game:id,f:$('#field'),score:0,dur:CATCH_SEC*1000,end:0,last:0,next:0,raf:0,dir:0,run:false};
-  ({catch:initCatch,whack:initWhack,memo:initMemo})[id]();
+  ARC[id].init();
   const c0=C;
   countdown(()=>{if(C!==c0)return;C.run=true;C.last=performance.now();C.end=C.last+C.dur;
-    C.raf=requestAnimationFrame(arcLoop); if(id==='memo') memoNext(true)});
+    C.raf=requestAnimationFrame(arcLoop); if(ARC[id].start) ARC[id].start()});
 }
 function arcLoop(now){
   if(!C||!C.run) return;
@@ -1363,7 +1439,7 @@ function arcLoop(now){
   $('#cbar').style.width=Math.max(0,left/C.dur*100)+'%'; $('#csec').textContent=Math.ceil(Math.max(0,left)/1000)+' s';
   $('#ctimer').classList.toggle('low',left<8000);
   if(left<=0){endArcade();return}
-  if(C.game==='catch') catchStep(now,dt,prog); else if(C.game==='whack') whackStep(now,prog);
+  const ag=ARC[C.game]; if(ag&&ag.step) ag.step(now,dt,prog);
   C.raf=requestAnimationFrame(arcLoop);
 }
 function setScore(v){C.score=Math.max(0,v);$('#cscore').textContent=C.score+' ⭐'}
@@ -1491,6 +1567,555 @@ function endArcade(){
   if((rec&&prev)||md==='🥇'){sFan();confetti()}
 }
 
+/* =====================================================================
+   VARIATIE: thema's, dagopdracht, groeidiertje, themaspelletjes
+   ---------------------------------------------------------------------
+   Een nieuw spel toevoegen (ook voor de maandelijkse voorstellen):
+   - Oefenvorm: zet een definitie in TEXDEF en de code in TEX[id]
+     (init, begin, step, eventueel key/answer). De vorm verschijnt
+     tijdens het thema in TEXDEF[id].th ('*' = het hele jaar). Een thema
+     mag meerdere oefenvormen hebben.
+   - Bonusspel: zet een definitie in TBON en de code in ARC[id]
+     (init, step, eventueel tap/start). Het verschijnt in de speelhoek
+     tijdens zijn thema (TBON th, '*' = het hele jaar).
+   - Het portaal toont nieuwe spelletjes vanzelf (optList leest TEXDEF
+     en TBON). THEMES[th].ex/.bon zijn enkel het eerste spel van het thema.
+   - Elk spel krijgt een eigen id; de juf kan elk id uitzetten in het
+     portaal (opties.uit).
+   ===================================================================== */
+
+/* ---------- Thema's (jaarkalender) ---------- */
+const THEMES={
+ ruimte:  {n:'Ruimte',e:'🚀',bg:['#0f1a3d','#1d2c66','#2a3d8f'],ac:'#8a6cff',fx:null,msg:''},
+ kerst:   {n:'Kerst',e:'🎄',bg:['#0b2a1f','#123f2d','#1f6b46'],ac:'#d6334a',fx:['❄️','❄','✨','❄️'],msg:'Kersttijd bij Robbie!',ex:'slee',bon:'stapel'},
+ winter:  {n:'Winter',e:'⛄',bg:['#0e2747','#1b4a7a','#3a78b5'],ac:'#2f86d6',fx:['❄️','❄','❄️'],msg:'Brrr… winter bij Robbie!',ex:'ijsmemo',bon:'pinguin'},
+ carnaval:{n:'Carnaval',e:'🎭',bg:['#3a0f4a','#5e1a6e','#a3307f'],ac:'#c2369a',fx:['🎊','🎉','✨','🎈'],msg:'Feest! Carnaval bij Robbie!',ex:'ballon',bon:'masker'},
+ lente:   {n:'Lente en Pasen',e:'🐣',bg:['#123d27','#24683d','#4f9d58'],ac:'#3fa35a',fx:['🌸','🌼','🦋','🌸'],msg:'De lente is er!',ex:'eieren',bon:'bij'},
+ zomer:   {n:'Bijna vakantie',e:'☀️',bg:['#0b4f73','#137ea8','#36b2d0'],ac:'#f08a24',fx:['☀️','🫧','🐚'],msg:'Bijna zomervakantie!',ex:'ijsje',bon:'strandbal'}
+};
+/* begin van elk thema (maand*100+dag); de rest van het jaar loopt door tot het volgende */
+const THEME_CAL=[['winter',107],['carnaval',215],['lente',311],['zomer',516],['ruimte',901],['kerst',1201]];
+function themeByDate(d){const md=(d.getMonth()+1)*100+d.getDate();let cur='kerst';for(const [id,v] of THEME_CAL)if(md>=v)cur=id;return cur}
+const URLTHEMA=(()=>{try{return new URLSearchParams(location.search).get('thema')||''}catch(e){return ''}})();
+let klasOpt={thema:'auto',uit:[],dier:true};
+function cleanOpt(x){x=x&&typeof x==='object'?x:{};
+  return {thema:THEMES[x.thema]?x.thema:'auto',uit:Array.isArray(x.uit)?x.uit.filter(s=>typeof s==='string').slice(0,60):[],dier:x.dier!==false}}
+function curTheme(){if(THEMES[URLTHEMA])return URLTHEMA;return THEMES[klasOpt.thema]?klasOpt.thema:themeByDate(new Date())}
+const isOn=id=>!(klasOpt.uit||[]).includes(id);
+const petOn=()=>klasOpt.dier!==false;
+let curTh=null;
+function applyTheme(){
+  const id=curTheme(); if(id===curTh) return; curTh=id;
+  const t=THEMES[id], r=document.documentElement.style;
+  r.setProperty('--bg1',t.bg[0]); r.setProperty('--bg2',t.bg[1]); r.setProperty('--bg3',t.bg[2]); r.setProperty('--th',t.ac);
+  if(t.fx){let h='';for(let i=0;i<26;i++)h+=`<span class="fx" style="left:${Math.random()*100}%;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*19}s;font-size:${14+Math.random()*16}px">${rnd(t.fx)}</span>`;$('#stars').innerHTML=h}
+  else starsDefault();
+}
+function setOpt(x){
+  const n=cleanOpt(x), changed=JSON.stringify(n)!==JSON.stringify(klasOpt);
+  klasOpt=n; applyTheme();
+  if(changed&&$('#s-menu').classList.contains('on')&&!$('#ov').classList.contains('on')) renderMenu();
+}
+function themeStrip(){
+  const id=curTheme(), t=THEMES[id]; if(!t.msg) return '';
+  const nw=[...themeExIds().map(x=>TEXDEF[x].n),...arcadeGames().filter(g=>g.th&&g.th!=='*').map(g=>g.n)];
+  return `<div class="themestrip">${t.e} <b>${t.msg}</b>${nw.length?` <span>Nieuw: ${nw.map(esc).join(' en ')}</span>`:''}</div>`;
+}
+const shuf=x=>{for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+
+/* ---------- Dagopdracht: elke dag een mix van alle gekende tafels ---------- */
+const DAG_N=20;
+function knownKeys(p){
+  const r=[];
+  for(const op of ['m','d'])for(const t of TN){const k=op+t;
+    if(jufT){const s=tState(jufT,op,t); if(s===2||(s===1&&p.diplomas[k])) r.push(k)}
+    else if(p.diplomas[k]) r.push(k)}
+  if(!r.length&&!jufT) for(const op of opsOf(p.op)) for(const t of (p.tables||[])) r.push(op+t);
+  return r;
+}
+function dagmixToday(p){
+  const today=dk(new Date());
+  if(p.dagmix&&p.dagmix.d===today&&Array.isArray(p.dagmix.list)&&p.dagmix.list.length) return p.dagmix;
+  const keys=knownKeys(p); if(!keys.length) return null;
+  const facts=[]; for(const k of keys) for(let n=1;n<=10;n++) facts.push([k[0],+k.slice(1),n]);
+  const w=x=>WEIGHT[factLevel(p.facts[fkey(x[0],x[1],x[2])])]*(x[2]===1||x[2]===10?0.35:1);
+  const N=Math.min(DAG_N,facts.length), list=[], used=new Set();
+  /* eerst één som per tafel, dan gewogen: zwakke sommen komen vaker */
+  for(const k of shuf(keys.slice())){ if(list.length>=N) break;
+    const c=facts.filter(x=>x[0]+x[1]===k&&x[2]>1&&x[2]<10); const x=rnd(c.length?c:facts.filter(x=>x[0]+x[1]===k));
+    list.push(x); used.add(x.join()); }
+  while(list.length<N){
+    const cand=facts.filter(x=>!used.has(x.join())); if(!cand.length) break;
+    let r=Math.random()*cand.reduce((a,x)=>a+w(x),0), pick=cand[cand.length-1];
+    for(const x of cand){r-=w(x);if(r<=0){pick=x;break}}
+    list.push(pick); used.add(pick.join());
+  }
+  p.dagmix={d:today,list:shuf(list),done:false,best:0};
+  return p.dagmix;
+}
+function dayCard(p){
+  const dm=dagmixToday(p);
+  if(!dm) return `<div class="card daycard"><div class="lbl">📅 Dagopdracht</div>
+    <div class="row nowrap"><div style="font-size:40px">📅</div><div class="muted grow" style="font-size:16px">Zodra je een tafel kent (een ✅ van de juf of een 🎓 diploma), staat hier elke dag een mix van al je tafels klaar.</div></div></div>`;
+  const tabs=[...new Set(dm.list.map(x=>x[0]+x[1]))].sort((a,b)=>a[0]===b[0]?+a.slice(1)-+b.slice(1):a<b?1:-1);
+  return `<div class="card daycard ${dm.done?'':'todo'}"><div class="lbl">📅 Dagopdracht</div>
+    <div class="row nowrap"><div style="font-size:44px">${dm.done?'✅':'📅'}</div>
+      <div class="grow"><div style="font-size:19px;font-weight:600">${dm.done?'Gedaan voor vandaag!':`${dm.list.length} sommen door elkaar`}</div>
+      <div class="muted" style="font-size:15px">${dm.done?'Morgen staat er een nieuwe klaar.':`Uit alle tafels die je al kent. Beloning: +10 ⭐${petOn()?' en extra voer voor je diertje':''}.`}</div>
+      <div class="chips mini">${tabs.map(k=>`<span>${tLbl(k)}</span>`).join('')}</div></div></div>
+    <button class="btn ${dm.done?'':'teal'}" style="width:100%;margin-top:10px;font-size:20px" data-a="dagmix">${dm.done?'Nog eens oefenen':'▶ Start de dagopdracht'}</button></div>`;
+}
+
+/* ---------- Groeidiertje ---------- */
+const PETS=[
+ {id:'draak',n:'draakje',s:['🥚','🐣','🦎','🐲','🐉']},{id:'dino',n:'dino',s:['🥚','🐣','🦎','🦕','🦖']},
+ {id:'kuiken',n:'kuikentje',s:['🥚','🐣','🐥','🐤','🐓']},{id:'pinguin',n:'pinguïn',s:['🥚','🐣','🐧','🐧','🐧']},
+ {id:'uil',n:'uiltje',s:['🥚','🐣','🐥','🦉','🦉']},{id:'schildpad',n:'schildpadje',s:['🥚','🐣','🐢','🐢','🐢']},
+ {id:'zwaan',n:'zwaantje',s:['🥚','🐣','🐥','🦢','🦢']},{id:'papegaai',n:'papegaai',s:['🥚','🐣','🐥','🐦','🦜']},
+ {id:'krokodil',n:'krokodilletje',s:['🥚','🐣','🦎','🐊','🐊']},{id:'pauw',n:'pauw',s:['🥚','🐣','🐥','🦃','🦚']}];
+const PET_AT=[0,50,200,450,800], PET_DONE=1000, PET_SZ=[58,58,60,74,92];
+const EGGC=['#ffd6e0','#cde7ff','#d8f5c8','#fff0b3','#e6d9ff','#ffe0c2'];
+const petSp=id=>PETS.find(x=>x.id===id)||PETS[0];
+function ensurePet(p){
+  p.zoo=Array.isArray(p.zoo)?p.zoo:[];
+  if(!p.pet||!PETS.some(x=>x.id===p.pet.sp)){
+    const have=new Set(p.zoo.map(z=>z.sp)), free=PETS.filter(x=>!have.has(x.id));
+    p.pet={sp:rnd(free.length?free:PETS).id,food:0,name:'',c:rnd(EGGC)};
+  }
+  return p.pet;
+}
+function petStage(pet){let s=0;PET_AT.forEach((v,i)=>{if(pet.food>=v)s=i});return s}
+let pendingPet=null;
+function feedPet(p,n){
+  if(!petOn()||!n||n<0) return; ensurePet(p);
+  const before=petStage(p.pet); p.pet.food+=n; const after=petStage(p.pet);
+  if(p.pet.food>=PET_DONE){
+    const old=p.pet; p.zoo.push({sp:old.sp,name:old.name||petSp(old.sp).n});
+    if(!p.badges.includes('zoo')) p.badges.push('zoo');
+    p.pet=null; ensurePet(p);
+    pendingPet={type:'zoo',sp:old.sp,name:old.name||petSp(old.sp).n};
+  }else if(after>before){
+    if(before===0&&!p.badges.includes('hatch')) p.badges.push('hatch');
+    pendingPet={type:before===0?'hatch':'grow',stage:after};
+  }
+}
+function eggSVG(c,crack){
+  return `<svg viewBox="0 0 60 76" width="0.8em" height="1em" class="${crack?'wobble':''}" aria-label="ei"><ellipse cx="30" cy="42" rx="25" ry="31" fill="${c}" stroke="rgba(80,60,30,.45)" stroke-width="2"/>
+   <circle cx="20" cy="33" r="4" fill="#fff" opacity=".75"/><circle cx="39" cy="49" r="5" fill="#fff" opacity=".55"/><circle cx="35" cy="25" r="3" fill="#fff" opacity=".65"/><circle cx="22" cy="55" r="3.5" fill="#fff" opacity=".5"/>
+   ${crack?'<path d="M8 41 l8 -6 l6 6 l8 -8 l7 7 l8 -6 l7 5" stroke="#6b4a1f" stroke-width="2.5" fill="none" stroke-linejoin="round"/>':''}</svg>`;
+}
+function petIcon(pet){const st=petStage(pet);return st===0?eggSVG(pet.c,pet.food>=PET_AT[1]*0.7):petSp(pet.sp).s[st]}
+function petCard(p){
+  const pet=ensurePet(p), st=petStage(pet), sp=petSp(pet.sp), next=PET_AT[st+1], today=!!p.days[dk(new Date())];
+  const lo=PET_AT[st], hi=next||PET_DONE, prog=Math.max(0,Math.min(1,(pet.food-lo)/(hi-lo)));
+  const name=st===0?'Een geheimzinnig ei…':esc(pet.name||sp.n);
+  const sub=st===0?`Nog <b>${next-pet.food}</b> juiste sommen en het komt uit!`
+    :next?`Nog <b>${next-pet.food}</b> juiste sommen tot het weer groeit.`
+    :`Volgroeid! Nog <b>${PET_DONE-pet.food}</b> sommen, dan verhuist het naar je dierentuin en krijg je een nieuw ei.`;
+  return `<div class="card petcard"><div class="lbl">🥚 Mijn diertje</div>
+    <div class="row nowrap"><div class="pet ${today?'happy':'sleepy'}" style="font-size:${PET_SZ[st]}px">${petIcon(pet)}</div>
+     <div class="grow"><div style="font-size:19px;font-weight:600">${name} <span style="font-size:16px">${today?'😊':'💤'}</span></div>
+      <div class="fuel"><div style="width:${prog*100}%;background:linear-gradient(90deg,#9be06b,#3ccf6e)"></div></div>
+      <div class="muted" style="font-size:15px">${sub}</div></div></div>
+    ${p.zoo.length?`<div class="zoo">Mijn dierentuin: ${p.zoo.map(z=>`<span title="${esc(z.name)}">${petSp(z.sp).s[4]}</span>`).join('')}</div>`:''}
+    <div class="muted" style="font-size:13px;margin-top:6px">Elk juist antwoord is voer. Dagopdracht +40, diploma +50.</div></div>`;
+}
+function petPop(){
+  const ev=pendingPet; if(!ev) return;
+  const onScreen=['s-result','s-menu'].some(id=>$('#'+id).classList.contains('on'));
+  if(!onScreen||$('#ov').classList.contains('on')) return;
+  pendingPet=null;
+  const p=P(); if(!p) return; const pet=ensurePet(p), sp=petSp(pet.sp);
+  let body;
+  if(ev.type==='hatch') body=`<div class="petbig">${sp.s[1]}</div><h2>Je ei is uitgekomen!</h2>
+     <div style="font-size:20px;margin:6px 0 4px">Het is een <b>${sp.n}</b>! Hoe noem je het?</div>
+     <input id="petname" maxlength="14" placeholder="${esc(sp.n)}" autocomplete="off">
+     <button class="btn big teal" id="petok">Klaar!</button>`;
+  else if(ev.type==='grow') body=`<div class="petbig">${sp.s[ev.stage]}</div><h2>${esc(pet.name||sp.n)} is gegroeid!</h2>
+     <div style="font-size:20px;margin:8px 0 14px">${ev.stage===4?'Wat is het groot geworden! Knap geoefend.':'Blijf oefenen, dan groeit het nog verder.'}</div>
+     <button class="btn big teal" id="petok">Joepie!</button>`;
+  else body=`<div class="petbig">${petSp(ev.sp).s[4]} ${eggSVG(pet.c,false)}</div><h2>${esc(ev.name)} verhuist naar je dierentuin!</h2>
+     <div style="font-size:20px;margin:8px 0 14px">En kijk: er ligt een nieuw ei klaar. Wat zou erin zitten?</div>
+     <button class="btn big teal" id="petok">Super!</button>`;
+  $('#ov').innerHTML=`<div class="modal" style="text-align:center">${body}</div>`;
+  $('#ov').classList.add('on'); sFan(); confetti();
+  const nm=$('#petname'); if(nm) nm.focus();
+  const ok=()=>{ if(nm){const v=nm.value.trim().slice(0,14); pet.name=v||sp.n; save()} $('#ov').classList.remove('on'); if($('#s-menu').classList.contains('on')) renderMenu() };
+  $('#petok').onclick=ok; if(nm) nm.onkeydown=e=>{if(e.key==='Enter')ok()};
+}
+function dayPetCards(p){
+  const parts=[]; if(isOn('dagmix')) parts.push(dayCard(p)); if(petOn()) parts.push(petCard(p));
+  return parts.length?`<div class="grid2" style="margin-bottom:14px">${parts.join('')}</div>`:'';
+}
+
+/* ---------- Oefenvormen per thema ---------- */
+const TEXDEF={
+ slee:   {th:'kerst',   e:'🛷',n:'Cadeauslee',   d:'Stuur de slee onder het pakje met het juiste antwoord.',lives:true},
+ ijsmemo:{th:'winter',  e:'❄️',n:'IJsmemory',    d:'Zoek de paren: som en antwoord.',sec:90},
+ ballon: {th:'carnaval',e:'🎈',n:'Ballonnenfeest',d:'Tik de ballon met het juiste antwoord.',sec:60},
+ eieren: {th:'lente',   e:'🥚',n:'Eierjacht',    d:'Zoek het paasei met het juiste antwoord.',sec:60},
+ ijsje:  {th:'zomer',   e:'🍦',n:'IJstoren',     d:'Typ het antwoord: elk juist antwoord is een bolletje ijs.',sec:60,pad:true}
+};
+function optsFor(f,n){
+  const a=answerOf(f), c=new Set(), add=v=>{if(v>0&&v!==a&&v<=100)c.add(v)};
+  if(f.op==='m'){[f.n+1,f.n-1,f.n+2,f.n-2].forEach(m=>add(m*f.t));add(a+1);add(a-1);add(f.n*(f.t+1));add(f.n*(f.t-1));add(a+10);add(a-10)}
+  else{[1,-1,2,-2,3,-3,4].forEach(d=>add(a+d));add(f.t)}
+  const arr=shuf([...c]).slice(0,n-1); arr.push(a); return shuf(arr);
+}
+function recFact(f,ok,ms,typed,nostat){
+  if(!nostat){const p=P(), st=p.facts[f.k]||(p.facts[f.k]={n:0,ok:0,t:[]}); st.n++;
+    /* kiezen is makkelijker dan zelf typen: telt als juist, maar nooit als 'bliksemsnel' */
+    if(ok){st.ok++;st.last=1;st.t.push(Math.round(typed?ms:Math.max(3000,ms)));if(st.t.length>5)st.t.shift()} else st.last=0;}
+  G.log.push({k:f.k,f,ok,ms});
+}
+function texNext(){
+  G.cur=nextFact(); G.recent.push(G.cur.k); if(G.recent.length>3) G.recent.shift();
+  G.t0=performance.now(); G.input='';
+  $('#qc').className='qcard'; $('#fix').textContent=''; $('#q').innerHTML=`${qText(G.cur)} = <span class="ans">?</span>`;
+}
+function texScore(){$('#score').textContent=G.score+' ⭐'}
+function texFloat(t){const fl=document.createElement('div');fl.className='float';fl.textContent=t;$('#qc').appendChild(fl);setTimeout(()=>fl.remove(),800)}
+function texHit(ok,typed,opt={}){
+  const f=G.cur, ms=performance.now()-G.t0; recFact(f,ok,ms,typed,opt.nostat);
+  if(ok){const pts=opt.pts||(ms<(typed?3000:2500)?2:1); G.score+=pts; G.combo++;
+    if(G.combo%5===0){G.score+=3;sTurbo();texFloat(`+${pts} +3 🔥`)} else {sOk(pts>1);texFloat('+'+pts+(pts>1?' ⚡':' ⭐'))}
+    $('#qc').className='qcard ok'; $('#q').innerHTML=`${qText(f)} = <span class="ans">${answerOf(f)}</span>`;}
+  else{G.combo=0; sBad(); G.retry.push({f,at:G.q+3});
+    $('#qc').className='qcard bad'; $('#q').innerHTML=`${qText(f)} = <span class="ans">${answerOf(f)}</span>`;
+    $('#fix').textContent='Oei! Onthoud deze goed.';
+    if(TEXDEF[G.tex].lives){G.lives--; $('#lives').innerHTML='❤️'.repeat(Math.max(0,G.lives))+`<span style="opacity:.25">${'❤️'.repeat(3-Math.max(0,G.lives))}</span>`}}
+  G.q++; texScore(); save();
+}
+function startThemeEx(id){
+  const d=TEXDEF[id], ex=TEX[id]; if(!d||!ex) return;
+  const p=P(); fitChoice(p); if(!p.tables.length||!buildPool(p).length) return;
+  G={mode:'tex',tex:id,pool:buildPool(p),score:0,combo:0,q:0,log:[],retry:[],recent:[],lives:3,input:'',lock:true,raf:0,cur:null,
+     rec:p.records[id+'|'+recKey(p)]||0,dur:(d.sec||0)*1000,end:0,last:0};
+  $('#s-catch').innerHTML=`
+   <div class="ghead"><button class="quit" data-a="quit" aria-label="Stoppen">✕</button>
+     ${d.sec?`<div class="timer" id="ctimer"><div id="cbar"></div><span id="csec"></span></div>`:`<div class="lives" id="lives" style="text-align:left">❤️❤️❤️</div><div class="grow"></div>`}
+     <div class="score" id="score">0 ⭐</div></div>
+   <div class="qcard" id="qc"><div class="q" id="q">&nbsp;</div><div class="fix" id="fix"></div></div>
+   <div class="field" id="field"></div>`;
+  show('s-catch'); ex.init();
+  const g0=G;
+  countdown(()=>{if(G!==g0)return; const now=performance.now(); G.end=now+G.dur; G.last=now; ex.begin&&ex.begin(); G.raf=requestAnimationFrame(texLoop)});
+}
+function texLoop(now){
+  if(!G||G.mode!=='tex'||G.over) return;
+  const ex=TEX[G.tex], dt=Math.min(50,now-G.last)/1000; G.last=now;
+  if(G.dur){const left=G.end-now;
+    $('#cbar').style.width=Math.max(0,left/G.dur*100)+'%'; $('#csec').textContent=Math.ceil(Math.max(0,left)/1000)+' s';
+    $('#ctimer').classList.toggle('low',left<10000);
+    if(left<=0){texEnd();return}}
+  ex.step&&ex.step(now,dt);
+  if(G&&G.mode==='tex'&&!G.over) G.raf=requestAnimationFrame(texLoop);
+}
+function texEnd(){
+  if(!G||G.over) return; G.over=true; G.lock=true; cancelAnimationFrame(G.raf);
+  const g=G, d=TEXDEF[g.tex], p=P(), today=dk(new Date()), earned=[];
+  const give=id=>{if(!p.badges.includes(id)){p.badges.push(id);earned.push(BADGES.find(b=>b.id===id))}};
+  if(g.log.length) p.days[today]=(p.days[today]||0)+1;
+  const okc=g.log.filter(l=>l.ok).length, tk=addFuel(p,okc);
+  p.stars=(p.stars||0)+g.score;
+  const key=g.tex+'|'+recKey(p), prev=p.records[key]||0, rec=g.score>prev;
+  if(rec&&g.log.length) p.records[key]=g.score;
+  if(g.log.length) give('thema');
+  dayBadges(p,give); save();
+  $('#s-result').innerHTML=`
+   <div class="card res">
+     <div>${robbie(rec&&prev?'wow':'happy',100,'bounce')}</div>
+     <div class="big">${g.score} ⭐</div>
+     <div class="planet">${d.e} ${d.n}: ${okc} juist${d.lives?'':''}</div>
+     ${rec&&prev?`<div class="newrec">🏆 NIEUW RECORD! (vorige: ${prev})</div>`
+       :prev?`<div class="muted" style="font-size:19px">Jouw record: <b>${prev}</b>. Nog ${prev-g.score+1} ⭐ meer en je verbreekt het!</div>`
+       :`<div class="muted" style="font-size:19px">Je eerste record staat er! Kan je het verbreken?</div>`}
+     ${extrasHTML(okc,tk,hardOf(g.log),earned)}
+   </div>
+   ${arcadeBtn(p)}
+   <div class="grid2" style="margin-top:16px">
+     <button class="btn big themebtn" data-a="tex" data-g="${g.tex}">${d.e} Nog eens</button>
+     <button class="btn big" data-a="menu">🏠 Menu</button>
+   </div>`;
+  show('s-result');
+  if((rec&&prev)||earned.length||tk){sFan();confetti()}
+  G=null;
+}
+const fieldXY=e=>{const r=$('#field').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top,r.width,r.height]};
+const TEX={
+ /* Kerst: Cadeauslee — stuur de slee onder het juiste pakje */
+ slee:{
+  init(){const f=$('#field');
+    f.innerHTML=`<div class="lanes">${[0,1,2,3].map(()=>'<div></div>').join('')}</div><div id="gifts"></div><div class="slee" id="slee">🛷</div>`;
+    G.lane=1; this.pos();
+    f.addEventListener('pointerdown',e=>{if(!G||G.mode!=='tex'||G.judged!==false)return;e.preventDefault();const [x,,w]=fieldXY(e);this.to(Math.floor(x/w*4))})},
+  to(i){if(!G||i<0||i>3)return;G.lane=i;G.moved=performance.now();this.pos()},
+  pos(){$('#slee').style.left=((G.lane+.5)/4*100)+'%'},
+  key(k){if(G.judged!==false)return;if(k==='ArrowLeft')this.to(G.lane-1);if(k==='ArrowRight')this.to(G.lane+1)},
+  begin(){this.row()},
+  row(){texNext(); G.opts=optsFor(G.cur,4); G.judged=false; G.moved=G.t0;
+    const ok=G.log.filter(l=>l.ok).length; G.fall=Math.max(1900,5600*Math.pow(.93,Math.floor(ok/3)));
+    $('#gifts').style.transform='translateY(-90px)';
+    $('#gifts').innerHTML=G.opts.map((v,i)=>`<div class="gift" style="--gc:${['#e84a5f','#2ec4b6','#ffb400','#8a6cff'][i]}">${v}</div>`).join('')},
+  step(now){if(G.judged!==false)return;
+    const fr=(now-G.t0)/G.fall, h=$('#field').clientHeight;
+    $('#gifts').style.transform=`translateY(${Math.min(fr,1)*(h-160)-90*(1-Math.min(fr,1))}px)`;
+    if(fr>=1){G.judged=true; const a=answerOf(G.cur), ok=G.opts[G.lane]===a, g=G;
+      const mv=G.moved-G.t0; G.t0=performance.now()-mv; /* tijd tot de laatste stuurbeweging */
+      texHit(ok,false,{pts:ok?(mv<G.fall*.5?2:1):0});
+      const els=$('#gifts').children; els[G.opts.indexOf(a)].classList.add('ok'); if(!ok) els[G.lane].classList.add('bad');
+      setTimeout(()=>{if(G!==g)return; if(G.lives<=0) texEnd(); else this.row()},ok?450:1600)}}
+ },
+ /* Winter: IJsmemory — zoek de paren som en antwoord */
+ ijsmemo:{
+  init(){const f=$('#field'); f.style.cssText='display:grid;place-items:center;padding:10px';
+    f.addEventListener('pointerdown',e=>{const b=e.target.closest('.mcard');if(!b||!G||G.mode!=='tex')return;e.preventDefault();this.tap(+b.dataset.c)});
+    this.board()},
+  begin(){G.t0=performance.now()},
+  board(){const seen=new Set(), facts=[];
+    for(const f of shuf(G.pool.slice())){const a=answerOf(f); if(seen.has(a))continue; seen.add(a); facts.push(f); if(facts.length===6)break}
+    G.mfacts=facts; G.cards=shuf(facts.flatMap((f,i)=>[{i,t:qText(f)},{i,t:String(answerOf(f))}]).map(c=>Object.assign(c,{open:false,done:false})));
+    G.open=[]; G.mlock=false;
+    $('#q').innerHTML='Zoek de paren ❄️'; $('#qc').className='qcard'; $('#fix').textContent='Een som en zijn antwoord horen samen.';
+    $('#field').innerHTML=`<div class="mgrid mem">${G.cards.map((c,i)=>`<button class="mcard" data-c="${i}"></button>`).join('')}</div>`;
+    G.cards.forEach((c,i)=>this.draw(i))},
+  draw(i){const c=G.cards[i], el=$('#field').querySelector(`[data-c="${i}"]`); if(!el)return;
+    el.className='mcard'+(c.open||c.done?' open':'')+(c.done?' done':''); el.textContent=c.open||c.done?c.t:'❄️'},
+  tap(i){const c=G.cards[i]; if(!c||G.mlock||c.open||c.done||!G.end)return;
+    c.open=true; this.draw(i); G.open.push(i); beep(660,.05);
+    if(G.open.length<2)return;
+    const [a,b]=G.open.map(j=>G.cards[j]); G.open=[];
+    if(a.i===b.i){a.done=b.done=true; const ia=G.cards.indexOf(a), ib=G.cards.indexOf(b); this.draw(ia); this.draw(ib);
+      G.cur=G.mfacts[a.i]; G.t0=performance.now(); recFact(G.cur,true,0,false,true);
+      G.score+=2; G.combo++; sOk(true); $('#qc').className='qcard ok'; $('#q').innerHTML=`${qText(G.cur)} = <span class="ans">${answerOf(G.cur)}</span>`; texFloat('+2 ⭐'); texScore();
+      if(G.cards.every(c=>c.done)){G.score+=5; texScore(); texFloat('+5 bord vol!'); sTurbo(); G.mlock=true; const g=G; setTimeout(()=>{if(G===g)this.board()},800)}}
+    else{G.mlock=true; G.combo=0; const g=G; setTimeout(()=>{if(G!==g)return; a.open=b.open=false; this.draw(G.cards.indexOf(a)); this.draw(G.cards.indexOf(b)); G.mlock=false},850)}}
+ },
+ /* Carnaval: Ballonnenfeest — tik de ballon met het juiste antwoord */
+ ballon:{
+  init(){G.balls=[]; G.bid=0; G.busy=false;
+    $('#field').addEventListener('pointerdown',e=>{const b=e.target.closest('.balloon');if(!b||!G||G.mode!=='tex'||G.busy)return;e.preventDefault();this.tap(+b.dataset.id)})},
+  begin(){texNext(); G.nextSpawn=0},
+  spawn(now){const f=$('#field'), w=f.clientWidth, h=f.clientHeight, a=answerOf(G.cur);
+    const vis=G.balls.filter(b=>b.y>-60), hasA=vis.some(b=>b.v===a);
+    let v=a; if(hasA||Math.random()>.4){const ws=optsFor(G.cur,7).filter(x=>x!==a&&!vis.some(b=>b.v===x)); if(ws.length) v=rnd(ws); else if(hasA) return}
+    const el=document.createElement('div'); el.className='balloon'; el.dataset.id=++G.bid; el.textContent=v;
+    el.style.background=rnd(['#ff5d73','#ffb400','#2ec4b6','#8a6cff','#ff8fc5','#3ccf6e','#4ea8ff']);
+    f.appendChild(el);
+    const sp=(60+Math.random()*45)*Math.min(2,1+G.q*.03)*Math.max(.8,h/600);
+    G.balls.push({id:G.bid,v,el,x:10+Math.random()*Math.max(10,w-90),y:h+20,sp,wob:Math.random()*6});
+    G.nextSpawn=now+650},
+  step(now,dt){if(!G.cur)return; if(now>=G.nextSpawn&&G.balls.length<8) this.spawn(now);
+    const a=answerOf(G.cur);
+    for(let i=G.balls.length-1;i>=0;i--){const b=G.balls[i]; b.y-=b.sp*dt;
+      b.el.style.transform=`translate(${b.x+Math.sin(now/500+b.wob)*8}px,${b.y}px)`;
+      if(b.y<-120){b.el.remove();G.balls.splice(i,1)}}
+    if(!G.busy&&!G.balls.some(b=>b.v===a&&b.y>-40)&&now>=G.nextSpawn-500) G.nextSpawn=now},
+  tap(id){const i=G.balls.findIndex(b=>b.id===id); if(i<0)return; const b=G.balls[i], ok=b.v===answerOf(G.cur), g=G;
+    b.el.textContent=ok?'💥':'😜'; b.el.classList.add('popped'); G.balls.splice(i,1); setTimeout(()=>b.el.remove(),250);
+    texHit(ok,false); G.busy=true;
+    setTimeout(()=>{if(G!==g||G.over)return; G.busy=false; texNext()},ok?350:1300)}
+ },
+ /* Lente: Eierjacht — zoek het ei met het juiste antwoord */
+ eieren:{
+  init(){const f=$('#field'); f.style.cssText='display:grid;place-items:center;padding:10px'; f.innerHTML='<div class="egrid" id="egrid"></div>';
+    G.busy=false; f.addEventListener('pointerdown',e=>{const b=e.target.closest('.egg');if(!b||!G||G.mode!=='tex'||G.busy||!G.cur)return;e.preventDefault();this.tap(+b.dataset.i)});
+    this.fill()},
+  pick(not){const a=G.cur?answerOf(G.cur):-1; const all=shuf([...new Set(G.pool.map(answerOf))]).filter(v=>!not.includes(v)&&v!==a);
+    if(all.length) return all[0]; let v; do{v=1+Math.floor(Math.random()*100)}while(not.includes(v)); return v},
+  fill(){G.board=[]; for(let i=0;i<12;i++) G.board.push(this.pick(G.board));
+    $('#egrid').innerHTML=G.board.map((v,i)=>`<button class="egg" data-i="${i}" style="background-color:${EGGC[i%EGGC.length]}">${v}</button>`).join('')},
+  setEgg(i,v,cls){G.board[i]=v; const el=$('#egrid').children[i]; el.textContent=v; el.className='egg'+(cls?' '+cls:'')},
+  begin(){this.ask()},
+  ask(){texNext(); const a=answerOf(G.cur);
+    if(!G.board.includes(a)){const i=Math.floor(Math.random()*12); this.setEgg(i,a,'new')}},
+  tap(i){const v=G.board[i], ok=v===answerOf(G.cur), g=G, el=$('#egrid').children[i];
+    texHit(ok,false); G.busy=true;
+    if(ok){el.textContent='🐥'; el.className='egg hatched'}
+    else{el.className='egg wrong'; const j=G.board.indexOf(answerOf(G.cur)); if(j>=0) $('#egrid').children[j].classList.add('right')}
+    setTimeout(()=>{if(G!==g||G.over)return;
+      if(ok) this.setEgg(i,this.pick(G.board),'new'); else [...$('#egrid').children].forEach(c=>c.classList.remove('wrong','right'));
+      G.busy=false; this.ask()},ok?420:1400)}
+ },
+ /* Zomer: IJstoren — typ het antwoord, elk juist antwoord is een bolletje */
+ ijsje:{
+  init(){const f=$('#field'); f.style.cssText='display:flex;gap:12px;padding:10px;background:transparent';
+    f.innerHTML=`<div class="cone"><div class="scoopn" id="scoopn"></div><div id="scoops"></div><div class="waffle"></div></div><div style="flex:1;display:flex;min-width:0">${padHTML()}</div>`;
+    bindPad(); G.scoops=0},
+  begin(){G.lock=false; ask()},
+  answer(){if(!G||G.lock&&G.judging)return; G.judging=true; G.lock=true;
+    const f=G.cur, ms=performance.now()-G.t0, ok=Number(G.input)===answerOf(f), g=G; recFact(f,ok,ms,true);
+    if(ok){const fast=ms<3000, pts=fast?2:1; G.score+=pts; G.combo++; G.scoops++;
+      const s=document.createElement('div'); s.className='scoop'+(fast?' sprinkle':''); s.style.background=rnd(['#ffb3c7','#fff1b8','#b8f0c8','#c9b8ff','#ffd2a8','#a8e4ff']);
+      $('#scoops').appendChild(s); while($('#scoops').children.length>11) $('#scoops').firstChild.remove();
+      if(G.combo%5===0){G.score+=3;sTurbo()} else sOk(fast);
+      $('#qc').className='qcard ok'; texFloat('+'+pts+(fast?' ⚡':' 🍨'))}
+    else{G.combo=0; sBad(); G.retry.push({f,at:G.q+3});
+      if(G.scoops>0){G.scoops--; const l=$('#scoops').lastChild; if(l){l.classList.add('drop'); setTimeout(()=>l.remove(),400)}}
+      $('#qc').className='qcard bad'; $('#fix').textContent=`${qText(f)} = ${answerOf(f)} · oei, een bolletje valt!`}
+    $('#scoopn').textContent=G.scoops?`🍨 ${G.scoops}`:'';
+    G.q++; texScore(); save();
+    setTimeout(()=>{if(G!==g||G.over)return; G.judging=false; G.lock=false; ask()},ok?250:1400)}
+ }
+};
+
+/* ---------- Bonusspelletjes per thema (speelhoek) ---------- */
+const TBON=[
+ {id:'stapel',  th:'kerst',   e:'🎁',n:'Pakjestoren',        d:'Laat de pakjes vallen en bouw een zo hoog mogelijke toren.',h:'Tik (of spatie) om het pakje te laten vallen!',r:'pakjes gestapeld',m:[8,15,22]},
+ {id:'pinguin', th:'winter',  e:'🐧',n:'Pinguïnsprint',      d:'Spring over het ijs en vang zoveel mogelijk visjes.',h:'Tik (of spatie) om te springen, 2× tikken = dubbele sprong!',r:'punten gesprint',m:[12,22,32]},
+ {id:'masker',  th:'carnaval',e:'🎭',n:'Zoek het verschil',  d:'Eén figuurtje heeft een net iets andere kleur. Vind jij het?',h:'Tik op het figuurtje dat anders is!',r:'verschillen gevonden',m:[10,16,22]},
+ {id:'bij',     th:'lente',   e:'🐝',n:'Bijtjesvlucht',      d:'Vlieg tussen de bloemen door en verzamel stuifmeel.',h:'Tik (of spatie) om omhoog te vliegen!',r:'punten gevlogen',m:[8,15,22]},
+ {id:'strandbal',th:'zomer',  e:'🏐',n:'Strandbal hooghouden',d:'Tik de bal omhoog en laat hem niet in het zand vallen.',h:'Tik op de bal!',r:'keer hooggehouden',m:[15,28,40]}];
+/* een spel met th:'*' staat het hele jaar in de speelhoek of het menu */
+function arcadeGames(){const th=curTheme();return [...TBON.filter(g=>(g.th===th||g.th==='*')&&isOn(g.id)),...GAMES.filter(g=>isOn(g.id))]}
+function themeExIds(){const th=curTheme();return Object.keys(TEXDEF).filter(id=>(TEXDEF[id].th===th||TEXDEF[id].th==='*')&&isOn(id)&&TEX[id])}
+const arcadeOn=()=>arcadeGames().length>0;
+function arcCanvas(){
+  const f=C.f; f.innerHTML=''; f.style.cssText='touch-action:none';
+  const cv=document.createElement('canvas'); cv.style.cssText='width:100%;height:100%;display:block'; f.appendChild(cv);
+  C.cv=cv; C.fit=()=>{const r=f.getBoundingClientRect(),d=window.devicePixelRatio||1;
+    if(Math.abs(r.width-(C.w||0))<1&&Math.abs(r.height-(C.h||0))<1&&C.ctx)return;
+    cv.width=Math.max(1,Math.round(r.width*d)); cv.height=Math.max(1,Math.round(r.height*d)); C.w=r.width; C.h=r.height;
+    C.ctx=cv.getContext('2d'); C.ctx.setTransform(d,0,0,d,0,0)};
+  C.fit();
+  f.addEventListener('pointerdown',e=>{if(!C||!C.run)return;e.preventDefault();const r=f.getBoundingClientRect();const a=ARC[C.game];if(a&&a.tap)a.tap(e.clientX-r.left,e.clientY-r.top)});
+}
+function emo(ctx,e,x,y,s,rot){ctx.save();ctx.translate(x,y);if(rot)ctx.rotate(rot);ctx.font=`${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e,0,0);ctx.restore()}
+function cpop(x,y,d){popAt(x-12,y-20,d)}
+const ARC={
+ catch:{init:()=>initCatch(),step:(n,d,p)=>catchStep(n,d,p)},
+ whack:{init:()=>initWhack(),step:(n,d,p)=>whackStep(n,p)},
+ memo:{init:()=>initMemo(),start:()=>memoNext(true)},
+ /* Kerst: Pakjestoren */
+ stapel:{
+  BH:34,
+  init(){arcCanvas(); this.reset()},
+  reset(){const bw=Math.min(190,C.w*.5); C.blocks=[{x:(C.w-bw)/2,w:bw,c:'#2ec4b6'}]; C.mx=0; C.mdir=1; C.cam=0; C.camT=0; C.falling=null; C.wait=0},
+  tap(){if(C.falling||C.wait>0)return; const top=C.blocks[C.blocks.length-1]; C.falling={x:C.mx,w:top.w,y:44,c:rnd(['#e84a5f','#ffb400','#8a6cff','#3ccf6e','#4ea8ff','#ff8fc5'])}},
+  step(now,dt,prog){C.fit(); const ctx=C.ctx, BH=this.BH, base=C.h-16, n=C.blocks.length, top=C.blocks[n-1];
+    if(C.wait>0){C.wait-=dt; if(C.wait<=0) this.reset()}
+    const sp=Math.min(460,150+16*n+120*prog); C.mx+=C.mdir*sp*dt;
+    if(C.mx<0){C.mx=0;C.mdir=1} if(C.mx>C.w-top.w){C.mx=C.w-top.w;C.mdir=-1}
+    const topY=base-n*BH+C.cam; if(topY<C.h*.5) C.camT=C.cam+(C.h*.5-topY); C.cam+=(C.camT-C.cam)*Math.min(1,dt*6);
+    if(C.falling){const fb=C.falling; fb.y+=980*dt; const target=base-(n+1)*BH+C.cam;
+      if(fb.y>=target){const ov=Math.min(fb.x+fb.w,top.x+top.w)-Math.max(fb.x,top.x);
+        if(ov<=2){sBad(); cpop(fb.x+fb.w/2,target,0); C.falling=null}
+        else{let nx=Math.max(fb.x,top.x), nw=ov, pts=1; if(Math.abs(fb.x-top.x)<5){nx=top.x;nw=top.w;pts=2}
+          C.blocks.push({x:nx,w:nw,c:fb.c}); C.falling=null; C.score+=pts; $('#cscore').textContent=C.score+' ⭐'; cpop(nx+nw/2,target,pts); beep(pts>1?1046:740,.07);
+          if(nw<18){C.score+=3; $('#cscore').textContent=C.score+' ⭐'; $('#chint').textContent='Te smal! +3 en een nieuwe toren…'; sTurbo(); C.wait=.9}}}}
+    ctx.clearRect(0,0,C.w,C.h);
+    ctx.fillStyle='rgba(255,255,255,.85)'; ctx.fillRect(0,base+C.cam,C.w,40);
+    const gift=(x,y,w,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,BH-3);ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(x+w/2-4,y,8,BH-3);ctx.fillRect(x,y+BH/2-5,w,6)};
+    C.blocks.forEach((b,i)=>gift(b.x,base-(i+1)*BH+C.cam,b.w,b.c));
+    ctx.strokeStyle='rgba(255,255,255,.7)'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(0,22); ctx.lineTo(C.w,22); ctx.stroke();
+    if(!C.falling&&C.wait<=0){ctx.beginPath();ctx.moveTo(C.mx+top.w/2,22);ctx.lineTo(C.mx+top.w/2,44);ctx.stroke(); gift(C.mx,44,top.w,'#ffd23f')}
+    if(C.falling) gift(C.falling.x,C.falling.y,C.falling.w,C.falling.c);
+    emo(ctx,'🎄',30,base+C.cam-26,40)}
+ },
+ /* Winter: Pinguïnsprint */
+ pinguin:{
+  init(){arcCanvas(); Object.assign(C,{py:0,vy:0,jumps:0,obs:[],fish:[],inv:0,nob:0,nfi:0})},
+  tap(){if(C.jumps<2){C.vy=C.jumps?560:640;C.jumps++;beep(880,.05)}},
+  step(now,dt,prog){C.fit(); const ctx=C.ctx, gy=C.h-34, px=Math.min(90,C.w*.18), sp=(240+300*prog)*Math.max(.8,C.w/900);
+    C.vy-=1800*dt; C.py+=C.vy*dt; if(C.py<=0){C.py=0;C.vy=0;C.jumps=0}
+    if(C.inv>0) C.inv-=dt;
+    if(now>C.nob){C.obs.push({x:C.w+30,e:rnd(['🧊','⛄','🧊']),hit:false,passed:false}); C.nob=now+(1350-550*prog)*(.75+Math.random()*.6)}
+    if(now>C.nfi){C.fish.push({x:C.w+30,y:60+Math.random()*Math.min(170,C.h-150)}); C.nfi=now+900+Math.random()*900}
+    const pcy=gy-C.py-22;
+    for(let i=C.obs.length-1;i>=0;i--){const o=C.obs[i]; o.x-=sp*dt;
+      if(!o.hit&&C.inv<=0&&Math.abs(o.x-px)<30&&pcy>gy-62){o.hit=true; C.inv=1; C.score=Math.max(0,C.score-2); sBad(); cpop(px,pcy-30,-2)}
+      if(!o.passed&&!o.hit&&o.x<px-30){o.passed=true; C.score++; cpop(px,pcy-30,1)}
+      if(o.x<-40)C.obs.splice(i,1)}
+    for(let i=C.fish.length-1;i>=0;i--){const f=C.fish[i]; f.x-=sp*dt;
+      if(Math.hypot(f.x-px,(gy-f.y)-pcy)<36){C.fish.splice(i,1); C.score++; beep(1046,.06); cpop(px,pcy-30,1); continue}
+      if(f.x<-40)C.fish.splice(i,1)}
+    $('#cscore').textContent=C.score+' ⭐';
+    ctx.clearRect(0,0,C.w,C.h); ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillRect(0,gy,C.w,C.h-gy);
+    C.obs.forEach(o=>emo(ctx,o.e,o.x,gy-22,44)); C.fish.forEach(f=>emo(ctx,'🐟',f.x,gy-f.y,30));
+    if(!(C.inv>0&&Math.floor(now/90)%2)) emo(ctx,'🐧',px,pcy,46,C.py>0?-.15:0)}
+ },
+ /* Carnaval: Zoek het verschil */
+ masker:{
+  init(){C.f.style.cssText='display:grid;place-items:center;padding:10px'; C.lvl=0; this.next();
+    C.f.addEventListener('pointerdown',e=>{const b=e.target.closest('.mcell');if(!b||!C||!C.run)return;e.preventDefault();this.pick(+b.dataset.m,b)})},
+  next(){const n=Math.min(6,3+Math.floor(C.lvl/3)), e=rnd(['🎭','🤡','🦜','🎈','🍭','👑','🦄','🎁','🐙','🍬']);
+    const diff=Math.max(26,80-C.lvl*4)*(Math.random()<.5?1:-1); C.odd=Math.floor(Math.random()*n*n);
+    C.f.innerHTML=`<div class="mgrid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>`<button class="mcell" data-m="${i}" style="${i===C.odd?`filter:hue-rotate(${diff}deg) saturate(1.4)`:''}">${e}</button>`).join('')}</div>`},
+  pick(i,b){if(i===C.odd){C.score++; C.lvl++; beep(1046,.07); $('#cscore').textContent=C.score+' ⭐'; this.next()}
+    else{C.score=Math.max(0,C.score-1); $('#cscore').textContent=C.score+' ⭐'; sBad(); b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'),400)}},
+  step(){}
+ },
+ /* Lente: Bijtjesvlucht */
+ bij:{
+  init(){arcCanvas(); Object.assign(C,{by:C.h/2,vy:0,pipes:[],inv:0,np:0})},
+  tap(){C.vy=-Math.max(300,C.h*.55);beep(760,.04)},
+  step(now,dt,prog){C.fit(); const ctx=C.ctx, bx=Math.min(100,C.w*.2), sp=(150+90*prog)*Math.max(.8,C.w/900), pw=58;
+    C.vy+=Math.max(820,C.h*1.5)*dt; C.by+=C.vy*dt; if(C.by<18){C.by=18;C.vy=0}
+    if(C.inv>0) C.inv-=dt;
+    const hit=()=>{if(C.inv>0)return; C.inv=1.3; C.score=Math.max(0,C.score-1); sBad(); cpop(bx,C.by-30,-1); C.by=C.h/2; C.vy=0};
+    if(C.by>C.h-18) hit();
+    if(now>C.np){const gap=Math.max(C.h*.27,C.h*.4-prog*C.h*.12), gy=gap/2+40+Math.random()*(C.h-gap-80); C.pipes.push({x:C.w+40,gy,gap,passed:false,pollen:true}); C.np=now+1750-350*prog}
+    for(let i=C.pipes.length-1;i>=0;i--){const q=C.pipes[i]; q.x-=sp*dt;
+      if(Math.abs(q.x-bx)<pw/2+14&&(C.by-14<q.gy-q.gap/2||C.by+14>q.gy+q.gap/2)) hit();
+      if(q.pollen&&Math.hypot(q.x-bx,q.gy-C.by)<30){q.pollen=false;C.score++;beep(1046,.06);cpop(bx,C.by-30,1)}
+      if(!q.passed&&q.x<bx-pw/2-14){q.passed=true;C.score++;cpop(bx,C.by-30,1)}
+      if(q.x<-pw)C.pipes.splice(i,1)}
+    $('#cscore').textContent=C.score+' ⭐';
+    ctx.clearRect(0,0,C.w,C.h);
+    C.pipes.forEach(q=>{ctx.fillStyle='#4caf50'; ctx.fillRect(q.x-10,0,20,q.gy-q.gap/2-18); ctx.fillRect(q.x-10,q.gy+q.gap/2+18,20,C.h);
+      emo(ctx,'🌷',q.x,q.gy-q.gap/2-14,38,Math.PI); emo(ctx,'🌻',q.x,q.gy+q.gap/2+14,38); if(q.pollen) emo(ctx,'🌼',q.x,q.gy,26)});
+    if(!(C.inv>0&&Math.floor(now/90)%2)) emo(ctx,'🐝',bx,C.by,38,Math.max(-.5,Math.min(.6,C.vy/700)))}
+ },
+ /* Zomer: Strandbal hooghouden */
+ strandbal:{
+  init(){arcCanvas(); C.r0=Math.min(52,C.w*.1); Object.assign(C,{bx:C.w/2,by:C.h*.3,vx:0,vy:0,rot:0,wait:.6,lastTap:0})},
+  tap(x,y){const now=performance.now(); if(now-C.lastTap<120)return; const r=C.r;
+    if(x==null||Math.hypot(x-C.bx,y-C.by)<r*1.7){C.lastTap=now; C.wait=0; C.vy=-Math.max(520,C.h*.95); C.vx=(x==null?(Math.random()-.5)*200:(C.bx-x)*7)+(Math.random()-.5)*60;
+      C.score++; $('#cscore').textContent=C.score+' ⭐'; beep(700+Math.min(600,C.score*12),.05)}},
+  step(now,dt,prog){C.fit(); const ctx=C.ctx; C.r=C.r0*(1-.3*prog); const r=C.r, floor=C.h-30;
+    if(C.wait>0) C.wait-=dt; else{C.vy+=(650+650*prog)*dt; C.bx+=C.vx*dt; C.by+=C.vy*dt}
+    C.rot+=C.vx*dt/Math.max(10,r);
+    if(C.bx<r){C.bx=r;C.vx=Math.abs(C.vx)*.8} if(C.bx>C.w-r){C.bx=C.w-r;C.vx=-Math.abs(C.vx)*.8}
+    if(C.by<r){C.by=r;C.vy=Math.abs(C.vy)*.4}
+    if(C.by>floor-r){C.score=Math.max(0,C.score-2); $('#cscore').textContent=C.score+' ⭐'; sBad(); cpop(C.bx,floor-60,-2); Object.assign(C,{bx:C.w/2,by:r+20,vx:0,vy:0,wait:.7})}
+    ctx.clearRect(0,0,C.w,C.h); ctx.fillStyle='#f3d58a'; ctx.fillRect(0,floor,C.w,C.h-floor);
+    emo(ctx,'🏐',C.bx,C.by,r*2,C.rot); if(C.wait>0) emo(ctx,'👆',C.bx,C.by+r+22,30)}
+ }
+};
+function gameOfAny(id){return GAMES.find(g=>g.id===id)||TBON.find(g=>g.id===id)}
+
+/* ---------- Leerkracht: thema en spelletjes ---------- */
+let ovOpt=cleanOpt({}), ovOptEdit=null, ovOptMsg='';
+function optList(){
+  const oef=[['race','🚀 Raketrace'],['duel','🏁 Wedstrijd tegen Bugbot'],['gates','🌀 Poortenvlucht'],['dagmix','📅 Dagopdracht'],
+    ...Object.entries(TEXDEF).map(([id,d])=>[id,`${d.e} ${d.n}`,d.th])];
+  const bon=[...GAMES.map(g=>[g.id,`${g.e} ${g.n}`]),...TBON.map(g=>[g.id,`${g.e} ${g.n}`,g.th])];
+  return {oef,bon};
+}
+function optEditor(){
+  const O=ovOptEdit||ovOpt, uit=O.uit||[], now=themeByDate(new Date()), L=optList(), dirty=!!ovOptEdit;
+  const ck=([id,l,th])=>`<label class="optck"><input type="checkbox" data-a="optt" data-id="${id}" ${uit.includes(id)?'':'checked'}> ${l}${th?` <span class="ttag">${th==='*'?'📅 hele jaar':THEMES[th].e+' '+THEMES[th].n}</span>`:''}</label>`;
+  return `<div class="card tedit" style="margin-bottom:14px">
+    <div class="lbl">🎮 Thema en spelletjes</div>
+    <div class="row" style="gap:10px;margin-bottom:6px"><b>Thema</b><select id="osel">${[['auto',`📅 Automatisch (nu: ${THEMES[now].e} ${THEMES[now].n})`],...Object.entries(THEMES).map(([id,t])=>[id,`${t.e} ${t.n}`])]
+      .map(([v,l])=>`<option value="${v}" ${v===O.thema?'selected':''}>${esc(l)}</option>`).join('')}</select></div>
+    <div class="muted" style="font-size:14px;margin-bottom:10px">Kalender: 🚀 ruimte sep–nov · 🎄 kerst 1 dec–6 jan · ⛄ winter tot 14 feb · 🎭 carnaval tot 10 mrt · 🐣 lente tot 15 mei · ☀️ bijna vakantie tot eind juni. Themaspelletjes verschijnen alleen tijdens hun thema.</div>
+    <div class="optcols"><div><div class="bsub">Oefenvormen</div>${L.oef.map(ck).join('')}<div class="muted" style="font-size:13px">🐢 Rustig oefenen staat altijd aan.</div></div>
+      <div><div class="bsub">Bonusspelletjes in de speelhoek</div>${L.bon.map(ck).join('')}
+      <div class="bsub" style="margin-top:10px">Extra</div><label class="optck"><input type="checkbox" data-a="optdier" ${O.dier!==false?'checked':''}> 🥚 Groeidiertje</label></div></div>
+    <div class="row" style="margin-top:12px;gap:8px"><div class="grow"></div>
+      <span class="muted" id="omsg" style="font-size:15px">${ovOptMsg||''}</span>
+      ${dirty?'<button class="btn small" data-a="optundo">Annuleren</button>':''}
+      <button class="btn teal" style="font-size:18px;padding:10px 18px" data-a="optsave" ${dirty?'':'disabled'}>💾 Bewaren</button></div></div>`;
+}
+const cloneOpt=O=>({thema:O.thema,uit:[...(O.uit||[])],dier:O.dier!==false});
+async function optSave(){
+  const O=ovOptEdit; if(!O) return; ovOptMsg='Even geduld…'; ovRender();
+  try{await rpc('mt_opties_zetten',{p_code:klasCode(),p_opties:O},teacherTok); ovOptMsg='✔ Bewaard. De kinderen zien het bij hun volgende ronde.'}
+  catch(e){ovOptMsg='⚠️ Bewaren lukte niet. Probeer het nog eens.'; return ovRender()}
+  const m=ovOptMsg; await loadOverview(); ovOptMsg=m; setOpt(ovOpt); ovRender();
+}
+
 /* ---------- Robbie's werkplaats ---------- */
 function renderShop(msg){
   const p=P(), c=coins(p), same=$('#s-shop').classList.contains('on'), y=window.scrollY;
@@ -1550,14 +2175,15 @@ function renderOverview(cloud){
   const fastN=p=>Object.values(p.facts).filter(f=>factLevel(f)==='fast').length;
   $('#s-overview').innerHTML=`
    <div class="topbar"><button class="btn ghost" data-a="players">← Terug</button><div class="who" style="font-size:22px">👩‍🏫 Overzicht</div></div>
-   ${cloud?tafelEditor():''}
+   ${cloud?tafelEditor()+optEditor():''}
    <div class="card" style="overflow-x:auto">
-    <table class="ov"><tr><th>Leerling</th>${cloud?'<th>🎯 Tafels</th>':''}<th>🔥 Op rij</th><th>Rondes (7 dagen)</th><th>⚡ Bliksemsommen</th><th>⚡ Tafels</th><th>🎓 Maal</th><th>🎓 Deel</th><th>Laatst</th>${cloud?'<th>Prentjescode</th>':''}</tr>
-    ${ps.map(p=>`<tr><td>${p.avatar} ${esc(p.name)}</td>${cloud?`<td>${tafelSummary(p)}</td>`:''}<td>${streak(p)}</td><td>${weekRounds(p)}</td><td>${fastN(p)}</td><td>${boltCount(p)}</td><td>${Object.keys(p.diplomas).filter(k=>k[0]==='m').length}</td><td>${Object.keys(p.diplomas).filter(k=>k[0]==='d').length}</td><td>${last(p)}</td>${cloud?`<td>${p._code?`<button class="btn small" data-a="kreset" data-id="${p.id}">🔑 wissen</button>`:'<span class="muted">nog geen</span>'}</td>`:''}</tr>`).join('')}
+    <table class="ov"><tr><th>Leerling</th><th>🥚</th><th>📅</th>${cloud?'<th>🎯 Tafels</th>':''}<th>🔥 Op rij</th><th>Rondes (7 dagen)</th><th>⚡ Bliksemsommen</th><th>⚡ Tafels</th><th>🎓 Maal</th><th>🎓 Deel</th><th>Laatst</th>${cloud?'<th>Prentjescode</th>':''}</tr>
+    ${ps.map(p=>`<tr><td>${p.avatar} ${esc(p.name)}</td><td style="font-size:22px;white-space:nowrap">${p.pet?(petStage(p.pet)===0?'🥚':petSp(p.pet.sp).s[petStage(p.pet)]):'–'}${p.zoo&&p.zoo.length?`<small style="font-size:13px"> +${p.zoo.length}</small>`:''}</td><td>${p.dagN||0}</td>${cloud?`<td>${tafelSummary(p)}</td>`:''}<td>${streak(p)}</td><td>${weekRounds(p)}</td><td>${fastN(p)}</td><td>${boltCount(p)}</td><td>${Object.keys(p.diplomas).filter(k=>k[0]==='m').length}</td><td>${Object.keys(p.diplomas).filter(k=>k[0]==='d').length}</td><td>${last(p)}</td>${cloud?`<td>${p._code?`<button class="btn small" data-a="kreset" data-id="${p.id}">🔑 wissen</button>`:'<span class="muted">nog geen</span>'}</td>`:''}</tr>`).join('')}
     </table>
     <p class="muted" style="font-size:15px;margin-bottom:0">Bliksemsom = de laatste keren juist én gemiddeld sneller dan 3 seconden. ${cloud?'Code vergeten? Wis ze hier: het kind kiest dan een nieuwe en de voortgang blijft. Leerlingen toevoegen doe je in Robbie in Robotland.':'Gegevens staan alleen op dit toestel.'}</p>
    </div>`;
   show('s-overview');
+  const os=$('#osel'); if(os) os.onchange=()=>{const O=ovOptEdit||cloneOpt(ovOpt);O.thema=os.value;ovOptEdit=O;ovOptMsg='';ovRender()};
   const sel=$('#tsel'); if(sel) sel.onchange=()=>{if(ovEdit&&!confirmLeave())return sel.value=ovSel;ovSel=sel.value;ovEdit=null;ovMsg='';ovRender()};
 }
 const confirmLeave=()=>{ovEdit=null;return true};
@@ -1592,6 +2218,12 @@ const A={
   op:el=>{if(el.disabled)return;const p=P();p.op=el.dataset.v;fitChoice(p);save();renderMenu()},
   dur:el=>{P().dur=+el.dataset.v;save();renderMenu()},
   race:()=>startGame('race'),
+  dagmix:()=>startGame('dagmix'),
+  tex:el=>startThemeEx(el.dataset.g),
+  optt:el=>{const O=ovOptEdit||cloneOpt(ovOpt),id=el.dataset.id;O.uit=O.uit.filter(x=>x!==id);if(!el.checked)O.uit.push(id);ovOptEdit=O;ovOptMsg='';ovRender()},
+  optdier:el=>{const O=ovOptEdit||cloneOpt(ovOpt);O.dier=el.checked;ovOptEdit=O;ovOptMsg='';ovRender()},
+  optundo:()=>{ovOptEdit=null;ovOptMsg='';ovRender()},
+  optsave:()=>optSave(),
   duel:()=>startDuel(),
   gates:()=>startGates(),
   practice:()=>startGame('practice'),
@@ -1617,16 +2249,19 @@ document.addEventListener('click',e=>{
   if(el.dataset.a==='del') e.stopPropagation();
   const f=A[el.dataset.a]; if(f) f(el);
 });
-document.addEventListener('keydown',e=>{ if(C){if(e.key==='ArrowLeft')C.dir=-1;else if(e.key==='ArrowRight')C.dir=1} });
+document.addEventListener('keydown',e=>{ if(C){if(e.key==='ArrowLeft')C.dir=-1;else if(e.key==='ArrowRight')C.dir=1;
+  else if((e.key===' '||e.key==='ArrowUp')&&C.run&&ARC[C.game]&&ARC[C.game].tap){e.preventDefault();ARC[C.game].tap(null,null)}} });
 document.addEventListener('keyup',e=>{ if(C&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))C.dir=0 });
 document.addEventListener('keydown',e=>{
-  if(!G||!$('#s-game').classList.contains('on')) return;
+  if(G&&G.mode==='tex'){const t=TEX[G.tex]; if(t.key) t.key(e.key); if(!TEXDEF[G.tex].pad) return}
+  else if(!G||!$('#s-game').classList.contains('on')) return;
   if(/^[0-9]$/.test(e.key)) press(e.key);
   else if(e.key==='Backspace') press('bs');
   else if(e.key==='Enter') press('ok');
 });
 
 /* ---------- Start ---------- */
+applyTheme();
 if(!SYNC&&store.current&&store.players[store.current]) renderMenu(); else renderPlayers();
 </script>
 </body>

@@ -8,6 +8,7 @@ Leerapps voor het basisonderwijs met Robbie Robot als gids. Elke app staat in ee
 | Robbie's Raketrace (maaltafels) | [`maaltafels/`](maaltafels/) | vanaf het 2de leerjaar |
 | Robbie's pixeltekenaar | [`pixeltekenaar/`](pixeltekenaar/) | 1ste en 2de leerjaar |
 | Robbie's Schaakkasteel | [`schaken/`](schaken/) | sterke denkers vanaf 7 jaar |
+| Robbie's Denkdoos | [`denkdoos/`](denkdoos/) | sterke denkers, 1ste tot 3de leerjaar (3 niveaus) |
 | Stiltebatterij | [`stiltebatterij/`](stiltebatterij/) | leerkracht, 5de en 6de leerjaar |
 | De Grote Pakjesnacht (Sinterklaas, maal- en deeltafels) | [`pakjesnacht/`](pakjesnacht/) | 2de – 6de leerjaar, ook als klasrace op het digibord |
 | De Wiskundefabriek (breuken: gelijknamig maken, uit te breiden) | [`wiskunde/`](wiskunde/) | 5de en 6de leerjaar, met live overzicht voor de juf |
@@ -96,3 +97,12 @@ Twee apps voor de computerhoek van het kersthoekenwerk in het 2de leerjaar. Geen
 
 - `…/lichtjesfabriek/`: 16 niveaus in 6 delen (slinger afmaken, fout zoeken, code volgen, code kort maken, code verbeteren, eigen slinger).
 - `…/cadeaumachine/`: 13 niveaus in 5 delen (sorteer zelf, stel de machine in, raad de geheime regel, uitdaging met EN, jouw geheime regel met z'n tweeën). Dit is de kerstversie van de geplande app A7 De als-dan-machine.
+
+## Robbie's Denkdoos (denkdoos) instellen
+
+Zelfde Supabase-project, klassen, klascodes en leerkrachtaccount als de andere apps. De databank is klaar ([`denkdoos/supabase-denkdoos.sql`](denkdoos/supabase-denkdoos.sql) werd uitgevoerd).
+
+- Klaslink: `…/denkdoos/?klas=ABC123`. Elke leerling kiest een eigen prentjescode voor de Denkdoos.
+- Niveau 1 (1ste leerjaar, met voorlezen), niveau 2 (2de leerjaar) en niveau 3 (extra pittig). Alles staat open; de leerling kiest bovenaan het niveau.
+- Tijdslot: standaard 20 minuten, na 15 minuten een seintje, daarna 1 uur pauze.
+- Leerkrachtpaneel (*Voor de juf of meester*): voortgang, hints, meesterproeven, reflecties en speeltijd per leerling; instellen van startniveau, speeltijd (10, 15 of 20 min) en pauze, of meteen een nieuwe speelbeurt toelaten.

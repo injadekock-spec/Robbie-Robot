@@ -58,8 +58,11 @@ De schaakapp gebruikt **hetzelfde Supabase-project, dezelfde klassen, klascodes,
    - voorlezen standaard aan of uit,
    - het maximum aantal partijen per dag in de speelzaal (standaard 2),
    - hoeveel opdrachten of puzzels een kind die dag moet maken per partij (standaard 3),
-   - alle werelden ontgrendelen,
+   - tot welke wereld de app open staat (zo werkt de leerling niet vooruit op de les),
+   - werelden openen zonder eerst de eindbaas te verslaan,
    - prentjescode wissen of voortgang wissen.
+
+De werelden volgen de volgorde van *Het Verhaal van Koning Schaak*: bord, koning, pion, loper, paard, toren, dame, en daarna waarde, schaak en mat.
 
 De app is één bestand (`schaken/index.html`) zonder externe bibliotheken; alleen de lettertypes komen van Google Fonts.
 

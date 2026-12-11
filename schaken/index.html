@@ -915,17 +915,17 @@ const Inhoud = (() => {
       intro: 'De loper houdt van schuine paden. Welke geheimen heeft hij?',
       act: [
         { id: 'c1', type: 'vakken', titel: 'Ontdek: hoe loopt de loper?', ontdek: true, rondes: [
-          { vraag: 'Dit is de loper. De toren reed recht... Hoe denk jij dat de loper beweegt? Tik de vakjes. Gokken mag!', fen: P('Bd4'), doelVan: 'd4' },
+          { vraag: 'Dit is de loper. Hoe denk jij dat de loper beweegt? Tik de vakjes. Gokken mag!', fen: P('Bd4'), doelVan: 'd4' },
         ] },
         { id: 'c2', type: 'uitleg', titel: 'Zo loopt de loper', stappen: [
           { ...R('De loper loopt schuin, over de diagonalen. Zo ver als hij wil, in alle vier de schuine richtingen.'), fen: P('Bd4'), doelVan: 'd4' },
-          { ...R('Net als de toren kan hij niet springen. Een eigen stuk houdt hem tegen, een stuk van de tegenstander mag hij slaan.'), fen: P('Bd4 Rf6', 'bb2'), doelVan: 'd4' },
+          { ...R('Springen kan de loper niet. Een eigen stuk houdt hem tegen, een stuk van de tegenstander mag hij slaan.'), fen: P('Bd4 f6', 'bb2'), doelVan: 'd4' },
           { ...R('Nu komt het geheim van de loper: hij blijft altijd op dezelfde kleur! Een loper op een donker vakje komt nooit op een licht vakje.'), fen: P('Bc1'), doelVan: 'c1' },
           { ...R('Daarom heeft elke speler 2 lopers: één voor de lichte vakjes en één voor de donkere. Ze beginnen naast de dame en de koning.'), fen: P('Bc1 Bf1', 'bc8 bf8') },
         ] },
         { id: 'c3', type: 'vakken', titel: 'Waar kan de loper naartoe?', rondes: [
           { vraag: 'Tik alle vakjes waar de loper naartoe kan.', fen: P('Bc1'), doelVan: 'c1' },
-          { vraag: 'Let op de andere stukken! Tik alle vakjes waar de witte loper naartoe kan.', fen: P('Be4 Rg6', 'bb7 rc2'), doelVan: 'e4' },
+          { vraag: 'Let op de andere stukken! Tik alle vakjes waar de witte loper naartoe kan.', fen: P('Be4 g6', 'bb7 c2'), doelVan: 'e4' },
           { vraag: 'Tik alle vakjes waar de witte loper op a8 naartoe kan.', fen: P('Ba8', 'be4'), doelVan: 'a8' },
         ] },
         { id: 'c4', type: 'vakken', titel: 'Het kleurengeheim', rondes: [
@@ -936,7 +936,7 @@ const Inhoud = (() => {
           { vraag: 'De loper staat op c1. Kan hij ooit op d1 komen?', fen: P('Bc1'), licht: ['d1'],
             opties: [{ t: 'Ja', uitleg: 'c1 is donker en d1 is licht. Een loper blijft altijd op zijn eigen kleur.' }, { t: 'Nee', goed: true, uitleg: 'Juist! c1 is donker en d1 is licht. Een loper blijft op zijn kleur.' }] },
           { vraag: 'Naar hoeveel vakjes kan een loper in het midden van een leeg bord, op d4?', fen: P('Bd4'),
-            opties: [{ t: '7', uitleg: 'Tel alle vier de richtingen: 3 + 3 + 3 + 4.' }, { t: '13', goed: true, uitleg: 'Goed geteld: 3 + 3 + 3 + 4 = 13 vakjes.' }, { t: '14', uitleg: '14 is de toren. Tel de vier schuine richtingen: 3 + 3 + 3 + 4.' }] },
+            opties: [{ t: '7', uitleg: 'Tel alle vier de richtingen: 3 + 3 + 3 + 4.' }, { t: '13', goed: true, uitleg: 'Goed geteld: 3 + 3 + 3 + 4 = 13 vakjes.' }, { t: '14', uitleg: 'Net iets te veel. Tel de vier schuine richtingen: 3 + 3 + 3 + 4.' }] },
           { vraag: 'Waar kan een loper naar méér vakjes: in de hoek of in het midden?', fen: P('Ba1 Bd5'),
             opties: [{ t: 'In de hoek', uitleg: 'In de hoek kan hij maar één richting uit: 7 vakjes. In het midden zijn het er 13.' }, { t: 'In het midden', goed: true, uitleg: 'Ja! In het midden heeft hij 4 richtingen. Een loper in het midden is sterker.' }] },
         ] },
@@ -947,29 +947,29 @@ const Inhoud = (() => {
           { stuk: 'B', op: 'd1', sterren: ['d7'], stenen: ['b3', 'f3'] },
         ] },
         { id: 'c7', type: 'sterren', titel: 'Sla alle zwarte stukken', tekst: 'Sla alle zwarte stukken met je loper. Ze bewegen niet.', uitdaging: 'In zo weinig mogelijk zetten', levels: [
-          { stuk: 'B', op: 'c1', zwart: { e3: 'r', b6: 'b', d8: 'r' } },
-          { stuk: 'B', op: 'h1', zwart: { e4: 'b', b7: 'r', a6: 'r', d3: 'b' } },
+          { stuk: 'B', op: 'c1', zwart: { e3: 'p', b6: 'b', d8: 'b' } },
+          { stuk: 'B', op: 'h1', zwart: { e4: 'b', b7: 'p', a6: 'p', d3: 'b' } },
         ] },
         { id: 'c8', type: 'zet', titel: 'Slim slaan met de loper', opgaven: [
-          { vraag: 'Sla een zwart stuk zonder dat je teruggeslagen wordt.', fen: P('Bd4', 'rb6 rg7 rh7'), doel: 'veiligSlaan', uitleg: 'Goed! Op g7 had de toren op h7 je kunnen terugslaan.' },
-          { vraag: 'Je loper wordt aangevallen! Zet hem op een veilig vakje.', fen: P('Be5', 'rh5 bb8'), doel: 'veilig', uitleg: 'Veilig! Geen enkel zwart stuk kan je daar pakken.' },
-          { vraag: 'Sla een stuk dat níet beschermd is.', fen: P('Bf1', 'ra6 bc8 rb5 be2'), doel: 'veiligSlaan', uitleg: 'Mooi zo. Kijk altijd eerst of een stuk beschermd wordt voor je slaat.' },
+          { vraag: 'Sla een zwart stuk zonder dat je teruggeslagen wordt.', fen: P('Bd4', 'b6 g7 bh8'), doel: 'veiligSlaan', uitleg: 'Goed! Op g7 had de loper op h8 je kunnen terugslaan.' },
+          { vraag: 'Je loper wordt aangevallen! Zet hem op een veilig vakje.', fen: P('Be5', 'bb8 f5 h5'), doel: 'veilig', uitleg: 'Veilig! Geen enkel zwart stuk kan je daar pakken.' },
+          { vraag: 'Sla een stuk dat níet beschermd is.', fen: P('Bf1', 'a6 bc8 b5 be2'), doel: 'veiligSlaan', uitleg: 'Mooi zo. Kijk altijd eerst of een stuk beschermd wordt voor je slaat.' },
         ] },
         { id: 'c9', type: 'keuze', titel: 'Detective: let op Bobbie!', vragen: [
           { vraag: 'Bobbie zette zijn loper zo. Mocht dat?', fen: P('Bc1'), toonZet: ['c1', 'c5'], wie: 'bobbie',
             opties: [{ t: 'Ja', uitleg: 'De loper ging recht omhoog. Een loper gaat alleen schuin.' }, { t: 'Nee', goed: true, uitleg: 'Goed opgelet! Een loper gaat alleen schuin.' }] },
-          { vraag: 'Bobbie zette zijn loper van b2 naar g7. Mocht dat?', fen: P('Bb2 Rd4'), toonZet: ['b2', 'g7'], wie: 'bobbie',
-            opties: [{ t: 'Ja', uitleg: 'Op d4 stond zijn eigen toren in de weg. De loper sprong erover, en dat mag niet.' }, { t: 'Nee', goed: true, uitleg: 'Juist! De toren op d4 stond in de weg. Springen mag niet.' }] },
-          { vraag: 'Bobbies loper sloeg de toren op a7. Mocht dat?', fen: P('Bf2', 'ra7'), toonZet: ['f2', 'a7'], wie: 'bobbie',
+          { vraag: 'Bobbie zette zijn loper van b2 naar g7. Mocht dat?', fen: P('Bb2 d4'), toonZet: ['b2', 'g7'], wie: 'bobbie',
+            opties: [{ t: 'Ja', uitleg: 'Op d4 stond zijn eigen pion in de weg. De loper sprong erover, en dat mag niet.' }, { t: 'Nee', goed: true, uitleg: 'Juist! De pion op d4 stond in de weg. Springen mag niet.' }] },
+          { vraag: 'Bobbies loper sloeg de pion op a7. Mocht dat?', fen: P('Bf2', 'a7'), toonZet: ['f2', 'a7'], wie: 'bobbie',
             opties: [{ t: 'Ja', goed: true, uitleg: 'Ja! Schuin over de diagonaal, en niets stond in de weg.' }, { t: 'Nee', uitleg: 'Toch wel: f2, e3, d4, c5, b6, a7. Een vrije diagonaal, dus dat mag.' }] },
-          { vraag: 'Bobbie zegt: "Mijn loper op een licht vakje kan de zwarte toren op e5 pakken!" Klopt dat?', fen: P('Bc4', 're5'), wie: 'bobbie', licht: ['e5'],
+          { vraag: 'Bobbie zegt: "Mijn loper op een licht vakje kan de zwarte pion op e5 pakken!" Klopt dat?', fen: P('Bc4', 'e5'), wie: 'bobbie', licht: ['e5'],
             opties: [{ t: 'Ja', uitleg: 'e5 is een donker vakje, en Bobbies loper staat op een licht vakje. Hij komt daar nooit.' }, { t: 'Nee', goed: true, uitleg: 'Knap! e5 is donker. Een loper op licht kan daar nooit komen.' }] },
         ] },
-        { id: 'c10', type: 'minispel', titel: 'Minispel: Toren en loper', fen: P('Rb1 Be2', 'rg8 bd7'), regels: { alleSlaan: true, maxZetten: 30 },
-          uitleg: 'Jij hebt een toren en een loper, Bobbie ook. Wie eerst alle stukken van de ander slaat, wint! Na 30 zetten is het gelijkspel.' },
+        { id: 'c10', type: 'minispel', titel: 'Minispel: Lopers en pionnen', fen: P('Bc1 Bf1 b2 d2 e2 g2', 'bc8 bf8 b7 d7 e7 g7'), regels: { promotieWint: true, alleSlaan: true, maxZetten: 30 },
+          uitleg: 'Jij hebt 2 lopers en 4 pionnen, Bobbie ook. Je wint als je alle stukken van Bobbie slaat, of als een pion van jou de overkant haalt! Na 30 zetten is het gelijkspel.' },
         { id: 'c11', type: 'sterren', titel: 'Eindbaas: lopers op de loer', eindbaas: true, uitdaging: 'Elke jacht in zo weinig mogelijk zetten', levels: [
-          { stuk: 'B', op: 'c1', zwart: { a3: 'r', d6: 'b', f8: 'r', h6: 'b' }, stenen: ['e3'] },
-          { stuk: 'B', op: 'e2', sterren: ['b5', 'h5', 'h1', 'a6'], zwart: { d3: 'r', f3: 'r' } },
+          { stuk: 'B', op: 'c1', zwart: { a3: 'p', d6: 'b', f8: 'b', h6: 'b' }, stenen: ['e3'] },
+          { stuk: 'B', op: 'e2', sterren: ['b5', 'h5', 'h1', 'a6'], zwart: { d3: 'p', f3: 'p' } },
         ] },
       ],
     },
@@ -1016,6 +1016,8 @@ const Inhoud = (() => {
         ] },
         { id: 'd8', type: 'minispel', titel: 'Minispel: Dame en toren', fen: P('Qd1 Rb1', 'ra8 rh8 bc8'), regels: { alleSlaan: true, maxZetten: 30 },
           uitleg: 'Jij hebt een dame en een toren. Bobbie heeft 2 torens en een loper. Wie eerst alle stukken van de ander slaat, wint! Na 30 zetten is het gelijkspel.' },
+        { id: 'd10', type: 'minispel', titel: 'Minispel: de dame tegen 8 pionnen', fen: P('Qd1', 'a7 b7 c7 d7 e7 f7 g7 h7'), regels: { promotieWint: true, alleSlaan: true },
+          uitleg: 'Jouw dame tegen 8 pionnen van Bobbie! Sla alle pionnen voor er één de overkant haalt. Tip: val pionnen aan die niet beschermd zijn, en pas op dat ze jouw dame niet kunnen slaan.' },
         { id: 'd9', type: 'zet', titel: 'Eindbaas: de dame-detective', eindbaas: true, opgaven: [
           { vraag: 'Sla het enige zwarte stuk dat niet beschermd is.', fen: P('Qd4', 'rd8 ra8 bg7 rh8 bb2 ra1 nf2'), doel: 'veiligSlaan', uitleg: 'Super! Alle andere stukken beschermden elkaar. Zag je dat de twee lopers elkaar beschermen, dwars door het vakje van je dame?' },
           { vraag: 'Je dame staat aangevallen. Zoek het enige veilige vakje waar je ook nog een stuk slaat!', fen: P('Qe5', 'rh5 bc7 ra1 rb8 bh2'), doel: 'veiligSlaan', uitleg: 'Wauw! Vluchten en slaan tegelijk. Dat is pas slim.' },
@@ -1033,30 +1035,30 @@ const Inhoud = (() => {
         ] },
         { id: 'e2', type: 'uitleg', titel: 'Zo stapt de koning', stappen: [
           { ...R('De koning zet maar 1 stapje. Maar wel in alle richtingen: recht én schuin.'), fen: P('Kd4'), doelVan: 'd4' },
-          { ...R('Hij mag ook slaan, net als de andere stukken.'), fen: P('Kd4', 'rc5'), zet: ['d4', 'c5'] },
-          { ...R('De koning is het belangrijkste stuk. Wie zijn koning verliest, verliest de partij! Daarom mag hij NOOIT op een vakje gaan waar hij geslagen kan worden. Dat noemen we verboden vakjes.'), fen: P('Ke4', 'ra5'), gevaar: ['d5', 'e5', 'f5'], doelVan: 'e4' },
-          { ...R('Twee koningen mogen ook nooit naast elkaar staan. Ze zouden elkaar kunnen slaan!'), fen: P('Ke4', 'ke6'), gevaar: ['d5', 'e5', 'f5'], doelVan: 'e4' },
+          { ...R('Hij mag ook een stuk van de tegenstander slaan. Hier slaat hij een zwarte pion.'), fen: P('Kd4', 'c4'), zet: ['d4', 'c4'] },
+          { ...R('De koning is het belangrijkste stuk. Wie zijn koning verliest, verliest de partij! Daarom mag hij NOOIT op een vakje gaan waar hij geslagen kan worden. Dat noemen we verboden vakjes.'), fen: P('Ke4'), doelVan: 'e4' },
+          { ...R('Zo zijn de vakjes rond de zwarte koning verboden. Twee koningen mogen nooit naast elkaar staan, want ze zouden elkaar kunnen slaan!'), fen: P('Ke4', 'ke6'), gevaar: ['d5', 'e5', 'f5'], doelVan: 'e4' },
           { ...R('Elke speler heeft 1 koning. De witte koning begint op e1, de zwarte koning op e8.'), fen: P('Ke1', 'ke8'), licht: ['e1', 'e8'] },
         ] },
         { id: 'e3', type: 'vakken', titel: 'Waar mag de koning naartoe?', rondes: [
           { vraag: 'Tik alle vakjes waar de koning naartoe kan.', fen: P('Ke4'), doelVan: 'e4' },
-          { vraag: 'Let op de verboden vakjes! Tik alle vakjes waar de witte koning veilig naartoe kan.', fen: P('Ke4', 'ra5'), doelVan: 'e4' },
+          { vraag: 'Let op de verboden vakjes! Tik alle vakjes waar de witte koning veilig naartoe kan.', fen: P('Ke4', 'ke6'), doelVan: 'e4' },
           { vraag: 'Tik alle vakjes waar de witte koning veilig naartoe kan.', fen: P('Ka1', 'ka3'), doelVan: 'a1' },
-          { vraag: 'Moeilijk! Tik alle vakjes waar de witte koning veilig naartoe kan.', fen: P('Kd4', 'rh5 ba8'), doelVan: 'd4' },
+          { vraag: 'Moeilijk! Tik alle vakjes waar de witte koning veilig naartoe kan.', fen: P('Kd4', 'kf4'), doelVan: 'd4' },
         ] },
         { id: 'e4', type: 'sterren', titel: 'Wandelen met de koning', uitdaging: 'Elke wandeling in zo weinig mogelijk zetten', levels: [
           { stuk: 'K', op: 'e1', sterren: ['e4'], tekst: 'Breng de koning naar de ster.' },
           { stuk: 'K', op: 'a1', sterren: ['h8'], tekst: 'Breng de koning naar de ster. Tip: schuin stappen gaat sneller!' },
           { stuk: 'K', op: 'a1', sterren: ['h1', 'h8'], stenen: ['d2', 'd1', 'd3'] },
         ] },
-        { id: 'e5', type: 'sterren', titel: 'De koning en de wachters', tekst: 'Pak alle sterren. De zwarte stukken zijn wachters: ze bewegen niet, maar je koning mag nooit op een vakje komen dat ze bewaken.', uitdaging: 'In zo weinig mogelijk zetten', levels: [
-          { stuk: 'K', op: 'a1', sterren: ['a8'], wachters: { c5: 'n' }, gevaar: true },
-          { stuk: 'K', op: 'e1', sterren: ['e8', 'a4'], wachters: { e5: 'n', h3: 'b' }, gevaar: true },
-          { stuk: 'K', op: 'a3', sterren: ['h8'], wachters: { d1: 'r', f6: 'n' }, stenen: ['d3'], gevaar: true, tekst: 'De toren bewaakt een hele lijn, maar de steen houdt hem tegen. Zoek de doorgang!' },
+        { id: 'e5', type: 'sterren', titel: 'De koning en de wachters', tekst: 'Pak alle sterren. De zwarte koning is een wachter: hij beweegt niet, maar je koning mag nooit naast hem komen.', uitdaging: 'In zo weinig mogelijk zetten', levels: [
+          { stuk: 'K', op: 'a1', sterren: ['a8'], wachters: { b4: 'k' }, gevaar: true },
+          { stuk: 'K', op: 'e1', sterren: ['e8', 'a4'], wachters: { e5: 'k' }, gevaar: true },
+          { stuk: 'K', op: 'a1', sterren: ['h8'], wachters: { e5: 'k' }, stenen: ['c3', 'd6', 'f3', 'g6'], gevaar: true, tekst: 'Stenen en een wachter versperren de weg. Zoek de kortste route!' },
         ] },
         { id: 'e6', type: 'zet', titel: 'Slaan met de koning', opgaven: [
-          { vraag: 'Sla een zwart stuk met je koning. Maar pas op: alleen als het niet beschermd is!', fen: P('Ke4', 'be5 bg7 rd3'), doel: 'sla', stuk: 'e4', uitleg: 'Goed! De loper op e5 werd beschermd door de loper op g7.' },
-          { vraag: 'Welk stuk mag de koning slaan? Doe het!', fen: P('Kd4', 'rc5 re3 re8'), doel: 'sla', stuk: 'd4', uitleg: 'Juist! De toren op e3 werd beschermd door de toren op e8.' },
+          { vraag: 'Sla een zwarte pion met je koning. Maar pas op: de zwarte koning beschermt er één!', fen: P('Ke4', 'ke6 e5 f3'), doel: 'sla', stuk: 'e4', uitleg: 'Goed! De pion op e5 stond naast de zwarte koning. Daar mocht jouw koning niet komen.' },
+          { vraag: 'Welke pion mag de koning slaan? Doe het!', fen: P('Kd4', 'kb5 c4 e3'), doel: 'sla', stuk: 'd4', uitleg: 'Juist! De pion op c4 werd beschermd door de zwarte koning.' },
         ] },
         { id: 'e7', type: 'keuze', titel: 'Detective: let op Bobbie!', vragen: [
           { vraag: 'Bobbie zette zijn koning zo. Mocht dat?', fen: P('Ke2'), toonZet: ['e2', 'e4'], wie: 'bobbie',
@@ -1065,12 +1067,12 @@ const Inhoud = (() => {
             opties: [{ t: 'Ja', uitleg: 'Twee koningen mogen nooit naast elkaar staan.' }, { t: 'Nee', goed: true, uitleg: 'Klopt! Koningen mogen nooit naast elkaar staan.' }] },
           { vraag: 'Bobbie stapte schuin met zijn koning. Mocht dat?', fen: P('Kc3'), toonZet: ['c3', 'd4'], wie: 'bobbie',
             opties: [{ t: 'Ja', goed: true, uitleg: 'Ja! 1 stapje schuin mag.' }, { t: 'Nee', uitleg: 'Toch wel: de koning mag 1 stapje in alle richtingen, ook schuin.' }] },
-          { vraag: 'Bobbies koning sloeg de toren op f5. Mocht dat?', fen: P('Ke4', 'rf5 rf8'), toonZet: ['e4', 'f5'], wie: 'bobbie',
-            opties: [{ t: 'Ja', uitleg: 'Kijk naar de toren op f8: die beschermt f5. Daar mag de koning niet staan.' }, { t: 'Nee', goed: true, uitleg: 'Scherp! De toren op f8 beschermt f5. De koning ging op een verboden vakje staan.' }] },
+          { vraag: 'Bobbies koning sloeg de pion op f4. Mocht dat?', fen: P('Ke4', 'kg5 f4'), toonZet: ['e4', 'f4'], wie: 'bobbie',
+            opties: [{ t: 'Ja', uitleg: 'Kijk naar de zwarte koning op g5: f4 ligt vlak naast hem. Daar mag de witte koning niet staan.' }, { t: 'Nee', goed: true, uitleg: 'Scherp! Op f4 zou de witte koning naast de zwarte koning staan. Dat is een verboden vakje.' }] },
         ] },
-        { id: 'e8', type: 'sterren', titel: 'Eindbaas: door het bewaakte kasteel', eindbaas: true, tekst: 'Pak alle sterren zonder ooit op een bewaakt vakje te stappen.', uitdaging: 'In zo weinig mogelijk zetten', levels: [
-          { stuk: 'K', op: 'e1', sterren: ['e8'], wachters: { a5: 'r', h3: 'r', c8: 'b' }, stenen: ['d5', 'f3'], gevaar: true },
-          { stuk: 'K', op: 'a1', sterren: ['h1', 'h8', 'a8'], wachters: { e4: 'r', e7: 'b' }, stenen: ['e3', 'c4'], gevaar: true },
+        { id: 'e8', type: 'sterren', titel: 'Eindbaas: door het bewaakte kasteel', eindbaas: true, tekst: 'Pak alle sterren zonder ooit naast de zwarte koning te stappen.', uitdaging: 'In zo weinig mogelijk zetten', levels: [
+          { stuk: 'K', op: 'e1', sterren: ['e8'], wachters: { e6: 'k' }, stenen: ['c7', 'd5', 'f8', 'f6', 'h1', 'b5', 'a2'], gevaar: true },
+          { stuk: 'K', op: 'a1', sterren: ['h1', 'h8', 'a8'], wachters: { e3: 'k' }, stenen: ['c2', 'h2', 'c4', 'g2', 'h5', 'b8'], gevaar: true },
         ] },
       ],
     },
@@ -1086,14 +1088,14 @@ const Inhoud = (() => {
         { id: 'f2', type: 'uitleg', titel: 'Zo springt het paard', stappen: [
           { ...R('Het paard springt in de vorm van een L: 2 vakjes rechtdoor en dan 1 vakje opzij.'), fen: P('Nd4'), pijlen: [['d4', 'd6'], ['d6', 'e6']], licht: ['e6'] },
           { ...R('Dat kan in alle richtingen. Vanuit het midden kan het paard naar 8 vakjes springen.'), fen: P('Nd4'), doelVan: 'd4' },
-          { ...R('Het paard is het enige stuk dat over andere stukken mag springen! Kijk maar: alle stukken eromheen houden het niet tegen.'), fen: P('Nd4 Rc3 Rd3 Re3 Bc4 Be4 Rc5 Rd5 Re5'), doelVan: 'd4' },
+          { ...R('Het paard is het enige stuk dat over andere stukken mag springen! Kijk maar: alle stukken eromheen houden het niet tegen.'), fen: P('Nd4 c3 d3 e3 Bc4 Be4 c5 d5 e5'), doelVan: 'd4' },
           { ...R('Nog een geheim: bij elke sprong wisselt het paard van kleur. Van licht naar donker, en van donker naar licht.'), fen: P('Nb1'), zet: ['b1', 'c3'] },
           { ...R('Elke speler heeft 2 paarden. Ze beginnen naast de torens.'), fen: P('Nb1 Ng1', 'nb8 ng8') },
         ] },
         { id: 'f3', type: 'vakken', titel: 'Waar kan het paard naartoe?', rondes: [
           { vraag: 'Tik alle vakjes waar het paard naartoe kan.', fen: P('Ne4'), doelVan: 'e4' },
           { vraag: 'In de hoek! Tik alle vakjes waar het paard naartoe kan.', fen: P('Na1'), doelVan: 'a1' },
-          { vraag: 'Tik alle vakjes waar het witte paard naartoe kan. Let op de andere stukken!', fen: P('Ng1 Re2 Bh3', 'rf3'), doelVan: 'g1' },
+          { vraag: 'Tik alle vakjes waar het witte paard naartoe kan. Let op de andere stukken!', fen: P('Ng1 e2 Bh3', 'f3'), doelVan: 'g1' },
         ] },
         { id: 'f4', type: 'keuze', titel: 'Denkvragen over het paard', vragen: [
           { vraag: 'Het paard staat op een licht vakje en springt 1 keer. Op welke kleur staat het dan?', fen: P('Ne4'),
@@ -1110,27 +1112,27 @@ const Inhoud = (() => {
           { stuk: 'N', op: 'a1', sterren: ['h8'] },
         ] },
         { id: 'f6', type: 'sterren', titel: 'Sla alle zwarte stukken', tekst: 'Sla alle zwarte stukken met je paard. Ze bewegen niet.', uitdaging: 'In zo weinig mogelijk sprongen', levels: [
-          { stuk: 'N', op: 'b1', zwart: { c3: 'r', e4: 'b', g5: 'r' } },
-          { stuk: 'N', op: 'd4', zwart: { b5: 'b', d6: 'r', f7: 'q', h8: 'r' } },
+          { stuk: 'N', op: 'b1', zwart: { c3: 'p', e4: 'b', g5: 'p' } },
+          { stuk: 'N', op: 'd4', zwart: { b5: 'b', d6: 'p', f7: 'b', h8: 'b' } },
         ] },
         { id: 'f7', type: 'zet', titel: 'Slim springen', opgaven: [
-          { vraag: 'Sla een zwart stuk zonder dat je teruggeslagen wordt.', fen: P('Nd4', 're6 rf3 rf8 bc6'), doel: 'veiligSlaan', uitleg: 'Mooi! Kijk altijd of het stuk beschermd wordt.' },
-          { vraag: 'Je paard wordt aangevallen door de loper. Spring naar een veilig vakje.', fen: P('Ne5', 'bb8 rc8 rh4'), doel: 'veilig', uitleg: 'Veilig gesprongen!' },
-          { vraag: 'Sla het stuk dat het meeste waard is én niet beschermd is.', fen: P('Nc3', 'qb5 rd5 bc5 re4'), doel: 'veiligSlaan', uitleg: 'Wauw, je pakte de dame!' },
+          { vraag: 'Sla een zwart stuk zonder dat je teruggeslagen wordt.', fen: P('Nd4', 'e6 f7 f3 g4 bc6'), doel: 'veiligSlaan', uitleg: 'Mooi! De pionnen beschermden elkaar, maar de loper op c6 stond helemaal alleen.' },
+          { vraag: 'Je paard wordt aangevallen door de loper. Spring naar een veilig vakje.', fen: P('Ne5', 'bb8 bc8 h5'), doel: 'veilig', uitleg: 'Veilig gesprongen!' },
+          { vraag: 'Sla het stuk dat níet beschermd is.', fen: P('Nc3', 'bb5 d5 e6 e4 f5'), doel: 'veiligSlaan', uitleg: 'Super! De pionnen beschermden elkaar, maar de loper niet.' },
         ] },
         { id: 'f8', type: 'keuze', titel: 'Detective: let op Bobbie!', vragen: [
           { vraag: 'Bobbie liet zijn paard zo springen. Mocht dat?', fen: P('Nb1'), toonZet: ['b1', 'b3'], wie: 'bobbie',
             opties: [{ t: 'Ja', uitleg: 'Dat is geen L: het paard ging 2 vakjes recht vooruit zonder opzij.' }, { t: 'Nee', goed: true, uitleg: 'Goed! Dat was geen L-sprong.' }] },
-          { vraag: 'Bobbies paard sprong over zijn eigen toren. Mocht dat?', fen: P('Ng1 Rg2 Rf2 Rh2'), toonZet: ['g1', 'f3'], wie: 'bobbie',
+          { vraag: 'Bobbies paard sprong over zijn eigen pionnen. Mocht dat?', fen: P('Ng1 g2 f2 h2'), toonZet: ['g1', 'f3'], wie: 'bobbie',
             opties: [{ t: 'Ja', goed: true, uitleg: 'Ja! Het paard mag springen, ook over andere stukken.' }, { t: 'Nee', uitleg: 'Toch wel: het paard is het enige stuk dat over andere stukken mag springen.' }] },
-          { vraag: 'Bobbies paard sloeg de dame op e6. Mocht dat?', fen: P('Nd4', 'qe6'), toonZet: ['d4', 'e6'], wie: 'bobbie',
+          { vraag: 'Bobbies paard sloeg de loper op e6. Mocht dat?', fen: P('Nd4', 'be6'), toonZet: ['d4', 'e6'], wie: 'bobbie',
             opties: [{ t: 'Ja', goed: true, uitleg: 'Ja! d4 naar e6 is een L: 2 omhoog en 1 opzij.' }, { t: 'Nee', uitleg: 'Toch wel: 2 omhoog en 1 opzij is een echte L-sprong.' }] },
         ] },
         { id: 'f9', type: 'minispel', titel: 'Minispel: Paarden en loper', fen: P('Nc3 Nf3 Be2', 'nc6 nf6 be7'), regels: { alleSlaan: true, maxZetten: 30 },
           uitleg: 'Jij hebt 2 paarden en een loper. Bobbie ook. Wie eerst alle stukken van de ander slaat, wint! Na 30 zetten is het gelijkspel.' },
         { id: 'f10', type: 'sterren', titel: 'Eindbaas: de paardenrace', eindbaas: true, uitdaging: 'In zo weinig mogelijk sprongen', levels: [
           { stuk: 'N', op: 'a1', sterren: ['h1', 'h8', 'a8'] },
-          { stuk: 'N', op: 'e4', zwart: { c5: 'r', a6: 'b', b8: 'r', d7: 'b', f8: 'r' } },
+          { stuk: 'N', op: 'e4', zwart: { c5: 'p', a6: 'b', b8: 'b', d7: 'b', f8: 'b' } },
         ] },
       ],
     },
@@ -1169,31 +1171,29 @@ const Inhoud = (() => {
         ] },
         { id: 'g5', type: 'zet', titel: 'Pionnen aan het werk', opgaven: [
           { vraag: 'Sla een zwart stuk met een pion.', fen: P('c4 f2 h3', 'd5 f4 h4'), doel: 'sla', uitleg: 'Goed! Schuin vooruit slaan.' },
-          { vraag: 'Welke slag is het slimst? Sla het stuk dat het meest waard is.', fen: P('d4', 'qc5 e5 re4'), doel: 'besteSlag', uitleg: 'Ja! Een dame pakken met een pion, dat is een topslag.' },
-          { vraag: 'Breng je pion naar de overkant en kies een dame!', fen: P('g7', 'rb8'), doel: 'promoD', uitleg: 'Hoera, een nieuwe dame!' },
-          { vraag: 'Promoveer met een slag!', fen: P('b7', 'ra8 nb8'), doel: 'promoSlag', uitleg: 'Dubbel feest: slaan én promoveren.' },
+          { vraag: 'Sla een zwarte pion, maar zo dat je niet teruggeslagen wordt.', fen: P('d4', 'c5 e5 f6'), doel: 'veiligSlaan', uitleg: 'Goed! De pion op e5 werd beschermd door de pion op f6.' },
+          { vraag: 'Breng je pion naar de overkant en kies een dame!', fen: P('g7'), doel: 'promoD', uitleg: 'Hoera, een nieuwe dame!' },
+          { vraag: 'Maar één van deze pionnen kan nu meteen promoveren. Doe het en kies een dame!', fen: P('a7 h6'), doel: 'promoD', uitleg: 'Hoera! De pion op h6 moet eerst nog een stapje zetten.' },
         ] },
         { id: 'g6', type: 'sterren', titel: 'Het pionnenpad', tekst: 'Breng je pion zo ver mogelijk. Pak de sterren en sla de zwarte stukken. Weet je nog? Een pion slaat schuin vooruit.', uitdaging: 'Alles gepakt', levels: [
           { stuk: 'P', op: 'e2', sterren: ['e4', 'e6'] },
           { stuk: 'P', op: 'c2', zwart: { d3: 'p', c4: 'p' }, sterren: ['c5'] },
-          { stuk: 'P', op: 'a2', zwart: { b3: 'r', c4: 'b', d5: 'n', e6: 'q' }, sterren: ['e8'] },
+          { stuk: 'P', op: 'a2', zwart: { b3: 'p', c4: 'p', d5: 'p', e6: 'p' }, sterren: ['e8'] },
         ] },
         { id: 'g7', type: 'keuze', titel: 'Detective: let op Bobbie!', vragen: [
           { vraag: 'Bobbies pion sloeg recht vooruit. Mocht dat?', fen: P('e4', 'e5'), toonZet: ['e4', 'e5'], wie: 'bobbie',
             opties: [{ t: 'Ja', uitleg: 'Een pion slaat altijd schuin, nooit recht vooruit.' }, { t: 'Nee', goed: true, uitleg: 'Goed gezien! Een pion slaat schuin.' }] },
           { vraag: 'Bobbies pion op d3 zette 2 stapjes. Mocht dat?', fen: P('d3'), toonZet: ['d3', 'd5'], wie: 'bobbie',
             opties: [{ t: 'Ja', uitleg: 'd3 is niet het beginvakje. Daar mag maar 1 stapje.' }, { t: 'Nee', goed: true, uitleg: 'Juist! 2 stapjes mag alleen vanaf rij 2.' }] },
-          { vraag: 'Bobbies pion sloeg schuin het paard. Mocht dat?', fen: P('f4', 'ng5'), toonZet: ['f4', 'g5'], wie: 'bobbie',
+          { vraag: 'Bobbies pion sloeg schuin een zwarte pion. Mocht dat?', fen: P('f4', 'g5'), toonZet: ['f4', 'g5'], wie: 'bobbie',
             opties: [{ t: 'Ja', goed: true, uitleg: 'Ja, schuin vooruit slaan, zo hoort het.' }, { t: 'Nee', uitleg: 'Toch wel, schuin vooruit slaan mag.' }] },
           { vraag: 'Bobbies pion ging een stapje terug. Mocht dat?', fen: P('c5'), toonZet: ['c5', 'c4'], wie: 'bobbie',
             opties: [{ t: 'Ja', uitleg: 'Een pion gaat nooit achteruit!' }, { t: 'Nee', goed: true, uitleg: 'Klopt, pionnen gaan nooit terug.' }] },
         ] },
         { id: 'g8', type: 'minispel', titel: 'Minispel: Klein pionnenspel', fen: P('c2 d2 e2 f2', 'c7 d7 e7 f7'), regels: { promotieWint: true, alleSlaan: true },
           uitleg: 'Het pionnenspel! Wie als eerste een pion aan de overkant krijgt, wint. Je wint ook als je alle pionnen van Bobbie slaat, of als Bobbie geen zet meer kan doen.' },
-        { id: 'g9', type: 'minispel', titel: 'Minispel: Groot pionnenspel', fen: P('a2 b2 c2 d2 e2 f2 g2 h2', 'a7 b7 c7 d7 e7 f7 g7 h7'), regels: { promotieWint: true, alleSlaan: true },
+        { id: 'g9', type: 'minispel', titel: 'Eindbaas: het grote pionnenspel', eindbaas: true, fen: P('a2 b2 c2 d2 e2 f2 g2 h2', 'a7 b7 c7 d7 e7 f7 g7 h7'), regels: { promotieWint: true, alleSlaan: true },
           uitleg: 'Nu met 8 pionnen elk! Wie als eerste een pion aan de overkant krijgt, wint. Je wint ook als je alle pionnen van Bobbie slaat, of als Bobbie geen zet meer kan doen.' },
-        { id: 'g10', type: 'minispel', titel: 'Eindbaas: de dame tegen 8 pionnen', eindbaas: true, fen: P('Qd1', 'a7 b7 c7 d7 e7 f7 g7 h7'), regels: { promotieWint: true, alleSlaan: true },
-          uitleg: 'Jouw dame tegen 8 pionnen van Bobbie! Sla alle pionnen voor er één de overkant haalt. Tip: val pionnen aan die niet beschermd zijn, en pas op dat ze jouw dame niet kunnen slaan.' },
       ],
     },
 
@@ -1417,6 +1417,10 @@ const Inhoud = (() => {
       ],
     },
   ];
+
+  /* Volgorde zoals in Het Verhaal van Koning Schaak: koning, pion, loper, paard, toren, dame */
+  const VOLGORDE = ['w1', 'w5', 'w7', 'w3', 'w6', 'w2', 'w4', 'w8', 'w9', 'w10'];
+  werelden.sort((a, b) => VOLGORDE.indexOf(a.id) - VOLGORDE.indexOf(b.id));
 
   /* ---------- Puzzelkamer ---------- */
   const matIn1 = [
@@ -1825,7 +1829,13 @@ const gedaan = (w, a) => data.act[key(w, a)];
 const baasVan = w => w.act[w.act.length - 1];
 const wereldKlaar = w => !!gedaan(w, baasVan(w));
 const heeftUitdaging = a => !(a.type === 'uitleg' || a.ontdek);
-function wereldOpen(i) { return i === 0 || inst.alles || wereldKlaar(I.werelden[i - 1]); }
+const totWereld = () => (+inst.totWereld > 0 ? +inst.totWereld : 0);
+const iets = w => w.act.some(a => gedaan(w, a));
+function dichtDoorJuf(i) { return totWereld() > 0 && i + 1 > totWereld() && !iets(I.werelden[i]); }
+function wereldOpen(i) {
+  if (dichtDoorJuf(i)) return false;
+  return i === 0 || inst.alles || wereldKlaar(I.werelden[i - 1]) || iets(I.werelden[i]);
+}
 function actOpen(w, j) { return j === 0 || inst.alles || !!gedaan(w, w.act[j - 1]); }
 function wereldSterren(w) {
   let s = 0, max = 0;
@@ -2105,7 +2115,9 @@ function toonKaart() {
   const totaal = I.werelden.reduce((t, w) => t + wereldSterren(w).s, 0);
   const klaar = I.werelden.filter(wereldKlaar).length;
   const volgende = I.werelden.findIndex((w, i) => wereldOpen(i) && !wereldKlaar(w));
-  const groet = volgende === -1 ? 'Je kent alle schaakregels! Speel in de speelzaal of los puzzels op.' :
+  const allesKlaar = I.werelden.every(wereldKlaar);
+  const groet = volgende === -1 && !allesKlaar ? 'Knap! Alles wat nu open staat, is klaar. De volgende wereld gaat open als je juf of meester het nieuwe stuk in de klas heeft uitgelegd. Oefen intussen gerust nog eens!' :
+    volgende === -1 ? 'Je kent alle schaakregels! Speel in de speelzaal of los puzzels op.' :
     klaar === 0 && !Object.keys(data.act).length ? 'Welkom! Klik op de eerste wereld om te beginnen. Ik help je.' :
     `Goed bezig! Ga verder met wereld ${volgende + 1}: ${I.werelden[volgende].naam}.`;
   const t = speelTegoed();
@@ -2139,7 +2151,7 @@ function toonKaart() {
   if (!kaartGesproken) { kaartGesproken = true; Stem.spreek(groet); }
   app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
     const i = +b.dataset.w;
-    if (!wereldOpen(i)) { Geluid.fout(); zegIn(document.getElementById('groet'), 'robbie', `Wereld ${i + 1} is nog op slot. Versla eerst de eindbaas van wereld ${i}.`); return; }
+    if (!wereldOpen(i)) { Geluid.fout(); zegIn(document.getElementById('groet'), 'robbie', dichtDoorJuf(i) ? `Wereld ${i + 1} gaat open als je juf of meester ${I.werelden[i].naam.toLowerCase()} in de klas heeft uitgelegd.` : `Wereld ${i + 1} is nog op slot. Versla eerst de eindbaas van wereld ${i}.`); return; }
     ga(toonWereld, i);
   });
   app.querySelector('#puzzel').onclick = () => puzzelOpen() ? ga(toonPuzzelkamer) : zegIn(document.getElementById('groet'), 'robbie', 'De puzzelkamer gaat open zodra je in wereld 10 mat leert geven.');
@@ -2267,7 +2279,7 @@ function badge(w, wi, verder) {
   const laatste = wi === I.werelden.length - 1;
   const tekst = laatste
     ? `Wauw! Je bent nu een ${w.badge}! Je kent alle schaakregels. De speelzaal, de puzzelkamer en je diploma zijn open!`
-    : `Je verdiende de badge ${w.badge}! Wereld ${wi + 2} is nu open: ${I.werelden[wi + 1].naam}.`;
+    : dichtDoorJuf(wi + 1) ? `Je verdiende de badge ${w.badge}! De volgende wereld, ${I.werelden[wi + 1].naam.toLowerCase()}, gaat open als je juf of meester dat stuk in de klas heeft uitgelegd.` : `Je verdiende de badge ${w.badge}! Wereld ${wi + 2} is nu open: ${I.werelden[wi + 1].naam}.`;
   venster(`<div class="medaille">${wereldIcoon(w)}</div><h2>${esc(w.badge)}</h2>${bubbel('robbie', tekst)}
     <div class="knoppen" style="justify-content:center;margin-top:16px"><button id="ok" class="knop-hoofd">${laatste ? 'Naar het kasteel' : 'Op naar de volgende wereld'}</button></div>`, v => {
     Stem.spreek(tekst);
@@ -3218,9 +3230,10 @@ async function laadKlas(code, tok) {
     const sterren = Object.values(act).reduce((t, x) => t + (x.s || 0), 0);
     const goud = Object.values(act).filter(x => x.s >= 2).length;
     const sp = g.spel || {};
-    return `<tr><td>${esc(l.symbool)} ${esc(l.naam)}</td><td class="num">${werelden}/10</td><td class="num">${sterren} (${goud} goud)</td><td class="num">${Object.keys(g.puzzels || {}).length}</td><td class="num">${sp.gespeeld || 0} (${sp.gewonnen || 0} gew.)</td><td>${l.bijgewerkt && l.heeft_code ? new Date(l.bijgewerkt).toLocaleDateString('nl-BE') : l.heeft_code ? '' : 'nog niet gestart'}</td><td><button class="knop-klein" data-id="${l.id}">Details</button></td></tr>`;
+    const tw = +(l.instellingen || {}).totWereld;
+    return `<tr><td>${esc(l.symbool)} ${esc(l.naam)}</td><td>${tw ? 'wereld ' + tw : 'alles'}</td><td class="num">${werelden}/10</td><td class="num">${sterren} (${goud} goud)</td><td class="num">${Object.keys(g.puzzels || {}).length}</td><td class="num">${sp.gespeeld || 0} (${sp.gewonnen || 0} gew.)</td><td>${l.bijgewerkt && l.heeft_code ? new Date(l.bijgewerkt).toLocaleDateString('nl-BE') : l.heeft_code ? '' : 'nog niet gestart'}</td><td><button class="knop-klein" data-id="${l.id}">Details</button></td></tr>`;
   };
-  ov.innerHTML = `<div class="scroll"><table><thead><tr><th>Leerling</th><th>Werelden</th><th>Sterren</th><th>Puzzels</th><th>Partijen</th><th>Laatst actief</th><th></th></tr></thead><tbody>${lijst.map(rij).join('')}</tbody></table></div><div id="det" style="margin-top:18px"></div>`;
+  ov.innerHTML = `<div class="scroll"><table><thead><tr><th>Leerling</th><th>Open tot</th><th>Werelden</th><th>Sterren</th><th>Puzzels</th><th>Partijen</th><th>Laatst actief</th><th></th></tr></thead><tbody>${lijst.map(rij).join('')}</tbody></table></div><div id="det" style="margin-top:18px"></div>`;
   ov.querySelectorAll('[data-id]').forEach(b => b.onclick = () => detail(lijst.find(l => l.id === b.dataset.id), code, tok));
 }
 function detail(l, code, tok) {
@@ -3239,12 +3252,14 @@ function detail(l, code, tok) {
     <label class="schakel"><input type="checkbox" id="sv" ${is.voorlezen !== false ? 'checked' : ''}> Voorlezen staat standaard aan</label>
     <label class="schakel">Maximum partijen per dag in de speelzaal <select id="sm">${[0, 1, 2, 3, 4, 5].map(n => `<option ${(Number.isFinite(+is.maxPartijen) ? +is.maxPartijen : 2) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
     <label class="schakel">Eén partij per <select id="sp">${[2, 3, 4, 5].map(n => `<option ${(+is.muntPer || 3) === n ? 'selected' : ''}>${n}</option>`).join('')}</select> opdrachten of puzzels die dag</label>
-    <label class="schakel"><input type="checkbox" id="sa" ${is.alles ? 'checked' : ''}> Alle werelden ontgrendelen</label>
+    <label class="schakel">Open tot en met <select id="st"><option value="0">alle werelden</option>${I.werelden.map((w, i) => `<option value="${i + 1}" ${+is.totWereld === i + 1 ? 'selected' : ''}>wereld ${i + 1}: ${esc(w.naam)}</option>`).join('')}</select></label>
+    <p class="teller" style="margin:-6px 0 0">Zo werkt je leerling niet vooruit op wat in de klas nog moet komen. Werelden die al gestart zijn, blijven open.</p>
+    <label class="schakel"><input type="checkbox" id="sa" ${is.alles ? 'checked' : ''}> Werelden openen zonder eerst de eindbaas te verslaan</label>
     <div class="knoppen"><button id="bew" class="knop-hoofd">Instellingen bewaren</button><button id="wiscode">Prentjescode wissen</button><button id="wisvg">Voortgang wissen</button></div>
     <p id="dm" class="teller"></p></div>`;
   const dm = det.querySelector('#dm');
   det.querySelector('#bew').onclick = async () => {
-    const nieuw = { voorlezen: det.querySelector('#sv').checked, maxPartijen: +det.querySelector('#sm').value, muntPer: +det.querySelector('#sp').value, alles: det.querySelector('#sa').checked, t: Date.now() };
+    const nieuw = { voorlezen: det.querySelector('#sv').checked, maxPartijen: +det.querySelector('#sm').value, muntPer: +det.querySelector('#sp').value, alles: det.querySelector('#sa').checked, totWereld: +det.querySelector('#st').value, t: Date.now() };
     try { await rpc('sk_instellingen', { p_leerling: l.id, p_instellingen: nieuw }, tok); l.instellingen = nieuw; dm.textContent = 'Bewaard. De leerling krijgt de nieuwe instellingen bij de volgende keer bewaren of aanmelden.'; }
     catch (e) { dm.textContent = 'Bewaren lukte niet.'; }
   };

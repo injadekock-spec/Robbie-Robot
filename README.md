@@ -103,7 +103,7 @@ Twee apps voor de computerhoek van het kersthoekenwerk in het 2de leerjaar. Geen
 
 Puzzel- en strategie-app voor de derde graad, zonder Robbie. Leerlingen zijn geheim agent: detectivedossiers in de stijl van Murdle, 8 soorten logische puzzels en 5 duels tegen NEXUS, telkens op niveau Agent (instap) en Elite (pittig), met XP, rangen, een weekmissie en een klassement.
 
-Zelfde Supabase-project, klassen, klascodes en leerkrachtaccount als de andere apps. Voer eerst [`agentschap/supabase-agentschap.sql`](agentschap/supabase-agentschap.sql) uit (maakt de tabel `agentschap` en de functies `ab_...`).
+Zelfde Supabase-project, klassen, klascodes en leerkrachtaccount als de andere apps. De databank is klaar ([`agentschap/supabase-agentschap.sql`](agentschap/supabase-agentschap.sql) werd uitgevoerd op 12/12/2026).
 
 - Maak in Robotland een klas aan met de leerlingen van het 5de en 6de leerjaar samen. Klaslink: `…/agentschap/?klas=ABC123`.
 - Een leerling kiest zijn naam, een prentjescode en een **agentnaam**. In het klassement staan alleen agentnamen, nooit echte namen. Het klassement telt de XP van de lopende week (vanaf maandag).

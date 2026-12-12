@@ -1,4 +1,4 @@
--- Agentschap Brein: opslag van de voortgang, agentnamen en het klassement.
+-- Operatie Denkwerk: opslag van de voortgang, agentnamen en het klassement.
 -- Gebruikt dezelfde klassen, leerlingen en leerkrachten als Robotland, Raketrace en de Denkdoos,
 -- en de hulpfuncties mt_in_klas, mt_hash en rr_is_leerkracht (zie maaltafels/supabase-maaltafels.sql).
 

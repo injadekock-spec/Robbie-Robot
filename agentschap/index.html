@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agentschap Brein</title>
-<meta name="claude:search" content="Agentschap Brein is een puzzel- en strategiespel voor sterke leerlingen uit het 5de en 6de leerjaar. Leerlingen zijn geheim agent en lossen detectivedossiers op in de stijl van Murdle: verdachten, voorwerpen en plaatsen in een kruisjesrooster. Donker hoofdkwartier met manila dossiermappen, polaroids en rode stempels. Ook wel logigram, deductiepuzzel of escape-achtig denkspel.">
+<title>Operatie Denkwerk</title>
+<meta name="claude:search" content="Operatie Denkwerk is een puzzel- en strategiespel voor sterke leerlingen uit het 5de en 6de leerjaar. Leerlingen zijn geheim agent bij het agentschap en lossen detectivedossiers op in de stijl van Murdle: verdachten, voorwerpen en plaatsen in een kruisjesrooster. Donker hoofdkwartier met manila dossiermappen, polaroids en rode stempels. Ook wel logigram, deductiepuzzel of escape-achtig denkspel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Lexend:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
@@ -943,7 +943,7 @@ const Logica = (() => {
 })();
 if (typeof module !== 'undefined') module.exports = Logica;
 
-/* Extra puzzellogica voor Agentschap Brein: binair, kakuro, bruggen, hex, nim met stapels. */
+/* Extra puzzellogica voor Operatie Denkwerk: binair, kakuro, bruggen, hex, nim met stapels. */
 const Logica2 = (() => {
   /* ---------- Binaire code (binairo) ---------- */
   // g: array n*n met -1 (leeg), 0 of 1
@@ -2038,7 +2038,7 @@ function kop(terug) {
   const a = data.agent || { naam: 'Agent', kleur: '#62efc3' };
   return `<header class="kop">
     ${terug ? `<button class="terug" id="terug">${ico('iTerug')} ${esc(terug)}</button>` : ''}
-    <a class="merk" href="#" id="merk">${ico('iLogo')}<b>Agentschap Brein</b></a>
+    <a class="merk" href="#" id="merk">${ico('iLogo')}<b>Operatie Denkwerk</b></a>
     <span class="chip" id="klok" hidden></span>
     ${syncChip()}
     <button class="rond" id="geluid" aria-label="Geluid aan of uit">${ico(Geluid.aan() ? 'iGeluid' : 'iStil')}</button>
@@ -2062,9 +2062,9 @@ function afmelden() {
 }
 
 /* ---------- start en aanmelden ---------- */
-function startKaart(binnen) { app.innerHTML = `<div class="start"><div class="venster startkaart"><span class="merk">${ico('iLogo')}<b>Agentschap Brein</b></span>${binnen}</div></div>`; }
+function startKaart(binnen) { app.innerHTML = `<div class="start"><div class="venster startkaart"><span class="merk">${ico('iLogo')}<b>Operatie Denkwerk</b></span>${binnen}</div></div>`; }
 function toonStart(melding = '') {
-  startKaart(`<h2>Welkom, rekruut</h2><p>Het agentschap zoekt scherpe breinen. Los dossiers op, kraak codes en versla NEXUS, de computer van het agentschap.</p>
+  startKaart(`<h2>Welkom, rekruut</h2><p>Voor Operatie Denkwerk zoekt het agentschap scherpe breinen. Los dossiers op, kraak codes en versla NEXUS, de computer van het agentschap.</p>
     ${melding ? `<p class="fb">${esc(melding)}</p>` : ''}
     <div class="kol"><button class="knop rood" id="metcode">Ik heb een klascode</button><button class="knop" id="lokaal">Oefenen op dit toestel</button><button class="link" id="juf">Voor de leerkracht</button></div>`);
   app.querySelector('#metcode').onclick = () => toonKlascode();

@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grinch.exe – Kerst-IT-dienst</title>
+<meta name="claude:search" content="Een digitale kerstescaperoom voor het 5de leerjaar: een virus heeft de computers van de Noordpool gesaboteerd en de leerlingen herstellen als Kerst-IT-dienst vier systemen, met opdrachten op de Chromebook en zoekopdrachten in de klas. Wachtwoorden, phishing, binaire code en debuggen, in twee niveaus. Donkere controlekamer met noorderlicht, sneeuw en een hackersterminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#07101f;--bg:#0b1628;--panel:#122039;--panel2:#18294a;--line:#2a4070;--ink:#eef4ff;--mute:#9db0d3;--red:#ff4459;--green:#2ee59d;--gold:#ffd166;--virus:#a4ff3c;--ice:#5cc8ff;--pink:#ff6b8b;--violet:#b49bff;--paper:#fffdf8;--paperInk:#1b2335;
+--h:'Chakra Petch','Trebuchet MS',sans-serif;--b:'Nunito','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.5 var(--b);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0}
+.mono{font-family:var(--m)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lucht{position:fixed;inset:0;z-index:0;background:
+ radial-gradient(120% 60% at 20% -10%,rgba(46,229,157,.22),transparent 60%),
+ radial-gradient(90% 50% at 85% -5%,rgba(180,155,255,.22),transparent 60%),
+ linear-gradient(#07101f,#0b1628 55%,#0e1d36)}
+#lucht::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 0,rgba(92,200,255,.12),transparent 70%);animation:licht 9s ease-in-out infinite alternate}
+@keyframes licht{to{transform:translateX(6%) scaleY(1.2);opacity:.6}}
+#sneeuw{position:fixed;inset:0;z-index:1;pointer-events:none}
+#app{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 18px}
+</style>
+<div id="lucht"></div>
+<canvas id="sneeuw" aria-hidden="true"></canvas>
+
+<style>
+/* knoppen en algemene bouwstenen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 22px;border-radius:14px;font-family:var(--h);font-weight:700;font-size:19px;background:var(--green);color:#04211a;box-shadow:0 5px 0 #13875a;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #13875a}
+.btn.rood{background:var(--red);color:#fff;box-shadow:0 5px 0 #a3142a}
+.btn.goud{background:var(--gold);color:#3a2600;box-shadow:0 5px 0 #b58a1a}
+.btn.ijs{background:var(--ice);color:#052033;box-shadow:0 5px 0 #2a7fb0}
+.btn.stil{background:var(--panel2);color:var(--ink);box-shadow:0 5px 0 #0a1324;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:24px;height:24px}
+.kaart{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.label{font-family:var(--h);font-weight:600;font-size:14px;color:var(--mute);letter-spacing:.02em}
+.schud{animation:schud .4s}
+@keyframes schud{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.ico{width:1em;height:1em;vertical-align:-.15em}
+</style>
+
+<style>
+/* HUD bovenaan */
+.hud{position:sticky;top:0;z-index:20;background:rgba(7,16,31,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hud .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.teamtag{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:700;font-size:18px}
+.teamtag i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;color:#06101f}
+.teamtag small{display:block;font-size:12px;font-weight:600;color:var(--mute);font-family:var(--b)}
+.hud .vul{flex:1}
+.chip{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-family:var(--h);font-weight:700;font-size:18px}
+.chip.ster{color:var(--gold)}
+.chip svg{width:22px;height:22px}
+.virusmeter{display:flex;align-items:center;gap:10px}
+.virusmeter .balk{width:130px;height:14px;border-radius:9px;background:#1e2a1a;border:1px solid #3d5a1f;overflow:hidden}
+.virusmeter .balk b{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--virus) 0 8px,#7fd020 8px 16px);transition:width .8s}
+.virusmeter svg{width:38px;height:38px}
+.geluid{width:44px;height:44px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}
+.geluid svg{width:22px;height:22px}
+</style>
+
+<style>
+/* intro */
+.intro{flex:1;display:grid;place-items:center;padding:28px 0}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}
+.boot{font-family:var(--m);font-size:15px;line-height:1.7;background:#030a14;border:1px solid #1d3355;border-radius:16px;padding:18px 20px;color:#8fe8c2;min-height:250px;box-shadow:0 0 0 6px rgba(255,68,89,.08),0 20px 60px rgba(0,0,0,.4)}
+.boot .f{color:var(--red);font-weight:700}
+.boot .w{color:var(--virus);font-weight:700}
+.titel{font-size:clamp(46px,7vw,84px);letter-spacing:-.01em;color:#fff;text-shadow:0 0 26px rgba(164,255,60,.35)}
+.titel em{font-style:normal;color:var(--virus)}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none}
+.glitch::before{color:var(--red);transform:translate(3px,0);clip-path:inset(0 0 60% 0);animation:gl 2.6s infinite steps(2)}
+.glitch::after{color:var(--ice);transform:translate(-3px,0);clip-path:inset(55% 0 0 0);animation:gl 3.1s infinite steps(2) reverse}
+@keyframes gl{0%,88%{opacity:0}90%,96%{opacity:.9}}
+.verhaal{font-size:19px;color:#d9e5fb;max-width:36em;margin:14px 0 24px}
+.introvirus{width:min(320px,70%);margin:0 auto 10px;display:block;filter:drop-shadow(0 0 30px rgba(164,255,60,.45));animation:zweef 4s ease-in-out infinite}
+@keyframes zweef{50%{transform:translateY(-12px) rotate(4deg)}}
+@media(max-width:820px){.intro .wrap{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* aanmelden */
+.aanmeld{flex:1;padding:26px 0 40px}
+.aanmeld h2{font-size:clamp(30px,4vw,44px);margin-bottom:6px}
+.stappen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.stap h3{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.stap h3 b{width:30px;height:30px;border-radius:9px;background:var(--gold);color:#3a2600;display:grid;place-items:center;font-size:16px}
+.codeveld{font-family:var(--m);font-size:34px;letter-spacing:.4em;text-transform:uppercase;width:100%;max-width:260px;text-align:center;padding:10px 6px 10px 18px;border-radius:14px;border:2px solid var(--line);background:#071224;color:#fff}
+.codeveld:focus{border-color:var(--gold);outline:none}
+.link{color:var(--ice);text-decoration:underline;font-weight:700;padding:6px 0}
+.keuzes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.keuze{border:2px solid var(--line);background:var(--panel2);border-radius:16px;padding:14px;text-align:left;display:flex;gap:12px;align-items:center;min-height:72px}
+.keuze[aria-pressed=true]{border-color:var(--gold);background:#2a2a3a;box-shadow:0 0 0 3px rgba(255,209,102,.25)}
+.keuze svg{width:40px;height:40px;flex:none}
+.keuze strong{font-family:var(--h);font-size:19px;display:block}
+.keuze span{font-size:14px;color:var(--mute)}
+.niveau.junior[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,229,157,.25)}
+.niveau.expert[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,68,89,.25)}
+.teamnaam{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.teamnaam .naam{font-family:var(--h);font-size:28px;font-weight:700}
+.teamnaam i{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-style:normal}
+.teamnaam i svg{width:36px;height:36px}
+.werkbonnoot{display:flex;gap:12px;align-items:center;margin-top:22px;color:#d9e5fb}
+.werkbonnoot svg{width:46px;height:46px;flex:none}
+@media(max-width:820px){.stappen{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* controlekamer */
+.kamer{flex:1;padding:22px 0 36px}
+.kamerkop{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.kamerkop h2{font-size:clamp(28px,3.4vw,40px)}
+.kamerkop p{margin:4px 0 0;color:var(--mute)}
+.systemen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sys{position:relative;text-align:left;border-radius:22px;padding:18px 18px 18px 132px;min-height:150px;background:linear-gradient(135deg,#2a0f1b,#16162c);border:2px solid #5c1d2d;overflow:hidden;transition:transform .15s}
+.sys:hover{transform:translateY(-3px)}
+.sys .pic{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:100px;height:100px;border-radius:24px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.sys .pic svg{width:70px;height:70px}
+.sys h3{font-size:24px;margin:2px 0 4px}
+.sys p{margin:0;color:#cfd9ee;font-size:15px}
+.sys .status{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--h);font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;background:rgba(255,68,89,.18);color:#ff9aa7}
+.sys .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);animation:knip 1s infinite}
+@keyframes knip{50%{opacity:.2}}
+.sys.ok{background:linear-gradient(135deg,#0c3226,#122a3a);border-color:#1f7a59}
+.sys.ok .status{background:rgba(46,229,157,.18);color:var(--green)}
+.sys.ok .status::before{background:var(--green);animation:none}
+.sys .nr{position:absolute;right:16px;top:12px;font-family:var(--h);font-weight:700;font-size:15px;color:var(--mute)}
+.sys .codevak{position:absolute;right:16px;bottom:14px;min-width:54px;height:54px;padding:0 10px;border-radius:14px;display:grid;place-items:center;font-family:var(--m);font-size:30px;font-weight:700;background:#071a14;border:2px solid var(--green);color:var(--green)}
+.sys .codevak.verborgen{font-size:14px;font-family:var(--h);color:var(--mute);border-color:var(--line)}
+.finaleknop{margin-top:18px;width:100%;display:flex;align-items:center;gap:18px;border-radius:22px;padding:18px 22px;background:#050b14;border:2px dashed #2a3f66;text-align:left}
+.finaleknop svg{width:64px;height:64px;flex:none}
+.finaleknop h3{font-size:26px}
+.finaleknop p{margin:2px 0 0;color:var(--mute)}
+.finaleknop.open{border:2px solid var(--virus);background:linear-gradient(90deg,#0f1f05,#050b14);box-shadow:0 0 30px rgba(164,255,60,.2);animation:gloei 1.6s ease-in-out infinite}
+@keyframes gloei{50%{box-shadow:0 0 50px rgba(164,255,60,.4)}}
+.slots{display:flex;gap:8px;margin-left:auto}
+.slots span{width:44px;height:50px;border-radius:10px;border:2px solid #2a3f66;display:grid;place-items:center;font-family:var(--m);font-weight:700;font-size:24px;color:var(--virus)}
+@media(max-width:820px){.systemen{grid-template-columns:1fr}.slots{display:none}}
+</style>
+
+<style>
+/* systeemscherm */
+.scherm{flex:1;padding:16px 0 36px}
+.schermkop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.schermkop h2{font-size:clamp(24px,3vw,34px);display:flex;align-items:center;gap:12px}
+.schermkop h2 svg{width:42px;height:42px}
+.schermkop .vul{flex:1}
+.terug{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-family:var(--h);font-weight:600}
+.terug svg{width:20px;height:20px}
+.hintknop{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:12px;background:#2b2410;border:1px solid #7a5d16;color:var(--gold);font-family:var(--h);font-weight:700}
+.hintknop svg{width:22px;height:22px}
+.missie{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(90deg,rgba(255,68,89,.14),rgba(255,68,89,.03));border:1px solid #5c1d2d;border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.missie svg{width:36px;height:36px;flex:none}
+.missie p{margin:0}
+.missie b{color:#fff}
+.twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+@media(max-width:900px){.twee{grid-template-columns:1fr}}
+.melding{margin-top:12px;padding:10px 14px;border-radius:12px;font-weight:700}
+.melding.fout{background:rgba(255,68,89,.15);color:#ffb1bb;border:1px solid #6a2333}
+.melding.goed{background:rgba(46,229,157,.15);color:#a6f5d3;border:1px solid #1f7a59}
+</style>
+
+<style>
+/* venster in lichte stijl (kerstnet, kerstbook, mail) */
+.venster{background:var(--paper);color:var(--paperInk);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.vensterbalk{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#e7ecf5;border-bottom:1px solid #cdd6e6;font-family:var(--m);font-size:13px;color:#4a5878}
+.vensterbalk i{width:12px;height:12px;border-radius:50%;background:#ff6159;display:inline-block}
+.vensterbalk i:nth-child(2){background:#ffbd2e}.vensterbalk i:nth-child(3){background:#28c941}
+.vensterbalk .url{flex:1;background:#fff;border-radius:8px;padding:4px 10px;margin-left:8px;border:1px solid #d3dbe9}
+.login{padding:26px 26px 30px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:700;font-size:28px;color:#c81d3a}
+.logo svg{width:38px;height:38px}
+.veld{display:block;margin-top:14px}
+.veld span{display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:#3b4766}
+.veld input{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid #cfd8e8;background:#fff;color:var(--paperInk)}
+.veld input:focus{border-color:#c81d3a;outline:none}
+.veld input[readonly]{background:#f1f4fa;color:#5a6684}
+.herinnering{margin-top:12px;background:#fff6dc;border:1px dashed #d9a520;border-radius:12px;padding:10px 14px;font-size:16px}
+.loginknop{width:100%;margin-top:18px;min-height:52px;border-radius:12px;background:#c81d3a;color:#fff;font-family:var(--h);font-weight:700;font-size:20px}
+.vergeten{color:#2463c7;text-decoration:underline;font-weight:700;margin-top:10px;display:inline-block;padding:4px 0}
+.les{background:#0f2a22;border:2px solid var(--green);border-radius:18px;padding:18px 20px}
+.les h3{font-size:22px;color:var(--green);margin-bottom:6px}
+.digits{font-family:var(--m);font-size:40px;letter-spacing:.35em;text-align:center;width:100%;max-width:280px;padding:10px 0 10px 16px;border-radius:14px;border:2px solid #cfd8e8}
+.meter{display:flex;gap:6px;margin:12px 0}
+.meter b{flex:1;height:12px;border-radius:6px;background:#dfe5f0}
+.regels{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:15px}
+.regels li{display:flex;gap:8px;align-items:center}
+.regels li::before{content:"✗";width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-weight:800;background:#ffe1e5;color:#c81d3a;flex:none}
+.regels li.ok::before{content:"✓";background:#d6f7e9;color:#0e8a5a}
+.kraak{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b1628;color:#fff;font-size:16px}
+.kraak b{color:var(--gold);font-family:var(--h);font-size:20px}
+</style>
+
+<style>
+/* kerstbook */
+.kb{max-height:max(380px,calc(100vh - 250px));overflow:auto}
+.kb .cover{height:120px;position:relative;background:linear-gradient(#5aa9e6,#bfe3ff)}
+.kb .cover svg{position:absolute;inset:0;width:100%;height:100%}
+.kb .ava{position:absolute;left:20px;bottom:-44px;width:96px;height:96px;border-radius:50%;border:5px solid var(--paper);background:#fff;overflow:hidden}
+.kb .kop{padding:52px 20px 10px}
+.kb .kop h3{font-size:24px;color:var(--paperInk)}
+.kb .info{display:flex;flex-wrap:wrap;gap:6px 16px;color:#56627f;font-size:14px;margin-top:6px}
+.kb .post{margin:12px 14px;border:1px solid #e1e6ef;border-radius:14px;padding:12px 14px;background:#fff}
+.kb .post .wie{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.kb .post .wie span{font-weight:600;color:#7a86a1;font-size:13px;display:block}
+.kb .post .wie .mini{width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;background:#fff;border:1px solid #e1e6ef}
+.kb .post p{margin:8px 0}
+.kb .post .foto{border-radius:12px;overflow:hidden;background:#eaf4ff}
+.kb .post .foto svg{display:block;width:100%;height:auto}
+.kb .post .reac{font-size:13px;color:#7a86a1;margin-top:6px}
+.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.album figure{margin:0;text-align:center;font-weight:800;font-size:14px}
+.album figure div{background:#eaf4ff;border-radius:10px;overflow:hidden}
+.album svg{display:block;width:100%;height:auto}
+.kbknop{display:none}
+@media(max-width:900px){.kbknop{display:inline-flex}.kb.dicht{display:none}}
+</style>
+
+<style>
+/* sms en gsm */
+.gsmhint{display:flex;gap:18px;align-items:center}
+.gsmhint svg{width:90px;height:140px;flex:none}
+</style>
+
+<style>
+/* mail */
+.mail{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);min-height:520px}
+.mlijst{border-right:1px solid #dfe5f0;background:#f5f7fb;max-height:calc(100vh - 230px);overflow:auto}
+.mitem{display:block;width:100%;text-align:left;padding:10px 14px;border-bottom:1px solid #e3e8f1;color:var(--paperInk);position:relative}
+.mitem:hover{background:#eaf0fa}
+.mitem.actief{background:#dfe9fb;box-shadow:inset 4px 0 0 #2463c7}
+.mitem b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:66px}
+.mitem span{display:block;font-size:14px;color:#56627f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mitem em{position:absolute;right:10px;top:10px;font-style:normal;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+.mitem em.v{background:#d6f7e9;color:#0e8a5a}.mitem em.g{background:#ffe1e5;color:#c81d3a}
+.mitem.ongelezen b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2463c7;margin-right:6px;vertical-align:2px}
+.mlees{padding:18px 22px;display:flex;flex-direction:column}
+.mlees h3{font-size:22px;color:var(--paperInk);font-family:var(--b);font-weight:800}
+.mvan{margin:10px 0 4px;font-size:15px;line-height:1.5}
+.mvan .adres{font-family:var(--m);font-size:15px;background:#eef2f9;border-radius:6px;padding:2px 6px}
+.mtekst{margin-top:12px;font-size:17px;line-height:1.55;flex:1}
+.mtekst p{margin:0 0 10px}
+.bijlage{display:inline-flex;align-items:center;gap:8px;border:1px solid #cfd8e8;border-radius:10px;padding:8px 12px;font-family:var(--m);font-size:14px;background:#f7f9fd;margin-top:6px}
+.mlink{color:#2463c7;text-decoration:underline;font-weight:800;cursor:pointer}
+.statusbalk{margin-top:10px;font-family:var(--m);font-size:13px;background:#1b2335;color:#cfe3ff;border-radius:8px;padding:6px 10px;min-height:30px}
+.mknoppen{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.mknoppen .btn{flex:1;min-width:160px}
+.uitleg{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:16px}
+.uitleg.goed{background:#e1f8ee;color:#0b5c3d;border:1px solid #9be3c4}
+.uitleg.fout{background:#ffe8eb;color:#8a1428;border:1px solid #f4a8b4}
+.mvoortgang{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mvoortgang .balk{flex:1;height:14px;border-radius:8px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.mvoortgang .balk b{display:block;height:100%;background:var(--gold);transition:width .4s}
+@media(max-width:820px){.mail{grid-template-columns:1fr}.mlijst{max-height:260px}}
+</style>
+
+<style>
+/* lampjes */
+.snoer{display:flex;gap:16px;justify-content:center;align-items:flex-start;padding:14px 0 6px;position:relative}
+.snoer::before{content:"";position:absolute;left:8%;right:8%;top:44px;height:4px;border-radius:4px;background:#2f6a3d}
+.lamp{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--h);font-weight:700;font-size:20px}
+.lamp svg{width:58px;height:76px}
+.lamp button{display:block;border-radius:14px}
+.lamp .w{color:var(--gold)}
+.som{text-align:center;font-family:var(--h);font-size:22px;margin-top:6px}
+.som b{font-size:40px;color:var(--gold)}
+.oef{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cijfers{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
+.cijfers button{width:54px;height:54px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-family:var(--h);font-weight:700;font-size:22px}
+.cijfers button:hover{border-color:var(--gold)}
+.voorbeeldkaart{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.woordveld{font-family:var(--m);font-size:30px;letter-spacing:.2em;text-transform:uppercase;width:100%;max-width:360px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#071224;color:#fff}
+.woordveld:focus{border-color:var(--gold);outline:none}
+.checklijst{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.checklijst li{display:flex;gap:10px;align-items:flex-start}
+.checklijst li>b{width:28px;height:28px;flex:none;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font-family:var(--h)}
+</style>
+
+<style>
+/* slee-gps */
+.gps{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:960px){.gps{grid-template-columns:1fr}}
+.kaartvak{background:#dff1ff;border-radius:18px;padding:10px;border:3px solid #9fd2f5;position:relative}
+.raster{display:grid;gap:3px;position:relative}
+.cel{aspect-ratio:1;border-radius:8px;background:#f4fbff;position:relative;display:grid;place-items:center}
+.cel:nth-child(odd){background:#ecf7ff}
+.cel svg{width:86%;height:86%}
+.cel.bezocht{background:#d7f8e8}
+.cel .pakje{position:absolute;right:2px;top:2px;width:42%;height:42%;animation:pop .4s}
+.slee{position:absolute;left:0;top:0;transition:transform .38s ease-in-out;pointer-events:none;z-index:3}
+.slee svg{width:100%;height:100%;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+.slee.links svg{transform:scaleX(-1)}
+.slee.boem{animation:boem .5s}
+@keyframes boem{30%{transform:var(--t) rotate(-20deg) scale(1.2)}60%{transform:var(--t) rotate(15deg)}}
+.boemtekst{position:absolute;z-index:4;font-family:var(--h);font-weight:700;font-size:22px;color:#fff;background:var(--red);padding:2px 10px;border-radius:10px;transform:translate(-50%,-50%) rotate(-8deg);animation:pop .3s}
+.code{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.code h3{font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.teller{font-family:var(--h);font-size:15px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.teller.te{background:rgba(255,68,89,.2);border-color:var(--red);color:#ffb1bb}
+.prog{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;min-height:64px;align-items:flex-start;padding:10px;border-radius:14px;background:#071224;border:1px dashed var(--line)}
+.blok{width:54px;height:54px;border-radius:12px;background:#1f6fe0;color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 0 #0f428b;position:relative}
+.blok small{position:absolute;left:4px;top:1px;font-size:11px;font-family:var(--h);opacity:.8}
+.blok.nu{background:var(--gold);color:#3a2600;box-shadow:0 4px 0 #b58a1a;transform:translateY(-3px)}
+.blok.fout{background:var(--red);box-shadow:0 4px 0 #a3142a}
+.herhaal{display:flex;align-items:stretch;border-radius:14px;background:#5b3cc4;box-shadow:0 4px 0 #36207e;padding:6px;gap:6px}
+.herhaal .hk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 6px;color:#fff;font-family:var(--h);font-weight:700;font-size:14px;line-height:1.1;border-radius:10px}
+.herhaal .hk b{font-size:26px}
+.herhaal .binnen{display:flex;flex-wrap:wrap;gap:6px;background:rgba(0,0,0,.18);border-radius:10px;padding:6px;align-items:center;min-height:62px}
+.herhaal .plus{width:40px;height:40px;border-radius:10px;border:2px dashed rgba(255,255,255,.6);color:#fff;font-size:24px;font-weight:800}
+.herhaal.nu{outline:3px solid var(--gold)}
+.palet{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.palet .blok{cursor:pointer}
+.palet .herhaalbtn{height:54px;padding:0 14px;border-radius:12px;background:#5b3cc4;box-shadow:0 4px 0 #36207e;color:#fff;font-family:var(--h);font-weight:700}
+.gpsknoppen{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.popover{position:fixed;z-index:60;background:#0b1628;border:2px solid var(--gold);border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:grid;gap:8px;width:250px}
+.popover .rij{display:flex;gap:6px;flex-wrap:wrap}
+.popover button{min-height:46px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);padding:4px 10px;font-weight:700}
+.popover .pijl{width:50px;font-size:26px}
+.popover .del{background:#3a1018;border-color:#7a2333;color:#ffb1bb}
+</style>
+
+<style>
+/* terminal */
+.term{background:#02070d;border:2px solid #1b3a1f;border-radius:18px;box-shadow:0 0 40px rgba(164,255,60,.12) inset,0 20px 50px rgba(0,0,0,.5);font-family:var(--m);font-size:17px;color:#b8ffb0;display:flex;flex-direction:column;height:min(560px,calc(100vh - 220px));min-height:380px}
+.termbalk{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #12301a;color:#5b9e60;font-size:13px}
+.termbalk i{width:11px;height:11px;border-radius:50%;background:#2a4a2d;display:inline-block}
+.termuit{flex:1;overflow:auto;padding:14px 16px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.termuit .r{color:#ff6b7c}.termuit .g{color:var(--virus);font-weight:700}.termuit .w{color:#fff}.termuit .d{color:#5b9e60}.termuit .y{color:var(--gold)}
+.termin{display:flex;align-items:center;gap:8px;padding:10px 16px 14px;border-top:1px solid #12301a}
+.termin span{color:var(--virus)}
+.termin input{flex:1;background:transparent;border:0;color:#fff;font:inherit;font-size:18px;caret-color:var(--virus)}
+.termin input:focus{outline:none}
+.finale{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.finale{grid-template-columns:1fr}}
+.gids{display:grid;gap:10px;align-content:start}
+.gids .stapje{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.gids .stapje>b{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--panel2);font-family:var(--h)}
+.gids .stapje.nu{border-color:var(--virus);box-shadow:0 0 0 3px rgba(164,255,60,.15)}
+.gids .stapje.klaar{opacity:.55}
+.gids .stapje.klaar>b{background:var(--green);color:#04211a}
+.gids code{font-family:var(--m);background:#02070d;color:var(--virus);padding:2px 8px;border-radius:6px;font-size:16px}
+.wisscherm{position:fixed;inset:0;z-index:80;background:#02070d;display:grid;place-items:center;text-align:center;padding:20px}
+.wisscherm svg{width:220px;height:220px}
+.wisscherm .weg{animation:weg 2.4s forwards}
+@keyframes weg{0%{filter:none}40%{filter:hue-rotate(90deg) blur(1px);transform:scale(1.1) skewX(10deg)}70%{transform:scale(.6) skewX(-20deg);opacity:.6;filter:blur(3px)}100%{transform:scale(0);opacity:0;filter:blur(8px)}}
+.wisscherm h2{font-size:clamp(34px,6vw,64px);color:var(--green);margin-top:10px}
+.wisbalk{width:min(480px,80vw);height:22px;border:2px solid var(--virus);border-radius:12px;margin:16px auto;overflow:hidden}
+.wisbalk b{display:block;height:100%;width:0;background:var(--virus);animation:vul 2.4s forwards}
+@keyframes vul{to{width:100%}}
+</style>
+
+<style>
+/* einde en certificaat */
+.einde{flex:1;padding:26px 0 40px}
+.certificaat{max-width:880px;margin:0 auto;background:var(--paper);color:var(--paperInk);border-radius:22px;padding:34px 40px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.5);border:10px solid #c81d3a;outline:3px dashed #1f8a5a;outline-offset:-22px;text-align:center}
+.certificaat .boven{font-family:var(--h);font-weight:700;color:#1f8a5a;letter-spacing:.06em;font-size:16px}
+.certificaat h2{font-size:clamp(34px,5vw,54px);color:#c81d3a;margin:6px 0 10px}
+.certificaat .tn{font-family:var(--h);font-size:clamp(28px,4vw,40px);font-weight:700;margin:6px 0}
+.certificaat p{font-size:18px;max-width:34em;margin:8px auto}
+.certstats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:18px 0}
+.certstats div{background:#f1f4fa;border-radius:14px;padding:10px 18px;min-width:130px}
+.certstats b{display:block;font-family:var(--h);font-size:30px}
+.certstats span{font-size:14px;color:#56627f}
+.sterren{color:#f0b419;font-size:30px;letter-spacing:2px}
+.handtekening{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:18px}
+.handtekening .sig{font-family:'Caveat',cursive;font-size:38px;color:#1b3a8a;border-bottom:2px solid #cfd8e8;padding:0 20px}
+.zegel{width:110px;height:110px}
+.eindknoppen{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.houdknop{position:relative;overflow:hidden}
+.houdknop i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.25);transition:width 0s}
+.houdknop.bezig i{width:100%;transition:width 1.6s linear}
+</style>
+
+<style>
+/* overlay en modals */
+.laag{position:fixed;inset:0;z-index:70;background:rgba(3,8,16,.78);display:grid;place-items:center;padding:18px}
+.modal{width:min(560px,100%);background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px;text-align:center;max-height:92vh;overflow:auto}
+.modal h3{font-size:28px;margin-bottom:6px}
+.modal p{color:#d9e5fb}
+.modal .groot{font-family:var(--m);font-weight:700;font-size:88px;line-height:1;color:var(--green);text-shadow:0 0 30px rgba(46,229,157,.5);margin:8px 0}
+.modal .bon{display:flex;gap:12px;align-items:center;justify-content:center;background:var(--panel2);border-radius:14px;padding:10px 14px;margin:12px 0}
+.modal .bon svg{width:40px;height:40px;flex:none}
+.modal.hints{text-align:left}
+.hintlijst{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.hintlijst li{background:#2b2410;border:1px solid #7a5d16;border-radius:12px;padding:10px 14px;color:#ffe8b0}
+.modal .knoppen{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+</style>
+
+<div id="app"></div>
+<div id="laag"></div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<script>
+{
+/* ================= instellingen ================= */
+const CFG = {
+  url: 'https://tkpwczonptfvaqexitaf.supabase.co',
+  key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRrcHdjem9ucHRmdmFxZXhpdGFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NjAzOTksImV4cCI6MjExMDIzNjM5OX0.vH4KDWRGUbMwISziPdc6o3uEDH4NQQX7W8znh7oR7vA',
+};
+const SLEUTEL = 'grinch-escape-v1';
+const LS = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const app = document.getElementById('app'), laag = document.getElementById('laag');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const r9 = () => 1 + Math.floor(Math.random() * 9);
+
+/* ================= teamnamen (geen echte namen!) ================= */
+const NAAM1 = ['Turbo', 'Pixel', 'Firewall', 'Laser', 'Neon', 'Bliksem', 'Glitch', 'Cyber', 'Sneeuwstorm', 'Mega', 'Robo', 'Digi', 'Hyper', 'Ninja', 'Kristal', 'Raket'];
+const NAAM2 = ['Rendieren', 'Elfen', 'Pinguïns', 'Sneeuwpoppen', 'IJsberen', 'Kerstballen', 'Peperkoeken', 'Zuurstokken', 'Sneeuwuilen', 'Sterren', 'Walrussen', 'Kerstmutsen', 'Poolvossen', 'IJspegels', 'Sleeën', 'Bellen'];
+const KLEUREN = ['#ffd166', '#5cc8ff', '#ff6b8b', '#2ee59d', '#b49bff', '#ff9f43', '#7ce0ff', '#f78fb3', '#a4ff3c', '#ffe066', '#9ad0ff', '#ffb38a'];
+const teamNaam = t => t ? `De ${NAAM1[t.n1]}-${NAAM2[t.n2]}` : '';
+
+/* ================= tekeningen ================= */
+const svgVirus = (kl = '#a4ff3c') => `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#2d5c06" stroke-width="5" stroke-linecap="round">${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5, x1 = 60 + Math.cos(a) * 34, y1 = 60 + Math.sin(a) * 34, x2 = 60 + Math.cos(a) * 52, y2 = 60 + Math.sin(a) * 52; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="6" fill="${kl}"/>`; }).join('')}</g><circle cx="60" cy="60" r="36" fill="${kl}" stroke="#2d5c06" stroke-width="5"/><circle cx="48" cy="56" r="9" fill="#fff"/><circle cx="72" cy="56" r="9" fill="#fff"/><circle cx="50" cy="58" r="4.5" fill="#d0021b"/><circle cx="70" cy="58" r="4.5" fill="#d0021b"/><path d="M37 44l20 7M83 44l-20 7" stroke="#1d3d04" stroke-width="5" stroke-linecap="round"/><path d="M44 74l6 5 5-5 5 5 5-5 5 5 6-5" fill="none" stroke="#1d3d04" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const svgSlot = (kl = '#5cc8ff') => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="${kl}" stroke-width="6" stroke-linecap="round"/><rect x="12" y="27" width="40" height="30" rx="7" fill="${kl}"/><circle cx="32" cy="40" r="5" fill="#0b1628"/><rect x="30" y="42" width="4" height="8" rx="2" fill="#0b1628"/></svg>`;
+const svgMail = (kl = '#ffd166') => `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="7" fill="${kl}"/><path d="M8 18l24 18 24-18" fill="none" stroke="#0b1628" stroke-width="4" stroke-linejoin="round"/>${kl === '#2ee59d' ? '' : '<circle cx="50" cy="16" r="9" fill="#ff4459"/><text x="50" y="20.5" font-size="12" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">!</text>'}</svg>`;
+const svgPakket = (kl = '#ff6b8b') => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l24 12v28L32 58 8 46V18z" fill="${kl}"/><path d="M8 18l24 12 24-12M32 30v28" fill="none" stroke="#0b1628" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 12l24 12" stroke="#fff" stroke-width="4" opacity=".7"/><text x="44" y="47" font-size="11" font-weight="800" text-anchor="middle" fill="#0b1628" font-family="monospace">101</text></svg>`;
+const svgSleeIco = (kl = '#b49bff') => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40h36c6 0 10-5 10-11" fill="none" stroke="${kl}" stroke-width="4" stroke-linecap="round"/><path d="M14 22h26l6 14H18z" fill="${kl}"/><circle cx="46" cy="12" r="7" fill="none" stroke="${kl}" stroke-width="3"/><circle cx="46" cy="12" r="2" fill="${kl}"/><path d="M46 19v6" stroke="${kl}" stroke-width="3"/><path d="M8 46h44" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/></svg>`;
+const svgTerm = () => `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="44" rx="8" fill="#02070d" stroke="#a4ff3c" stroke-width="3"/><path d="M14 26l8 6-8 6" fill="none" stroke="#a4ff3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 40h16" stroke="#a4ff3c" stroke-width="4" stroke-linecap="round"/></svg>`;
+const svgSter = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffd166"/></svg>`;
+const svgLamp = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const svgTerug = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const svgEen = () => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="9" fill="#5cc8ff"/><path d="M8 44c0-10 7-16 16-16s16 6 16 16z" fill="#5cc8ff"/></svg>`;
+const svgTwee = () => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="16" r="8" fill="#ffd166"/><path d="M2 42c0-9 6-14 14-14s14 5 14 14z" fill="#ffd166"/><circle cx="33" cy="14" r="8" fill="#5cc8ff"/><path d="M19 42c0-9 6-15 14-15s14 6 14 15z" fill="#5cc8ff"/></svg>`;
+const svgWerkbon = () => `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="5" fill="#fffdf8"/><rect x="16" y="1" width="16" height="8" rx="3" fill="#ff6b8b"/><path d="M14 18h20M14 25h20M14 32h12" stroke="#9db0d3" stroke-width="3" stroke-linecap="round"/><path d="M28 36l4 4 8-10" fill="none" stroke="#2ee59d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const svgGeluid = aan => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${aan ? '<path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`;
+const svgSchild = kl => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l17 6v13c0 11-7 19-17 23C14 41 7 33 7 22V9z" fill="#0b1628" stroke="${kl}" stroke-width="3"/><path d="M15 24l6 6 12-13" fill="none" stroke="${kl}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const svgKerstman = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#cfe9ff"/><circle cx="50" cy="56" r="24" fill="#f4c7a1"/><path d="M22 58c2 26 16 38 28 38s26-12 28-38c-6 8-14 10-28 10s-22-2-28-10z" fill="#fff"/><path d="M38 70c4-4 20-4 24 0-4 3-20 3-24 0z" fill="#fff" stroke="#e3e3e3"/><circle cx="41" cy="54" r="3" fill="#2a2a2a"/><circle cx="59" cy="54" r="3" fill="#2a2a2a"/><circle cx="50" cy="62" r="5" fill="#e88b7a"/><path d="M24 40c4-20 20-28 34-26 12 2 18 10 20 18-16-6-38-4-54 8z" fill="#d61f3c"/><path d="M78 32c6 2 10 8 8 14" fill="none" stroke="#d61f3c" stroke-width="6" stroke-linecap="round"/><circle cx="87" cy="48" r="6" fill="#fff"/><rect x="22" y="38" width="58" height="10" rx="5" fill="#fff"/></svg>`;
+const svgRendier = ({ neus = '#3b2618', ster = false, sjaal = null, bliksem = false, bg = '#d8eeff' } = {}) => `<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="${bg}"/><path d="M0 100q40-12 80 0t80 0v20H0z" fill="#fff"/><g fill="none" stroke="#7a4f2a" stroke-width="6" stroke-linecap="round"><path d="M64 34C56 20 50 14 40 10M52 22l-12 2M60 30l-14 6"/><path d="M96 34c8-14 14-20 24-24M108 22l12 2M100 30l14 6"/></g><ellipse cx="56" cy="44" rx="10" ry="6" fill="#9a6538" transform="rotate(-30 56 44)"/><ellipse cx="104" cy="44" rx="10" ry="6" fill="#9a6538" transform="rotate(30 104 44)"/><path d="M60 40c0-8 40-8 40 0l4 38c0 16-48 16-48 0z" fill="#a8703f"/>${ster ? '<path d="M80 42l3 6 6.5.6-5 4.3 1.5 6.4L80 56l-6 3.3 1.5-6.4-5-4.3 6.5-.6z" fill="#fff"/>' : ''}<circle cx="70" cy="62" r="4" fill="#1d130b"/><circle cx="90" cy="62" r="4" fill="#1d130b"/><circle cx="71.4" cy="60.6" r="1.4" fill="#fff"/><circle cx="91.4" cy="60.6" r="1.4" fill="#fff"/><ellipse cx="80" cy="84" rx="12" ry="9" fill="#c99566"/><circle cx="80" cy="80" r="7" fill="${neus}"/>${neus === '#ff2d3d' ? '<circle cx="80" cy="80" r="12" fill="#ff2d3d" opacity=".25"/>' : ''}${sjaal ? `<path d="M56 94q24 10 48 0v10q-24 10-48 0z" fill="${sjaal}"/><path d="M92 100l4 18h8l-4-16" fill="${sjaal}"/>` : ''}${bliksem ? '<path d="M44 100l14-4-6 8 14-3-18 15 6-10-10 2z" fill="#ffd400" stroke="#c99a00" stroke-width="1.5"/>' : ''}</svg>`;
+const svgOudeSlee = () => `<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" fill="#f3e3c4"/><rect x="6" y="6" width="148" height="88" fill="none" stroke="#b38b52" stroke-width="3" stroke-dasharray="6 4"/><path d="M36 64h70c10 0 16-8 16-16" fill="none" stroke="#6b4a24" stroke-width="5" stroke-linecap="round"/><path d="M42 36h50l8 24H48z" fill="#8a5a2b"/><path d="M46 70h64" stroke="#6b4a24" stroke-width="5" stroke-linecap="round"/><text x="80" y="88" font-size="11" text-anchor="middle" fill="#6b4a24" font-family="Georgia,serif" font-style="italic">mijn eerste rit</text></svg>`;
+const svgKoek = () => `<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" fill="#fde9d2"/><circle cx="50" cy="52" r="26" fill="#c47a35"/><circle cx="50" cy="52" r="26" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5"/><path d="M110 24c8 0 12 6 12 12 6 0 10 4 10 8s-4 8-10 8l4 18-8 4-8-12-8 12-8-4 4-18c-6 0-10-4-10-8s4-8 10-8c0-6 4-12 12-12z" fill="#b8692b"/><circle cx="106" cy="34" r="2" fill="#fff"/><circle cx="114" cy="34" r="2" fill="#fff"/><path d="M104 40q6 4 12 0" fill="none" stroke="#fff" stroke-width="2"/></svg>`;
+const svgCover = () => `<svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 80q80-40 160 0t160-10 160 10 120-20v60H0z" fill="#fff"/><path d="M0 95q100-20 200 0t200 0 200 0v25H0z" fill="#eaf6ff"/><g fill="#1f7a4d"><path d="M470 80l16-40 16 40z"/><path d="M500 84l12-30 12 30z"/><path d="M80 86l14-34 14 34z"/></g><circle cx="540" cy="26" r="14" fill="#fff6c9"/></svg>`;
+
+const SYS = [
+  { naam: 'Kerstnet-account', kort: 'De Kerstman kan niet meer inloggen', kl: '#5cc8ff', ico: svgSlot },
+  { naam: 'Postkamer', kort: 'De inbox zit vol Grinch-mails', kl: '#ffd166', ico: svgMail },
+  { naam: 'Cadeaulijst', kort: 'In stukjes verstopt in het lokaal', kl: '#ff6b8b', ico: svgPakket },
+  { naam: 'Slee-gps', kort: 'De route van de slee is gesaboteerd', kl: '#b49bff', ico: svgSleeIco },
+];
+
+/* ================= staat ================= */
+function nieuweStaat() {
+  return { v: 1, scherm: 'intro', team: null, spel: '', sync: null, start: 0, eind: 0, sterren: 10, hints: 0, fouten: 0,
+    frag: [r9(), r9(), r9(), r9()], klaar: [0, 0, 0, 0], gezien: [0, 0, 0, 0], hintN: {},
+    s1: { stap: 'login' }, s2: { besl: {}, open: null }, s3: { fase: 'uitleg', oef: 0, vrij: [0, 0, 0, 0] }, s4: { prog: null }, fin: { t: 0, log: null } };
+}
+let S = LS.get(SLEUTEL);
+if (!S || S.v !== 1) S = nieuweStaat();
+const lvl = () => S.team?.niveau || 'junior';
+const isExp = () => lvl() === 'expert';
+function bewaar() { LS.set(SLEUTEL, S); planSync(); }
+
+/* ================= geluid ================= */
+let geluidAan = LS.get('grinch-geluid') !== false, ac = null;
+function toon(f, d = .12, t = 'square', v = .05, wacht = 0) {
+  if (!geluidAan) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + wacht;
+    o.type = t; o.frequency.setValueAtTime(f, s); g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(.0001, s + d);
+    o.connect(g).connect(ac.destination); o.start(s); o.stop(s + d + .02);
+  } catch (e) {}
+}
+const klank = {
+  goed() { toon(660, .1, 'triangle', .08); toon(990, .16, 'triangle', .08, .1); },
+  fout() { toon(180, .22, 'sawtooth', .05); },
+  klik() { toon(520, .04, 'square', .03); },
+  hersteld() { [523, 659, 784, 1047].forEach((f, i) => toon(f, .18, 'triangle', .08, i * .11)); },
+  boem() { toon(90, .4, 'sawtooth', .07); },
+  tik() { toon(1200, .02, 'square', .015); },
+};
+
+/* ================= synchronisatie met digibord ================= */
+async function rpc(fn, body) {
+  const r = await fetch(`${CFG.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const t = await r.text();
+  if (!r.ok) throw new Error(t || r.statusText);
+  return t ? JSON.parse(t) : null;
+}
+let syncTimer = null;
+function syncGegevens() {
+  const nu = { s1: 'account', s2: 'post', s3: 'pakket', s4: 'gps', finale: 'finale', einde: 'klaar' }[S.scherm] || 'kamer';
+  return { k: S.klaar.join(''), st: S.sterren, h: S.hints, nu, f: S.eind ? 1 : 0, t: S.eind ? Math.round((S.eind - S.start) / 1000) : Math.round((Date.now() - S.start) / 1000) };
+}
+function planSync() {
+  if (!S.sync) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(async () => { try { await rpc('ke_bewaren', { p_id: S.sync.id, p_sleutel: S.sync.sleutel, p_gegevens: syncGegevens() }); } catch (e) {} }, 800);
+}
+async function syncStart() {
+  if (!S.spel) return;
+  try {
+    const r = await rpc('ke_aanmelden', { p_spel: S.spel, p_naam1: S.team.n1, p_naam2: S.team.n2, p_kleur: S.team.kl, p_niveau: S.team.niveau, p_spelers: S.team.spelers });
+    if (r && r.ok) { S.sync = { id: r.id, sleutel: r.sleutel }; bewaar(); }
+  } catch (e) {}
+}
+
+/* ================= hulpjes ================= */
+const tijd = () => { const ms = (S.eind || Date.now()) - (S.start || Date.now()); const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function sterAf(n = 1) { S.sterren = Math.max(0, S.sterren - n); bewaar(); const c = document.querySelector('.chip.ster b'); if (c) { c.textContent = S.sterren; c.parentElement.classList.remove('schud'); void c.offsetWidth; c.parentElement.classList.add('schud'); } }
+const virusPct = () => S.eind ? 0 : 100 - S.klaar.reduce((a, b) => a + b, 0) * 22;
+function schud(el) { if (!el) return; el.classList.remove('schud'); void el.offsetWidth; el.classList.add('schud'); }
+function naar(s) { S.scherm = s; bewaar(); render(); window.scrollTo(0, 0); }
+
+/* ================= HUD ================= */
+function hud() {
+  const t = S.team;
+  return `<header class="hud"><div class="wrap">
+    <div class="teamtag"><i style="background:${KLEUREN[t.kl]}">${t.spelers === 2 ? svgTwee() : svgEen()}</i><div>${esc(teamNaam(t))}<small>${isExp() ? 'Expert-hacker · uitdagend' : 'Junior-IT\'er · gewoon'}</small></div></div>
+    <div class="vul"></div>
+    <div class="virusmeter" title="Hoeveel van het systeem is nog besmet">${svgVirus()}<div><div class="label">grinch.exe</div><div class="balk"><b style="width:${virusPct()}%"></b></div></div></div>
+    <div class="chip ster" title="Sterren">${svgSter()}<b>${S.sterren}</b></div>
+    <div class="chip mono" id="klok">${tijd()}</div>
+    <button class="geluid" data-a="geluid" aria-label="Geluid aan of uit">${svgGeluid(geluidAan)}</button>
+  </div></header>`;
+}
+function kop(i, extra = '') {
+  return `<div class="schermkop">
+    <button class="terug" data-a="kamer">${svgTerug()} Controlekamer</button>
+    <h2>${SYS[i].ico(SYS[i].kl)} ${i + 1}. ${SYS[i].naam}</h2><div class="vul"></div>${extra}
+    <button class="hintknop" data-a="hint">${svgLamp()} Hint <small>(−1 ★)</small></button></div>`;
+}
+
+/* ================= INTRO ================= */
+const BOOT = [
+  ['NOORDPOOL-SYSTEEM v26.12 wordt opgestart…', 'w'],
+  ['> controle kerstnet ............ ', '', 'FOUT', 'f'],
+  ['> controle postkamer ........... ', '', 'FOUT', 'f'],
+  ['> controle cadeaulijst ......... ', '', 'FOUT', 'f'],
+  ['> controle slee-gps ............ ', '', 'FOUT', 'f'],
+  ['', ''],
+  ['⚠ VIRUS GEVONDEN: grinch.exe', 'w2'],
+  ['⚠ Kerstmis loopt gevaar. Bel de Kerst-IT-dienst!', 'w2'],
+];
+function vIntro() {
+  return `<main class="intro"><div class="wrap">
+    <div>
+      <h1 class="titel"><span class="glitch" data-t="Grinch.exe">Grinch<em>.exe</em></span></h1>
+      <p class="verhaal">Het is <b>23 december</b>. Morgen is het kerstavond, maar de Grinch heeft een virus in de computers van de Noordpool gestoken. De Kerstman kan niet meer inloggen, de cadeaulijst is verdwenen en de slee vliegt de verkeerde kant op. Alleen de <b>Kerst-IT-dienst</b> kan Kerstmis nog redden.</p>
+      <button class="btn rood" data-a="naarAanmelden">Wij helpen! ${svgTerug().replace('M15 5l-7 7 7 7', 'M9 5l7 7-7 7')}</button>
+    </div>
+    <div>${svgVirus().replace('<svg', '<svg class="introvirus"')}<div class="boot" id="boot" aria-live="polite"></div></div>
+  </div></main>`;
+}
+function startBoot() {
+  const el = document.getElementById('boot'); if (!el) return;
+  let i = 0;
+  const volgende = () => {
+    if (!document.getElementById('boot')) return;
+    if (i >= BOOT.length) return;
+    const [t, c, t2, c2] = BOOT[i++];
+    const rij = document.createElement('div');
+    rij.innerHTML = c === 'w2' ? `<span class="w">${esc(t)}</span>` : `<span class="${c}">${esc(t)}</span>${t2 ? `<span class="${c2}">${esc(t2)}</span>` : ''}`;
+    el.appendChild(rij); klank.tik();
+    if (t2) klank.fout();
+    setTimeout(volgende, i < 2 ? 700 : 480);
+  };
+  volgende();
+}
+
+/* ================= AANMELDEN ================= */
+let keuze = null;
+function vAanmelden() {
+  if (!keuze) {
+    const p = new URLSearchParams(location.search).get('spel') || '';
+    keuze = { spel: p.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4), zonder: false, spelers: 0, n1: Math.floor(Math.random() * NAAM1.length), n2: Math.floor(Math.random() * NAAM2.length), kl: Math.floor(Math.random() * KLEUREN.length), niveau: '' };
+  }
+  const k = keuze, klaar = (k.spel.length === 4 || k.zonder) && k.spelers && k.niveau;
+  return `<main class="aanmeld"><div class="wrap">
+    <h2>Welkom bij de Kerst-IT-dienst</h2>
+    <p style="color:var(--mute);margin:0">Vul de vier stappen in en start jullie missie.</p>
+    <div class="stappen">
+      <section class="kaart stap"><h3><b>1</b> Spelcode van het digibord</h3>
+        ${k.zonder ? `<p style="margin:0 0 6px">Jullie spelen zonder digibord. Jullie voortgang blijft op deze Chromebook.</p><button class="link" data-a="metCode">Toch een spelcode ingeven</button>`
+        : `<input class="codeveld" id="spelcode" maxlength="4" autocomplete="off" spellcheck="false" value="${esc(k.spel)}" aria-label="Spelcode van 4 tekens" placeholder="····">
+           <div><button class="link" data-a="zonderCode">Geen spelcode? Speel zonder digibord</button></div>`}
+      </section>
+      <section class="kaart stap"><h3><b>2</b> Met hoeveel zijn jullie?</h3>
+        <div class="keuzes">
+          <button class="keuze" data-a="spelers" data-v="1" aria-pressed="${k.spelers === 1}">${svgEen()}<div><strong>Alleen</strong><span>1 IT'er</span></div></button>
+          <button class="keuze" data-a="spelers" data-v="2" aria-pressed="${k.spelers === 2}">${svgTwee()}<div><strong>Met twee</strong><span>een duo</span></div></button>
+        </div>
+      </section>
+      <section class="kaart stap"><h3><b>3</b> Jullie teamnaam</h3>
+        <div class="teamnaam"><i style="background:${KLEUREN[k.kl]}">${svgSchild('#0b1628')}</i><span class="naam">${esc(teamNaam(k))}</span></div>
+        <button class="btn stil" style="margin-top:14px" data-a="nieuweNaam">🎲 Andere naam</button>
+      </section>
+      <section class="kaart stap"><h3><b>4</b> Kies jullie niveau</h3>
+        <div class="keuzes">
+          <button class="keuze niveau junior" data-a="niveau" data-v="junior" aria-pressed="${k.niveau === 'junior'}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#2ee59d"/><path d="M15 25l6 6 12-14" fill="none" stroke="#04211a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Junior-IT'er</strong><span>gewoon niveau</span></div></button>
+          <button class="keuze niveau expert" data-a="niveau" data-v="expert" aria-pressed="${k.niveau === 'expert'}"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c4 8 14 12 14 24a14 14 0 0 1-28 0c0-6 3-9 5-12 1 4 3 6 5 6-1-8 1-13 4-18z" fill="#ff4459"/><path d="M24 26c2 3 6 5 6 10a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3 0-5 1-7z" fill="#ffd166"/></svg><div><strong>Expert-hacker</strong><span>uitdagend niveau</span></div></button>
+        </div>
+      </section>
+    </div>
+    <div class="werkbonnoot">${svgWerkbon()}<p style="margin:0">Neem een <b>werkbon</b> en een potlood. Daarop noteren jullie de herstelcodes.</p></div>
+    <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <button class="btn" data-a="startMissie" ${klaar ? '' : 'disabled'}>Start de missie</button>
+      ${klaar ? '' : '<span style="color:var(--mute)">Vul eerst alle stappen in.</span>'}
+    </div>
+  </div></main>`;
+}
+
+/* ================= CONTROLEKAMER ================= */
+function vKamer() {
+  const alles = S.klaar.every(Boolean), aantal = S.klaar.reduce((a, b) => a + b, 0);
+  return hud() + `<main class="kamer"><div class="wrap">
+    <div class="kamerkop"><div><h2>Controlekamer Noordpool</h2><p>${alles ? 'Alle systemen zijn hersteld. Wis nu het virus!' : `Herstel de 4 systemen in de volgorde die jullie willen. Nog ${4 - aantal} te gaan.`}</p></div></div>
+    <div class="systemen">
+      ${SYS.map((s, i) => `<button class="sys ${S.klaar[i] ? 'ok' : ''}" data-a="open" data-v="${i}">
+        <span class="nr">Systeem ${i + 1}</span>
+        <span class="pic">${s.ico(S.klaar[i] ? '#2ee59d' : s.kl)}</span>
+        <h3>${s.naam}</h3><p>${S.klaar[i] ? 'Hersteld! Het virus is hier weg.' : s.kort}</p>
+        <span class="status">${S.klaar[i] ? 'Hersteld' : 'Gesaboteerd'}</span>
+        ${S.klaar[i] ? (isExp() && !S.gezien[i] ? '<span class="codevak verborgen">op werkbon</span>' : `<span class="codevak">${S.frag[i]}</span>`) : ''}
+      </button>`).join('')}
+    </div>
+    <button class="finaleknop ${alles ? 'open' : ''}" data-a="finale" ${alles ? '' : 'aria-disabled="true"'}>
+      ${svgTerm()}
+      <div><h3>${alles ? 'Wis grinch.exe' : 'Wis grinch.exe (vergrendeld)'}</h3><p>${alles ? 'Open de terminal en verwijder het virus voor altijd.' : 'Gaat open als alle 4 systemen hersteld zijn.'}</p></div>
+      <div class="slots" aria-hidden="true">${S.klaar.map((k, i) => `<span>${k ? (isExp() && !S.gezien[i] ? '✓' : S.frag[i]) : ''}</span>`).join('')}</div>
+    </button>
+  </div></main>`;
+}
+function toonHerstel(i) {
+  klank.hersteld(); confetti(60);
+  modal(`<div class="modal pop">
+    <div style="width:90px;margin:0 auto">${SYS[i].ico('#2ee59d')}</div>
+    <h3 style="color:var(--green)">Systeem ${i + 1} hersteld!</h3>
+    <p>Het virus is uit de ${SYS[i].naam.toLowerCase()} verdreven. Jullie herstelcode is:</p>
+    <div class="groot">${S.frag[i]}</div>
+    <div class="bon">${svgWerkbon()}<span>Schrijf dit cijfer op jullie <b>werkbon</b> bij <b>systeem ${i + 1}</b>. Jullie hebben het nodig om het virus te wissen.</span></div>
+    <div class="knoppen"><button class="btn" data-a="sluitNaarKamer">Genoteerd! Terug naar de controlekamer</button></div>
+  </div>`);
+}
+function systeemKlaar(i) { S.klaar[i] = 1; bewaar(); toonHerstel(i); }
+
+/* ================= HINTS ================= */
+const HINTS = {
+  'junior:s1:login': ['Lees de herinnering bij "Wachtwoord vergeten?" en bekijk dan alle berichtjes op het Kerstbook-profiel.', 'Zijn lievelingsrendier heet Komeet. Zoek nu het jaartal van zijn eerste kerstrit.', 'Het wachtwoord is: komeet1826'],
+  'expert:s1:login': ['Lees de herinnering bij "Wachtwoord vergeten?". Bekijk daarna het fotoalbum met de rendieren heel goed.', 'Het lievelingsrendier heeft een ster op zijn hoofd. Het bericht over "200 jaar geleden" is van 2026: reken terug.', 'Het wachtwoord is: komeet1826'],
+  'junior:s1:2fa': ['Zoek in het lokaal naar een papieren gsm.', 'Op de gsm staan drie sms\'jes. Alleen de afzender KERSTNET is echt.', 'Kijk goed: KERSTNET met een E, niet K3RSTNET met een 3.'],
+  'expert:s1:2fa': ['Zoek in het lokaal naar een papieren gsm.', 'De Grinch stuurt ook sms\'jes. Een echte code vraagt nooit om op een link te klikken of iets te winnen.', 'Kijk letter per letter naar de afzender: alleen KERSTNET is echt.'],
+  'junior:s1:nieuw': ['Gebruik drie woorden die niets met jou of de Kerstman te maken hebben, bv. Banaan Fiets Wolk.', 'Zet er een cijfer en een leesteken bij, bv. Banaan!Fiets7Wolk', 'Elke regel moet een groen vinkje krijgen.'],
+  'expert:s1:nieuw': ['Gebruik vier woorden die niets met jou of de Kerstman te maken hebben.', 'Zet er cijfers en leestekens tussen, bv. Banaan!Fiets7Wolk?Pan', 'Elke regel moet een groen vinkje krijgen.'],
+  'junior:s2': ['Kijk bij elke mail naar het adres achter de naam. Echte mails van de Noordpool eindigen op @noordpool.kerst', 'Vraagt een mail om je wachtwoord, je bankkaart of om heel snel te klikken? Dan is het een Grinch-truc.', 'Een bijlage die eindigt op .exe is een programma. Open die nooit zomaar.'],
+  'expert:s2': ['Kijk bij elke mail naar het adres achter de naam. Lees het letter per letter: één letter kan al verschillen.', 'Beweeg met je muis over een link zonder te klikken. Onderaan zie je waar die link écht naartoe gaat.', 'Een afzender kan er echt uitzien terwijl de link naar de Grinch gaat. Controleer dus altijd adres én link.'],
+  'junior:s3': ['Zoek overal: hoog en laag, aan kasten, ramen, deuren en onder tafels. Jullie zoeken de 6 GROENE kaartjes.', 'Zet de lampjes van elk kaartje om naar een getal. Leg de kaartjes dan van 1 tot 6.', 'Het woord heeft met de winter te maken en begint met SN…'],
+  'expert:s3': ['Jullie zoeken de 8 RODE kaartjes: hoog en laag, aan kasten, ramen, deuren en onder tafels.', 'Tel bij elk kaartje alle brandende lampjes, ook de ster. Is dat aantal oneven? Dan is dat kaartje vals: laat het weg.', 'Leg de echte kaartjes van klein naar groot. Het woord begint met KA…'],
+  'junior:s4': ['Druk op Start en kijk waar de slee botst. Welk pijltje was er net aan de beurt?', 'Het 5de pijltje is fout.', 'Het 5de pijltje moet naar beneden (↓) wijzen.'],
+  'expert:s4': ['Druk op Start en kijk waar het misloopt. Een herhaalblok voert alles wat erin staat een paar keer uit.', 'Kijk naar het getal in het herhaalblok en zoek ook één pijltje dat de verkeerde kant op wijst. Daarna moet de code nog korter.', 'De oplossing: herhaal 3× [→ → ↓], dan ↓ ↓, dan herhaal 4× [←].'],
+  'junior:finale': ['Typ het commando dat links bij de stap staat en druk op Enter.', 'Je wiscode zijn de 4 herstelcodes van systeem 1, 2, 3 en 4 na elkaar.', ''],
+  'expert:finale': ['Zoek de Handleiding van de IT-dienst in het lokaal.', 'Volgorde: scan, dan quarantaine grinch.exe met je wiscode erachter, dan wis grinch.exe', ''],
+};
+function hintSleutel() {
+  const s = S.scherm, l = lvl();
+  if (s === 's1') return `${l}:s1:${S.s1.stap === 'klaar' ? 'nieuw' : S.s1.stap}`;
+  return `${l}:${s}`;
+}
+function toonHints(nieuwe) {
+  const k = hintSleutel(), lijst = (HINTS[k] || []).filter(Boolean);
+  if (k.endsWith('finale') && !lijst.length) return;
+  let n = S.hintN[k] || 0;
+  if (nieuwe && n < lijst.length) { n++; S.hintN[k] = n; S.hints++; sterAf(1); }
+  const gezien = lijst.slice(0, n);
+  modal(`<div class="modal hints pop"><h3>${svgLamp().replace('<svg', '<svg style="width:30px;height:30px;vertical-align:-6px"')} Hints</h3>
+    ${gezien.length ? `<ul class="hintlijst">${gezien.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : '<p>Lukt het niet? Een hint kost 1 ster. Probeer eerst nog eens goed te kijken!</p>'}
+    <div class="knoppen">${n < lijst.length ? `<button class="btn goud" data-a="nogHint">${n ? 'Nog een hint' : 'Toon een hint'} (−1 ★)</button>` : '<span style="color:var(--mute)">Dit waren alle hints voor deze stap.</span>'}<button class="btn stil" data-a="sluit">Sluiten</button></div></div>`);
+}
+
+/* ================= SYSTEEM 1: KERSTNET ================= */
+const POSTS = {
+  junior: [
+    { t: '2 dagen geleden', p: 'Oefenritje gemaakt met mijn lievelingsrendier Komeet! ⭐ Niemand vliegt zo sierlijk als zij.', f: () => svgRendier({ ster: true }), l: '1 204' },
+    { t: '4 dagen geleden', p: 'Rudolf heeft zijn neus weer opgeladen. Klaar voor kerstavond! 🔴', f: () => svgRendier({ neus: '#ff2d3d', bg: '#ffe3e6' }), l: '3 870' },
+    { t: '1 week geleden', p: 'Wauw, in 1826 reed ik mijn allereerste kerstrit. Wat gaat de tijd snel!', f: svgOudeSlee, l: '956' },
+    { t: '2 weken geleden', p: 'Mevrouw Kerstvrouw bakte peperkoek. Mijn lievelingskoek! 🍪', f: svgKoek, l: '2 311' },
+    { t: '3 weken geleden', p: 'Danser had last van zijn hoef. Gelukkig is hij weer helemaal beter.', f: () => svgRendier({ sjaal: '#2b8a3e', bg: '#e3f6e8' }), l: '689' },
+  ],
+  expert: [
+    { t: '15 december 2026', p: 'Iedereen vraagt wie mijn lievelingsrendier is. Niet die met de lichtgevende neus, hoor 😄 Het is die met de ster op zijn hoofd! ⭐', l: '5 402' },
+    { t: '10 december 2026', p: 'Bliksem is het snelste rendier van de stal. Wat een kanjer!', f: () => svgRendier({ bliksem: true, bg: '#fff6cc' }), l: '1 980' },
+    { t: '1 december 2026', p: 'Dit jaar vier ik feest: precies 200 jaar geleden maakte ik mijn allereerste kerstrit! 🎉', f: svgOudeSlee, l: '7 115' },
+    { t: '20 november 2026', p: 'Rudolf was jarig! Hij is nu 18 jaar. Proficiat, makker! 🎂', f: () => svgRendier({ neus: '#ff2d3d', bg: '#ffe3e6' }), l: '3 870' },
+    { t: '2 november 2026', p: 'Mijn trouwe slee werd gebouwd in 1902 en rijdt nog altijd als een zonnetje.', l: '742' },
+  ],
+};
+function vKerstbook() {
+  const e = isExp();
+  const album = e ? `<div class="post"><div class="wie"><div class="mini">${svgKerstman()}</div><div>Klaas Kerstman<span>fotoalbum · Mijn rendieren (4 foto's)</span></div></div>
+    <div class="album">${[['Rudolf', { neus: '#ff2d3d', bg: '#ffe3e6' }], ['Bliksem', { bliksem: true, bg: '#fff6cc' }], ['Komeet', { ster: true }], ['Danser', { sjaal: '#2b8a3e', bg: '#e3f6e8' }]].map(([n, o]) => `<figure><div>${svgRendier(o)}</div>${n}</figure>`).join('')}</div></div>` : '';
+  return `<div class="venster kb ${S.s1.kbOpen ? '' : 'dicht'}" id="kerstbook">
+    <div class="vensterbalk"><i></i><i></i><i></i><span class="url">kerstbook.kerst/klaas.kerstman</span></div>
+    <div class="cover">${svgCover()}<div class="ava">${svgKerstman()}</div></div>
+    <div class="kop"><h3>Klaas Kerstman 🎅</h3><div class="info"><span>🏠 Woont op de Noordpool</span><span>💼 Pakjesbezorger bij Kerstnet</span><span>📅 Lid van Kerstbook sinds 2009</span><span>👥 8 miljard vrienden</span></div></div>
+    ${album}
+    ${POSTS[e ? 'expert' : 'junior'].map(p => `<article class="post"><div class="wie"><div class="mini">${svgKerstman()}</div><div>Klaas Kerstman<span>${p.t}</span></div></div><p>${esc(p.p)}</p>${p.f ? `<div class="foto">${p.f()}</div>` : ''}<div class="reac">❤️ ${p.l} · 💬 reacties</div></article>`).join('')}
+  </div>`;
+}
+const VERBODEN = ['komeet', 'rudolf', 'bliksem', 'danser', 'kerst', 'klaas', 'noordpool', 'rendier', '1826', 'wachtwoord', '1234', 'grinch', 'azerty', 'qwerty'];
+function wwRegels(w) {
+  const min = isExp() ? 14 : 12, laag = w.toLowerCase();
+  return [
+    [`Minstens ${min} tekens (nu ${w.length})`, w.length >= min],
+    ['Een hoofdletter', /[A-Z]/.test(w)],
+    ['Een kleine letter', /[a-z]/.test(w)],
+    ['Een cijfer', /\d/.test(w)],
+    ['Een leesteken, zoals ! ? # *', /[^A-Za-z0-9\s]/.test(w)],
+    ['Geen namen of woorden van de Kerstman (Komeet, kerst, 1826 …)', w.length > 0 && !VERBODEN.some(v => laag.includes(v))],
+  ];
+}
+function kraaktijd(w) {
+  if (!w) return '';
+  const laag = w.toLowerCase();
+  if (VERBODEN.some(v => laag.includes(v))) return 'meteen geraden 😬';
+  let n = 0; if (/[a-z]/.test(w)) n += 26; if (/[A-Z]/.test(w)) n += 26; if (/\d/.test(w)) n += 10; if (/[^A-Za-z0-9]/.test(w)) n += 33;
+  const sec = Math.pow(n, w.length) / 2 / 1e10;
+  if (sec < 1) return 'minder dan 1 seconde 😱';
+  if (sec < 60) return `${Math.round(sec)} seconden 😟`;
+  if (sec < 3600) return `${Math.round(sec / 60)} minuten 😕`;
+  if (sec < 86400) return `${Math.round(sec / 3600)} uur 🙂`;
+  if (sec < 31536000) return `${Math.round(sec / 86400)} dagen 😊`;
+  const j = sec / 31536000;
+  if (j < 1000) return `${Math.round(j)} jaar 😎`;
+  if (j < 1e6) return `${Math.round(j / 1000)} duizend jaar 🤩`;
+  if (j < 1e9) return `${Math.round(j / 1e6)} miljoen jaar 🚀`;
+  return 'meer dan een miljard jaar 🏆';
+}
+function vS1() {
+  const st = S.s1.stap, e = isExp();
+  let links = '';
+  if (st === 'login') {
+    links = `<div class="venster">
+      <div class="vensterbalk"><i></i><i></i><i></i><span class="url">kerstnet.kerst/aanmelden</span></div>
+      <form class="login" id="loginform" autocomplete="off">
+        <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#c81d3a" stroke-width="3.5" stroke-linecap="round"><path d="M20 3v34M5 11.5l30 17M5 28.5l30-17"/><path d="M15 6l5 4 5-4M15 34l5-4 5 4"/></g></svg>Kerstnet</div>
+        <p style="margin:6px 0 0;color:#56627f">Meld je aan op het account van de Kerstman.</p>
+        <label class="veld"><span>E-mailadres</span><input value="kerstman@noordpool.kerst" readonly></label>
+        <label class="veld"><span>Wachtwoord</span><input id="ww" type="text" spellcheck="false" autocomplete="off" placeholder="Typ het wachtwoord"></label>
+        ${S.s1.herinnering ? `<div class="herinnering">🔑 <b>Wachtwoordherinnering:</b> ${e ? 'naam van mijn lievelingsrendier + jaar van mijn eerste kerstrit' : 'de naam van mijn lievelingsrendier + het jaar van mijn eerste kerstrit, aan elkaar (bv. naam1234)'}</div>` : '<button type="button" class="vergeten" data-a="herinnering">Wachtwoord vergeten?</button>'}
+        <button class="loginknop" type="submit">Aanmelden</button>
+        <div id="loginmelding"></div>
+      </form></div>`;
+  } else if (st === 'les') {
+    links = `<div class="les pop"><h3>Aangemeld… maar opgelet!</h3>
+      <p style="margin:0 0 10px">Jullie konden het wachtwoord raden met wat de Kerstman zelf online zet. <b>De Grinch dus ook!</b> Zo is hij binnengeraakt.</p>
+      <p style="margin:0 0 14px">💡 Gebruik nooit de naam van je huisdier, je verjaardag of andere dingen uit je leven als wachtwoord.</p>
+      <button class="btn" data-a="naar2fa">Verder</button></div>`;
+  } else if (st === '2fa') {
+    links = `<div class="venster"><div class="vensterbalk"><i></i><i></i><i></i><span class="url">kerstnet.kerst/verificatie</span></div>
+      <form class="login" id="faform" autocomplete="off">
+        <div class="logo" style="font-size:22px">Tweestapsverificatie</div>
+        <div class="gsmhint" style="margin-top:12px"><svg viewBox="0 0 90 140" aria-hidden="true"><rect x="6" y="4" width="78" height="132" rx="14" fill="#1b2335"/><rect x="12" y="16" width="66" height="104" rx="6" fill="#bfe3ff"/><rect x="18" y="26" width="54" height="22" rx="6" fill="#fff"/><rect x="18" y="54" width="44" height="22" rx="6" fill="#fff"/><rect x="18" y="82" width="50" height="22" rx="6" fill="#fff"/><circle cx="45" cy="128" r="4" fill="#3b4766"/></svg>
+        <p style="margin:0">Kerstnet stuurde een <b>sms met een code van 4 cijfers</b> naar de gsm van de Kerstman. Die gsm ligt <b>ergens in het lokaal</b>. Ga hem zoeken!</p></div>
+        <div class="herinnering" style="background:#ffe8eb;border-color:#e06a7e">${e ? '⚠ Opgelet: de Grinch stuurt ook sms\'jes. Welke is echt?' : '⚠ Let op: echte codes komen altijd van afzender <b>KERSTNET</b>.'}</div>
+        <label class="veld"><span>Code uit de sms</span><input class="digits" id="facode" inputmode="numeric" maxlength="4" placeholder="····"></label>
+        <button class="loginknop" type="submit">Bevestigen</button>
+        <div id="famelding"></div>
+      </form></div>`;
+  } else {
+    links = `<div class="venster"><div class="vensterbalk"><i></i><i></i><i></i><span class="url">kerstnet.kerst/nieuw-wachtwoord</span></div>
+      <div class="login">
+        <div class="logo" style="font-size:22px">Kies een nieuw, sterk wachtwoord</div>
+        <p style="margin:6px 0 0;color:#56627f">Zo raakt de Grinch nooit meer binnen. Tip: maak een zinnetje van ${e ? 'vier' : 'drie'} woorden die niets met de Kerstman te maken hebben.</p>
+        <label class="veld"><span>Nieuw wachtwoord</span><input id="nieuwww" type="text" spellcheck="false" autocomplete="off" value="${esc(S.s1.nieuw || '')}"></label>
+        <div class="meter" id="wwmeter"></div>
+        <ul class="regels" id="wwregels"></ul>
+        <div class="kraak" id="wwkraak"></div>
+        <button class="loginknop" id="wwbewaar" data-a="bewaarWw" disabled>Bewaar nieuw wachtwoord</button>
+        <p style="font-size:13px;color:#7a86a1;margin:10px 0 0">Gebruik dit wachtwoord nergens echt: de anderen hebben het al gezien 😉</p>
+      </div></div>`;
+  }
+  const missie = st === 'login'
+    ? `<b>Missie:</b> de Grinch veranderde niets aan het wachtwoord, maar de Kerstman is het zelf vergeten. Zoek het wachtwoord met de informatie op zijn Kerstbook-profiel.`
+    : st === '2fa' ? '<b>Missie:</b> Kerstnet wil zeker zijn dat jullie het echt zijn. Zoek de gsm van de Kerstman in het lokaal en vul de juiste code in.'
+    : st === 'les' ? '<b>Goed zo!</b> Jullie zijn binnen.' : '<b>Laatste stap:</b> maak een wachtwoord dat de Grinch nooit kan raden.';
+  return hud() + `<main class="scherm"><div class="wrap">${kop(0, st === 'login' ? `<button class="btn ijs kbknop" data-a="kbToggle">${S.s1.kbOpen ? 'Verberg' : 'Toon'} Kerstbook</button>` : '')}
+    <div class="missie">${svgVirus()}<p>${missie}</p></div>
+    <div class="twee"><div>${links}</div><div>${st === 'login' ? vKerstbook() : st === 'nieuw' ? vWwUitleg() : vGsmUitleg()}</div></div>
+  </div></main>`;
+}
+function vGsmUitleg() {
+  return `<div class="kaart"><h3 style="font-size:22px;margin-bottom:8px">Wat is tweestapsverificatie?</h3>
+    <p style="margin:0 0 8px">Een wachtwoord alleen is niet genoeg. Na het wachtwoord vraagt de website ook een <b>code die naar jouw gsm</b> wordt gestuurd.</p>
+    <p style="margin:0">Zelfs als de Grinch het wachtwoord kent, kan hij niet binnen zonder de gsm van de Kerstman. Slim, hè?</p></div>`;
+}
+function vWwUitleg() {
+  return `<div class="kaart"><h3 style="font-size:22px;margin-bottom:8px">Wat maakt een wachtwoord sterk?</h3>
+    <ul class="checklijst"><li><b>1</b><span><b>Lang</b> is het belangrijkst. Elk extra teken maakt het veel moeilijker om te raden.</span></li>
+    <li><b>2</b><span><b>Mix</b> hoofdletters, kleine letters, cijfers en leestekens.</span></li>
+    <li><b>3</b><span><b>Geen dingen uit je leven</b>: geen naam, huisdier, verjaardag of club.</span></li>
+    <li><b>4</b><span><b>Geheim</b>: deel je wachtwoord met niemand, alleen met je ouders.</span></li></ul></div>`;
+}
+function updateWw() {
+  const inp = document.getElementById('nieuwww'); if (!inp) return;
+  const w = inp.value; S.s1.nieuw = w;
+  const r = wwRegels(w), ok = r.filter(x => x[1]).length;
+  document.getElementById('wwregels').innerHTML = r.map(([t, g]) => `<li class="${g ? 'ok' : ''}">${esc(t)}</li>`).join('');
+  const kl = ok <= 2 ? '#e5384f' : ok <= 4 ? '#f0a020' : ok === 5 ? '#9ccc3c' : '#13a86b';
+  document.getElementById('wwmeter').innerHTML = r.map((_, i) => `<b style="background:${i < ok ? kl : '#dfe5f0'}"></b>`).join('');
+  document.getElementById('wwkraak').innerHTML = w ? `Een snelle computer raadt dit wachtwoord in: <b>${esc(kraaktijd(w))}</b>` : 'Typ een wachtwoord om te zien hoe sterk het is.';
+  document.getElementById('wwbewaar').disabled = ok < r.length;
+}
+
+/* ================= SYSTEEM 2: POSTKAMER ================= */
+const MAILS = [
+  { id: 'm1', naam: 'Elfje Pim', adres: 'elfje.pim@noordpool.kerst', ond: 'Pakjes Sneeuwvlokstraat zijn klaar', tijd: '08:12', tekst: '<p>Dag Kerstman,</p><p>Alle pakjes voor de Sneeuwvlokstraat zijn ingepakt. Ze liggen klaar in hangar 3.</p><p>Groetjes,<br>Pim</p>', echt: true, uitleg: 'Een bekende afzender, het adres eindigt op @noordpool.kerst en de mail vraagt niets geheims.' },
+  { id: 'm2', naam: 'Kerstnet Beveiliging', adres: 'beveiliging@kerstnet-veilig.biz', ond: 'DRINGEND!!! Je account wordt VANDAAG verwijderd', tijd: '08:40', tekst: '<p>Beste klant,</p><p>Je account wordt <b>binnen 1 uur</b> verwijderd! Klik meteen op de link hieronder en vul je wachtwoord in, anders ben je alles kwijt!!!</p>', link: { t: 'Red mijn account', u: 'http://kerstnet-veilig.biz/wachtwoord-stelen' }, echt: false, uitleg: 'De mail zet je onder druk ("binnen 1 uur!"), vraagt je wachtwoord en komt van een vreemd adres. Een echte website vraagt nooit je wachtwoord via mail.' },
+  { id: 'm3', naam: 'Mevrouw Kerstvrouw', adres: 'kerstvrouw@noordpool.kerst', ond: 'Vergeet je sjaal niet! 🧣', tijd: '09:05', tekst: '<p>Lieve Klaas,</p><p>Het wordt ijskoud op kerstavond. Vergeet je warme sjaal niet!</p><p>Dikke kus</p>', echt: true, uitleg: 'Een gewone, vriendelijke mail van een bekend adres op @noordpool.kerst, zonder links of vragen.' },
+  { id: 'm4', naam: 'Elfje Pim', adres: 'elfje.pim@gratis-post.xyz', ond: 'Kijk snel!!! de nieuwe cadeaulijst', tijd: '09:31', tekst: '<p>hey, open snel de bijlage, het is de nieuwe cadeaulijst!!</p>', bijlage: 'cadeaulijst.exe', echt: false, uitleg: 'De naam is Elfje Pim, maar het adres is niet van de Noordpool. En een bijlage die eindigt op .exe is een programma: daar kan een virus in zitten.' },
+  { id: 'm5', naam: 'Rendierstal', adres: 'rendierstal@noordpool.kerst', ond: 'Nieuwe hoefijzers voor Komeet', tijd: '10:02', tekst: '<p>Dag Kerstman,</p><p>Komeet heeft nieuwe hoefijzers gekregen. Ze is klaar voor kerstavond!</p><p>De stalelfjes</p>', echt: true, uitleg: 'Echt: juist adres, gewoon nieuws en er wordt niets gevraagd.' },
+  { id: 'm6', naam: 'Prijzenteam', adres: 'winnaar@superprijs.win', ond: '🎉 PROFICIAT! Je wint een gouden slee!', tijd: '10:47', tekst: '<p>GEFELICITEERD!!! Jij bent de 1 000 000ste bezoeker!</p><p>Vul je adres en je <b>bankkaart</b> in om je gouden slee te ontvangen.</p>', link: { t: 'Claim mijn prijs', u: 'http://superprijs.win/bankkaart' }, echt: false, uitleg: 'Te mooi om waar te zijn! Je hebt nergens aan meegedaan en ze vragen je bankkaart. Dat is een klassieke truc.' },
+  { id: 'm7', naam: 'IT-dienst', adres: 'it-dienst@noordpool-kerst.com', ond: 'Updaet van je acount', tijd: '11:15', tekst: '<p>Beste Kertsman,</p><p>Wij moeten uw wachtwoord hebben voor een update. Stuur het direct terug aub.</p>', echt: false, uitleg: 'Veel spelfouten, het adres is net anders (noordpool-kerst.com in plaats van noordpool.kerst) en een echte IT-dienst vraagt nooit je wachtwoord.' },
+  { id: 'm8', naam: 'Weerdienst', adres: 'weerdienst@noordpool.kerst', ond: 'Weerbericht voor kerstavond', tijd: '11:40', tekst: '<p>Op kerstavond verwachten we lichte sneeuw en weinig wind. Perfect sleeweer!</p>', echt: true, uitleg: 'Echt: juist adres, gewoon nieuws en geen vreemde links.' },
+  { id: 'm9', x: 1, naam: 'Rendierstal', adres: 'rendierstal@noordpooI.kerst', ond: 'Komeet is ziek, kom snel kijken!', tijd: '12:03', tekst: '<p>Dag Kerstman,</p><p>Komeet voelt zich niet goed. Bekijk snel de foto\'s en meld je aan om de dokter te bellen.</p>', link: { t: 'Bekijk de foto\'s', u: 'http://grinch-grot.biz/inloggen' }, echt: false, uitleg: 'Lees het adres letter per letter: noordpoo<b>I</b> met een hoofdletter i in plaats van een kleine l! En de link gaat naar grinch-grot.biz.' },
+  { id: 'm10', x: 1, naam: 'Kerstnet', adres: 'beveiliging@noordpool.kerst', ond: 'Nieuwe aanmelding op je account', tijd: '12:20', tekst: '<p>Je bent net aangemeld op een nieuwe Chromebook.</p><p>Was jij dit? Dan hoef je niets te doen. Was jij dit niet? Meld het aan de IT-dienst in de controlekamer.</p>', echt: true, uitleg: 'Echt! Juist adres, geen link en je moet niets invullen. En jullie hebben net zelf aangemeld, dus dit klopt.' },
+  { id: 'm11', x: 1, naam: 'Weerdienst', adres: 'weerdienst@noordpool.kerst', ond: 'Sneeuwstorm op komst: bekijk de radar', tijd: '12:48', tekst: '<p>Er komt misschien een sneeuwstorm aan. Meld je aan op de sneeuwradar om je route te checken.</p>', link: { t: 'Open de sneeuwradar', u: 'http://sneeuwradar.grinch-grot.biz/aanmelden' }, echt: false, uitleg: 'Het adres lijkt echt, maar de link gaat naar grinch-grot.biz! Een afzender kan vervalst worden: controleer dus altijd waar een link écht naartoe gaat.' },
+  { id: 'm12', x: 1, naam: 'Mevrouw Kerstvrouw', adres: 'kerstvrouw@noordpool.kerst', ond: 'Foto\'s van het kerstfeest', tijd: '13:10', tekst: '<p>Lieve Klaas,</p><p>Hier zijn de foto\'s van het feest van de elfjes. Wat hebben we gelachen!</p>', link: { t: 'Bekijk de foto\'s', u: 'https://fotos.noordpool.kerst/kerstfeest' }, echt: true, uitleg: 'Echt: juist adres, en de link gaat ook echt naar noordpool.kerst. Niets verdachts.' },
+];
+const mijnMails = () => MAILS.filter(m => !m.x || isExp());
+function vS2() {
+  const lijst = mijnMails(), b = S.s2.besl, n = Object.keys(b).length;
+  const open = lijst.find(m => m.id === S.s2.open) || null;
+  const lees = !open ? `<div class="mlees" style="justify-content:center;align-items:center;text-align:center;color:#56627f">
+      <div style="width:80px">${svgMail('#c9d4e8')}</div><h3>Kies een mail links</h3><p>Lees elke mail en beslis: is ze <b>veilig</b> of is het een <b>Grinch-truc</b>?</p></div>`
+    : `<div class="mlees">
+      <h3>${esc(open.ond)}</h3>
+      <div class="mvan"><b>Van:</b> ${esc(open.naam)} <span class="adres">&lt;${esc(open.adres)}&gt;</span><br><b>Aan:</b> kerstman@noordpool.kerst · <span style="color:#7a86a1">vandaag ${open.tijd}</span></div>
+      <div class="mtekst">${open.tekst}
+        ${open.bijlage ? `<div class="bijlage">📎 ${esc(open.bijlage)}</div>` : ''}
+        ${open.link ? `<p><a class="mlink" data-u="${esc(open.link.u)}" tabindex="0" role="link">${esc(open.link.t)}</a></p>` : ''}
+      </div>
+      ${open.link ? `<div class="statusbalk" id="statusbalk">${isExp() ? '' : 'Tip: beweeg met je muis over de link (niet klikken!)'}</div>` : ''}
+      ${b[open.id] ? `<div class="uitleg ${b[open.id].ok ? 'goed' : 'fout'}"><b>${b[open.id].ok ? 'Goed gezien!' : 'Oei, fout (−1 ★).'}</b> Dit was ${open.echt ? 'een <b>veilige</b> mail' : 'een <b>Grinch-truc</b>'}. ${open.uitleg}</div>`
+      : `<div class="mknoppen"><button class="btn" data-a="mailBesl" data-v="v">✔ Veilig</button><button class="btn rood" data-a="mailBesl" data-v="g">⚠ Grinch-truc</button></div>`}
+    </div>`;
+  return hud() + `<main class="scherm"><div class="wrap">${kop(1)}
+    <div class="missie">${svgVirus()}<p><b>Missie:</b> de Grinch heeft de inbox van de Kerstman volgestuurd met valse mails. Lees elke mail en beslis of ze <b>veilig</b> is of een <b>Grinch-truc</b>. Een foute keuze kost een ster.</p></div>
+    <div class="mvoortgang"><span class="label">${n} / ${lijst.length} mails gesorteerd</span><div class="balk"><b style="width:${n / lijst.length * 100}%"></b></div></div>
+    <div class="venster"><div class="vensterbalk"><i></i><i></i><i></i><span class="url">Kerstmail · postvak IN · kerstman@noordpool.kerst</span></div>
+      <div class="mail"><div class="mlijst">${lijst.map(m => `<button class="mitem ${S.s2.open === m.id ? 'actief' : ''} ${b[m.id] ? '' : 'ongelezen'}" data-a="mailOpen" data-v="${m.id}"><b>${esc(m.naam)}</b><span>${esc(m.ond)}</span>${b[m.id] ? `<em class="${m.echt ? 'v' : 'g'}">${m.echt ? 'veilig' : 'truc'}</em>` : ''}</button>`).join('')}</div>${lees}</div>
+    </div>
+  </div></main>`;
+}
+
+/* ================= SYSTEEM 3: DATAPAKKETJES ================= */
+const LAMPW = { junior: [4, 2, 1], expert: [8, 4, 2, 1] };
+const OEF = {
+  junior: [[1, 0, 1], [0, 1, 1], [1, 1, 0]],
+  expert: [[1, 0, 1, 0], [0, 1, 1, 1], [1, 1, 0, 1]],
+};
+const PAR = [{ l: [1, 0, 1, 1], s: 1, echt: true }, { l: [0, 1, 1, 0], s: 1, echt: false }];
+const WOORD = { junior: 'SNEEUW', expert: 'KAARSJE' };
+const svgBol = (aan, kl = '#ff4459', w = '') => `<svg viewBox="0 0 58 76" aria-hidden="true"><rect x="21" y="2" width="16" height="14" rx="3" fill="#3b4766"/>${aan ? `<circle cx="29" cy="44" r="27" fill="${kl}" opacity=".25"/>` : ''}<path d="M29 14c14 0 22 12 22 26 0 16-10 32-22 32S7 56 7 40c0-14 8-26 22-26z" fill="${aan ? kl : '#2a3550'}" stroke="${aan ? '#fff' : '#4a5a80'}" stroke-width="2.5"/>${aan ? '<ellipse cx="21" cy="32" rx="5" ry="8" fill="#fff" opacity=".55"/>' : ''}${w ? `<text x="29" y="50" text-anchor="middle" font-size="18" font-weight="800" font-family="Chakra Petch,sans-serif" fill="${aan ? '#fff' : '#6c7ca3'}">${w}</text>` : ''}</svg>`;
+const BOLKL = ['#ff4459', '#ffd166', '#2ee59d', '#5cc8ff'];
+const svgSterBol = aan => `<svg viewBox="0 0 58 76" aria-hidden="true"><path d="M29 10l7 15 16 1.6-12 10.6 3.6 16L29 45l-14.6 8.2 3.6-16-12-10.6 16-1.6z" fill="${aan ? '#ffd166' : '#2a3550'}" stroke="${aan ? '#fff' : '#4a5a80'}" stroke-width="2.5"/></svg>`;
+function snoer(bits, opts = {}) {
+  const w = LAMPW[lvl()];
+  return `<div class="snoer">${bits.map((b, i) => `<div class="lamp"><span class="w">${w[i]}</span>${opts.klik ? `<button data-a="lampKlik" data-v="${i}" aria-label="Lampje ${w[i]} ${b ? 'aan' : 'uit'}">${svgBol(b, BOLKL[i % 4])}</button>` : svgBol(b, BOLKL[i % 4])}</div>`).join('')}${opts.ster !== undefined ? `<div class="lamp"><span class="w">★</span>${svgSterBol(opts.ster)}</div>` : ''}</div>`;
+}
+function vS3() {
+  const e = isExp(), f = S.s3.fase, w = LAMPW[lvl()];
+  let inhoud = '';
+  if (f === 'uitleg') {
+    inhoud = `<div class="twee"><div class="kaart">
+      <h3 style="font-size:24px;margin-bottom:8px">Wat is er gebeurd?</h3>
+      <p style="margin:0 0 10px">Het virus heeft de cadeaulijst in stukjes geknipt: <b>datapakketjes</b>. Zo reist informatie ook écht over het internet: in kleine pakketjes met een <b>volgnummer</b>, zodat de computer ze weer in de juiste volgorde kan zetten.</p>
+      <p style="margin:0 0 10px">De Grinch heeft de pakketjes <b>verstopt in het lokaal</b>. Het volgnummer staat erop in de geheime <b>lampjescode</b> van de computers.</p>
+      <p style="margin:0 0 16px">Jullie zoeken de <b style="color:${e ? 'var(--red)' : 'var(--green)'}">${e ? '8 RODE' : '6 GROENE'} kaartjes</b>. Eerst leren jullie de lampjescode lezen.</p>
+      <button class="btn" data-a="s3fase" data-v="training">Leer de lampjescode</button></div>
+      <div class="kaart" style="text-align:center"><div class="label">Zo ziet een pakketje eruit</div>${voorbeeldKaartje(e)}</div></div>`;
+  } else if (f === 'training') {
+    const o = S.s3.oef, lijst = OEF[lvl()];
+    const som = S.s3.vrij.slice(0, w.length).reduce((a, b, i) => a + (b ? w[i] : 0), 0);
+    if (o === 0) {
+      inhoud = `<div class="twee"><div class="kaart"><h3 style="font-size:24px;margin-bottom:8px">De lampjescode</h3>
+        <p style="margin:0 0 8px">Computers werken met stroom: <b>aan</b> of <b>uit</b>. Daarom gebruiken ze lampjes om getallen te maken. Boven elk lampje staat een getal.</p>
+        <ul class="checklijst"><li><b>💡</b><span>Brandt het lampje? Dan <b>tel je zijn getal</b>.</span></li><li><b>⚫</b><span>Is het uit? Dan tel je <b>niets</b>.</span></li></ul>
+        <p style="margin:12px 0 0">Klik op de lampjes en kijk wat er gebeurt. Kunnen jullie <b>${e ? '13' : '5'}</b> maken?</p></div>
+        <div class="kaart">${snoer(S.s3.vrij.slice(0, w.length), { klik: true })}<div class="som">${S.s3.vrij.slice(0, w.length).map((b, i) => b ? w[i] : null).filter(x => x !== null).join(' + ') || '0'} = <b>${som}</b></div>
+        <div style="text-align:center;margin-top:12px">${som === (e ? 13 : 5) ? `<div class="melding goed">Ja! Jullie maakten ${som}. Klaar voor de oefeningen?</div><button class="btn" style="margin-top:12px" data-a="oefVolgende">Naar de oefeningen</button>` : ''}</div></div></div>`;
+    } else if (o <= lijst.length) {
+      const bits = lijst[o - 1], max = w.reduce((a, b) => a + b, 0);
+      inhoud = `<div class="kaart oef"><div class="label">Oefening ${o} van ${lijst.length + (e ? PAR.length : 0)}</div><h3 style="font-size:24px">Welk getal toont dit lichtsnoer?</h3>${snoer(bits)}
+        <div class="cijfers" id="oefcijfers">${Array.from({ length: max + 1 }, (_, i) => `<button data-a="oefAntw" data-v="${i}">${i}</button>`).join('')}</div><div id="oefmelding"></div></div>`;
+    } else if (e && o <= lijst.length + PAR.length) {
+      const p = PAR[o - lijst.length - 1];
+      inhoud = `<div class="twee"><div class="kaart"><h3 style="font-size:22px;margin-bottom:8px">De controlester</h3>
+        <p style="margin:0 0 8px">De Grinch heeft ook <b>valse pakketjes</b> verstopt! Echte pakketjes van de Noordpool hebben daarom een <b>controlester</b>.</p>
+        <p style="margin:0">Bij een <b>echt</b> pakketje is het aantal brandende lampjes, <b>de ster meegeteld</b>, altijd <b>even</b> (0, 2, 4…). Is het oneven? Dan is het pakketje <b>vals</b>.</p>
+        <p style="margin:10px 0 0;font-size:15px;color:var(--mute)">Echte computers controleren hun pakketjes op dezelfde manier!</p></div>
+        <div class="kaart oef"><div class="label">Oefening ${o} van ${lijst.length + PAR.length}</div><h3 style="font-size:22px">Is dit pakketje echt of vals?</h3>${snoer(p.l, { ster: !!p.s })}
+        <div class="mknoppen" style="justify-content:center"><button class="btn" data-a="parAntw" data-v="1">Echt</button><button class="btn rood" data-a="parAntw" data-v="0">Vals</button></div><div id="oefmelding"></div></div></div>`;
+    } else {
+      S.s3.fase = 'zoeken'; return vS3();
+    }
+  } else {
+    inhoud = `<div class="twee"><div class="kaart">
+      <h3 style="font-size:24px;margin-bottom:8px">Op zoek in het lokaal!</h3>
+      <ul class="checklijst">
+        <li><b>1</b><span>Zoek alle <b style="color:${e ? 'var(--red)' : 'var(--green)'}">${e ? '8 RODE' : '6 GROENE'}</b> pakketjes in het lokaal. Laat ze hangen voor de andere teams!</span></li>
+        <li><b>2</b><span>Zet bij elk pakketje de lampjes om naar een getal. Noteer getal en letter op jullie werkbon.</span></li>
+        ${e ? '<li><b>3</b><span>Controleer elk pakketje met de controlester. Eén pakketje is vals: dat laten jullie weg.</span></li>' : ''}
+        <li><b>${e ? 4 : 3}</b><span>Zet de letters in volgorde van ${e ? 'klein naar groot' : '1 tot 6'}. Welk woord krijgen jullie?</span></li>
+      </ul>
+      <form id="woordform" autocomplete="off" style="margin-top:16px"><label class="label" for="woord">Het geheime woord</label><br>
+        <input class="woordveld" id="woord" spellcheck="false" maxlength="12" placeholder="${e ? '·······' : '······'}">
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Controleer</button><button type="button" class="btn stil" data-a="s3fase" data-v="training">Lampjescode herhalen</button></div>
+        <div id="woordmelding"></div></form></div>
+      <div class="kaart" style="text-align:center"><div class="label">Spiekbrief: de lampjescode</div>${snoer(w.map(() => 1))}<div class="som" style="font-size:18px">${w.join(' · ')}</div>${voorbeeldKaartje(e)}</div></div>`;
+  }
+  return hud() + `<main class="scherm"><div class="wrap">${kop(2)}
+    <div class="missie">${svgVirus()}<p><b>Missie:</b> zoek de verstopte pakketjes in het lokaal, ontcijfer hun volgnummers en zet de cadeaulijst weer in elkaar.</p></div>${inhoud}</div></main>`;
+}
+function voorbeeldKaartje(e) {
+  const bits = e ? [1, 0, 0, 1] : [1, 0, 1], kl = e ? '#c81d3a' : '#1f8a5a';
+  return `<svg viewBox="0 0 220 230" style="width:min(220px,100%);display:block;margin:10px auto" aria-label="Voorbeeld van een pakketje">
+    <rect x="6" y="6" width="208" height="218" rx="18" fill="#fffdf8" stroke="${kl}" stroke-width="8"/>
+    <rect x="6" y="6" width="208" height="40" rx="18" fill="${kl}"/><rect x="6" y="30" width="208" height="16" fill="${kl}"/>
+    <text x="110" y="33" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="17" fill="#fff">DATAPAKKETJE</text>
+    <path d="M24 66h172" stroke="#2f6a3d" stroke-width="3"/>
+    ${bits.map((b, i) => { const n = bits.length, x = 110 + (i - (n - 1) / 2) * 40; return `<circle cx="${x}" cy="78" r="13" fill="${b ? BOLKL[i % 4] : '#d5dbe8'}" stroke="${b ? '#fff' : '#aab4c8'}" stroke-width="2"/><rect x="${x - 5}" y="60" width="10" height="7" fill="#3b4766"/>`; }).join('')}
+    ${e ? '<path d="M190 66l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#d5dbe8" stroke="#aab4c8" stroke-width="1.5"/>' : ''}
+    <text x="110" y="180" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="78" fill="#1b2335">?</text>
+    <text x="110" y="212" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" fill="#56627f">een letter van de cadeaulijst</text></svg>`;
+}
+
+/* ================= SYSTEEM 4: SLEE-GPS ================= */
+const DIRS = { U: [0, -1, '↑'], D: [0, 1, '↓'], L: [-1, 0, '←'], R: [1, 0, '→'] };
+const GPS = {
+  junior: { w: 7, h: 5, start: [0, 0], huizen: [[3, 0], [3, 2], [6, 4]], bergen: [[4, 1], [5, 1], [1, 2], [1, 3], [4, 4]], bomen: [[6, 0], [0, 4], [2, 4], [4, 3], [5, 4], [0, 2]], max: 0,
+    fout: ['R', 'R', 'R', 'D', 'R', 'R', 'R', 'R', 'D', 'D'] },
+  expert: { w: 8, h: 6, start: [0, 0], huizen: [[2, 1], [4, 2], [6, 3], [2, 5]], bergen: [[4, 3], [3, 0], [0, 2], [5, 4], [7, 1], [3, 3]], bomen: [[1, 2], [7, 4], [0, 5], [5, 0], [1, 4], [7, 0]], max: 8,
+    fout: [{ n: 2, b: ['R', 'R', 'D'] }, 'D', 'D', 'L', 'L', 'R', 'L'] },
+};
+const kopie = x => JSON.parse(JSON.stringify(x));
+function prog() { if (!S.s4.prog) S.s4.prog = kopie(GPS[lvl()].fout); return S.s4.prog; }
+const telBlokken = p => p.reduce((a, b) => a + (typeof b === 'string' ? 1 : 1 + b.b.length), 0);
+function plat(p) { const uit = []; p.forEach((b, i) => { if (typeof b === 'string') uit.push({ d: b, ref: [i] }); else for (let k = 0; k < b.n; k++) b.b.forEach((d, j) => uit.push({ d, ref: [i, j] })); }); return uit; }
+function simuleer(p, kaart) {
+  let [x, y] = kaart.start; const pad = [], bezocht = new Set();
+  const isIn = (lst, a, b) => lst.some(([c, d]) => c === a && d === b);
+  for (const st of plat(p)) {
+    const [dx, dy] = DIRS[st.d]; x += dx; y += dy;
+    if (x < 0 || y < 0 || x >= kaart.w || y >= kaart.h) { pad.push({ x, y, ref: st.ref, d: st.d, crash: 'kaart' }); return { pad, bezocht, crash: 'kaart' }; }
+    if (isIn(kaart.bergen, x, y)) { pad.push({ x, y, ref: st.ref, d: st.d, crash: 'berg' }); return { pad, bezocht, crash: 'berg' }; }
+    if (isIn(kaart.bomen, x, y)) { pad.push({ x, y, ref: st.ref, d: st.d, crash: 'boom' }); return { pad, bezocht, crash: 'boom' }; }
+    if (isIn(kaart.huizen, x, y)) bezocht.add(x + ',' + y);
+    pad.push({ x, y, ref: st.ref, d: st.d });
+  }
+  return { pad, bezocht, crash: null };
+}
+const svgHuis = () => `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="38" y="10" width="8" height="14" fill="#8a3b2a"/><rect x="36" y="8" width="12" height="4" rx="2" fill="#fff"/><path d="M8 30L30 12l22 18z" fill="#c8402e"/><path d="M8 30L30 12l22 18" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="13" y="30" width="34" height="24" fill="#f3d9a4"/><rect x="26" y="38" width="9" height="16" fill="#7a4b2a"/><rect x="16" y="35" width="7" height="7" fill="#ffe066" stroke="#7a4b2a" stroke-width="1.5"/><rect x="38" y="35" width="7" height="7" fill="#ffe066" stroke="#7a4b2a" stroke-width="1.5"/></svg>`;
+const svgBerg = () => `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 52L24 14l10 16 6-8 16 30z" fill="#5d6b8a"/><path d="M24 14l-7 13 5-2 3 4 4-5 5 6z" fill="#fff"/><path d="M40 22l-4 6 4-1 3 2z" fill="#fff"/><path d="M4 52L24 14l10 16" fill="none" stroke="#3d4866" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+const svgBoom = () => `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="27" y="44" width="6" height="10" fill="#7a4b2a"/><path d="M30 4L14 26h8L10 44h40L38 26h8z" fill="#1f8a4d"/><path d="M30 4l-6 9h12zM22 26l-5 7h7zM38 26l5 7h-7z" fill="#fff"/></svg>`;
+const svgStart = () => `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="27" y="8" width="6" height="46" fill="#fff" stroke="#c81d3a" stroke-width="1.5"/><path d="M27 12h6M27 20h6M27 28h6M27 36h6M27 44h6" stroke="#c81d3a" stroke-width="4"/><circle cx="30" cy="7" r="5" fill="#ffd166"/><ellipse cx="30" cy="55" rx="16" ry="3" fill="#cfe6f7"/></svg>`;
+const svgPakje = () => `<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="10" width="24" height="17" rx="2" fill="#ff4459"/><rect x="2" y="7" width="26" height="6" rx="2" fill="#d61f3c"/><rect x="13" y="7" width="4" height="20" fill="#ffd166"/><path d="M15 7c-4-6-10-3-6 0M15 7c4-6 10-3 6 0" fill="none" stroke="#ffd166" stroke-width="2.5"/></svg>`;
+const svgSlee = () => `<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M8 46h52c8 0 12-6 12-12" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><path d="M16 46v-6M50 46v-6" stroke="#ffd166" stroke-width="4"/><path d="M10 18h44l8 22H18z" fill="#d61f3c"/><path d="M10 18c-4 0-6 6-2 10l10 12" fill="#b0142d"/><path d="M14 22h40" stroke="#ffd166" stroke-width="3"/><rect x="26" y="6" width="18" height="14" rx="2" fill="#2ee59d"/><rect x="33" y="6" width="4" height="14" fill="#ffd166"/><circle cx="58" cy="12" r="6" fill="#f4c7a1"/><path d="M52 10c2-8 12-8 13 0z" fill="#d61f3c"/><circle cx="66" cy="4" r="3" fill="#fff"/><path d="M53 14c2 6 9 6 10 0z" fill="#fff"/></svg>`;
+let gpsLoopt = false, gpsStand = null, gpsTimer = null;
+function vS4() {
+  const k = GPS[lvl()], p = prog(), nb = telBlokken(p);
+  const cellen = [];
+  for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
+    const is = l => l.some(([a, b]) => a === x && b === y);
+    let c = ''; if (x === k.start[0] && y === k.start[1]) c = svgStart(); else if (is(k.huizen)) c = svgHuis(); else if (is(k.bergen)) c = svgBerg(); else if (is(k.bomen)) c = svgBoom();
+    cellen.push(`<div class="cel" data-xy="${x},${y}">${c}</div>`);
+  }
+  const blokHtml = (d, ref) => `<button class="blok" data-a="blokMenu" data-ref="${ref.join('-')}" aria-label="Pijl ${DIRS[d][2]}">${DIRS[d][2]}</button>`;
+  const progHtml = p.map((b, i) => typeof b === 'string' ? blokHtml(b, [i])
+    : `<div class="herhaal" data-herhaal="${i}"><button class="hk" data-a="herhaalMenu" data-ref="${i}">herhaal<b>${b.n}×</b></button><div class="binnen">${b.b.map((d, j) => blokHtml(d, [i, j])).join('')}<button class="plus" data-a="erin" data-ref="${i}" aria-label="Pijl in het herhaalblok zetten">+</button></div></div>`).join('');
+  return hud() + `<main class="scherm"><div class="wrap">${kop(3)}
+    <div class="missie">${svgVirus()}<p><b>Missie:</b> de Grinch heeft de code van de slee veranderd. ${isExp() ? 'Er zitten <b>twee fouten</b> in, en de gps-chip heeft maar plaats voor <b>8 blokken</b>.' : 'Er zit <b>één fout</b> in.'} Zoek en verbeter ${isExp() ? 'de fouten' : 'de fout'}, zodat de slee alle ${k.huizen.length} huizen bezoekt zonder te botsen.</p></div>
+    <div class="gps">
+      <div class="kaartvak"><div class="raster" id="raster" style="grid-template-columns:repeat(${k.w},minmax(0,1fr))">${cellen.join('')}<div class="slee" id="slee">${svgSlee()}</div></div></div>
+      <div class="code">
+        <h3>De code van de slee ${k.max ? `<span class="teller ${nb > k.max ? 'te' : ''}">${nb} / max ${k.max} blokken</span>` : `<span class="teller">${nb} blokken</span>`}</h3>
+        <p style="margin:6px 0 0;color:var(--mute);font-size:15px">Klik op een blok om het te veranderen. Elk pijltje = 1 vakje.</p>
+        <div class="prog" id="prog">${progHtml}</div>
+        <div class="label" style="margin-bottom:6px">Voeg toe aan het einde:</div>
+        <div class="palet">${['U', 'R', 'D', 'L'].map(d => `<button class="blok" data-a="voegToe" data-v="${d}" aria-label="Voeg pijl ${DIRS[d][2]} toe">${DIRS[d][2]}</button>`).join('')}${isExp() ? '<button class="herhaalbtn" data-a="voegHerhaal">+ herhaalblok</button>' : ''}</div>
+        <div class="gpsknoppen"><button class="btn" data-a="gpsStart" id="gpsstart">▶ Start de slee</button><button class="btn stil" data-a="gpsReset">↺ Begincode terug</button></div>
+        <div id="gpsmelding" aria-live="polite"></div>
+      </div>
+    </div></div></main>`;
+}
+function zetSlee(x, y, links, direct) {
+  const r = document.getElementById('raster'), sl = document.getElementById('slee'); if (!r || !sl) return;
+  const cel = r.querySelector('.cel'), w = cel.offsetWidth, gap = 3;
+  sl.style.width = w + 'px'; sl.style.height = w + 'px';
+  if (direct) sl.style.transition = 'none';
+  const t = `translate(${x * (w + gap)}px,${y * (w + gap)}px)`;
+  sl.style.transform = t; sl.style.setProperty('--t', t);
+  sl.classList.toggle('links', !!links);
+  if (direct) { void sl.offsetWidth; sl.style.transition = ''; }
+}
+function gpsMelding(t, soort) { const m = document.getElementById('gpsmelding'); if (m) m.innerHTML = t ? `<div class="melding ${soort}">${t}</div>` : ''; }
+function gpsStart() {
+  if (gpsLoopt) return;
+  sluitPop();
+  const k = GPS[lvl()], p = prog(), res = simuleer(p, k);
+  if (!plat(p).length) { gpsMelding('De code is leeg. Voeg pijltjes toe!', 'fout'); return; }
+  gpsLoopt = true; gpsMelding('');
+  document.querySelectorAll('.cel').forEach(c => { c.classList.remove('bezocht'); c.querySelector('.pakje')?.remove(); });
+  document.querySelectorAll('.boemtekst').forEach(b => b.remove());
+  zetSlee(k.start[0], k.start[1], false, true);
+  const knop = document.getElementById('gpsstart'); if (knop) knop.disabled = true;
+  let i = 0, links = false;
+  const stap = () => {
+    document.querySelectorAll('.blok.nu,.herhaal.nu').forEach(b => b.classList.remove('nu'));
+    if (i >= res.pad.length) return klaar();
+    const s = res.pad[i++];
+    const sel = s.ref.length === 1 ? `[data-ref="${s.ref[0]}"]` : `[data-ref="${s.ref.join('-')}"]`;
+    document.querySelector('#prog .blok' + sel)?.classList.add('nu');
+    if (s.ref.length === 2) document.querySelector(`.herhaal[data-herhaal="${s.ref[0]}"]`)?.classList.add('nu');
+    if (s.d === 'L') links = true; else if (s.d === 'R') links = false;
+    if (s.crash) {
+      const cx = Math.min(Math.max(s.x, -0.4), k.w - 0.6), cy = Math.min(Math.max(s.y, -0.4), k.h - 0.6);
+      zetSlee(cx, cy, links);
+      setTimeout(() => {
+        klank.boem();
+        const sl = document.getElementById('slee'); sl?.classList.add('boem');
+        const r = document.getElementById('raster'), w = r.querySelector('.cel').offsetWidth + 3;
+        const bt = document.createElement('div'); bt.className = 'boemtekst'; bt.textContent = s.crash === 'kaart' ? 'OEPS!' : 'BOEM!';
+        bt.style.left = (cx * w + w / 2) + 'px'; bt.style.top = (cy * w + w / 2) + 'px'; r.appendChild(bt);
+        document.querySelector('#prog .blok' + sel)?.classList.add('fout');
+        setTimeout(() => sl?.classList.remove('boem'), 600);
+        const wat = { berg: 'tegen een berg', boom: 'tegen een boom', kaart: 'van de kaart af' }[s.crash];
+        gpsMelding(`💥 De slee vloog ${wat} bij stap ${i}! Het rode blok was aan de beurt. Wat moet er anders?`, 'fout');
+        gpsLoopt = false; if (knop) knop.disabled = false;
+      }, 380);
+      return;
+    }
+    zetSlee(s.x, s.y, links); klank.tik();
+    const cel = document.querySelector(`.cel[data-xy="${s.x},${s.y}"]`);
+    if (k.huizen.some(([a, b]) => a === s.x && b === s.y) && cel && !cel.classList.contains('bezocht')) {
+      setTimeout(() => { cel.classList.add('bezocht'); cel.insertAdjacentHTML('beforeend', `<span class="pakje">${svgPakje()}</span>`); klank.goed(); }, 300);
+    }
+    gpsTimer = setTimeout(stap, 460);
+  };
+  const klaar = () => {
+    gpsLoopt = false; if (knop) knop.disabled = false;
+    const mis = k.huizen.length - res.bezocht.size, nb = telBlokken(p);
+    if (mis > 0) { klank.fout(); gpsMelding(`De slee is klaar met rijden, maar ${mis === 1 ? '1 huis kreeg' : mis + ' huizen kregen'} nog geen pakje. Kijk waar de slee is gestopt.`, 'fout'); return; }
+    if (k.max && nb > k.max) { klank.fout(); gpsMelding(`🎉 Alle huizen hebben een pakje! Maar de code is te lang: ${nb} blokken, en de gps-chip heeft maar plaats voor ${k.max}. Maak de code korter met een herhaalblok.`, 'fout'); return; }
+    gpsMelding('🎉 Alle huizen hebben een pakje! De slee-gps werkt weer.', 'goed');
+    setTimeout(() => systeemKlaar(3), 900);
+  };
+  setTimeout(stap, 250);
+}
+let pop = null;
+function sluitPop() { pop?.remove(); pop = null; }
+function toonPop(knop, html) {
+  sluitPop(); pop = document.createElement('div'); pop.className = 'popover'; pop.innerHTML = html; document.body.appendChild(pop);
+  const r = knop.getBoundingClientRect(), pw = 250;
+  pop.style.left = Math.max(8, Math.min(innerWidth - pw - 8, r.left + r.width / 2 - pw / 2)) + 'px';
+  const ph = pop.offsetHeight; pop.style.top = (r.bottom + 8 + ph > innerHeight ? Math.max(8, r.top - ph - 8) : r.bottom + 8) + 'px';
+}
+function vanRef(ref) { const p = prog(); const d = ref.split('-').map(Number); return d.length === 1 ? { lijst: p, i: d[0] } : { lijst: p[d[0]].b, i: d[1] }; }
+function gpsWijzig() { S.s4.prog = prog(); bewaar(); if (!gpsLoopt) { clearTimeout(gpsTimer); render(); } }
+
+/* ================= FINALE ================= */
+function finLog() { if (!S.fin.log) S.fin.log = [['d', 'Kerst-IT-terminal v1.0 · verbonden met de Noordpool'], ['r', '⚠ grinch.exe is nog actief op dit systeem'], ['', isExp() ? 'Typ een commando. (Gebruik de handleiding van de IT-dienst!)' : 'Typ het commando dat rechts staat en druk op Enter.']]; return S.fin.log; }
+function vFinale() {
+  const t = S.fin.t, e = isExp();
+  const stappen = e ? [] : [['scan', 'Zoek het virus', t >= 1], ['wis grinch.exe', 'Probeer het virus te wissen', t >= 2], ['????', 'Typ de wiscode: de 4 herstelcodes na elkaar', false]];
+  const huidig = stappen.findIndex(s => !s[2]);
+  const gids = e
+    ? `<div class="gids"><div class="stapje nu"><b>!</b><div><strong style="font-family:var(--h)">De Grinch heeft de hulp uitgeschakeld!</strong><p style="margin:6px 0 0">Zoek de <strong>Handleiding van de IT-dienst</strong> in het lokaal. Daarin staat hoe je een virus verwijdert.</p></div></div>
+      <div class="stapje"><b>🔑</b><div>Jullie wiscode bestaat uit de herstelcodes van systeem 1, 2, 3 en 4. Kijk op jullie werkbon.</div></div></div>`
+    : `<div class="gids">${stappen.map((s, i) => `<div class="stapje ${s[2] ? 'klaar' : i === huidig ? 'nu' : ''}"><b>${s[2] ? '✓' : i + 1}</b><div>${s[1]}${s[0] !== '????' ? `<br>Typ: <code>${s[0]}</code>` : '<br>Bv. herstelcodes 1, 2, 3, 4 → typ <code>1234</code>'}</div></div>`).join('')}
+      <div class="stapje"><b>🔑</b><div>Jullie herstelcodes staan op de werkbon.</div></div></div>`;
+  return hud() + `<main class="scherm"><div class="wrap">
+    <div class="schermkop"><button class="terug" data-a="kamer">${svgTerug()} Controlekamer</button><h2>${svgTerm()} Wis grinch.exe</h2><div class="vul"></div>${e ? `<button class="hintknop" data-a="hint">${svgLamp()} Hint <small>(−1 ★)</small></button>` : ''}</div>
+    <div class="finale"><div class="term"><div class="termbalk"><i></i><i></i><i></i>&nbsp; it-dienst@noordpool: ~</div>
+      <div class="termuit" id="termuit" aria-live="polite">${finLog().map(([c, t]) => `<div class="${c}">${esc(t)}</div>`).join('')}</div>
+      <form class="termin" id="termform" autocomplete="off"><span>it-dienst@noordpool:~$</span><input id="termin" spellcheck="false" autocapitalize="off" aria-label="Commando"></form></div>
+      ${gids}</div>
+  </div></main>`;
+}
+function termSchrijf(regels, cb) {
+  const uit = document.getElementById('termuit'); let i = 0;
+  const volgende = () => {
+    if (i >= regels.length) { cb && cb(); return; }
+    const [c, t, wacht = 120] = regels[i++]; finLog().push([c, t]); bewaar();
+    if (uit) { const d = document.createElement('div'); d.className = c; d.textContent = t; uit.appendChild(d); uit.scrollTop = uit.scrollHeight; klank.tik(); }
+    setTimeout(volgende, wacht);
+  };
+  volgende();
+}
+const wiscode = () => S.frag.join('');
+let termBezig = false;
+function commando(invoer) {
+  const ruw = invoer.trim(); if (!ruw || termBezig) return;
+  const c = ruw.toLowerCase().replace(/\s+/g, ' '), e = isExp(), t = S.fin.t;
+  const klaar = () => { termBezig = false; document.getElementById('termin')?.focus(); };
+  termBezig = true;
+  const zeg = (r, cb) => termSchrijf([['w', '$ ' + ruw, 60], ...r], () => { klaar(); cb && cb(); });
+  if (c === 'clear' || c === 'wis scherm') { S.fin.log = [['d', 'Scherm gewist.']]; bewaar(); termBezig = false; render(); return; }
+  if (c === 'help') return zeg(e ? [['r', '⛔ De Grinch heeft de hulp uitgeschakeld! Hihihi…'], ['y', 'Zoek de HANDLEIDING VAN DE IT-DIENST in het lokaal.']] : [['y', 'Volg de stappen rechts naast de terminal.']]);
+  if (c === 'hoho' || c === 'ho ho ho') return zeg([['y', '🎅 Ho ho ho! Doe verder, IT\'ers. Ik reken op jullie!']]);
+  if (c === 'grinch') return zeg([['g', '😈 Hihihi! Mij krijgen jullie nooit weg!']]);
+  if (c === 'kerstman') return zeg([['y', '🎅 Ik zit duimen te draaien… of eerder: te duimen!']]);
+  if (c === 'ls' || c === 'lijst') return zeg([['d', 'kerstlijst.dat   slee-gps.sys   rendieren.db   kerstnet.app'], ...(t >= 1 ? [['g', 'verborgen/grinch.exe  ⚠']] : [])]);
+  if (c === 'scan') {
+    return zeg([['d', 'Systeem wordt gescand…', 400], ['', '[███░░░░░░░] 30%', 300], ['', '[██████░░░░] 60%', 300], ['', '[██████████] 100%', 300],
+      ['d', '✔ kerstlijst.dat      veilig'], ['d', '✔ slee-gps.sys        veilig'], ['d', '✔ rendieren.db        veilig'], ['g', '⚠ grinch.exe          VIRUS!  (map: verborgen)', 300],
+      ['y', e ? 'Virus gevonden. Wat nu? Kijk in de handleiding.' : 'Virus gevonden! Volgende stap: typ  wis grinch.exe']], () => { if (S.fin.t < 1) { S.fin.t = 1; bewaar(); if (!e) render(); } });
+  }
+  const m = c.match(/^quarantaine\s+(\S+)(?:\s+(\S+))?$/);
+  if (e && c.startsWith('quarantaine')) {
+    if (!m) return zeg([['r', 'Gebruik: quarantaine [bestandsnaam] [wiscode]  (zie handleiding)']]);
+    if (t < 1) return zeg([['r', `Bestand "${m[1]}" niet gevonden. Scan eerst het systeem.`]]);
+    if (m[1] !== 'grinch.exe') return zeg([['r', `"${m[1]}" is geen virus. Welk bestand vond de scan?`]]);
+    if (!m[2]) return zeg([['r', 'De wiscode ontbreekt. Gebruik: quarantaine grinch.exe [wiscode]']]);
+    if (m[2] !== wiscode()) { klank.fout(); return zeg([['r', '⛔ Foute wiscode! De wiscode = de herstelcodes van systeem 1, 2, 3 en 4 na elkaar.']]); }
+    return zeg([['d', 'grinch.exe wordt opgesloten…', 500], ['g', '🔒 grinch.exe zit in quarantaine. Het virus kan niets meer doen.'], ['y', 'Nu kan het virus gewist worden.']], () => { S.fin.t = 2; bewaar(); });
+  }
+  if (c === 'wis grinch.exe' || c === 'wis verborgen/grinch.exe') {
+    if (t < 1) return zeg([['r', 'Bestand niet gevonden. Scan eerst het systeem.']]);
+    if (e) {
+      if (t < 2) { klank.fout(); return zeg([['r', '⛔ Een actief virus kan je niet wissen! Zet het eerst in quarantaine (zie handleiding).']]); }
+      return zeg([['g', 'grinch.exe wordt gewist…', 400]], overwinning);
+    }
+    return zeg([['r', '⛔ TOEGANG GEWEIGERD. grinch.exe is beveiligd met een wiscode.', 300], ['y', 'Typ de wiscode: de 4 herstelcodes van systeem 1, 2, 3 en 4 na elkaar.']], () => { if (S.fin.t < 2) { S.fin.t = 2; bewaar(); render(); } });
+  }
+  if (c.startsWith('wis ')) return zeg([['r', `"${ruw.slice(4)}" kan je niet wissen. Welk bestand vond de scan?`]]);
+  if (!e && t >= 2 && /^\d+$/.test(c)) {
+    if (c === wiscode()) return zeg([['g', '✔ Wiscode juist! grinch.exe wordt gewist…', 400]], overwinning);
+    klank.fout(); return zeg([['r', '⛔ Foute wiscode. Kijk op jullie werkbon: systeem 1, 2, 3 en 4 na elkaar.']]);
+  }
+  zeg([['r', `Onbekend commando: ${ruw}`]]);
+}
+function overwinning() {
+  S.eind = Date.now(); bewaar(); planSync();
+  laag.innerHTML = `<div class="wisscherm"><div><div class="weg">${svgVirus()}</div><div class="wisbalk"><b></b></div><p class="mono" style="color:var(--virus)">grinch.exe wordt gewist…</p></div></div>`;
+  [300, 600, 900, 1200, 1500, 1800].forEach((w, i) => setTimeout(() => toon(400 - i * 40, .15, 'sawtooth', .04), w));
+  setTimeout(() => {
+    laag.innerHTML = `<div class="wisscherm"><div class="pop"><div style="width:120px;margin:0 auto">${svgTerm()}</div><h2>KERSTMIS IS GERED!</h2><p style="font-size:20px">Het virus is weg. Alle systemen werken weer.</p></div></div>`;
+    klank.hersteld(); confetti(200);
+    setTimeout(() => { laag.innerHTML = ''; naar('einde'); confetti(120); }, 2600);
+  }, 2600);
+}
+
+/* ================= EINDE ================= */
+function vEinde() {
+  const st = S.sterren;
+  return `<main class="einde"><div class="wrap"><div class="certificaat pop">
+    <div class="boven">KERST-IT-DIENST · NOORDPOOL</div>
+    <h2>Certificaat</h2>
+    <p>Hierbij verklaren wij dat</p>
+    <div class="tn">${esc(teamNaam(S.team))}</div>
+    <p>het gevaarlijke virus <b>grinch.exe</b> heeft verwijderd, de Kerstman weer heeft laten inloggen, de valse mails heeft ontmaskerd, de cadeaulijst heeft teruggevonden en de slee-gps heeft gerepareerd. Dankzij jullie is <b>Kerstmis 2026 gered</b>!</p>
+    <div class="certstats"><div><b>${isExp() ? 'Expert' : 'Junior'}</b><span>niveau</span></div><div><b>${tijd()}</b><span>tijd</span></div><div><b class="sterren">${'★'.repeat(Math.min(st, 10))}<span style="color:#d5dbe8">${'★'.repeat(10 - Math.min(st, 10))}</span></b><span>${st} van de 10 sterren</span></div></div>
+    <div class="handtekening"><svg class="zegel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#c81d3a"/><circle cx="50" cy="50" r="38" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="4 4"/><path d="M50 22l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd166"/><text x="50" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif">ECHT</text></svg>
+      <div><div class="sig">De Kerstman</div><div style="font-size:14px;color:#56627f">Hoofd van de Noordpool</div></div></div>
+  </div>
+  <div class="eindknoppen"><button class="btn stil houdknop" data-a="nieuwTeam" id="houdknop"><i></i>Houd ingedrukt: nieuw team starten</button></div>
+  </div></main>`;
+}
+
+/* ================= modal & confetti ================= */
+function modal(html) { laag.innerHTML = `<div class="laag">${html}</div>`; laag.querySelector('.btn')?.focus(); }
+function sluitModal() { laag.innerHTML = ''; }
+const cv = document.getElementById('confetti'), cx = cv.getContext('2d'); let deeltjes = [], cfLoopt = false;
+function confetti(n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cv.width = innerWidth; cv.height = innerHeight;
+  const kl = ['#ff4459', '#2ee59d', '#ffd166', '#5cc8ff', '#b49bff', '#fff'];
+  for (let i = 0; i < n; i++) deeltjes.push({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: -Math.random() * 12 - 4, r: Math.random() * 6 + 4, k: kl[i % kl.length], a: Math.random() * 6, l: 140 + Math.random() * 60 });
+  if (!cfLoopt) { cfLoopt = true; requestAnimationFrame(cfStap); }
+}
+function cfStap() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  deeltjes = deeltjes.filter(d => d.l-- > 0);
+  deeltjes.forEach(d => { d.x += d.vx; d.y += d.vy; d.vy += .35; d.vx *= .99; d.a += .2; cx.save(); cx.translate(d.x, d.y); cx.rotate(d.a); cx.fillStyle = d.k; cx.fillRect(-d.r / 2, -d.r / 4, d.r, d.r / 2); cx.restore(); });
+  if (deeltjes.length) requestAnimationFrame(cfStap); else { cfLoopt = false; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+/* sneeuw */
+const sn = document.getElementById('sneeuw'), sx = sn.getContext('2d'); let vlokken = [];
+function sneeuwMaat() { sn.width = innerWidth; sn.height = innerHeight; vlokken = Array.from({ length: Math.min(90, Math.round(innerWidth / 16)) }, () => ({ x: Math.random() * sn.width, y: Math.random() * sn.height, r: Math.random() * 2.2 + .6, v: Math.random() * .6 + .25, w: Math.random() * Math.PI * 2 })); }
+function sneeuwStap() { sx.clearRect(0, 0, sn.width, sn.height); sx.fillStyle = 'rgba(255,255,255,.75)'; vlokken.forEach(f => { f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .3; if (f.y > sn.height) { f.y = -4; f.x = Math.random() * sn.width; } sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 7); sx.fill(); }); requestAnimationFrame(sneeuwStap); }
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { sneeuwMaat(); addEventListener('resize', sneeuwMaat); requestAnimationFrame(sneeuwStap); }
+
+/* ================= render ================= */
+function render() {
+  sluitPop();
+  const v = { intro: vIntro, aanmelden: vAanmelden, kamer: vKamer, s1: vS1, s2: vS2, s3: vS3, s4: vS4, finale: vFinale, einde: vEinde }[S.scherm] || vIntro;
+  app.innerHTML = v();
+  if (S.scherm === 'intro') startBoot();
+  if (S.scherm === 's1') { if (S.s1.stap === 'nieuw') updateWw(); document.getElementById(S.s1.stap === 'login' ? 'ww' : S.s1.stap === '2fa' ? 'facode' : 'nieuwww')?.focus(); }
+  if (S.scherm === 's4') requestAnimationFrame(() => { const k = GPS[lvl()]; zetSlee(k.start[0], k.start[1], false, true); });
+  if (S.scherm === 'finale') { const u = document.getElementById('termuit'); if (u) u.scrollTop = u.scrollHeight; document.getElementById('termin')?.focus(); }
+}
+addEventListener('resize', () => { if (S.scherm === 's4' && !gpsLoopt) { const k = GPS[lvl()]; zetSlee(k.start[0], k.start[1], false, true); } });
+setInterval(() => { const k = document.getElementById('klok'); if (k) k.textContent = tijd(); }, 1000);
+setInterval(() => { if (S.sync && !S.eind && S.scherm !== 'intro') planSync(); }, 20000);
+
+/* ================= acties ================= */
+const ACT = {
+  geluid() { geluidAan = !geluidAan; LS.set('grinch-geluid', geluidAan); render(); },
+  naarAanmelden() { naar('aanmelden'); },
+  zonderCode() { keuze.zonder = true; render(); },
+  metCode() { keuze.zonder = false; render(); },
+  spelers(b) { keuze.spelers = +b.dataset.v; klank.klik(); render(); },
+  niveau(b) { keuze.niveau = b.dataset.v; klank.klik(); render(); },
+  nieuweNaam() { keuze.n1 = Math.floor(Math.random() * NAAM1.length); keuze.n2 = Math.floor(Math.random() * NAAM2.length); keuze.kl = Math.floor(Math.random() * KLEUREN.length); klank.klik(); render(); },
+  startMissie() {
+    const k = keuze;
+    S = nieuweStaat();
+    S.team = { n1: k.n1, n2: k.n2, kl: k.kl, niveau: k.niveau, spelers: k.spelers };
+    S.spel = k.zonder ? '' : k.spel; S.start = Date.now(); S.scherm = 'kamer';
+    bewaar(); render(); syncStart();
+  },
+  kamer() { clearTimeout(gpsTimer); gpsLoopt = false; naar('kamer'); },
+  open(b) { const i = +b.dataset.v; if (S.klaar[i]) { if (isExp() && !S.gezien[i]) return vraagCode(i); return; } naar('s' + (i + 1)); },
+  finale() { if (S.klaar.every(Boolean)) naar('finale'); else { klank.fout(); schud(document.querySelector('.finaleknop')); } },
+  hint() { toonHints(false); },
+  nogHint() { toonHints(true); },
+  sluit() { sluitModal(); },
+  sluitNaarKamer() { sluitModal(); naar('kamer'); },
+  toonCode(b) { const i = +b.dataset.v; S.gezien[i] = 1; sterAf(1); sluitModal(); render(); },
+  herinnering() { S.s1.herinnering = 1; bewaar(); render(); },
+  kbToggle() { S.s1.kbOpen = !S.s1.kbOpen; bewaar(); render(); },
+  naar2fa() { S.s1.stap = '2fa'; bewaar(); render(); },
+  bewaarWw() { if (wwRegels(S.s1.nieuw || '').every(r => r[1])) { S.s1.stap = 'klaar'; bewaar(); systeemKlaar(0); } },
+  mailOpen(b) { S.s2.open = b.dataset.v; bewaar(); render(); },
+  mailBesl(b) {
+    const m = mijnMails().find(x => x.id === S.s2.open); if (!m || S.s2.besl[m.id]) return;
+    const ok = (b.dataset.v === 'v') === m.echt;
+    S.s2.besl[m.id] = { ok }; if (ok) klank.goed(); else { klank.fout(); S.fouten++; sterAf(1); }
+    bewaar(); render();
+    if (Object.keys(S.s2.besl).length === mijnMails().length) setTimeout(() => systeemKlaar(1), 1400);
+  },
+  s3fase(b) { S.s3.fase = b.dataset.v; if (b.dataset.v === 'training') S.s3.oef = 0; bewaar(); render(); },
+  lampKlik(b) { const i = +b.dataset.v; S.s3.vrij[i] = S.s3.vrij[i] ? 0 : 1; klank.klik(); bewaar(); render(); },
+  oefVolgende() { S.s3.oef = 1; bewaar(); render(); },
+  oefAntw(b) {
+    const bits = OEF[lvl()][S.s3.oef - 1], w = LAMPW[lvl()], juist = bits.reduce((a, x, i) => a + (x ? w[i] : 0), 0);
+    if (+b.dataset.v === juist) { klank.goed(); b.style.background = 'var(--green)'; setTimeout(() => { S.s3.oef++; bewaar(); render(); }, 600); }
+    else { klank.fout(); b.style.background = 'var(--red)'; document.getElementById('oefmelding').innerHTML = `<div class="melding fout">Nog niet. Tel de getallen boven de brandende lampjes op.</div>`; }
+  },
+  parAntw(b) {
+    const p = PAR[S.s3.oef - OEF[lvl()].length - 1], n = p.l.reduce((a, x) => a + x, 0) + (p.s ? 1 : 0);
+    if ((b.dataset.v === '1') === p.echt) { klank.goed(); document.getElementById('oefmelding').innerHTML = `<div class="melding goed">Juist! Er branden ${n} lichtjes: dat is ${n % 2 ? 'oneven, dus vals' : 'even, dus echt'}.</div>`; setTimeout(() => { S.s3.oef++; bewaar(); render(); }, 1500); }
+    else { klank.fout(); document.getElementById('oefmelding').innerHTML = `<div class="melding fout">Nog niet. Tel alle brandende lichtjes, ook de ster. Even = echt, oneven = vals.</div>`; }
+  },
+  blokMenu(b) {
+    if (gpsLoopt) return;
+    const ref = b.dataset.ref;
+    toonPop(b, `<div class="label">Verander dit pijltje</div><div class="rij">${['U', 'R', 'D', 'L'].map(d => `<button class="pijl" data-a="zetPijl" data-ref="${ref}" data-v="${d}">${DIRS[d][2]}</button>`).join('')}</div>
+      <div class="rij"><button data-a="pijlErvoor" data-ref="${ref}">+ ervoor</button><button data-a="pijlErna" data-ref="${ref}">+ erna</button><button class="del" data-a="pijlWeg" data-ref="${ref}">🗑 weg</button></div>`);
+  },
+  zetPijl(b) { const { lijst, i } = vanRef(b.dataset.ref); lijst[i] = b.dataset.v; klank.klik(); gpsWijzig(); },
+  pijlErvoor(b) { const { lijst, i } = vanRef(b.dataset.ref); lijst.splice(i, 0, lijst[i]); klank.klik(); gpsWijzig(); },
+  pijlErna(b) { const { lijst, i } = vanRef(b.dataset.ref); lijst.splice(i + 1, 0, lijst[i]); klank.klik(); gpsWijzig(); },
+  pijlWeg(b) { const { lijst, i } = vanRef(b.dataset.ref); lijst.splice(i, 1); klank.klik(); gpsWijzig(); },
+  herhaalMenu(b) {
+    if (gpsLoopt) return;
+    const i = b.dataset.ref;
+    toonPop(b, `<div class="label">Hoe vaak herhalen?</div><div class="rij">${[2, 3, 4, 5].map(n => `<button class="pijl" data-a="zetHerhaal" data-ref="${i}" data-v="${n}">${n}×</button>`).join('')}</div>
+      <div class="rij"><button class="del" data-a="herhaalWeg" data-ref="${i}">🗑 herhaalblok weg</button></div>`);
+  },
+  zetHerhaal(b) { prog()[+b.dataset.ref].n = +b.dataset.v; klank.klik(); gpsWijzig(); },
+  herhaalWeg(b) { prog().splice(+b.dataset.ref, 1); klank.klik(); gpsWijzig(); },
+  erin(b) {
+    if (gpsLoopt) return;
+    const i = b.dataset.ref;
+    toonPop(b, `<div class="label">Welk pijltje in het herhaalblok?</div><div class="rij">${['U', 'R', 'D', 'L'].map(d => `<button class="pijl" data-a="zetErin" data-ref="${i}" data-v="${d}">${DIRS[d][2]}</button>`).join('')}</div>`);
+  },
+  zetErin(b) { prog()[+b.dataset.ref].b.push(b.dataset.v); klank.klik(); gpsWijzig(); },
+  voegToe(b) { if (gpsLoopt) return; prog().push(b.dataset.v); klank.klik(); gpsWijzig(); },
+  voegHerhaal() { if (gpsLoopt) return; prog().push({ n: 2, b: [] }); klank.klik(); gpsWijzig(); },
+  gpsStart() { gpsStart(); },
+  gpsReset() { if (gpsLoopt) return; S.s4.prog = kopie(GPS[lvl()].fout); bewaar(); render(); gpsMelding('De begincode van de Grinch staat terug.', 'fout'); },
+};
+function vraagCode(i) {
+  modal(`<div class="modal pop"><div style="width:70px;margin:0 auto">${SYS[i].ico('#2ee59d')}</div><h3>Herstelcode vergeten?</h3>
+    <p>Experts noteren hun herstelcodes op de werkbon. Toch nog eens bekijken? Dat kost 1 ster.</p>
+    <div class="knoppen"><button class="btn goud" data-a="toonCode" data-v="${i}">Toon de code (−1 ★)</button><button class="btn stil" data-a="sluit">Ik heb hem al</button></div></div>`);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b) { if (pop && !e.target.closest('.popover')) sluitPop(); return; }
+  const a = b.dataset.a;
+  if (ACT[a]) { e.preventDefault(); ACT[a](b); }
+});
+/* formulieren */
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'loginform') {
+    const w = (document.getElementById('ww').value || '').toLowerCase().replace(/\s+/g, '');
+    if (w === 'komeet1826') { klank.goed(); S.s1.stap = 'les'; bewaar(); render(); }
+    else {
+      klank.fout(); S.s1.pogingen = (S.s1.pogingen || 0) + 1; bewaar();
+      const tips = ['Fout wachtwoord. Lees de wachtwoordherinnering nog eens.', 'Fout wachtwoord. Schrijf de naam en het jaartal aan elkaar, zonder spatie.', 'Fout wachtwoord. Heb je echt het lievelingsrendier gevonden?'];
+      document.getElementById('loginmelding').innerHTML = `<div class="melding fout" style="color:#8a1428;background:#ffe8eb">${tips[S.s1.pogingen % tips.length]}</div>`;
+      schud(f);
+    }
+  }
+  if (f.id === 'faform') {
+    const c = (document.getElementById('facode').value || '').replace(/\D/g, '');
+    const mel = document.getElementById('famelding');
+    if (c === '4817') { klank.goed(); S.s1.stap = 'nieuw'; bewaar(); render(); }
+    else if (c === '6666' || c === '1225') { klank.fout(); S.fouten++; sterAf(1); mel.innerHTML = '<div class="melding fout" style="color:#8a1428;background:#ffe8eb">Oei! Die code kwam uit een sms van de Grinch (−1 ★). Kijk goed naar de afzender.</div>'; schud(f); }
+    else { klank.fout(); mel.innerHTML = '<div class="melding fout" style="color:#8a1428;background:#ffe8eb">Die code klopt niet. Zoek de gsm van de Kerstman in het lokaal.</div>'; schud(f); }
+  }
+  if (f.id === 'woordform') {
+    const w = (document.getElementById('woord').value || '').toUpperCase().replace(/[^A-Z]/g, '');
+    const mel = document.getElementById('woordmelding');
+    if (w === WOORD[lvl()]) { klank.goed(); systeemKlaar(2); }
+    else if (isExp() && w === 'KAARTSJE') { klank.fout(); mel.innerHTML = '<div class="melding fout">Bijna! Maar er zit nog een vals pakketje tussen. Controleer elk kaartje met de controlester.</div>'; schud(f); }
+    else { klank.fout(); mel.innerHTML = `<div class="melding fout">Dat is niet het juiste woord. Hebben jullie alle ${isExp() ? 'rode' : 'groene'} kaartjes en staan ze in de goede volgorde?</div>`; schud(f); }
+  }
+  if (f.id === 'termform') { const i = document.getElementById('termin'); const v = i.value; i.value = ''; commando(v); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'spelcode') { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); e.target.value = v; const was = keuze.spel.length === 4; keuze.spel = v; if ((v.length === 4) !== was) { render(); const s = document.getElementById('spelcode'); if (s) { s.focus(); s.setSelectionRange(4, 4); } } }
+  if (e.target.id === 'nieuwww') { updateWw(); bewaar(); }
+  if (e.target.id === 'facode') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+});
+/* links in mails: tonen waar ze naartoe gaan */
+document.addEventListener('mouseover', e => { const l = e.target.closest('.mlink'); const sb = document.getElementById('statusbalk'); if (l && sb) sb.textContent = '🔗 Deze link gaat naar: ' + l.dataset.u; });
+document.addEventListener('focusin', e => { const l = e.target.closest('.mlink'); const sb = document.getElementById('statusbalk'); if (l && sb) sb.textContent = '🔗 Deze link gaat naar: ' + l.dataset.u; });
+document.addEventListener('click', e => { const l = e.target.closest('.mlink'); if (l) { e.preventDefault(); const sb = document.getElementById('statusbalk'); if (sb) sb.textContent = '🛑 Gelukkig was dit maar een oefening! Klik nooit zomaar op een link. Hij gaat naar: ' + l.dataset.u; klank.fout(); } });
+/* houdknop: nieuw team */
+let houd = null;
+const houdStart = e => { const b = e.target.closest('#houdknop'); if (!b) return; b.classList.add('bezig'); b.addEventListener('pointerleave', houdStop, { once: true }); houd = setTimeout(() => { LS.del(SLEUTEL); S = nieuweStaat(); keuze = null; naar('aanmelden'); }, 1600); };
+const houdStop = () => { clearTimeout(houd); document.getElementById('houdknop')?.classList.remove('bezig'); };
+document.addEventListener('pointerdown', houdStart); document.addEventListener('pointerup', houdStop);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { sluitPop(); if (laag.querySelector('.laag')) sluitModal(); } });
+
+render();
+}
+</script>
+</body>
+</html>

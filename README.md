@@ -17,6 +17,7 @@ Leerapps voor het basisonderwijs met Robbie Robot als gids. Elke app staat in ee
 | De cadeaumachine (kerst: als-dan-anders) | [`cadeaumachine/`](cadeaumachine/) | 2de leerjaar |
 | Robbie's Kerstwerkplaats (de drie kerstspellen in één app) | [`kerst/`](kerst/) | 3de leerjaar (met `?klas=2`: 2de leerjaar) |
 | Robbie's Kerstrit (kerst: algoritmes, debuggen, herhaling) | [`kerstrit/`](kerstrit/) | 3de leerjaar |
+| Grinch.exe (kerstescaperoom: Kerst-IT-dienst, 2 niveaus, live digibord) | [`grinch/`](grinch/) | 5de leerjaar (ook 6de) |
 
 De lichtjesfabriek en de cadeaumachine hebben ook een moeilijkere versie voor het 3de leerjaar: zet `?niveau=3` achter de link (bv. `…/lichtjesfabriek/?niveau=3`). Die versie bewaart haar voortgang apart.
 
@@ -119,3 +120,11 @@ Zelfde Supabase-project, klassen, klascodes en leerkrachtaccount als de andere a
 - Niveau 1 (1ste leerjaar, met voorlezen), niveau 2 (2de leerjaar) en niveau 3 (extra pittig). Alles staat open; de leerling kiest bovenaan het niveau.
 - Tijdslot: standaard 20 minuten, na 15 minuten een seintje, daarna 1 uur pauze.
 - Leerkrachtpaneel (*Voor de juf of meester*): voortgang, hints, meesterproeven, reflecties en speeltijd per leerling; instellen van startniveau, speeltijd (10, 15 of 20 min) en pauze, of meteen een nieuwe speelbeurt toelaten.
+
+## Grinch.exe (kerstescaperoom) instellen
+
+Een escaperoom van ± 40 minuten voor het 5de leerjaar: een virus van de Grinch heeft de Noordpool gesaboteerd en de leerlingen herstellen als Kerst-IT-dienst vier systemen (wachtwoord en tweestapsverificatie, phishing, datapakketjes met binaire code, een slee-code debuggen) en wissen het virus in een terminal. Twee niveaus: Junior (gewoon) en Expert (uitdagend). Er worden geen namen gebruikt: teams krijgen een fantasienaam.
+
+1. De databank: voer [`grinch/supabase-grinch.sql`](grinch/supabase-grinch.sql) uit in de SQL Editor (eenmalig). Zonder databank werkt de app ook, alleen het digibord niet.
+2. Digibord: open `…/grinch/digibord.html`. Je krijgt een spelcode; onderaan staat de link voor de leerlingen (`…/grinch/?spel=CODE`). Ingedrukt houden op **nieuw spel** geeft een nieuwe code.
+3. Printmateriaal (leerkrachtfiche met oplossingen, affiche, papieren gsm, pakketjes, decodeerkaarten, handleiding, werkbonnen): open `…/grinch/print.html` en druk af.

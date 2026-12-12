@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grinch.exe – digibord</title>
+<meta name="claude:search" content="Digibordpagina bij de kerstescaperoom Grinch.exe: toont live welke teams van de Kerst-IT-dienst welke systemen al hersteld hebben, met sterren, tijd en een klassement per niveau. Grote spelcode bovenaan, donkere controlekamer met noorderlicht.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Nunito:wght@600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#07101f;--panel:#122039;--panel2:#18294a;--line:#2a4070;--ink:#eef4ff;--mute:#9db0d3;--red:#ff4459;--green:#2ee59d;--gold:#ffd166;--virus:#a4ff3c;--h:'Chakra Petch','Trebuchet MS',sans-serif;--b:'Nunito','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:18px/1.4 var(--b);overflow-x:clip;background:radial-gradient(120% 60% at 15% -10%,rgba(46,229,157,.2),transparent 60%),radial-gradient(90% 50% at 85% -5%,rgba(180,155,255,.2),transparent 60%),linear-gradient(#07101f,#0b1628 55%,#0e1d36) fixed}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:var(--h);margin:0;line-height:1.05}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#sneeuw{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;padding:18px clamp(14px,2vw,32px) 24px;min-height:100vh;display:flex;flex-direction:column;gap:18px}
+</style>
+</head>
+<body>
+<canvas id="sneeuw" aria-hidden="true"></canvas>
+<main>
+
+<style>
+.kop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.merk{display:flex;align-items:center;gap:14px}
+.merk svg{width:76px;height:76px;filter:drop-shadow(0 0 18px rgba(164,255,60,.45));animation:zweef 4s ease-in-out infinite}
+@keyframes zweef{50%{transform:translateY(-6px) rotate(5deg)}}
+.merk h1{font-size:clamp(34px,3.6vw,56px)}
+.merk h1 em{font-style:normal;color:var(--virus)}
+.merk p{margin:2px 0 0;color:var(--mute);font-family:var(--h);font-weight:600;font-size:18px}
+.samen{display:flex;align-items:center;gap:14px;background:rgba(5,11,20,.6);border:1px solid #2c4a1a;border-radius:20px;padding:12px 18px}
+.samen .balk{flex:1;height:26px;border-radius:14px;background:#1a2a12;border:2px solid #3d5a1f;overflow:hidden;position:relative}
+.samen .balk b{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(45deg,var(--virus) 0 12px,#7fd020 12px 24px);transition:width 1s}
+.samen .pct{font-family:var(--m);font-size:30px;color:var(--virus);min-width:3.2em;text-align:right}
+.samen svg{width:44px;height:44px}
+.code{text-align:center;background:var(--gold);color:#2a1c00;border-radius:20px;padding:8px 22px 10px;box-shadow:0 6px 0 #b58a1a}
+.code span{display:block;font-family:var(--h);font-weight:700;font-size:15px;letter-spacing:.04em}
+.code b{display:block;font-family:var(--m);font-size:clamp(40px,4.4vw,66px);letter-spacing:.14em;line-height:1}
+@media(max-width:900px){.kop{grid-template-columns:1fr}}
+</style>
+<header class="kop">
+  <div class="merk"><span id="logo"></span><div><h1>Grinch<em>.exe</em></h1><p>Kerst-IT-dienst · live</p></div></div>
+  <div class="samen" title="Hoeveel van het virus is nog over (alle teams samen)"><span id="minivirus"></span><div class="balk"><b id="samenbalk" style="width:100%"></b></div><span class="pct" id="samenpct">100%</span></div>
+  <div class="code"><span>SPELCODE</span><b id="spelcode">····</b></div>
+</header>
+
+<style>
+.midden{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:18px;flex:1;align-items:start}
+@media(max-width:1100px){.midden{grid-template-columns:1fr}}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.team{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:14px 16px;position:relative;transition:border-color .3s}
+.team.klaar{border-color:var(--gold);background:linear-gradient(135deg,#2c2610,#122039);box-shadow:0 0 26px rgba(255,209,102,.22)}
+.team .rij{display:flex;align-items:center;gap:12px}
+.team .ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none}
+.team .ico svg{width:34px;height:34px}
+.team h3{font-size:21px;line-height:1.1}
+.team .niv{display:inline-block;margin-top:4px;font-family:var(--h);font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px}
+.niv.junior{background:rgba(46,229,157,.18);color:var(--green)}
+.niv.expert{background:rgba(255,68,89,.2);color:#ff9aa7}
+.team .duo{margin-left:auto;width:34px;height:34px;flex:none}
+.sys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}
+.sys span{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:rgba(255,68,89,.14);border:2px solid #6a2333;position:relative}
+.sys span svg{width:62%;height:62%}
+.sys span.ok{background:rgba(46,229,157,.16);border-color:var(--green)}
+.sys span.nu{box-shadow:0 0 0 3px var(--gold)}
+.sys span.ok::after{content:"✓";position:absolute;right:-6px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#04211a;font-weight:800;font-size:15px;display:grid;place-items:center}
+.onder{display:flex;justify-content:space-between;align-items:center;font-family:var(--h);font-weight:700;font-size:20px}
+.onder .st{color:var(--gold)}
+.onder .tijd{font-family:var(--m);font-size:20px}
+.medaille{position:absolute;right:-10px;top:-14px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--h);font-weight:700;font-size:24px;color:#2a1c00;background:var(--gold);border:4px solid #fff4cc;box-shadow:0 6px 18px rgba(0,0,0,.4);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.flits{animation:flits 1.2s}
+@keyframes flits{0%{box-shadow:0 0 0 0 rgba(46,229,157,.9)}100%{box-shadow:0 0 0 22px rgba(46,229,157,0)}}
+.leeg{grid-column:1/-1;text-align:center;padding:50px 20px;border:3px dashed var(--line);border-radius:24px;color:var(--mute)}
+.leeg h2{color:var(--ink);font-size:clamp(28px,3vw,42px);margin-bottom:10px}
+.leeg .url{font-family:var(--m);font-size:clamp(18px,1.8vw,26px);color:var(--gold);word-break:break-all}
+.leeg svg{width:110px;height:110px;margin-bottom:6px}
+</style>
+<style>
+.klassement{background:rgba(5,11,20,.7);border:2px solid var(--line);border-radius:22px;padding:16px}
+.klassement h2{font-size:26px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.klassement h2 svg{width:34px;height:34px}
+.kl{margin-bottom:16px}
+.kl h3{font-size:16px;margin-bottom:8px}
+.kl ol{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.kl li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--panel);border-radius:12px;padding:7px 10px}
+.kl li i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--h);font-weight:700;background:var(--panel2)}
+.kl li:nth-child(1) i{background:var(--gold);color:#2a1c00}
+.kl li:nth-child(2) i{background:#dfe6f2;color:#1b2335}
+.kl li:nth-child(3) i{background:#e2a46c;color:#2a1400}
+.kl li b{font-family:var(--h);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kl li span{font-family:var(--m);font-size:16px;text-align:right}
+.kl li small{display:block;color:var(--gold);font-family:var(--h);font-size:13px}
+.kl .niemand{color:var(--mute);font-size:15px;padding:6px 2px}
+</style>
+<div class="midden">
+  <section class="teams" id="teams" aria-live="polite"></section>
+  <aside class="klassement"><h2><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20v10a10 10 0 0 1-20 0z" fill="#ffd166"/><path d="M14 9H6c0 7 4 11 9 11M34 9h8c0 7-4 11-9 11" fill="none" stroke="#ffd166" stroke-width="3"/><path d="M20 26h8v8h-8z" fill="#ffd166"/><rect x="14" y="34" width="20" height="7" rx="2" fill="#ffd166"/></svg> Klassement</h2>
+    <div class="kl"><h3 class="niv junior" style="display:inline-block;padding:3px 12px;border-radius:999px">Junior · gewoon</h3><ol id="klJunior"></ol></div>
+    <div class="kl"><h3 class="niv expert" style="display:inline-block;padding:3px 12px;border-radius:999px">Expert · uitdagend</h3><ol id="klExpert"></ol></div>
+  </aside>
+</div>
+
+<style>
+.voet{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:15px}
+.voet .vul{flex:1}
+.knop{min-height:44px;padding:8px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-family:var(--h);font-weight:600;font-size:16px}
+.knop.houd{position:relative;overflow:hidden}
+.knop.houd i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,68,89,.35)}
+.knop.houd.bezig i{width:100%;transition:width 1.4s linear}
+.status{display:inline-flex;align-items:center;gap:6px}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green)}
+.status.uit::before{background:var(--red)}
+</style>
+<footer class="voet">
+  <span class="status" id="status">verbinden…</span>
+  <span id="link"></span>
+  <div class="vul"></div>
+  <button class="knop" id="geluid">Geluid: aan</button>
+  <button class="knop" id="scherm">Volledig scherm</button>
+  <button class="knop houd" id="nieuw"><i></i>Houd ingedrukt: nieuw spel</button>
+</footer>
+</main>
+
+<script>
+{
+const CFG = {
+  url: 'https://tkpwczonptfvaqexitaf.supabase.co',
+  key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRrcHdjem9ucHRmdmFxZXhpdGFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NjAzOTksImV4cCI6MjExMDIzNjM5OX0.vH4KDWRGUbMwISziPdc6o3uEDH4NQQX7W8znh7oR7vA',
+};
+const NAAM1 = ['Turbo', 'Pixel', 'Firewall', 'Laser', 'Neon', 'Bliksem', 'Glitch', 'Cyber', 'Sneeuwstorm', 'Mega', 'Robo', 'Digi', 'Hyper', 'Ninja', 'Kristal', 'Raket'];
+const NAAM2 = ['Rendieren', 'Elfen', 'Pinguïns', 'Sneeuwpoppen', 'IJsberen', 'Kerstballen', 'Peperkoeken', 'Zuurstokken', 'Sneeuwuilen', 'Sterren', 'Walrussen', 'Kerstmutsen', 'Poolvossen', 'IJspegels', 'Sleeën', 'Bellen'];
+const KLEUREN = ['#ffd166', '#5cc8ff', '#ff6b8b', '#2ee59d', '#b49bff', '#ff9f43', '#7ce0ff', '#f78fb3', '#a4ff3c', '#ffe066', '#9ad0ff', '#ffb38a'];
+const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+
+const svgVirus = () => `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#2d5c06" stroke-width="5" stroke-linecap="round">${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5, x1 = 60 + Math.cos(a) * 34, y1 = 60 + Math.sin(a) * 34, x2 = 60 + Math.cos(a) * 52, y2 = 60 + Math.sin(a) * 52; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="6" fill="#a4ff3c"/>`; }).join('')}</g><circle cx="60" cy="60" r="36" fill="#a4ff3c" stroke="#2d5c06" stroke-width="5"/><circle cx="48" cy="56" r="9" fill="#fff"/><circle cx="72" cy="56" r="9" fill="#fff"/><circle cx="50" cy="58" r="4.5" fill="#d0021b"/><circle cx="70" cy="58" r="4.5" fill="#d0021b"/><path d="M37 44l20 7M83 44l-20 7" stroke="#1d3d04" stroke-width="5" stroke-linecap="round"/><path d="M44 74l6 5 5-5 5 5 5-5 5 5 6-5" fill="none" stroke="#1d3d04" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const ICO = [
+  kl => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="${kl}" stroke-width="6" stroke-linecap="round"/><rect x="12" y="27" width="40" height="30" rx="7" fill="${kl}"/><circle cx="32" cy="40" r="5" fill="#0b1628"/></svg>`,
+  kl => `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="7" fill="${kl}"/><path d="M8 18l24 18 24-18" fill="none" stroke="#0b1628" stroke-width="4" stroke-linejoin="round"/></svg>`,
+  kl => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l24 12v28L32 58 8 46V18z" fill="${kl}"/><path d="M8 18l24 12 24-12M32 30v28" fill="none" stroke="#0b1628" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+  kl => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40h36c6 0 10-5 10-11" fill="none" stroke="${kl}" stroke-width="4" stroke-linecap="round"/><path d="M14 22h26l6 14H18z" fill="${kl}"/><path d="M8 46h44" stroke="${kl}" stroke-width="4" stroke-linecap="round"/></svg>`,
+];
+const NU = { account: 0, post: 1, pakket: 2, gps: 3 };
+const svgSchild = () => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l17 6v13c0 11-7 19-17 23C14 41 7 33 7 22V9z" fill="#0b1628"/><path d="M15 24l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const svgEen = () => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="9" fill="#9db0d3"/><path d="M8 44c0-10 7-16 16-16s16 6 16 16z" fill="#9db0d3"/></svg>`;
+const svgTwee = () => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="16" r="8" fill="#9db0d3"/><path d="M2 42c0-9 6-14 14-14s14 5 14 14z" fill="#9db0d3"/><circle cx="33" cy="14" r="8" fill="#eef4ff"/><path d="M19 42c0-9 6-15 14-15s14 6 14 15z" fill="#eef4ff"/></svg>`;
+$('logo').innerHTML = svgVirus();
+$('minivirus').innerHTML = svgVirus();
+
+/* spelcode */
+const TEKENS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const nieuweCode = () => Array.from({ length: 4 }, () => TEKENS[Math.floor(Math.random() * TEKENS.length)]).join('');
+let spel = (new URLSearchParams(location.search).get('spel') || LS.get('grinch-digibord-spel') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+if (spel.length !== 4) spel = nieuweCode();
+LS.set('grinch-digibord-spel', spel);
+const appLink = () => new URL('./?spel=' + spel, location.href).href.replace(/^https?:\/\//, '');
+function toonCode() { $('spelcode').textContent = spel; $('link').textContent = 'Link voor de leerlingen: ' + appLink(); }
+toonCode();
+
+/* geluid */
+let geluid = LS.get('grinch-digibord-geluid') !== '0', ac = null;
+function toon(f, d, w = 0) { if (!geluid) return; try { ac = ac || new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + w; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.08, s); g.gain.exponentialRampToValueAtTime(.0001, s + d); o.connect(g).connect(ac.destination); o.start(s); o.stop(s + d + .02); } catch (e) {} }
+$('geluid').textContent = 'Geluid: ' + (geluid ? 'aan' : 'uit');
+$('geluid').onclick = () => { geluid = !geluid; LS.set('grinch-digibord-geluid', geluid ? '1' : '0'); $('geluid').textContent = 'Geluid: ' + (geluid ? 'aan' : 'uit'); toon(660, .1); };
+$('scherm').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
+let houd = null;
+$('nieuw').addEventListener('pointerdown', () => { $('nieuw').classList.add('bezig'); houd = setTimeout(() => { spel = nieuweCode(); LS.set('grinch-digibord-spel', spel); vorige = {}; teams = []; toonCode(); teken(); haal(); $('nieuw').classList.remove('bezig'); }, 1400); });
+['pointerup', 'pointerleave'].forEach(ev => $('nieuw').addEventListener(ev, () => { clearTimeout(houd); $('nieuw').classList.remove('bezig'); }));
+
+/* data */
+let teams = [], vorige = {}, eerste = true;
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function tijdVan(t) {
+  const g = t.gegevens || {};
+  if (g.f) return g.t || 0;
+  const basis = (g.t || 0), sinds = (Date.now() - new Date(t.bijgewerkt).getTime()) / 1000;
+  return basis + Math.max(0, Math.min(sinds, 600));
+}
+async function haal() {
+  try {
+    const r = await fetch(`${CFG.url}/rest/v1/rpc/ke_overzicht`, { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_spel: spel }) });
+    if (!r.ok) throw new Error(r.status);
+    const lijst = await r.json();
+    lijst.forEach(t => {
+      const g = t.gegevens || {}, oud = vorige[t.id];
+      if (!eerste && oud) {
+        if ((g.k || '').split('1').length > (oud.k || '').split('1').length) { toon(784, .14); toon(1047, .2, .12); t._flits = true; }
+        if (g.f && !oud.f) { [523, 659, 784, 1047, 1319].forEach((f, i) => toon(f, .22, i * .13)); }
+      } else if (!eerste && !oud) toon(523, .12);
+      vorige[t.id] = { k: g.k, f: g.f };
+    });
+    teams = lijst; eerste = false;
+    $('status').textContent = 'live verbonden'; $('status').classList.remove('uit');
+  } catch (e) {
+    $('status').textContent = 'geen verbinding met de databank'; $('status').classList.add('uit');
+  }
+  teken();
+}
+function rangen() {
+  const uit = {};
+  ['junior', 'expert'].forEach(n => {
+    teams.filter(t => t.niveau === n && t.gegevens?.f).sort((a, b) => (a.gegevens.t || 0) - (b.gegevens.t || 0) || (b.gegevens.st || 0) - (a.gegevens.st || 0)).forEach((t, i) => { uit[t.id] = i + 1; });
+  });
+  return uit;
+}
+function teken() {
+  const rang = rangen();
+  const totaal = teams.length * 4, gedaan = teams.reduce((a, t) => a + ((t.gegevens?.k || '').split('1').length - 1), 0);
+  const pct = totaal ? Math.round(100 - gedaan / totaal * 100) : 100;
+  $('samenbalk').style.width = pct + '%'; $('samenpct').textContent = pct + '%';
+  if (!teams.length) {
+    $('teams').innerHTML = `<div class="leeg">${svgVirus()}<h2>Wachten op de Kerst-IT-dienst…</h2><p style="font-size:20px;margin:0 0 10px">Open de app op de Chromebook en vul spelcode <b style="color:var(--gold);font-family:var(--m)">${esc(spel)}</b> in.</p><div class="url">${esc(appLink())}</div></div>`;
+  } else {
+    const volg = [...teams].sort((a, b) => (b.gegevens?.f || 0) - (a.gegevens?.f || 0) || ((b.gegevens?.k || '').split('1').length - (a.gegevens?.k || '').split('1').length) || new Date(a.gestart) - new Date(b.gestart));
+    $('teams').innerHTML = volg.map(t => {
+      const g = t.gegevens || {}, k = (g.k || '0000').padEnd(4, '0'), kl = KLEUREN[t.kleur] || KLEUREN[0], nu = NU[g.nu];
+      return `<article class="team ${g.f ? 'klaar' : ''} ${t._flits ? 'flits' : ''}" data-id="${esc(t.id)}">
+        ${g.f && rang[t.id] ? `<span class="medaille">${rang[t.id]}</span>` : ''}
+        <div class="rij"><span class="ico" style="background:${kl}">${svgSchild()}</span><div><h3>De ${esc(NAAM1[t.naam1] || '?')}-${esc(NAAM2[t.naam2] || '?')}</h3><span class="niv ${t.niveau === 'expert' ? 'expert' : 'junior'}">${t.niveau === 'expert' ? 'Expert' : 'Junior'}</span></div><span class="duo">${t.spelers === 2 ? svgTwee() : svgEen()}</span></div>
+        <div class="sys">${[0, 1, 2, 3].map(i => `<span class="${k[i] === '1' ? 'ok' : ''} ${nu === i && k[i] !== '1' && !g.f ? 'nu' : ''}">${ICO[i](k[i] === '1' ? '#2ee59d' : '#ff6b7c')}</span>`).join('')}</div>
+        <div class="onder"><span class="st">★ ${Number(g.st ?? 10)}</span><span>${g.f ? '🎉 Gered!' : g.nu === 'finale' ? '⌨ Finale' : ''}</span><span class="tijd" data-tijd="${esc(t.id)}">${fmt(tijdVan(t))}</span></div>
+      </article>`;
+    }).join('');
+    teams.forEach(t => { delete t._flits; });
+  }
+  ['junior', 'expert'].forEach(n => {
+    const lijst = teams.filter(t => t.niveau === n && t.gegevens?.f).sort((a, b) => rang[a.id] - rang[b.id]).slice(0, 8);
+    $(n === 'junior' ? 'klJunior' : 'klExpert').innerHTML = lijst.length ? lijst.map((t, i) => `<li><i>${i + 1}</i><b>De ${esc(NAAM1[t.naam1] || '?')}-${esc(NAAM2[t.naam2] || '?')}<small>${'★'.repeat(Math.max(0, Math.min(10, Number(t.gegevens.st) || 0)))}</small></b><span>${fmt(t.gegevens.t || 0)}</span></li>`).join('') : '<li class="niemand" style="display:block;background:none">Nog niemand ontsnapt.</li>';
+  });
+}
+setInterval(() => { teams.forEach(t => { const el = document.querySelector(`[data-tijd="${CSS.escape(t.id)}"]`); if (el) el.textContent = fmt(tijdVan(t)); }); }, 1000);
+haal(); setInterval(haal, 3000);
+
+/* sneeuw */
+const sn = $('sneeuw'), sx = sn.getContext('2d'); let vl = [];
+function maat() { sn.width = innerWidth; sn.height = innerHeight; vl = Array.from({ length: 80 }, () => ({ x: Math.random() * sn.width, y: Math.random() * sn.height, r: Math.random() * 2.4 + .6, v: Math.random() * .6 + .2, w: Math.random() * 6 })); }
+function stap() { sx.clearRect(0, 0, sn.width, sn.height); sx.fillStyle = 'rgba(255,255,255,.7)'; vl.forEach(f => { f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .3; if (f.y > sn.height) { f.y = -4; f.x = Math.random() * sn.width; } sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 7); sx.fill(); }); requestAnimationFrame(stap); }
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { maat(); addEventListener('resize', maat); requestAnimationFrame(stap); }
+}
+</script>
+</body>
+</html>

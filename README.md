@@ -9,6 +9,7 @@ Leerapps voor het basisonderwijs met Robbie Robot als gids. Elke app staat in ee
 | Robbie's pixeltekenaar | [`pixeltekenaar/`](pixeltekenaar/) | 1ste en 2de leerjaar |
 | Robbie's Schaakkasteel | [`schaken/`](schaken/) | sterke denkers vanaf 7 jaar |
 | Robbie's Denkdoos | [`denkdoos/`](denkdoos/) | sterke denkers, 1ste tot 3de leerjaar (3 niveaus) |
+| Agentschap Brein | [`agentschap/`](agentschap/) | 5de en 6de leerjaar (niveaus Agent en Elite) |
 | Stiltebatterij | [`stiltebatterij/`](stiltebatterij/) | leerkracht, 5de en 6de leerjaar |
 | De Grote Pakjesnacht (Sinterklaas, maal- en deeltafels) | [`pakjesnacht/`](pakjesnacht/) | 2de – 6de leerjaar, ook als klasrace op het digibord |
 | De Wiskundefabriek (breuken: gelijknamig maken, uit te breiden) | [`wiskunde/`](wiskunde/) | 5de en 6de leerjaar, met live overzicht voor de juf |
@@ -97,6 +98,18 @@ Twee apps voor de computerhoek van het kersthoekenwerk in het 2de leerjaar. Geen
 
 - `…/lichtjesfabriek/`: 16 niveaus in 6 delen (slinger afmaken, fout zoeken, code volgen, code kort maken, code verbeteren, eigen slinger).
 - `…/cadeaumachine/`: 13 niveaus in 5 delen (sorteer zelf, stel de machine in, raad de geheime regel, uitdaging met EN, jouw geheime regel met z'n tweeën). Dit is de kerstversie van de geplande app A7 De als-dan-machine.
+
+## Agentschap Brein (agentschap) instellen
+
+Puzzel- en strategie-app voor de derde graad, zonder Robbie. Leerlingen zijn geheim agent: detectivedossiers in de stijl van Murdle, 8 soorten logische puzzels en 5 duels tegen NEXUS, telkens op niveau Agent (instap) en Elite (pittig), met XP, rangen, een weekmissie en een klassement.
+
+Zelfde Supabase-project, klassen, klascodes en leerkrachtaccount als de andere apps. Voer eerst [`agentschap/supabase-agentschap.sql`](agentschap/supabase-agentschap.sql) uit (maakt de tabel `agentschap` en de functies `ab_...`).
+
+- Maak in Robotland een klas aan met de leerlingen van het 5de en 6de leerjaar samen. Klaslink: `…/agentschap/?klas=ABC123`.
+- Een leerling kiest zijn naam, een prentjescode en een **agentnaam**. In het klassement staan alleen agentnamen, nooit echte namen. Het klassement telt de XP van de lopende week (vanaf maandag).
+- Zonder klascode kan je ook "Oefenen op dit toestel": de voortgang blijft dan op dat toestel en er is geen klassement.
+- Lerarenpaneel (*Voor de leerkracht*): tijdsslot per speelbeurt (10, 15, 20, 30 of 45 minuten, of geen tijdsslot) met een waarschuwing 5 minuten voor het einde, pauze erna, startniveau, klassement aan of uit, een nieuwe speelbeurt toelaten, en per leerling XP, dossiers, missies, duels en speeltijd.
+- Alle puzzels zijn vooraf gegenereerd en gecontroleerd op precies één oplossing (`gen/` in de bronmap).
 
 ## Robbie's Denkdoos (denkdoos) instellen
 

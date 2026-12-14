@@ -75,6 +75,7 @@ main{padding:14px 14px 0;display:grid;gap:14px;max-width:560px;margin:0 auto}
 .chip.off{border-color:var(--line);background:transparent;color:var(--muted);text-decoration:line-through}
 .prow .nm small{display:block;font-size:12px;color:var(--warn);font-weight:600}
 .pendbar{text-align:center;font-size:14px;color:var(--warn);font-weight:700}
+.ans{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:17px}.ans b{font-size:20px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-weight:700;z-index:9}
 [hidden]{display:none!important}
 </style>
@@ -157,7 +158,7 @@ setInterval(conn,2000);
 /* ---------- weergave ---------- */
 const hearts=(n,max)=>Array.from({length:max},(_,i)=>`<svg class="${i<n?'':'e'}"><use href="#hrt"/></svg>`).join('');
 function statHTML(){const lesson=S.lesson,ph=S.phase;
-  return `<div class="card" id="stat"><div class="stat">${lesson?`<div class="pct">${S.stars}<small> / ${S.goal}</small></div>`:''}<div class="meta"><b>${esc(S.group||'')}</b><span>${lesson?(ph==='werken'?(S.loud?'Werken · te luid':'Werken · het draakje slaapt'):ph==='instructie'?'Uitleg':'Pauze'):'Geen les bezig'}</span></div>
+  return `<div class="card" id="stat"><div class="stat">${lesson?`<div class="pct">${S.stars}<small> / ${S.goal}</small></div>`:''}<div class="meta"><b>${esc(S.group||'')}</b><span>${lesson?(ph==='werken'?(S.loud?'Werken · te luid':'Werken · het draakje slaapt'):ph==='instructie'?'Uitleg':'Pauze'):S.game?'Spelletjes':'Geen les bezig'}</span></div>
    ${lesson?`<div class="bar" style="grid-column:2"><i class="${S.loud&&ph==='werken'?'loud':''}" style="width:${Math.min(100,S.stars*5)}%"></i><em style="left:${S.goal*5}%"></em></div>`:''}</div>
    ${S.end?`<div class="clock${S.warn?' warn':''}">${S.warn?`<b>Nog ${S.left} min</b> · tijd om af te ronden`:`Einde les ${esc(S.end)} · nog ${S.left} min`}</div>`:''}</div>`}
 function playHTML(open){const n=S.pupils.filter(p=>p.pl).length;
@@ -168,6 +169,8 @@ function render(){
   if(!S){a.innerHTML=`<div class="card"><div class="empty">Verbinden met het digibord…<br><br>Staat het slaapdraakje open op het digibord? Dan verschijnt alles hier vanzelf.</div></div>${foot()}`;return}
   const lesson=S.lesson,ph=S.phase,ov=S.ov,hasP=S.pupils&&S.pupils.length;
   let h=statHTML();
+  if(ov&&(S.btns||[]).length){h+=`<div class="card board"><h2>${S.game?esc(S.game):'Op het digibord'}</h2>${S.title?`<div class="t">${esc(S.title)}</div>`:''}${S.answer?`<div class="ans">Antwoord (alleen voor jou): <b>${esc(S.answer)}</b></div>`:''}<div class="blist">${S.btns.slice().sort((x,y)=>(/^(home|menu|closeov):/.test(x.k)?1:0)-(/^(home|menu|closeov):/.test(y.k)?1:0)).map(b=>`<button class="btn ${/^(v:y|g:ok|g:go|g:show|g:next|g:flash|g:pause|g:throw|g:again|g:play|g:win)/.test(b.k)?'go':'ghost'}" data-c="click" data-k="${esc(b.k)}"${b.dis?' disabled':''}>${esc(b.t)}</button>`).join('')}</div></div>`}
+  else if(ov&&S.title){h+=`<div class="card board"><h2>Op het digibord</h2><div class="t">${esc(S.title)}</div></div>`}
   if(lesson){
     h+=`<div class="seg">${[['instructie','Uitleg'],['werken','Werken'],['pauze','Pauze']].map(([p,t])=>`<button class="${ph===p?'on':''}${p==='werken'?' w':''}" data-c="phase" data-p="${p}">${t}</button>`).join('')}</div>`;
     h+=`<button class="btn go" data-c="ssst"${ov?' disabled':''} style="min-height:60px">Sssst-moment</button>`;

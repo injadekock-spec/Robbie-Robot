@@ -179,6 +179,35 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 .xturn{display:grid;justify-items:center;gap:2px;border:4px solid var(--tc);border-radius:26px;padding:14px 26px;background:var(--cave);animation:popin .6s cubic-bezier(.2,1.6,.4,1)}
 .xturn .xbig{font-size:clamp(70px,9vw,110px);line-height:1.05}.xturn b{font-size:clamp(28px,3.4vw,44px)}
 @media (max-width:820px){.xlay{grid-template-columns:1fr;justify-items:center}}
+.duo2{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px);flex-wrap:wrap}
+.vs{font-size:28px;font-weight:800;color:var(--muted)}
+.sarena{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;height:calc(100vh - 110px);touch-action:none;user-select:none;-webkit-user-select:none}
+.shalf{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(180deg,#2a2462,#3b3488);border:4px solid var(--tc)}
+.sscore{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:12px;font-size:56px;font-weight:800;color:var(--tc);pointer-events:none;z-index:2}
+.stime{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--night);border:3px solid var(--gold);border-radius:999px;padding:0 22px;font-size:40px;font-weight:800;color:var(--gold2);z-index:3}
+.sb{position:absolute;top:-110px;width:clamp(80px,9vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e6f2ff 55%,#b9d4f0);box-shadow:0 0 0 6px var(--tc),0 8px 18px rgba(0,0,0,.35);cursor:pointer;animation:sbfall linear forwards}
+@keyframes sbfall{to{top:calc(100% + 10px)}}
+.sb.pop{animation:sbpop .18s ease-out forwards}
+@keyframes sbpop{to{transform:scale(1.6);opacity:0}}
+.sres{display:grid;justify-items:center;border:4px solid var(--tc);border-radius:24px;padding:10px 30px;background:var(--cave)}.sres b{font-size:80px;line-height:1}.sres span{font-size:32px}
+.track{display:grid;gap:12px;width:min(1100px,96%)}
+.lane{position:relative;height:clamp(80px,12vh,110px);border-radius:20px;background:linear-gradient(180deg,#eef6ff,#cfe3f7);border-left:10px solid var(--tc);overflow:hidden}
+.lane::after{content:"";position:absolute;right:120px;top:0;bottom:0;border-left:6px dashed #c33}
+.sled{position:absolute;bottom:4px;font-size:clamp(54px,7vw,76px);line-height:1;transition:left 1s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:flex-end}
+.sled i{font-style:normal;font-size:.7em;margin-right:-.35em;position:relative;top:-.2em}
+.finish{position:absolute;right:10px;bottom:6px;font-size:clamp(40px,5vw,58px)}
+.pile{position:relative;width:min(760px,90vw);height:min(52vh,460px);border-radius:28px;background:var(--cave);border:3px solid var(--line)}
+.pile span{position:absolute;font-size:clamp(56px,8vw,92px);line-height:1}
+.pile.mini{width:min(360px,40vw);height:min(24vh,220px)}.pile.mini span{font-size:clamp(28px,4vw,44px)}
+.gift{position:relative;width:min(400px,46vh,80vw);aspect-ratio:1;border-radius:22px;overflow:hidden;background:#fff8e6;display:grid;place-items:center;box-shadow:0 16px 0 rgba(0,0,0,.25)}
+.gitem{font-size:min(280px,32vh,56vw);line-height:1}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr)}
+.tiles i{background:repeating-linear-gradient(45deg,#d62839 0 14px,#b81d2e 14px 28px);border:1px solid rgba(255,255,255,.25);transition:transform .45s ease-in,opacity .45s}
+.tiles i:nth-child(odd){background:repeating-linear-gradient(45deg,#1f9d55 0 14px,#17844a 14px 28px)}
+.tiles i.off{transform:scale(0) rotate(90deg);opacity:0}
+.bow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:min(170px,20vh);transition:transform .6s,opacity .6s;z-index:2}
+.bow.off{transform:translate(-50%,-260%) rotate(-40deg);opacity:0}
+.gpts{font-size:40px;font-weight:800;color:var(--gold2)}
 .sring .ringw{width:96px}.sring .rnum{font-size:40px}
 /* lerarenpaneel */
 #panel{position:fixed;top:0;right:0;bottom:0;width:min(450px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:60;transform:translateX(105%);transition:transform .25s;overflow:auto;padding:20px;display:grid;gap:20px;align-content:start;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
@@ -624,6 +653,13 @@ function startGame(k){
     if(left<=0){stopGame();chime();$('#ov').innerHTML=`<div class="ovc"><h2>Tijd is om!</h2><div style="width:min(300px,50vw)">${babyHead('open')}</div><p class="lead">Goed gespeeld! Het draakje gaat weer slapen.</p><button class="btn xl gold" data-act="home">Klaar</button></div>`;pushState(true)}},1000);
   pushState(true);
 }
+function teams(){if(!L)return[];if(!L.xt){const ps=shuffle(L.pupils.filter(p=>p.lives>0));L.xt=[{name:'Rendieren',icon:'🦌',c:'#ff7a3d',m:[],i:rnd(0,9),score:0},{name:'Sneeuwmannen',icon:'☃️',c:'#8fd3ff',m:[],i:rnd(0,9),score:0}];ps.forEach((p,i)=>L.xt[i%2].m.push(p))}return L.xt}
+function kidAt(t){const T=teams()[t];return T&&T.m.length?T.m[T.i%T.m.length]:null}
+function teamsBar(on){return `<div class="xteams">${teams().map((t,i)=>`<div class="xteam${on===i?' on':''}" style="--tc:${t.c}"><span class="xi">${t.icon}</span><b>${t.name}</b><span class="xs">${t.score}</span><span class="xm">${t.m.map(p=>p.sym).join('')}</span></div>`).join('')}</div>`}
+function refreshBar(on){const e=document.querySelector('#gb .xteams');if(e)e.outerHTML=teamsBar(on)}
+function kidCard(t,top){const T=teams()[t],p=kidAt(t);return `<div class="xturn" style="--tc:${T.c}">${top?`<span class="small">${top}</span>`:''}<span class="xbig">${p?p.sym:T.icon}</span><b>${p?esc(p.name):T.name}</b><span>${p?`${T.icon} ${T.name}`:'Kies wie het doet'}</span></div>`}
+function okBad(){return `<div class="row" style="justify-content:center"><button class="btn xl go" data-act="g" data-g="ok">Goed!</button><button class="btn xl ghost" data-act="g" data-g="bad">Fout</button></div>`}
+const GIFTS=[['🎅','de kerstman'],['🦌','een rendier'],['⛄','een sneeuwman'],['🎄','een kerstboom'],['🔔','een klokje'],['🧦','een kerstsok'],['🍪','een koekje'],['🕯️','een kaars'],['🛷','een slee'],['🧸','een beer'],['⭐','een ster'],['🧤','wanten'],['🍭','een lolly'],['🐧','een pinguïn'],['❄️','een sneeuwvlok'],['🍎','een appel'],['🧣','een sjaal'],['⛸️','een schaats'],['🐻‍❄️','een ijsbeer'],['🍫','chocolade'],['🎈','een ballon'],['🚂','een trein']];
 const GAMES={
  hide:{name:'Waar is het draakje?',icon:'🪨',desc:'Het draakje verstopt zich. Volg de rots met je ogen!',
   init(){this.level=1;this.streak=0;this.best=0;this.setup()},
@@ -662,35 +698,97 @@ const GAMES={
   on(a){if(a==='play')this.play()},
   stop(){clearTimeout(this.to);if(this.mus){this.mus();this.mus=null}this.state='x'}},
  xmas:{name:'Wat is er weg?',icon:'🎄',desc:'Twee teams. Kijk goed naar de kerstboom. Ogen dicht… wat is er verdwenen?',
-  init(){this.level=1;const ps=shuffle(L?L.pupils.filter(p=>p.lives>0):[]);
-   this.teams=[{name:'Rendieren',icon:'🦌',c:'#ff7a3d',m:[],i:0,score:0},{name:'Sneeuwmannen',icon:'☃️',c:'#8fd3ff',m:[],i:0,score:0}];
-   ps.forEach((p,i)=>this.teams[i%2].m.push(p));this.start=rnd(0,1);this.round()},
+  init(){this.level=1;teams();this.start=rnd(0,1);this.round()},
   treeHTML(items,back){return `<div class="tree">${TREE}${items.map(o=>`<span class="orn${back&&back.includes(o)?' back':''}" style="left:${o.s[0]}%;top:${o.s[1]}%">${o.e}</span>`).join('')}</div>`},
-  teamsHTML(on){return `<div class="xteams">${this.teams.map((t,i)=>`<div class="xteam${on===i?' on':''}" style="--tc:${t.c}"><span class="xi">${t.icon}</span><b>${t.name}</b><span class="xs">${t.score}</span><span class="xm">${t.m.map(p=>p.sym).join('')}</span></div>`).join('')}</div>`},
-  who(t){const T=this.teams[t];if(!T.m.length)return null;return T.m[T.i%T.m.length]},
-  turnHTML(t,steal){const p=this.who(t),T=this.teams[t];
-   return `<div class="xturn" style="--tc:${T.c}">${steal?`<span class="small">Nu mag het andere team proberen</span>`:''}<span class="xbig">${p?p.sym:T.icon}</span><b>${p?esc(p.name):T.name}</b><span>${p?`${T.icon} ${T.name}`:'Kies wie antwoordt'}</span></div>
-    <div class="row" style="justify-content:center"><button class="btn xl go" data-act="g" data-g="ok">Goed!</button><button class="btn xl ghost" data-act="g" data-g="bad">Fout</button></div>`},
+  turnHTML(t,steal){return kidCard(t,steal?'Nu mag het andere team proberen':'')+okBad()},
   async round(){this.stop();const me=this.run=Symbol();
    const k=Math.min(XSPOTS.length,4+this.level),its=shuffle(XITEMS).slice(0,k),sp=shuffle(XSPOTS).slice(0,k);this.items=its.map((e,i)=>({e,s:sp[i]}));
    const rm=this.level>=4?2:1;this.gone=shuffle(this.items).slice(0,rm);const look=Math.max(6,12-this.level);
-   gb(`${this.teamsHTML()}${this.treeHTML(this.items)}<div class="row" style="justify-content:center;gap:18px"><div class="sring">${ring('rx',look)}</div><p class="lead" style="font-size:34px;font-weight:800">Kijk goed!${rm===2?' Er verdwijnen er 2.':''}</p></div>`);
+   gb(`${teamsBar()}${this.treeHTML(this.items)}<div class="row" style="justify-content:center;gap:18px"><div class="sring">${ring('rx',look)}</div><p class="lead" style="font-size:34px;font-weight:800">Kijk goed!${rm===2?' Er verdwijnen er 2.':''}</p></div>`);
    const t0=performance.now();
    while(this.run===me){const t=(performance.now()-t0)/1000;ringSet('rx',Math.min(1,t/look),Math.max(0,Math.ceil(look-t)));if(t>=look)break;await wait(100)}
    if(this.run!==me)return;
    gb(`<div class="eyesdicht"><div style="width:min(300px,45vw)">${babyHead('sleep')}</div><div class="frz" style="color:var(--gold2)">Ogen dicht!</div></div>`);[523,659,784].forEach((f,i)=>beep(f,.4,'sine',.07,i*.25));
    await wait(3500);if(this.run!==me)return;
    beep(1046,.2,'sine',.07);this.state='raad';this.turn=this.start;this.steal=false;this.guessView()},
-  guessView(){gb(`${this.teamsHTML(this.turn)}<div class="xlay">${this.treeHTML(this.items.filter(o=>!this.gone.includes(o)))}<div class="xside"><p class="lead" style="font-size:36px;font-weight:800;margin:0">Wat is er weg?</p>${this.turnHTML(this.turn,this.steal)}</div></div>`)},
-  answer(ok){if(this.state!=='raad')return;const T=this.teams[this.turn];T.i++;
+  guessView(){gb(`${teamsBar(this.turn)}<div class="xlay">${this.treeHTML(this.items.filter(o=>!this.gone.includes(o)))}<div class="xside"><p class="lead" style="font-size:36px;font-weight:800;margin:0">Wat is er weg?</p>${this.turnHTML(this.turn,this.steal)}</div></div>`)},
+  answer(ok){if(this.state!=='raad')return;const T=teams()[this.turn];T.i++;
    if(ok){T.score++;chime();this.reveal(`${T.icon} ${T.name} +1`)}
    else if(!this.steal){buzz2();this.steal=true;this.turn=1-this.turn;this.guessView()}
    else{buzz2();this.reveal('Niemand had het!')}},
   reveal(msg){this.state='done';this.start=1-this.start;
-   gb(`${this.teamsHTML()}<div class="xlay">${this.treeHTML(this.items,this.gone)}<div class="xside"><p class="lead" style="font-size:44px;margin:0">${this.gone.map(o=>o.e).join(' ')}</p><p class="lead" style="font-weight:800;color:var(--gold2)">${msg}</p><button class="btn xl gold" data-act="g" data-g="next">Volgende boom</button></div></div>`)},
+   gb(`${teamsBar()}<div class="xlay">${this.treeHTML(this.items,this.gone)}<div class="xside"><p class="lead" style="font-size:44px;margin:0">${this.gone.map(o=>o.e).join(' ')}</p><p class="lead" style="font-weight:800;color:var(--gold2)">${msg}</p><button class="btn xl gold" data-act="g" data-g="next">Volgende boom</button></div></div>`)},
   on(a){if(a==='ok')this.answer(true);if(a==='bad')this.answer(false);if(a==='next'){this.level++;this.round()}},
   stop(){this.run=null}}
 };
+Object.assign(GAMES,{
+ snow:{name:'Sneeuwbalduel',icon:'❄️',desc:'Twee kinderen aan het bord. Wie tikt de meeste sneeuwballen weg?',
+  init(){this.intro()},
+  intro(){this.stop();this.state='intro';
+   gb(`${teamsBar()}<div class="duo2">${kidCard(0,'links')}<span class="vs">tegen</span>${kidCard(1,'rechts')}</div><p class="lead">Tik zo snel je kan op de sneeuwballen aan jouw kant!</p><button class="btn xl gold" data-act="g" data-g="go">Start!</button>`)},
+  async go(){if(this.state!=='intro')return;this.state='count';const me=this.run=Symbol();
+   for(let i=3;i>0;i--){gb(`<div class="frz" style="font-size:clamp(120px,20vw,240px);color:var(--gold2)">${i}</div>`);beep(600,.12,'sine',.07);await wait(800);if(this.run!==me)return}
+   this.play()},
+  play(){this.state='play';this.n=[0,0];this.t0=performance.now();
+   gb(`<div class="sarena"><div class="shalf" data-t="0" style="--tc:#ff7a3d"><div class="sscore"><span>${kidAt(0)?kidAt(0).sym:'🦌'}</span><b id="ss0">0</b></div></div><div class="shalf" data-t="1" style="--tc:#8fd3ff"><div class="sscore"><span>${kidAt(1)?kidAt(1).sym:'☃️'}</span><b id="ss1">0</b></div></div><div class="stime" id="stm">20</div></div>`);
+   for(const t of [0,1])for(let k=0;k<3;k++)setTimeout(()=>this.spawn(t),k*500);
+   this.iv=setInterval(()=>{const left=20-(performance.now()-this.t0)/1000,e=$('#stm');if(e)e.textContent=Math.max(0,Math.ceil(left));if(left<=0)this.end()},100)},
+  spawn(t){if(this.state!=='play')return;const h=document.querySelector(`.shalf[data-t="${t}"]`);if(!h)return;
+   const b=document.createElement('div');b.className='sb';b.dataset.t=t;b.style.left=rnd(4,72)+'%';b.style.animationDuration=(rnd(28,45)/10)+'s';
+   b.addEventListener('animationend',e=>{if(e.animationName==='sbfall'){b.remove();this.spawn(t)}});h.appendChild(b)},
+  hit(el){if(this.state!=='play'||el.classList.contains('pop'))return;const t=+el.dataset.t;this.n[t]++;const s=$('#ss'+t);if(s)s.textContent=this.n[t];
+   el.classList.add('pop');beep(t?1050:880,.06,'sine',.06);setTimeout(()=>{el.remove();this.spawn(t)},180)},
+  end(){clearInterval(this.iv);this.state='end';const [a,b]=this.n,w=a===b?-1:(a>b?0:1);
+   if(w>=0)teams()[w].score++;teams()[0].i++;teams()[1].i++;chime();if(w>=0)confetti();
+   const W=w>=0?teams()[w]:null;
+   gb(`${teamsBar(w)}<div class="frz" style="color:var(--gold2);font-size:clamp(40px,6vw,76px)">${W?`${W.icon} ${W.name} wint!`:'Gelijkspel!'}</div><div class="duo2"><div class="sres" style="--tc:#ff7a3d"><b>${a}</b><span>❄️</span></div><span class="vs">-</span><div class="sres" style="--tc:#8fd3ff"><b>${b}</b><span>❄️</span></div></div><button class="btn xl gold" data-act="g" data-g="next">Volgend duo</button>`)},
+  on(a){if(a==='go')this.go();if(a==='next')this.intro()},
+  stop(){this.run=null;clearInterval(this.iv);this.state='x'}},
+ sled:{name:'Arrenslee-race',icon:'🛷',desc:'Hoeveel cadeautjes zag je? Juist? Dan schuift je slee vooruit!',N:6,
+  init(){this.pos=[0,0];this.turn=rnd(0,1);this.lv=1;this.view()},
+  track(from){const p=from||this.pos;return `<div class="track">${[0,1].map(t=>`<div class="lane" style="--tc:${teams()[t].c}"><span class="sled" id="sl${t}x" style="left:calc(${p[t]} * (100% - 120px) / ${this.N})"><i>${teams()[t].icon}</i>🛷</span><span class="finish">🏠🎅</span></div>`).join('')}</div>`},
+  view(){this.stop();this.state='ready';
+   gb(`${teamsBar(this.turn)}${this.track()}<div class="row" style="justify-content:center;align-items:center;gap:24px">${kidCard(this.turn)}<button class="btn xl gold" data-act="g" data-g="flash">Kijk goed!</button></div>`)},
+  pileHTML(){return this.pile.map(o=>`<span style="left:${o.x}%;top:${o.y}%;transform:rotate(${o.r}deg)">🎁</span>`).join('')},
+  async flash(){if(this.state!=='ready')return;this.state='flash';const me=this.run=Symbol();
+   const max=Math.min(12,3+this.lv);this.cnt=rnd(Math.max(2,max-4),max);
+   this.pile=shuffle([...Array(15).keys()]).slice(0,this.cnt).map(c=>({x:(c%5)*19+rnd(2,7),y:Math.floor(c/5)*32+rnd(3,10),r:rnd(-22,22)}));
+   gb(`${teamsBar(this.turn)}<div class="pile">${this.pileHTML()}</div>`);twinkle();
+   await wait(Math.max(1300,2800-this.lv*150));if(this.run!==me)return;this.state='ask';
+   gb(`${teamsBar(this.turn)}${this.track()}<div class="row" style="justify-content:center;align-items:center;gap:24px">${kidCard(this.turn)}<div class="xside"><p class="lead" style="font-size:40px;font-weight:800;margin:0">Hoeveel 🎁?</p>${okBad()}</div></div>`)},
+  answer(ok){if(this.state!=='ask')return;this.state='res';const t=this.turn,T=teams()[t];T.i++;this.lv++;
+   const before=this.pos.slice();if(ok){this.pos[t]++;T.score++;chime()}else buzz2();const won=this.pos[t]>=this.N;
+   gb(`${teamsBar(t)}${this.track(before)}<div class="row" style="justify-content:center;align-items:center;gap:24px"><div class="pile mini">${this.pileHTML()}</div><div class="xside"><div class="frz" style="font-size:90px;color:var(--gold2)">${this.cnt}</div><p class="lead">${ok?'Juist! Vooruit!':`Het waren er ${this.cnt}.`}</p><button class="btn xl gold" data-act="g" data-g="${won?'win':'next'}">${won?'Finish!':'Volgende'}</button></div></div>`);
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{const e=document.getElementById('sl'+t+'x');if(e)e.style.left=`calc(${this.pos[t]} * (100% - 120px) / ${this.N})`}))},
+  win(){const T=teams()[this.turn];T.score+=2;confetti();chime();
+   gb(`${teamsBar(this.turn)}<div class="frz" style="color:var(--gold2);font-size:clamp(36px,5.5vw,68px)">${T.icon} ${T.name} is eerst bij de kerstman!</div><div style="font-size:120px">🎅🛷</div><p class="lead">+2 punten</p><button class="btn xl gold" data-act="g" data-g="again">Nieuwe race</button>`)},
+  on(a){if(a==='flash')this.flash();if(a==='ok')this.answer(true);if(a==='bad')this.answer(false);if(a==='next'){this.turn=1-this.turn;this.view()}if(a==='win')this.win();if(a==='again'){this.pos=[0,0];this.lv=1;this.turn=1-this.turn;this.view()}},
+  stop(){this.run=null}},
+ gift:{name:'Wat zit er in het pakje?',icon:'🎁',desc:'Het pakje gaat langzaam open. Raad zo vroeg mogelijk wat erin zit!',
+  init(){this.order=shuffle(GIFTS);this.k=0;this.start=rnd(0,1);this.ready()},
+  ready(){this.stop();this.state='ready';this.steal=false;this.turn=this.start;this.item=this.order[this.k++%this.order.length];this.left=shuffle([...Array(36).keys()]);this.opened=0;
+   gb(`${teamsBar(this.turn)}<div class="xlay"><div class="gift"><span class="gitem">${this.item[0]}</span><div class="tiles">${Array.from({length:36},(_,i)=>`<i id="tl${i}"></i>`).join('')}</div><span class="bow" id="bow">🎀</span></div><div class="xside" id="gside">${kidCard(this.turn)}<button class="btn xl gold" data-act="g" data-g="go">Open het pakje!</button></div></div>`)},
+  pts(){const f=this.opened/36;return f<.35?3:f<.7?2:1},
+  side(h){const e=$('#gside');if(e)e.innerHTML=h},
+  openView(){this.side(`${kidCard(this.turn,this.steal?'Nu mag het andere team raden':'')}<div class="gpts">⭐ <b id="gpts">${this.pts()}</b></div><button class="btn xl gold" data-act="g" data-g="pause">Raden!</button>`);refreshBar(this.turn)},
+  run2(){clearInterval(this.iv);this.state='open';this.iv=setInterval(()=>{if(this.state!=='open')return;const i=this.left.pop();
+    if(i==null){clearInterval(this.iv);this.state='paused';this.askView();return}
+    const e=document.getElementById('tl'+i);e&&e.classList.add('off');this.opened++;const g=$('#gpts');if(g)g.textContent=this.pts()},650)},
+  go(){if(this.state!=='ready')return;const b=$('#bow');b&&b.classList.add('off');beep(880,.1,'sine',.06);this.openView();this.run2()},
+  pause(){if(this.state!=='open')return;clearInterval(this.iv);this.state='paused';this.askView()},
+  askView(){this.side(`${kidCard(this.turn,this.steal?'Nu mag het andere team raden':'')}<div class="gpts">⭐ ${this.pts()}</div>${okBad()}`)},
+  answer(ok){if(this.state!=='paused')return;const T=teams()[this.turn];T.i++;
+   if(ok){const p=this.pts();T.score+=p;chime();this.reveal(`${T.icon} ${T.name} +${p}`);return}
+   buzz2();
+   if(this.steal){this.reveal('Niemand had het!');return}
+   this.steal=true;this.turn=1-this.turn;
+   if(this.left.length){this.openView();this.run2()}else{refreshBar(this.turn);this.askView()}},
+  reveal(msg){clearInterval(this.iv);this.state='done';this.start=1-this.start;
+   document.querySelectorAll('.tiles i').forEach(e=>e.classList.add('off'));const b=$('#bow');b&&b.classList.add('off');refreshBar();
+   this.side(`<p class="lead" style="font-size:42px;font-weight:800;margin:0">${esc(this.item[1])}</p><p class="lead" style="color:var(--gold2);font-weight:800">${msg}</p><button class="btn xl gold" data-act="g" data-g="next">Volgend pakje</button>`)},
+  on(a){if(a==='go')this.go();if(a==='pause')this.pause();if(a==='ok')this.answer(true);if(a==='bad')this.answer(false);if(a==='next')this.ready()},
+  stop(){clearInterval(this.iv);this.state='x'}}
+});
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const buzz2=()=>{beep(220,.25,'triangle',.07);beep(180,.35,'triangle',.07,.2)};
 const TUNE=[[67,1],[72,1],[76,1],[72,1],[74,1],[77,1],[76,2],[72,1],[74,1],[76,1],[79,1],[77,1],[76,1],[74,2],[69,1],[72,1],[76,1],[74,1],[72,1],[69,1],[71,2],[72,1],[74,1],[76,1],[74,1],[72,3],[0,1]];
@@ -827,7 +925,7 @@ function onInput(e){
   else renderBook();
 }
 document.addEventListener('input',onInput);document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox'||e.target.type==='time')onInput(e)});
-const holdOn=e=>{const s=e.target.closest('[data-hold]');if(!s||!L)return;e.preventDefault();const p=L.pupils.find(x=>x.id===L.secret);s.textContent=p?p.sym+' '+p.name:'?';s.classList.add('shown')};
+const holdOn=e=>{const sb=e.target.closest&&e.target.closest('.sb');if(sb&&curGame&&curGame.hit){e.preventDefault();curGame.hit(sb);return}const s=e.target.closest('[data-hold]');if(!s||!L)return;e.preventDefault();const p=L.pupils.find(x=>x.id===L.secret);s.textContent=p?p.sym+' '+p.name:'?';s.classList.add('shown')};
 const holdOff=()=>{const s=$('#secret');if(s&&s.classList.contains('shown')){s.textContent='Houd ingedrukt om te zien';s.classList.remove('shown')}};
 document.addEventListener('pointerdown',holdOn);['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,holdOff));
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});

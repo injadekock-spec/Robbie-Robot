@@ -273,7 +273,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
       <div class="book" id="book"></div>
       <p class="hint" id="bookTxt" style="margin:0"></p>
       <button class="btn gold xl" data-act="attend">Start de les</button>
-      <button class="btn ghost" data-act="trygames">Spelletjes uitproberen</button>
+      <button class="btn ghost" data-act="trygames">Spelletjes spelen (tussendoortje)</button>
       <button class="btn ghost" data-act="pair">Bediening via smartphone</button>
       <p class="hint" style="margin:0">Sneltoetsen: U uitleg · W werken · P pauze · S sssst-moment · T lerarenpaneel</p>
     </div>
@@ -548,7 +548,7 @@ function ringSet(id,frac,txt){const r=document.getElementById(id);if(!r)return;r
 function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#ffcf4a','#52d18f','#ff7a3d','#ff9db0','#8fb3ff','#fff'];c.innerHTML=Array.from({length:90},()=>`<i style="left:${Math.random()*100}%;background:${pick(cols)};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}
 
 /* ---------- ijken ---------- */
-async function calibrate(){
+async function calibrate(after){
   const id=openOv();
   setOv(`<h2>Sssst…</h2><p class="lead">Iedereen 6 tellen muisstil. Zo leert het draakje hoe stil jullie klas is.</p>${ring('rc',6)}`);
   await wait(500);if(id!==flow)return;
@@ -556,7 +556,7 @@ async function calibrate(){
   if(id!==flow)return;
   const s=r.samples.slice().sort((a,b)=>a-b);L.base=s.length?s[Math.floor(s.length*.25)]:-60;
   setOv(`<h2>Klaar!</h2><p class="lead">Het draakje is er klaar voor.</p>`);twinkle();
-  await wait(1200);if(id===flow){closeOv();renderBoard()}
+  await wait(1200);if(id===flow){if(after)after();else{closeOv();renderBoard()}}
 }
 function mdiag(above){const e=document.getElementById('mdiag');if(!e||!L)return;
   if(A.sim){e.textContent='Testmodus: geen microfoon. Gebruik de schuifbalk rechtsonder.';}
@@ -643,7 +643,7 @@ let curGame=null,gameIv=null;
 function gb(h){const e=$('#gb');if(e)e.innerHTML=h}
 function stopGame(){clearInterval(gameIv);if(curGame&&curGame.stop)curGame.stop();curGame=null}
 function gamesHTML(){return `<div class="games">${Object.entries(GAMES).map(([k,g])=>`<button class="gm" data-act="game" data-g="${k}" id="gm-${k}"><i>${g.icon}</i><b>${g.name}</b><span>${g.desc}</span></button>`).join('')}</div>`}
-function gameMenu(){stopGame();setOv(`<h2 style="font-size:clamp(40px,6vw,72px)">${L&&L.trial?'Spelletjes uitproberen':'Kies een spelletje'}</h2>${gamesHTML()}<button class="btn xl ghost" data-act="home">${L&&L.trial?'Terug naar start':'Klaar'}</button>`);$('#ov').classList.remove('xmas');pushState(true)}
+function gameMenu(){stopGame();setOv(`<h2 style="font-size:clamp(40px,6vw,72px)">Kies een spelletje</h2>${gamesHTML()}<button class="btn xl ghost" data-act="home">${L&&L.trial?'Terug naar start':'Klaar'}</button>`);$('#ov').classList.remove('xmas');pushState(true)}
 function startGame(k){
   const G=GAMES[k];if(!G)return;stopGame();curGame=G;let left=S.gameMin*60;
   const o=$('#ov');o.classList.toggle('xmas',k==='xmas');
@@ -871,9 +871,8 @@ const ACT={
  pair:()=>{togglePanel(false);openOv();pairScreen()},
  newcode:()=>{D.remoteCode=newCode();save();rtStop();pairScreen();toast('Nieuwe code: koppel je gsm opnieuw','info')},
  unpair:()=>{D.remoteCode=null;save();rtStop();closeOv();toast('Smartphone ontkoppeld','info')},
- trygames:()=>{const g=grp();ensureCtx();micStop();A.sim=true;A.simVal=-62;$('#sim').value=-62;
-   fixSyms(g);L={gid:g.id,trial:true,charge:0,phase:'pauze',base:-60,pupils:g.pupils.map(p=>({id:p.id,name:p.name,sym:p.sym,lives:+S.lives,last:Date.now()})),secret:null,loud:false,noise:0,loudSince:0,goalHit:false,done:true,st:{ssOk:0,ssN:0,quiet:0,work:0}};
-   lvl=-100;openOv();gameMenu();$('#simctl').hidden=false},
+ trygames:()=>{const g=grp();absent=new Set();openOv();drawAttend(g,true)},
+ gamesmic:()=>startGames(false),gamessim:()=>startGames(true),
  game:b=>startGame(b.dataset.g),
  g:b=>{curGame&&curGame.on(b.dataset.g,b)},
  menu:()=>{gameMenu()},
@@ -891,13 +890,23 @@ const ACT={
  v:b=>{if(askRes){const r=askRes;askRes=null;r(b.dataset.v)}},
  home:()=>goHome()
 };
-function drawAttend(g){
+function drawAttend(g,games){
   fixSyms(g);
-  setOv(`<h2 style="font-size:clamp(36px,5vw,64px)">Wie is er vandaag?</h2><p class="lead">Tik op wie afwezig is.</p>
+  setOv(`<h2 style="font-size:clamp(36px,5vw,64px)">${games?'Spelletjes: wie speelt mee?':'Wie is er vandaag?'}</h2><p class="lead">Tik op wie ${games?'niet meespeelt':'afwezig is'}.</p>
   <div class="chips">${g.pupils.map(p=>`<button class="chip" data-act="chip" data-id="${esc(p.id)}" aria-pressed="true"><i>${p.sym}</i>${esc(p.name)}</button>`).join('')||'<span class="small">Deze groep heeft nog geen kinderen. Je kan ook zonder starten.</span>'}</div>
-  <label style="justify-items:center">Les eindigt om <input type="time" id="endAt" value="${defaultEnd()}" style="width:auto;font-size:22px;text-align:center"></label>
+  ${games?`<div class="row" style="justify-content:center"><button class="btn xl gold" data-act="gamesmic">Spelen met microfoon</button><button class="btn xl ghost" data-act="gamessim">Spelen zonder microfoon</button></div>
+  <p class="small">De microfoon is alleen nodig voor de Bevriesdans. Er wordt niets opgenomen, en spelletjes tellen niet mee voor het stickerboek.</p>`:`<label style="justify-items:center">Les eindigt om <input type="time" id="endAt" value="${defaultEnd()}" style="width:auto;font-size:22px;text-align:center"></label>
   <div class="row" style="justify-content:center"><button class="btn xl gold" data-act="startmic">Microfoon aan en starten</button><button class="btn xl ghost" data-act="startsim">Uitproberen zonder microfoon</button></div>
-  <p class="small">Je browser vraagt toestemming voor de microfoon. Er wordt niets opgenomen.</p><button class="btn ghost" data-act="home">Annuleren</button>`);
+  <p class="small">Je browser vraagt toestemming voor de microfoon. Er wordt niets opgenomen.</p>`}<button class="btn ghost" data-act="home">Annuleren</button>`);
+}
+async function startGames(sim){
+  const g=grp();ensureCtx();micStop();
+  if(!sim){setOv(`<h2>Microfoon</h2><p class="lead">Geef toestemming in de melding van je browser.</p>`);const ok=await micStart();if(!ok){sim=true;toast('Geen microfoon: de Bevriesdans werkt met de schuifbalk','warn')}}
+  A.sim=sim;A.simVal=-62;$('#sim').value=-62;
+  const present=g.pupils.filter(p=>!absent.has(p.id));
+  L={gid:g.id,trial:true,charge:0,phase:'pauze',base:-60,pupils:present.map(p=>({id:p.id,name:p.name,sym:p.sym,lives:+S.lives,last:Date.now()})),secret:null,loud:false,noise:0,loudSince:0,goalHit:false,done:true,st:{ssOk:0,ssN:0,quiet:0,work:0}};
+  lvl=-100;$('#simctl').hidden=!sim;
+  if(sim){gameMenu()}else{calibrate(()=>gameMenu())}
 }
 async function startLesson(sim){
   const g=grp();ensureCtx();const endAt=parseTime(($('#endAt')||{}).value);if(endAt){S.lesMin=Math.max(10,Math.min(120,Math.round((endAt-Date.now())/60000)));save()}

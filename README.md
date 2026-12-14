@@ -128,3 +128,10 @@ Een escaperoom van ± 40 minuten voor het 5de leerjaar: een virus van de Grinch 
 1. De databank: voer [`grinch/supabase-grinch.sql`](grinch/supabase-grinch.sql) uit in de SQL Editor (eenmalig). Zonder databank werkt de app ook, alleen het digibord niet.
 2. Digibord: open `…/grinch/digibord.html`. Je krijgt een spelcode; onderaan staat de link voor de leerlingen (`…/grinch/?spel=CODE`). Ingedrukt houden op **nieuw spel** geeft een nieuwe code.
 3. Printmateriaal (leerkrachtfiche met oplossingen, affiche, papieren gsm, pakketjes, decodeerkaarten, handleiding, werkbonnen): open `…/grinch/print.html` en druk af.
+
+## Het slaapdraakje
+
+De Stiltebatterij voor jonge kinderen (2de leerjaar), in `slaapdraakje/`. Zolang de klas stil werkt, slaapt het draakje en vult zijn sterrenpot zich; bij lawaai wordt het onrustig en schrikt het wakker, en vallen er sterren uit de pot. Haalt de groep het vlaggetje in de pot, dan komt er een sticker in het stickerboek van de groep.
+
+- Zelfde meter, ijking, eindsignaal en gsm-bediening als de Stiltebatterij. De gsm opent `slaapdraakje/afstand.html` (kanaal `draak-<code>`); de bibliotheken komen uit `stiltebatterij/`.
+- Elk kind krijgt een eigen prentje (emoji) met kansen (hartjes); groepen, prentjes en stickers blijven in de browser van het toestel (localStorage).

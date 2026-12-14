@@ -134,4 +134,5 @@ Een escaperoom van ± 40 minuten voor het 5de leerjaar: een virus van de Grinch 
 De Stiltebatterij voor jonge kinderen (2de leerjaar), in `slaapdraakje/`. Zolang de klas stil werkt, slaapt het draakje en vult zijn sterrenpot zich; bij lawaai wordt het onrustig en schrikt het wakker, en vallen er sterren uit de pot. Haalt de groep het vlaggetje in de pot, dan komt er een sticker in het stickerboek van de groep.
 
 - Zelfde meter, ijking, eindsignaal en gsm-bediening als de Stiltebatterij. De gsm opent `slaapdraakje/afstand.html` (kanaal `draak-<code>`); de bibliotheken komen uit `stiltebatterij/`.
+- Beloningsspelletjes na een verdiende sticker (ook te proberen via *Spelletjes uitproberen*): *Waar is het draakje?* (balletje-balletje met rotsen), *Bevriesdans* (eigen melodie; de microfoon controleert of het stil is bij het bevriezen) en *Wat is er weg?* (kerstboom-geheugenspel).
 - Elk kind krijgt een eigen prentje (emoji) met kansen (hartjes); groepen, prentjes en stickers blijven in de browser van het toestel (localStorage).

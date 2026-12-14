@@ -85,7 +85,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 .kid.shake{animation:shake .45s}
 @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .hearts{display:flex;gap:1px}.hearts svg{width:18px;height:18px;fill:#ff6b8b}.hearts svg.e{fill:none;stroke:var(--muted);stroke-width:2}
-.simctl{position:fixed;right:14px;bottom:14px;z-index:40;background:var(--cave);border:1px solid var(--line);border-radius:14px;padding:8px 12px;width:260px;font-size:13px}
+.simctl{position:fixed;right:14px;bottom:14px;z-index:55;background:var(--cave);border:1px solid var(--line);border-radius:14px;padding:8px 12px;width:260px;font-size:13px}
 /* scène */
 .drg .eye-o,.drg .eye-x,.drg .m-o{display:none}
 .drg.listen .eye-c,.drg.listen .zz,.drg.listen .dream{display:none}.drg.listen .eye-o{display:inline}
@@ -135,6 +135,41 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 .confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:conf linear forwards}
 @keyframes conf{to{transform:translateY(110vh) rotate(720deg)}}
 .qr{background:#fff;padding:12px;border-radius:18px;width:min(280px,64vw)}.qr svg{display:block;width:100%;height:auto}
+/* spelletjes */
+.ghead{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(2vw,14px);background:#0e0b2a;z-index:3}
+.ghead b{font-size:22px}
+.gtime{font-size:30px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}.gtime.low{color:var(--warn)}
+.gbody{width:100%;display:grid;gap:18px;justify-items:center;padding-top:64px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:min(980px,100%)}
+.gm{border-radius:24px;border:2px solid var(--line);background:var(--cave);padding:16px;cursor:pointer;display:grid;gap:4px;justify-items:center;text-align:center;min-height:170px}
+.gm i{font-style:normal;font-size:56px;line-height:1.1}.gm b{font-size:22px}.gm span{font-size:15px;color:var(--muted);line-height:1.25}
+.gm.hl,.gm:hover{border-color:var(--gold)}
+.hud{display:flex;gap:22px;justify-content:center;font-size:24px;font-weight:800;color:var(--gold2)}
+.rocks{position:relative;width:min(960px,96%);height:clamp(220px,34vh,330px);margin-top:clamp(70px,13vh,130px)}
+.rock{position:absolute;bottom:0;width:calc(100% / var(--n));height:100%;border:0;background:none;padding:0;cursor:pointer;transition:left var(--sp,.5s) ease-in-out}
+.rock .dome{position:absolute;left:8%;right:8%;bottom:0;height:72%;border-radius:50% 50% 14% 14%/70% 70% 14% 14%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.45),transparent 40%),var(--c);box-shadow:inset 0 -14px 0 rgba(0,0,0,.18),0 12px 0 rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.3,1.4,.5,1);z-index:2}
+.rock.up .dome{transform:translateY(-62%)}
+.rock .baby{position:absolute;left:22%;right:22%;bottom:2%;z-index:1}
+.rock.arcu{animation:arcu var(--sp,.5s) ease-in-out}.rock.arcd{animation:arcd var(--sp,.5s) ease-in-out}
+@keyframes arcu{50%{transform:translateY(-34px)}}@keyframes arcd{50%{transform:translateY(22px) scale(.96)}}
+.rock.miss .dome{animation:shake .45s}
+.dancer{width:min(380px,60vw)}.dancer.go{animation:dance .5s ease-in-out infinite alternate}
+@keyframes dance{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-24px)}}
+.notes{font-size:64px;color:var(--gold2);letter-spacing:.3em;animation:tw 1s ease-in-out infinite}
+.frz{font-size:clamp(60px,10vw,140px);font-weight:800;color:#bfe6ff;text-shadow:0 0 30px #6fc3ff}
+.fbar{width:min(600px,90%);height:22px;border-radius:999px;background:var(--soft);overflow:hidden}.fbar i{display:block;height:100%;background:#8fd3ff;transition:width .1s linear}
+.fbar.noisy i{background:var(--warn)}
+.tree{position:relative;width:min(520px,70vw,58vh);aspect-ratio:600/640}
+.tree svg{position:absolute;inset:0;width:100%;height:100%}
+.tree .orn{position:absolute;transform:translate(-50%,-50%);font-size:clamp(30px,4.6vw,54px);line-height:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.tree .orn.back{animation:popin .7s cubic-bezier(.2,1.6,.4,1)}
+.tree .orn.back::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:5px solid var(--gold);animation:tw 1s ease-in-out infinite}
+.eyesdicht{display:grid;justify-items:center;gap:10px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.8;animation:snow linear infinite}
+@keyframes snow{to{transform:translateY(105vh) translateX(30px)}}
+.xmas .gbody{position:relative;z-index:1}
+.sring .ringw{width:96px}.sring .rnum{font-size:40px}
 /* lerarenpaneel */
 #panel{position:fixed;top:0;right:0;bottom:0;width:min(450px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:60;transform:translateX(105%);transition:transform .25s;overflow:auto;padding:20px;display:grid;gap:20px;align-content:start;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
 #panel.open{transform:none}
@@ -199,6 +234,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
       <div class="book" id="book"></div>
       <p class="hint" id="bookTxt" style="margin:0"></p>
       <button class="btn gold xl" data-act="attend">Start de les</button>
+      <button class="btn ghost" data-act="trygames">Spelletjes uitproberen</button>
       <button class="btn ghost" data-act="pair">Bediening via smartphone</button>
       <p class="hint" style="margin:0">Sneltoetsen: U uitleg · W werken · P pauze · S sssst-moment · T lerarenpaneel</p>
     </div>
@@ -219,9 +255,9 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
   <div class="scene"><svg id="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet" aria-label="Het slaapdraakje en de sterrenpot"></svg></div>
   <div class="status" id="status"><span><svg id="stI"><use href="#i-moon"/></svg><b id="stT"></b></span></div>
   <div class="kids" id="kids"></div>
-  <div class="simctl" id="simctl" hidden><label>Testmodus: boots klasgeluid na<input type="range" id="sim" min="-75" max="-15" value="-62"></label></div>
 </main>
 
+  <div class="simctl" id="simctl" hidden><label>Testmodus: boots klasgeluid na<input type="range" id="sim" min="-75" max="-15" value="-62"></label></div>
 <div id="ov" role="dialog" aria-modal="true"></div>
 <aside id="panel" aria-label="Lerarenpaneel"></aside>
 <div id="toasts" aria-live="polite"></div>
@@ -229,7 +265,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 <script>
 {
 const KEY='slaapdraakje.v1';
-const DEF={micId:'',lesMin:50,endSignal:'beide',warnMin:5,sens:8,werkMin:12,goalStars:16,ssst:true,show:'symbool',lives:3,regenMin:5,bookSize:5};
+const DEF={gameMin:5,micId:'',lesMin:50,endSignal:'beide',warnMin:5,sens:8,werkMin:12,goalStars:16,ssst:true,show:'symbool',lives:3,regenMin:5,bookSize:5};
 const SYMS=['🦊','🐼','🐸','🐙','🦁','🐯','🐨','🐵','🐰','🐻','🐷','🐮','🐔','🐧','🦉','🐢','🐳','🦄','🐝','🐞','🦋','🍎','🍌','🍓','🍉','🍇','🥕','🌻','🚀','⚽','🎈','🌈','🚂','🍦','🎸','🐬','🦒','🐘','🦓','🐿️'];
 const STICKERS=['🐉','⭐','🌙','🦄','🌈','🍭','🎈','🚀','🌻','🍀','🎉','💎','🏆','🧁','🐬'];
 let D=null;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -303,6 +339,7 @@ function settingsHTML(live){
     setRow('Kans terugverdienen na',sel('regenMin',[[0,'Uit'],[3,'3 min'],[5,'5 min'],[10,'10 min']]),'Zonder er een nieuwe te verliezen'),
     setRow('Signaal voor het einde van de les',sel('endSignal',[['beide','Op het bord en op de gsm'],['gsm','Alleen op de gsm']])),
     setRow('Hoeveel minuten voor het einde',sel('warnMin',[[3,'3 min'],[5,'5 min'],[10,'10 min']])),
+    setRow('Speltijd',sel('gameMin',[[3,'3 min'],[5,'5 min'],[7,'7 min'],[10,'10 min']]),'Na een verdiende sticker kies je een spelletje'),
     setRow('Stickers in een vol stickerboek',sel('bookSize',[[3,'3'],[5,'5'],[8,'8'],[10,'10']]),'Een vol boek: jij kiest de grote beloning')
   ].join('');
 }
@@ -449,6 +486,7 @@ setInterval(()=>{
   const raw=readLevel();lvl=lvl<-99?raw:lvl*.55+raw*.45;
   const above=lvl>L.base+S.sens;
   if(T&&T.step)T.step(dt,above,raw);
+  if(curGame&&curGame.onTick)curGame.onTick(dt,above);
   L.noise=Math.max(0,Math.min(100,(L.noise||0)+(above?40:-25)*dt));
   if(!L.loud&&L.noise>=60){L.loud=true;L.loudSince=now;if(L.phase==='werken'&&!ovOpen)uhoh()}
   if(L.loud&&L.noise<=15)L.loud=false;
@@ -464,7 +502,7 @@ setInterval(()=>{
 /* ---------- overlay ---------- */
 function openOv(){flow++;$('#ov').className='show';ovOpen=true;return flow}
 function setOv(html){$('#ov').innerHTML=`<div class="ovc">${html}</div>`}
-function closeOv(){flow++;T=null;ovOpen=false;askRes=null;const o=$('#ov');o.className='';o.innerHTML='';pushState(true)}
+function closeOv(){flow++;T=null;ovOpen=false;askRes=null;stopGame();const o=$('#ov');o.className='';o.innerHTML='';pushState(true)}
 function ask(html){return new Promise(r=>{askRes=r;setOv(html)})}
 function ring(id,txt){return `<div class="ringw"><svg class="ring" id="${id}" viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fgc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><div class="rnum" id="${id}n">${txt}</div></div>`}
 function ringSet(id,frac,txt){const r=document.getElementById(id);if(!r)return;r.querySelector('.fgc').style.strokeDashoffset=100*frac;const n=document.getElementById(id+'n');if(n&&n.textContent!==String(txt))n.textContent=txt}
@@ -527,11 +565,11 @@ async function endLesson(){
   L.done=true;const sticker=won?pick(STICKERS):null;
   g.history=g.history||[];g.history.push({date:new Date().toISOString().slice(0,10),stars:n,won,sticker});if(g.history.length>300)g.history=g.history.slice(-300);save();
   const b=bookInfo(g),newIdx=won?b.page.length-1:-1;
-  if(won){chime();confetti();setOv(`<h2>Sticker verdiend!</h2><p class="lead">${n} sterren in de pot. Het draakje is supertrots!</p><div class="book" style="width:min(700px,100%);grid-template-columns:repeat(${Math.min(5,S.bookSize)},minmax(0,1fr))">${bookHTML(g,newIdx)}</div>${b.full?`<p class="lead" style="color:var(--gold2);font-weight:800">Het stickerboek is vol! Tijd voor de grote beloning.</p>`:`<p class="small">Nog ${S.bookSize-b.page.length} ${S.bookSize-b.page.length===1?'sticker':'stickers'} tot een vol stickerboek.</p>`}<button class="btn xl gold" data-act="home">Klaar</button>`)}
+  if(won){chime();confetti();setOv(`<h2>Sticker verdiend!</h2><p class="lead">${n} sterren in de pot. Het draakje is supertrots!</p><div class="book" style="width:min(700px,100%);grid-template-columns:repeat(${Math.min(5,S.bookSize)},minmax(0,1fr))">${bookHTML(g,newIdx)}</div>${b.full?`<p class="lead" style="color:var(--gold2);font-weight:800">Het stickerboek is vol! Tijd voor de grote beloning.</p>`:`<p class="small">Nog ${S.bookSize-b.page.length} ${S.bookSize-b.page.length===1?'sticker':'stickers'} tot een vol stickerboek.</p>`}${gamesHTML()}<button class="btn ghost" data-act="home">Zonder spelletje afsluiten</button>`)}
   else{setOv(`<h2>Bijna!</h2><p class="lead">${n} van de ${S.goalStars} sterren. Volgende keer vullen we de pot tot aan het vlaggetje!</p><div class="book" style="width:min(700px,100%);grid-template-columns:repeat(${Math.min(5,S.bookSize)},minmax(0,1fr))">${bookHTML(g)}</div><button class="btn xl gold" data-act="home">Klaar</button>`)}
   pushState(true);
 }
-function goHome(){closeOv();micStop();L=null;T=null;$('#panel').classList.remove('open');showBoard(false);renderSetup();pushState(true)}
+function goHome(){closeOv();micStop();$('#simctl').hidden=true;L=null;T=null;$('#panel').classList.remove('open');showBoard(false);renderSetup();pushState(true)}
 
 /* ---------- lerarenpaneel ---------- */
 function renderPanel(hl){
@@ -552,11 +590,106 @@ function renderPanel(hl){
 function togglePanel(on,hl){const p=$('#panel');const o=on===undefined?!p.classList.contains('open'):on;if(o)renderPanel(hl);p.classList.toggle('open',o)}
 function changeLife(id,d){const p=L&&L.pupils.find(x=>x.id===id);if(!p)return;p.lives=Math.max(0,Math.min(S.lives,p.lives+(d>0?1:-1)));p.last=Date.now();renderKids();if($('#panel').classList.contains('open'))renderPanel();if(d<0){const t=document.getElementById('kd-'+p.id);t&&t.classList.add('shake')}pushState(true)}
 
+/* ---------- spelletjes ---------- */
+function babyHead(mode){
+  const eyes=mode==='sleep'?`<path d="M80 92q12 10 24 0" stroke="#173b29" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M118 86q12 10 24 0" stroke="#173b29" stroke-width="6" fill="none" stroke-linecap="round"/>`
+   :mode==='peek'?`<path d="M80 92q12 10 24 0" stroke="#173b29" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="130" cy="84" rx="14" ry="16" fill="#fff"/><circle cx="132" cy="87" r="8" fill="#173b29"/><circle cx="135" cy="83" r="3" fill="#fff"/>`
+   :`<ellipse cx="92" cy="88" rx="14" ry="16" fill="#fff"/><circle cx="94" cy="91" r="8" fill="#173b29"/><circle cx="97" cy="87" r="3" fill="#fff"/><ellipse cx="130" cy="82" rx="14" ry="16" fill="#fff"/><circle cx="132" cy="85" r="8" fill="#173b29"/><circle cx="135" cy="81" r="3" fill="#fff"/>`;
+  return `<svg viewBox="0 0 220 190" style="width:100%;height:auto;display:block" aria-hidden="true"><path d="M70 58l-6-46 34 32zM120 50l18-44 14 44z" fill="#ffe3a3"/><circle cx="110" cy="110" r="72" fill="#52d18f"/><ellipse cx="62" cy="138" rx="56" ry="40" fill="#6fe0a8"/><ellipse cx="42" cy="130" rx="5" ry="7" fill="#1d5a3b"/><ellipse cx="66" cy="126" rx="5" ry="7" fill="#1d5a3b"/><circle cx="78" cy="152" r="13" fill="#ff9db0" opacity=".7"/><circle cx="150" cy="134" r="13" fill="#ff9db0" opacity=".7"/>${eyes}<path d="M52 158q16 12 32 2" stroke="#173b29" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`}
+const ROCKC=[['#ff6b6b','rode'],['#4d8dff','blauwe'],['#ffd23f','gele'],['#4cd98a','groene']];
+const XITEMS=['🔔','🎁','🧦','🕯️','☃️','🦌','🍪','🍭','🎀','🧸','🍬','🎅','🧤','❄️','🍎','🐧'];
+const XSPOTS=[[50,27],[41,40],[59,40],[33,54],[50,58],[67,54],[19,82],[35,73],[51,82],[67,73],[82,83]];
+const TREE=`<svg viewBox="0 0 600 640" aria-hidden="true"><rect x="262" y="560" width="76" height="70" rx="10" fill="#8a5a2b"/><path d="M300 70 470 260H410L520 420H440L560 580H40L160 420H80L190 260H130Z" fill="#2f9e5b"/><path d="M300 70 470 260H410L520 420H440L560 580H300Z" fill="#268a4e"/><path d="M175 300q125 60 250 0M140 455q160 70 320 0" stroke="#ffcf4a" stroke-width="7" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/><use href="#star" x="250" y="10" width="100" height="100" fill="#ffcf4a" stroke="#fff3b8" stroke-width="4"/></svg>`;
+let curGame=null,gameIv=null;
+function gb(h){const e=$('#gb');if(e)e.innerHTML=h}
+function stopGame(){clearInterval(gameIv);if(curGame&&curGame.stop)curGame.stop();curGame=null}
+function gamesHTML(){return `<div class="games">${Object.entries(GAMES).map(([k,g])=>`<button class="gm" data-act="game" data-g="${k}" id="gm-${k}"><i>${g.icon}</i><b>${g.name}</b><span>${g.desc}</span></button>`).join('')}</div>`}
+function gameMenu(){stopGame();setOv(`<h2 style="font-size:clamp(40px,6vw,72px)">${L&&L.trial?'Spelletjes uitproberen':'Kies een spelletje'}</h2>${gamesHTML()}<button class="btn xl ghost" data-act="home">${L&&L.trial?'Terug naar start':'Klaar'}</button>`);$('#ov').classList.remove('xmas');pushState(true)}
+function startGame(k){
+  const G=GAMES[k];if(!G)return;stopGame();curGame=G;let left=S.gameMin*60;
+  const o=$('#ov');o.classList.toggle('xmas',k==='xmas');
+  o.innerHTML=`${k==='xmas'?`<div class="snow">${Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s;transform:scale(${.4+Math.random()})"></i>`).join('')}</div>`:''}<div class="ghead"><b>${G.icon} ${G.name}</b><span class="gtime" id="gt"></span><span class="row"><button class="btn ghost" data-act="menu">Ander spel</button><button class="btn" data-act="home">Stoppen</button></span></div><div class="ovc"><div class="gbody" id="gb"></div></div>`;
+  const fmt=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;$('#gt').textContent=fmt(left);G.init();
+  gameIv=setInterval(()=>{left--;const t=$('#gt');if(t){t.textContent=fmt(Math.max(0,left));t.classList.toggle('low',left<=30)}
+    if(left<=0){stopGame();chime();$('#ov').innerHTML=`<div class="ovc"><h2>Tijd is om!</h2><div style="width:min(300px,50vw)">${babyHead('open')}</div><p class="lead">Goed gespeeld! Het draakje gaat weer slapen.</p><button class="btn xl gold" data-act="home">Klaar</button></div>`;pushState(true)}},1000);
+  pushState(true);
+}
+const GAMES={
+ hide:{name:'Waar is het draakje?',icon:'🪨',desc:'Het draakje verstopt zich. Volg de rots met je ogen!',
+  init(){this.level=1;this.streak=0;this.best=0;this.setup()},
+  setup(){this.stop();this.n=this.level>=4?4:3;this.slot=[...Array(this.n).keys()];this.dr=rnd(0,this.n-1);this.state='show';this.sp=Math.max(.22,.62-this.level*.06);
+   gb(`<div class="hud"><span>Ronde ${this.level}</span><span>⭐ ${this.streak} op rij</span></div>
+    <div class="rocks" id="rocks" style="--n:${this.n};--sp:${this.sp}s">${Array.from({length:this.n},(_,i)=>`<button class="rock" id="rk${i}" data-act="g" data-g="r${i}" style="--c:${ROCKC[i][0]};left:${i*100/this.n}%" aria-label="${ROCKC[i][1]} rots">${i===this.dr?`<span class="baby">${babyHead('open')}</span>`:''}<span class="dome"></span></button>`).join('')}</div>
+    <p class="lead" id="hmsg">Hier zit het draakje!</p><div class="row" id="hbtn"><button class="btn xl gold" data-act="g" data-g="go">Verstoppen!</button></div>`);
+   setTimeout(()=>{const r=document.getElementById('rk'+this.dr);r&&r.classList.add('up')},300)},
+  async go(){if(this.state!=='show')return;this.state='mix';const me=this.run=Symbol();
+   const r=document.getElementById('rk'+this.dr);r&&r.classList.remove('up');$('#hmsg').textContent='Goed kijken…';$('#hbtn').innerHTML='';
+   await wait(800);const swaps=3+this.level*2,ms=this.sp*1000;
+   for(let k=0;k<swaps;k++){if(this.run!==me)return;let a=rnd(0,this.n-1),b=rnd(0,this.n-2);if(b>=a)b++;
+    const ea=document.getElementById('rk'+a),eb=document.getElementById('rk'+b);if(!ea||!eb)return;
+    [this.slot[a],this.slot[b]]=[this.slot[b],this.slot[a]];
+    ea.classList.remove('arcu','arcd');eb.classList.remove('arcu','arcd');void ea.offsetWidth;ea.classList.add('arcu');eb.classList.add('arcd');
+    ea.style.left=this.slot[a]*100/this.n+'%';eb.style.left=this.slot[b]*100/this.n+'%';beep(420+k*15,.05,'sine',.05);await wait(ms+60)}
+   if(this.run!==me)return;this.state='guess';$('#hmsg').textContent='Waar is het draakje? Wijs maar aan!';$('#hbtn').innerHTML='<span class="small">Tik op de rots die de klas kiest</span>'},
+  pick(i){if(this.state!=='guess')return;this.state='done';const r=document.getElementById('rk'+i);r&&r.classList.add('up');
+   const ok=i===this.dr;
+   if(ok){this.streak++;this.best=Math.max(this.best,this.streak);chime();$('#hmsg').textContent='Gevonden!';this.level++;confetti()}
+   else{buzz2();r&&r.classList.add('miss');$('#hmsg').textContent='Oei, mis!';setTimeout(()=>{const d=document.getElementById('rk'+this.dr);d&&d.classList.add('up')},700);this.streak=0}
+   $('#hbtn').innerHTML=`<button class="btn xl gold" data-act="g" data-g="again">${ok?'Moeilijker!':'Nog eens'}</button>`},
+  on(a){if(a==='go')this.go();else if(a==='again')this.setup();else if(a[0]==='r')this.pick(+a.slice(1))},
+  stop(){this.run=null}},
+ dance:{name:'Bevriesdans',icon:'🎵',desc:'Dansen op de muziek. Stopt ze? Bevries als een standbeeld!',
+  init(){this.good=0;this.intro()},
+  intro(){this.stop();gb(`<div style="width:min(260px,40vw)">${babyHead('open')}</div><div class="row" style="justify-content:center;gap:40px;font-size:30px;font-weight:800"><span>🎵 = dansen</span><span>🤫 = bevriezen</span></div><p class="lead">Als het draakje stil is, mag je niet bewegen en niets zeggen!</p><button class="btn xl gold" data-act="g" data-g="play">Start de muziek</button>`)},
+  play(){this.stop();this.state='dance';
+   gb(`<div class="hud"><span>🧊 ${this.good}</span></div><div class="dancer go">${babyHead('open')}</div><div class="notes">♪ ♫ ♪</div><p class="lead" style="font-size:40px;font-weight:800">Dansen!</p>`);
+   this.mus=music();this.to=setTimeout(()=>this.freeze(),rnd(5000,11000))},
+  freeze(){if(this.mus){this.mus();this.mus=null}this.state='freeze';this.t=0;this.noise=0;
+   gb(`<div class="hud"><span>🧊 ${this.good}</span></div><div class="frz">Bevries!</div><div class="dancer">${babyHead('peek')}</div><div class="fbar" id="fz"><i style="width:0"></i></div><p class="small">Het draakje kijkt en luistert…</p>`)},
+  onTick(dt,above){if(this.state!=='freeze')return;this.t+=dt;if(above)this.noise+=dt;const f=$('#fz');if(f){f.firstChild.style.width=Math.min(100,this.t/4*100)+'%';f.classList.toggle('noisy',this.noise>.5)}if(this.t>=4)this.result()},
+  result(){this.state='res';const ok=this.noise<.6;if(ok){this.good++;chime()}else uhoh();
+   gb(`<div class="hud"><span>🧊 ${this.good}</span></div><div style="width:min(240px,40vw)">${babyHead(ok?'open':'peek')}</div><div class="frz" style="font-size:clamp(44px,7vw,90px);color:${ok?'var(--gold2)':'var(--warn)'}">${ok?'Mooi stil!':'Ik hoorde iets!'}</div><p class="lead">Wie bewoog er? Die gaat even zitten.</p><button class="btn xl gold" data-act="g" data-g="play">Verder dansen</button>`)},
+  on(a){if(a==='play')this.play()},
+  stop(){clearTimeout(this.to);if(this.mus){this.mus();this.mus=null}this.state='x'}},
+ xmas:{name:'Wat is er weg?',icon:'🎄',desc:'Kijk goed naar de kerstboom. Ogen dicht… wat is er verdwenen?',
+  init(){this.level=1;this.round()},
+  treeHTML(items,back){return `<div class="tree">${TREE}${items.map(o=>`<span class="orn${back&&back.includes(o)?' back':''}" style="left:${o.s[0]}%;top:${o.s[1]}%">${o.e}</span>`).join('')}</div>`},
+  async round(){this.stop();const me=this.run=Symbol();
+   const k=Math.min(XSPOTS.length,4+this.level),its=shuffle(XITEMS).slice(0,k),sp=shuffle(XSPOTS).slice(0,k);this.items=its.map((e,i)=>({e,s:sp[i]}));
+   const rm=this.level>=4?2:1;this.gone=shuffle(this.items).slice(0,rm);const look=Math.max(6,12-this.level);
+   gb(`<div class="hud"><span>Boom ${this.level}</span><span>${rm===2?'2 weg!':''}</span></div>${this.treeHTML(this.items)}<div class="row" style="justify-content:center;gap:18px"><div class="sring">${ring('rx',look)}</div><p class="lead" style="font-size:34px;font-weight:800">Kijk goed!</p></div>`);
+   const t0=performance.now();
+   while(this.run===me){const t=(performance.now()-t0)/1000;ringSet('rx',Math.min(1,t/look),Math.max(0,Math.ceil(look-t)));if(t>=look)break;await wait(100)}
+   if(this.run!==me)return;
+   gb(`<div class="eyesdicht"><div style="width:min(300px,45vw)">${babyHead('sleep')}</div><div class="frz" style="color:var(--gold2)">Ogen dicht!</div></div>`);[523,659,784].forEach((f,i)=>beep(f,.4,'sine',.07,i*.25));
+   await wait(3500);if(this.run!==me)return;
+   beep(1046,.2,'sine',.07);this.state='raad';
+   gb(`<div class="hud"><span>Boom ${this.level}</span></div>${this.treeHTML(this.items.filter(o=>!this.gone.includes(o)))}<p class="lead" style="font-size:36px;font-weight:800">Wat is er weg?</p><button class="btn xl gold" data-act="g" data-g="show">Toon!</button>`)},
+  show(){if(this.state!=='raad')return;this.state='done';chime();
+   gb(`<div class="hud"><span>Boom ${this.level}</span></div>${this.treeHTML(this.items,this.gone)}<p class="lead" style="font-size:40px">${this.gone.map(o=>o.e).join(' ')}</p><button class="btn xl gold" data-act="g" data-g="next">Volgende boom</button>`)},
+  on(a){if(a==='show')this.show();if(a==='next'){this.level++;this.round()}},
+  stop(){this.run=null}}
+};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const buzz2=()=>{beep(220,.25,'triangle',.07);beep(180,.35,'triangle',.07,.2)};
+const TUNE=[[67,1],[72,1],[76,1],[72,1],[74,1],[77,1],[76,2],[72,1],[74,1],[76,1],[79,1],[77,1],[76,1],[74,2],[69,1],[72,1],[76,1],[74,1],[72,1],[69,1],[71,2],[72,1],[74,1],[76,1],[74,1],[72,3],[0,1]];
+const BASS=[48,48,53,53,55,55,48,48];
+function music(){
+  if(!A.ctx)return()=>{};try{A.ctx.resume()}catch(e){}
+  const out=A.ctx.createGain();out.gain.value=.11;out.connect(A.ctx.destination);
+  const beat=60/138/2;let t=A.ctx.currentTime+.08,i=0,bar=0,on=true;
+  const note=(n,at,d,type,v)=>{const o=A.ctx.createOscillator(),g=A.ctx.createGain();o.type=type;o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(v,at+.015);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g).connect(out);o.start(at);o.stop(at+d+.05)};
+  const iv=setInterval(()=>{while(on&&t<A.ctx.currentTime+.35){const [n,b]=TUNE[i%TUNE.length];if(n)note(n,t,b*beat*.9,'square',.5);
+      for(let k=0;k<b;k++){if(((i+k)%2)===0)note(BASS[bar%BASS.length],t+k*beat,beat*.8,'triangle',.9)}
+      t+=b*beat;i++;if(i%TUNE.length===0)bar++;if(i%4===0)bar++}},40);
+  return()=>{on=false;clearInterval(iv);try{out.gain.setTargetAtTime(.0001,A.ctx.currentTime,.04)}catch(e){}setTimeout(()=>{try{out.disconnect()}catch(e){}},500)};
+}
+
 /* ---------- smartphone ---------- */
 const SB_URL='https://tkpwczonptfvaqexitaf.supabase.co',SB_KEY='sb_publishable_-yG-PMEeMZaj-y6cxErc6g_qvqB40tv';
 const RT={ch:null,bc:null,client:null,ok:false,last:'',code:null,seen:0,n:0,ids:[]};
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const REMOTE_ACTS=['v','home','closeov'];
+const REMOTE_ACTS=['v','home','closeov','game','g','menu'];
 function newCode(){let c='';for(let i=0;i<6;i++)c+=CODECH[Math.floor(Math.random()*CODECH.length)];return c}
 function rtStop(){try{RT.ch&&RT.client&&RT.client.removeChannel(RT.ch)}catch(e){}try{RT.bc&&RT.bc.close()}catch(e){}RT.ch=null;RT.bc=null;RT.ok=false;RT.code=null}
 function rtStart(){
@@ -576,13 +709,14 @@ function rtSend(ev,payload){try{RT.bc&&RT.bc.postMessage({ev,payload})}catch(e){
 function rtIn(ev,p){RT.seen=Date.now();if(ev==='cmd'&&p&&p.cid){if(RT.ids.includes(p.cid))return;RT.ids.push(p.cid);if(RT.ids.length>300)RT.ids.splice(0,100)}if(ev==='hello'){rtBadge();pushState(true)}if(ev==='cmd')remoteCmd(p)}
 function rtStatusText(){if(!D.remoteCode)return'Nog niet gekoppeld';if(RT.seen&&Date.now()-RT.seen<30000)return'Smartphone verbonden';if(!window.supabase)return'Geen verbinding met de server';return RT.ok?'Klaar: wacht op je smartphone':'Verbinden met de server…'}
 function rtBadge(){const e=document.getElementById('rtStat');if(e)e.textContent=rtStatusText()}
-const btnKey=b=>b.dataset.act+':'+(b.dataset.v||'');
-const btnText=b=>b.textContent.replace(/\s+/g,' ').trim().slice(0,40);
+const btnKey=b=>b.dataset.act+':'+(b.dataset.g||b.dataset.v||'');
+const btnText=b=>b.classList.contains('gm')?(b.querySelector('i').textContent+' '+b.querySelector('b').textContent):b.classList.contains('rock')?b.getAttribute('aria-label'):[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='KBD')).map(n=>n.textContent.replace(/\s+/g,' ').trim()).filter(Boolean).join(' ').slice(0,40);
 function remoteState(){
   const g=L?(D.groups.find(x=>x.id===L.gid)||grp()):grp(),btns=[],seen=new Set();
   if(ovOpen)for(const b of document.querySelectorAll('#ov [data-act]')){if(!REMOTE_ACTS.includes(b.dataset.act))continue;const k=btnKey(b);if(seen.has(k))continue;seen.add(k);btns.push({k,t:btnText(b)})}
-  const tEl=ovOpen?$('#ov h2'):null,sp=L&&L.secret?L.pupils.find(p=>p.id===L.secret):null;
+  const tEl=ovOpen?($('#ov h2')||$('#ov #hmsg')||$('#ov .frz')||$('#ov .ghead b')):null,sp=L&&L.secret?L.pupils.find(p=>p.id===L.secret):null;
   return{v:1,lesson:!!(L&&!L.done),group:g?g.name:'',phase:L?L.phase:null,stars:stars(),goal:+S.goalStars,loud:!!(L&&L.loud),ov:ovOpen,title:tEl?tEl.textContent.trim().slice(0,60):'',btns,lives:+S.lives,
+    game:curGame?curGame.name:'',
     pupils:L&&!L.done?L.pupils.map(p=>({id:p.id,s:p.sym,n:p.name,l:p.lives})):[],secret:sp&&!L.done?sp.sym+' '+sp.name:'',
     end:L&&L.endAt&&!L.done?fmtTime(L.endAt):'',left:L&&L.endAt&&!L.done?Math.max(0,Math.ceil((L.endAt-Date.now())/60000)):null,warn:!!(L&&L.warned&&!L.done),warnMin:+S.warnMin};
 }
@@ -618,6 +752,12 @@ const ACT={
  pair:()=>{togglePanel(false);openOv();pairScreen()},
  newcode:()=>{D.remoteCode=newCode();save();rtStop();pairScreen();toast('Nieuwe code: koppel je gsm opnieuw','info')},
  unpair:()=>{D.remoteCode=null;save();rtStop();closeOv();toast('Smartphone ontkoppeld','info')},
+ trygames:()=>{const g=grp();ensureCtx();micStop();A.sim=true;A.simVal=-62;$('#sim').value=-62;
+   L={gid:g.id,trial:true,charge:0,phase:'pauze',base:-60,pupils:[],secret:null,loud:false,noise:0,loudSince:0,goalHit:false,done:true,st:{ssOk:0,ssN:0,quiet:0,work:0}};
+   lvl=-100;openOv();gameMenu();$('#simctl').hidden=false},
+ game:b=>startGame(b.dataset.g),
+ g:b=>{curGame&&curGame.on(b.dataset.g,b)},
+ menu:()=>{gameMenu()},
  attend:()=>{const g=grp();absent=new Set();openOv();drawAttend(g)},
  chip:b=>{const id=b.dataset.id;absent.has(id)?absent.delete(id):absent.add(id);b.classList.toggle('off',absent.has(id));b.setAttribute('aria-pressed',!absent.has(id))},
  startmic:()=>startLesson(false),startsim:()=>startLesson(true),
@@ -658,7 +798,7 @@ function onInput(e){
   if(t.id==='micSel'){if(e.type==='change')switchMic(t.value);return}
   if(t.id==='endAtP'){if(e.type!=='change'||!L)return;L.endAt=parseTime(t.value);L.warned=!!(L.endAt&&Date.now()>=L.endAt-S.warnMin*60000);renderPanel();pushState(true);return}
   if(t.id==='endAt')return;
-  if(t.id==='sim'){A.simVal=+t.value;return}
+  if(t.id==='sim'||t.id==='sim2'){A.simVal=+t.value;return}
   const k=t.dataset.set;if(!k)return;
   S[k]=t.type==='checkbox'?t.checked:(isNaN(+t.value)?t.value:+t.value);save();
   if(k==='sens'||k==='goalStars')document.querySelectorAll('#v-'+k).forEach(o=>o.textContent=S[k]);

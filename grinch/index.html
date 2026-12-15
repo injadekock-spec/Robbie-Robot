@@ -287,7 +287,7 @@ h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0}
 .cijfers button{width:54px;height:54px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-family:var(--h);font-weight:700;font-size:22px}
 .cijfers button:hover{border-color:var(--gold)}
 .voorbeeldkaart{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.woordveld{font-family:var(--m);font-size:30px;letter-spacing:.2em;text-transform:uppercase;width:100%;max-width:360px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#071224;color:#fff}
+.woordveld{font-family:var(--m);font-size:30px;letter-spacing:.2em;width:100%;max-width:360px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#071224;color:#fff}
 .woordveld:focus{border-color:var(--gold);outline:none}
 .checklijst{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .checklijst li{display:flex;gap:10px;align-items:flex-start}
@@ -666,8 +666,8 @@ const HINTS = {
   'expert:s1:nieuw': ['Gebruik vier woorden die niets met jou of de Kerstman te maken hebben.', 'Zet er cijfers en leestekens tussen, bv. Banaan!Fiets7Wolk?Pan', 'Elke regel moet een groen vinkje krijgen.'],
   'junior:s2': ['Kijk bij elke mail naar het adres achter de naam. Echte mails van de Noordpool eindigen op @noordpool.kerst', 'Vraagt een mail om je wachtwoord, je bankkaart of om heel snel te klikken? Dan is het een Grinch-truc.', 'Een bijlage die eindigt op .exe is een programma. Open die nooit zomaar.'],
   'expert:s2': ['Kijk bij elke mail naar het adres achter de naam. Lees het letter per letter: één letter kan al verschillen.', 'Beweeg met je muis over een link zonder te klikken. Onderaan zie je waar die link écht naartoe gaat.', 'Een afzender kan er echt uitzien terwijl de link naar de Grinch gaat. Controleer dus altijd adres én link.'],
-  'junior:s3': ['Zoek overal: hoog en laag, aan kasten, ramen, deuren en onder tafels. Jullie zoeken de 6 GROENE kaartjes.', 'Zet de lampjes van elk kaartje om naar een getal. Leg de kaartjes dan van 1 tot 6.', 'Het woord heeft met de winter te maken en begint met SN…'],
-  'expert:s3': ['Jullie zoeken de 8 RODE kaartjes: hoog en laag, aan kasten, ramen, deuren en onder tafels.', 'Tel bij elk kaartje alle brandende lampjes, ook de ster. Is dat aantal oneven? Dan is dat kaartje vals: laat het weg.', 'Leg de echte kaartjes van klein naar groot. Het woord begint met KA…'],
+  'junior:s3': ['Zoek overal: hoog en laag, aan kasten, ramen, deuren en onder tafels. Jullie zoeken de 6 GROENE kaartjes.', 'Zet de lampjes van elk kaartje om naar een getal. Leg de kaartjes dan van 1 tot 6.', 'Zet de cijfers van de kaartjes in volgorde van 1 tot 6. De kluiscode begint met 47…'],
+  'expert:s3': ['Jullie zoeken de 8 RODE kaartjes: hoog en laag, aan kasten, ramen, deuren en onder tafels.', 'Tel bij elk kaartje alle brandende lampjes, ook de ster. Is dat aantal oneven? Dan is dat kaartje vals: laat het weg.', 'Leg de echte kaartjes van klein naar groot en lees de cijfers. De kluiscode begint met 81…'],
   'junior:s4': ['Druk op Start en kijk waar de slee botst. Welk pijltje was er net aan de beurt?', 'Het 5de pijltje is fout.', 'Het 5de pijltje moet naar beneden (↓) wijzen.'],
   'expert:s4': ['Druk op Start en kijk waar het misloopt. Een herhaalblok voert alles wat erin staat een paar keer uit.', 'Kijk naar het getal in het herhaalblok en zoek ook één pijltje dat de verkeerde kant op wijst. Daarna moet de code nog korter.', 'De oplossing: herhaal 3× [→ → ↓], dan ↓ ↓, dan herhaal 4× [←].'],
   'junior:finale': ['Typ het commando dat links bij de stap staat en druk op Enter.', 'Je wiscode zijn de 4 herstelcodes van systeem 1, 2, 3 en 4 na elkaar.', ''],
@@ -871,7 +871,7 @@ const OEF = {
   expert: [[1, 0, 1, 0], [0, 1, 1, 1], [1, 1, 0, 1]],
 };
 const PAR = [{ l: [1, 0, 1, 1], s: 1, echt: true }, { l: [0, 1, 1, 0], s: 1, echt: false }];
-const WOORD = { junior: 'SNEEUW', expert: 'KAARSJE' };
+const KLUIS = { junior: '472835', expert: '8153742' };
 const svgBol = (aan, kl = '#ff4459', w = '') => `<svg viewBox="0 0 58 76" aria-hidden="true"><rect x="21" y="2" width="16" height="14" rx="3" fill="#3b4766"/>${aan ? `<circle cx="29" cy="44" r="27" fill="${kl}" opacity=".25"/>` : ''}<path d="M29 14c14 0 22 12 22 26 0 16-10 32-22 32S7 56 7 40c0-14 8-26 22-26z" fill="${aan ? kl : '#2a3550'}" stroke="${aan ? '#fff' : '#4a5a80'}" stroke-width="2.5"/>${aan ? '<ellipse cx="21" cy="32" rx="5" ry="8" fill="#fff" opacity=".55"/>' : ''}${w ? `<text x="29" y="50" text-anchor="middle" font-size="18" font-weight="800" font-family="Chakra Petch,sans-serif" fill="${aan ? '#fff' : '#6c7ca3'}">${w}</text>` : ''}</svg>`;
 const BOLKL = ['#ff4459', '#ffd166', '#2ee59d', '#5cc8ff'];
 const svgSterBol = aan => `<svg viewBox="0 0 58 76" aria-hidden="true"><path d="M29 10l7 15 16 1.6-12 10.6 3.6 16L29 45l-14.6 8.2 3.6-16-12-10.6 16-1.6z" fill="${aan ? '#ffd166' : '#2a3550'}" stroke="${aan ? '#fff' : '#4a5a80'}" stroke-width="2.5"/></svg>`;
@@ -885,7 +885,7 @@ function vS3() {
   if (f === 'uitleg') {
     inhoud = `<div class="twee"><div class="kaart">
       <h3 style="font-size:24px;margin-bottom:8px">Wat is er gebeurd?</h3>
-      <p style="margin:0 0 10px">Het virus heeft de cadeaulijst in stukjes geknipt: <b>datapakketjes</b>. Zo reist informatie ook écht over het internet: in kleine pakketjes met een <b>volgnummer</b>, zodat de computer ze weer in de juiste volgorde kan zetten.</p>
+      <p style="margin:0 0 10px">De cadeaulijst zit veilig in de <b>cadeaukluis</b>, maar het virus heeft de kluiscode in stukjes geknipt: <b>datapakketjes</b>. Zo reist informatie ook écht over het internet: in kleine pakketjes met een <b>volgnummer</b>, zodat de computer ze weer in de juiste volgorde kan zetten.</p>
       <p style="margin:0 0 10px">De Grinch heeft de pakketjes <b>verstopt in het lokaal</b>. Het volgnummer staat erop in de geheime <b>lampjescode</b> van de computers.</p>
       <p style="margin:0 0 16px">Jullie zoeken de <b style="color:${e ? 'var(--red)' : 'var(--green)'}">${e ? '8 RODE' : '6 GROENE'} kaartjes</b>. Eerst leren jullie de lampjescode lezen.</p>
       <button class="btn" data-a="s3fase" data-v="training">Leer de lampjescode</button></div>
@@ -920,18 +920,18 @@ function vS3() {
       <h3 style="font-size:24px;margin-bottom:8px">Op zoek in het lokaal!</h3>
       <ul class="checklijst">
         <li><b>1</b><span>Zoek alle <b style="color:${e ? 'var(--red)' : 'var(--green)'}">${e ? '8 RODE' : '6 GROENE'}</b> pakketjes in het lokaal. Laat ze hangen voor de andere teams!</span></li>
-        <li><b>2</b><span>Zet bij elk pakketje de lampjes om naar een getal. Noteer getal en letter op jullie werkbon.</span></li>
+        <li><b>2</b><span>Zet bij elk pakketje de lampjes om naar een getal. Noteer het getal en het cijfer van het kaartje op jullie werkbon.</span></li>
         ${e ? '<li><b>3</b><span>Controleer elk pakketje met de controlester. Eén pakketje is vals: dat laten jullie weg.</span></li>' : ''}
-        <li><b>${e ? 4 : 3}</b><span>Zet de letters in volgorde van ${e ? 'klein naar groot' : '1 tot 6'}. Welk woord krijgen jullie?</span></li>
+        <li><b>${e ? 4 : 3}</b><span>Zet de cijfers in volgorde van ${e ? 'klein naar groot' : '1 tot 6'}. Dat is de code van de cadeaukluis!</span></li>
       </ul>
-      <form id="woordform" autocomplete="off" style="margin-top:16px"><label class="label" for="woord">Het geheime woord</label><br>
-        <input class="woordveld" id="woord" spellcheck="false" maxlength="12" placeholder="${e ? '·······' : '······'}">
-        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Controleer</button><button type="button" class="btn stil" data-a="s3fase" data-v="training">Lampjescode herhalen</button></div>
+      <form id="woordform" autocomplete="off" style="margin-top:16px"><label class="label" for="woord">🔒 Code van de cadeaukluis</label><br>
+        <input class="woordveld" id="woord" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="${e ? 7 : 6}" placeholder="${e ? '·······' : '······'}">
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Open de kluis</button><button type="button" class="btn stil" data-a="s3fase" data-v="training">Lampjescode herhalen</button></div>
         <div id="woordmelding"></div></form></div>
       <div class="kaart" style="text-align:center"><div class="label">Spiekbrief: de lampjescode</div>${snoer(w.map(() => 1))}<div class="som" style="font-size:18px">${w.join(' · ')}</div>${voorbeeldKaartje(e)}</div></div>`;
   }
   return hud() + `<main class="scherm"><div class="wrap">${kop(2)}
-    <div class="missie">${svgVirus()}<p><b>Missie:</b> zoek de verstopte pakketjes in het lokaal, ontcijfer hun volgnummers en zet de cadeaulijst weer in elkaar.</p></div>${inhoud}</div></main>`;
+    <div class="missie">${svgVirus()}<p><b>Missie:</b> zoek de verstopte pakketjes in het lokaal, ontcijfer hun volgnummers en open de cadeaukluis.</p></div>${inhoud}</div></main>`;
 }
 function voorbeeldKaartje(e) {
   const bits = e ? [1, 0, 0, 1] : [1, 0, 1], kl = e ? '#c81d3a' : '#1f8a5a';
@@ -942,8 +942,8 @@ function voorbeeldKaartje(e) {
     <path d="M24 66h172" stroke="#2f6a3d" stroke-width="3"/>
     ${bits.map((b, i) => { const n = bits.length, x = 110 + (i - (n - 1) / 2) * 40; return `<circle cx="${x}" cy="78" r="13" fill="${b ? BOLKL[i % 4] : '#d5dbe8'}" stroke="${b ? '#fff' : '#aab4c8'}" stroke-width="2"/><rect x="${x - 5}" y="60" width="10" height="7" fill="#3b4766"/>`; }).join('')}
     ${e ? '<path d="M190 66l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#d5dbe8" stroke="#aab4c8" stroke-width="1.5"/>' : ''}
-    <text x="110" y="180" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="78" fill="#1b2335">?</text>
-    <text x="110" y="212" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" fill="#56627f">een letter van de cadeaulijst</text></svg>`;
+    <text x="110" y="180" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="78" fill="#1b2335">#</text>
+    <text x="110" y="212" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" fill="#56627f">een cijfer van de kluiscode</text></svg>`;
 }
 
 /* ================= SYSTEEM 4: SLEE-GPS ================= */
@@ -1327,17 +1327,18 @@ document.addEventListener('submit', e => {
     else { klank.fout(); mel.innerHTML = '<div class="melding fout" style="color:#8a1428;background:#ffe8eb">Die code klopt niet. Zoek de gsm van de Kerstman in het lokaal.</div>'; schud(f); }
   }
   if (f.id === 'woordform') {
-    const w = (document.getElementById('woord').value || '').toUpperCase().replace(/[^A-Z]/g, '');
+    const w = (document.getElementById('woord').value || '').replace(/\D/g, '');
     const mel = document.getElementById('woordmelding');
-    if (w === WOORD[lvl()]) { klank.goed(); systeemKlaar(2); }
-    else if (isExp() && w === 'KAARTSJE') { klank.fout(); mel.innerHTML = '<div class="melding fout">Bijna! Maar er zit nog een vals pakketje tussen. Controleer elk kaartje met de controlester.</div>'; schud(f); }
-    else { klank.fout(); mel.innerHTML = `<div class="melding fout">Dat is niet het juiste woord. Hebben jullie alle ${isExp() ? 'rode' : 'groene'} kaartjes en staan ze in de goede volgorde?</div>`; schud(f); }
+    if (w === KLUIS[lvl()]) { klank.goed(); systeemKlaar(2); }
+    else if (isExp() && w === '81530742') { klank.fout(); mel.innerHTML = '<div class="melding fout">Bijna! Maar er zit nog een vals pakketje tussen. Controleer elk kaartje met de controlester.</div>'; schud(f); }
+    else { klank.fout(); mel.innerHTML = `<div class="melding fout">De kluis blijft dicht. Hebben jullie alle ${isExp() ? 'rode' : 'groene'} kaartjes en staan de cijfers in de goede volgorde?</div>`; schud(f); }
   }
   if (f.id === 'termform') { const i = document.getElementById('termin'); const v = i.value; i.value = ''; commando(v); }
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'spelcode') { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); e.target.value = v; const was = keuze.spel.length === 4; keuze.spel = v; if ((v.length === 4) !== was) { render(); const s = document.getElementById('spelcode'); if (s) { s.focus(); s.setSelectionRange(4, 4); } } }
   if (e.target.id === 'nieuwww') { updateWw(); bewaar(); }
+  if (e.target.id === 'woord') e.target.value = e.target.value.replace(/\D/g, '');
   if (e.target.id === 'facode') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
 });
 /* links in mails: tonen waar ze naartoe gaan */

@@ -129,6 +129,11 @@ h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0}
 .kamerkop{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .kamerkop h2{font-size:clamp(28px,3.4vw,40px)}
 .kamerkop p{margin:4px 0 0;color:var(--mute)}
+.route{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-family:var(--h);font-weight:700;font-size:17px}
+.route span{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:var(--panel);border:2px solid var(--line);color:var(--mute)}
+.route span.nu{border-color:var(--gold);color:var(--ink);box-shadow:0 0 0 3px rgba(255,209,102,.18)}
+.route span.klaar{border-color:var(--green);color:var(--green)}
+.route i{font-style:normal;color:var(--mute);font-size:22px}
 .systemen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .sys{position:relative;text-align:left;border-radius:22px;padding:18px 18px 18px 132px;min-height:150px;background:linear-gradient(135deg,#2a0f1b,#16162c);border:2px solid #5c1d2d;overflow:hidden;transition:transform .15s}
 .sys:hover{transform:translateY(-3px)}
@@ -530,7 +535,7 @@ function hud() {
   return `<header class="hud"><div class="wrap">
     <div class="teamtag"><i style="background:${KLEUREN[t.kl]}">${t.spelers === 2 ? svgTwee() : svgEen()}</i><div>${esc(teamNaam(t))}<small>${isExp() ? 'Expert-hacker · uitdagend' : 'Junior-IT\'er · gewoon'}</small></div></div>
     <div class="vul"></div>
-    <div class="virusmeter" title="Hoeveel van het systeem is nog besmet">${svgVirus()}<div><div class="label">grinch.exe</div><div class="balk"><b style="width:${virusPct()}%"></b></div></div></div>
+    <div class="virusmeter" title="Hoeveel van het systeem is nog besmet">${svgVirus()}<div><div class="label">virus</div><div class="balk"><b style="width:${virusPct()}%"></b></div></div></div>
     <div class="chip ster" title="Sterren">${svgSter()}<b>${S.sterren}</b></div>
     <div class="chip mono" id="klok">${tijd()}</div>
     <button class="geluid" data-a="geluid" aria-label="Geluid aan of uit">${svgGeluid(geluidAan)}</button>
@@ -551,7 +556,7 @@ const BOOT = [
   ['> controle cadeaulijst ......... ', '', 'FOUT', 'f'],
   ['> controle slee-gps ............ ', '', 'FOUT', 'f'],
   ['', ''],
-  ['⚠ VIRUS GEVONDEN: grinch.exe', 'w2'],
+  ['⚠ VIRUS GEVONDEN · naam onbekend · goed verstopt', 'w2'],
   ['⚠ Kerstmis loopt gevaar. Bel de Kerst-IT-dienst!', 'w2'],
 ];
 function vIntro() {
@@ -626,7 +631,7 @@ function vAanmelden() {
 function vKamer() {
   const alles = S.klaar.every(Boolean), aantal = S.klaar.reduce((a, b) => a + b, 0);
   return hud() + `<main class="kamer"><div class="wrap">
-    <div class="kamerkop"><div><h2>Controlekamer Noordpool</h2><p>${alles ? 'Alle systemen zijn hersteld. Wis nu het virus!' : `Herstel de 4 systemen in de volgorde die jullie willen. Nog ${4 - aantal} te gaan.`}</p></div></div>
+    <div class="kamerkop"><div><h2>Controlekamer Noordpool</h2><div class="route"><span class="${alles ? 'klaar' : 'nu'}">${alles ? '✓' : '1'} Herstel de 4 systemen · ${aantal}/4</span><i>→</i><span class="${alles ? 'nu' : ''}">2 Wis het virus met de 4 herstelcodes</span></div></div></div>
     <div class="systemen">
       ${SYS.map((s, i) => `<button class="sys ${S.klaar[i] ? 'ok' : ''}" data-a="open" data-v="${i}">
         <span class="nr">Systeem ${i + 1}</span>
@@ -638,7 +643,7 @@ function vKamer() {
     </div>
     <button class="finaleknop ${alles ? 'open' : ''}" data-a="finale" ${alles ? '' : 'aria-disabled="true"'}>
       ${svgTerm()}
-      <div><h3>${alles ? 'Wis grinch.exe' : 'Wis grinch.exe (vergrendeld)'}</h3><p>${alles ? 'Open de terminal en verwijder het virus voor altijd.' : 'Gaat open als alle 4 systemen hersteld zijn.'}</p></div>
+      <div><h3>${alles ? 'Wis het virus' : 'Wis het virus (vergrendeld)'}</h3><p>${alles ? 'Open de terminal en verwijder het virus voor altijd.' : 'Gaat open als alle 4 systemen hersteld zijn.'}</p></div>
       <div class="slots" aria-hidden="true">${S.klaar.map((k, i) => `<span>${k ? (isExp() && !S.gezien[i] ? '✓' : S.frag[i]) : ''}</span>`).join('')}</div>
     </button>
   </div></main>`;
@@ -651,7 +656,11 @@ function toonHerstel(i) {
     <p>Het virus is uit de ${SYS[i].naam.toLowerCase()} verdreven. Jullie herstelcode is:</p>
     <div class="groot">${S.frag[i]}</div>
     <div class="bon">${svgWerkbon()}<span>Schrijf dit cijfer op jullie <b>werkbon</b> bij <b>systeem ${i + 1}</b>. Jullie hebben het nodig om het virus te wissen.</span></div>
-    <div class="knoppen"><button class="btn" data-a="sluitNaarKamer">Genoteerd! Terug naar de controlekamer</button></div>
+    ${S.klaar.every(Boolean)
+      ? `<div class="bon" style="border:2px solid var(--virus)">${svgVirus()}<span><b>Alle 4 systemen zijn hersteld!</b> Maar het virus zit nog in de computer. Laatste stap: zoek het virus met een scan en wis het met jullie 4 herstelcodes.</span></div>
+         <div class="knoppen"><button class="btn rood" data-a="sluitNaarFinale">Genoteerd! Nu het virus wissen</button></div>`
+      : `<p style="margin:6px 0 0">Nog ${4 - S.klaar.reduce((a, b) => a + b, 0)} systeem${4 - S.klaar.reduce((a, b) => a + b, 0) === 1 ? '' : 'en'} te herstellen. Daarna wissen jullie het virus.</p>
+         <div class="knoppen"><button class="btn" data-a="sluitNaarKamer">Genoteerd! Terug naar de controlekamer</button></div>`}
   </div>`);
 }
 function systeemKlaar(i) { S.klaar[i] = 1; bewaar(); toonHerstel(i); }
@@ -666,12 +675,12 @@ const HINTS = {
   'expert:s1:nieuw': ['Gebruik vier woorden die niets met jou of de Kerstman te maken hebben.', 'Zet er cijfers en leestekens tussen, bv. Banaan!Fiets7Wolk?Pan', 'Elke regel moet een groen vinkje krijgen.'],
   'junior:s2': ['Kijk bij elke mail naar het adres achter de naam. Echte mails van de Noordpool eindigen op @noordpool.kerst', 'Vraagt een mail om je wachtwoord, je bankkaart of om heel snel te klikken? Dan is het een Grinch-truc.', 'Een bijlage die eindigt op .exe is een programma. Open die nooit zomaar.'],
   'expert:s2': ['Kijk bij elke mail naar het adres achter de naam. Lees het letter per letter: één letter kan al verschillen.', 'Beweeg met je muis over een link zonder te klikken. Onderaan zie je waar die link écht naartoe gaat.', 'Een afzender kan er echt uitzien terwijl de link naar de Grinch gaat. Controleer dus altijd adres én link.'],
-  'junior:s3': ['Zoek overal: hoog en laag, aan kasten, ramen, deuren en onder tafels. Jullie zoeken de 6 GROENE kaartjes.', 'Zet de lampjes van elk kaartje om naar een getal. Leg de kaartjes dan van 1 tot 6.', 'Zet de cijfers van de kaartjes in volgorde van 1 tot 6. De kluiscode begint met 47…'],
-  'expert:s3': ['Jullie zoeken de 8 RODE kaartjes: hoog en laag, aan kasten, ramen, deuren en onder tafels.', 'Tel bij elk kaartje alle brandende lampjes, ook de ster. Is dat aantal oneven? Dan is dat kaartje vals: laat het weg.', 'Leg de echte kaartjes van klein naar groot en lees de cijfers. De kluiscode begint met 81…'],
+  'junior:s3': ['Zoek overal: hoog en laag, aan kasten, ramen, deuren en onder tafels. Jullie zoeken de 6 GROENE kaartjes.', 'Zet de lampjes van elk kaartje om naar een getal. Leg de kaartjes dan van 1 tot 6.', 'Leg de kaartjes van 1 tot 6 en lees de letters. De kluiscode begint met HZ…'],
+  'expert:s3': ['Jullie zoeken de 8 RODE kaartjes: hoog en laag, aan kasten, ramen, deuren en onder tafels.', 'Tel bij elk kaartje alle brandende lampjes, ook de ster. Is dat aantal oneven? Dan is dat kaartje vals: laat het weg.', 'Leg de echte kaartjes van klein naar groot en lees de letters. De kluiscode begint met PF…'],
   'junior:s4': ['Druk op Start en kijk waar de slee botst. Welk pijltje was er net aan de beurt?', 'Het 5de pijltje is fout.', 'Het 5de pijltje moet naar beneden (↓) wijzen.'],
   'expert:s4': ['Druk op Start en kijk waar het misloopt. Een herhaalblok voert alles wat erin staat een paar keer uit.', 'Kijk naar het getal in het herhaalblok en zoek ook één pijltje dat de verkeerde kant op wijst. Daarna moet de code nog korter.', 'De oplossing: herhaal 3× [→ → ↓], dan ↓ ↓, dan herhaal 4× [←].'],
   'junior:finale': ['Typ het commando dat links bij de stap staat en druk op Enter.', 'Je wiscode zijn de 4 herstelcodes van systeem 1, 2, 3 en 4 na elkaar.', ''],
-  'expert:finale': ['Zoek de Handleiding van de IT-dienst in het lokaal.', 'Volgorde: scan, dan quarantaine grinch.exe met je wiscode erachter, dan wis grinch.exe', ''],
+  'expert:finale': ['Zoek de Handleiding van de IT-dienst in het lokaal.', 'Eerst scan. Dan quarantaine + de naam van het virus + je wiscode. Dan wis + de naam van het virus.', 'Lees de naam in de scan letter per letter: het virus heet gr1nchy.exe (met het cijfer 1).'],
 };
 function hintSleutel() {
   const s = S.scherm, l = lvl();
@@ -871,7 +880,7 @@ const OEF = {
   expert: [[1, 0, 1, 0], [0, 1, 1, 1], [1, 1, 0, 1]],
 };
 const PAR = [{ l: [1, 0, 1, 1], s: 1, echt: true }, { l: [0, 1, 1, 0], s: 1, echt: false }];
-const KLUIS = { junior: '472835', expert: '8153742' };
+const KLUIS = { junior: 'HZKTBR', expert: 'PFXMDWG' };
 const svgBol = (aan, kl = '#ff4459', w = '') => `<svg viewBox="0 0 58 76" aria-hidden="true"><rect x="21" y="2" width="16" height="14" rx="3" fill="#3b4766"/>${aan ? `<circle cx="29" cy="44" r="27" fill="${kl}" opacity=".25"/>` : ''}<path d="M29 14c14 0 22 12 22 26 0 16-10 32-22 32S7 56 7 40c0-14 8-26 22-26z" fill="${aan ? kl : '#2a3550'}" stroke="${aan ? '#fff' : '#4a5a80'}" stroke-width="2.5"/>${aan ? '<ellipse cx="21" cy="32" rx="5" ry="8" fill="#fff" opacity=".55"/>' : ''}${w ? `<text x="29" y="50" text-anchor="middle" font-size="18" font-weight="800" font-family="Chakra Petch,sans-serif" fill="${aan ? '#fff' : '#6c7ca3'}">${w}</text>` : ''}</svg>`;
 const BOLKL = ['#ff4459', '#ffd166', '#2ee59d', '#5cc8ff'];
 const svgSterBol = aan => `<svg viewBox="0 0 58 76" aria-hidden="true"><path d="M29 10l7 15 16 1.6-12 10.6 3.6 16L29 45l-14.6 8.2 3.6-16-12-10.6 16-1.6z" fill="${aan ? '#ffd166' : '#2a3550'}" stroke="${aan ? '#fff' : '#4a5a80'}" stroke-width="2.5"/></svg>`;
@@ -920,12 +929,12 @@ function vS3() {
       <h3 style="font-size:24px;margin-bottom:8px">Op zoek in het lokaal!</h3>
       <ul class="checklijst">
         <li><b>1</b><span>Zoek alle <b style="color:${e ? 'var(--red)' : 'var(--green)'}">${e ? '8 RODE' : '6 GROENE'}</b> pakketjes in het lokaal. Laat ze hangen voor de andere teams!</span></li>
-        <li><b>2</b><span>Zet bij elk pakketje de lampjes om naar een getal. Noteer het getal en het cijfer van het kaartje op jullie werkbon.</span></li>
+        <li><b>2</b><span>Zet bij elk pakketje de lampjes om naar een getal. Noteer het getal en de letter van het kaartje op jullie werkbon.</span></li>
         ${e ? '<li><b>3</b><span>Controleer elk pakketje met de controlester. Eén pakketje is vals: dat laten jullie weg.</span></li>' : ''}
-        <li><b>${e ? 4 : 3}</b><span>Zet de cijfers in volgorde van ${e ? 'klein naar groot' : '1 tot 6'}. Dat is de code van de cadeaukluis!</span></li>
+        <li><b>${e ? 4 : 3}</b><span>Zet de letters in de volgorde van de getallen (${e ? 'van klein naar groot' : 'van 1 tot 6'}). Die lettercode opent de cadeaukluis! Let op: het is geen echt woord.</span></li>
       </ul>
       <form id="woordform" autocomplete="off" style="margin-top:16px"><label class="label" for="woord">🔒 Code van de cadeaukluis</label><br>
-        <input class="woordveld" id="woord" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="${e ? 7 : 6}" placeholder="${e ? '·······' : '······'}">
+        <input class="woordveld" id="woord" autocomplete="off" style="text-transform:uppercase" spellcheck="false" maxlength="${e ? 7 : 6}" placeholder="${e ? '·······' : '······'}">
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Open de kluis</button><button type="button" class="btn stil" data-a="s3fase" data-v="training">Lampjescode herhalen</button></div>
         <div id="woordmelding"></div></form></div>
       <div class="kaart" style="text-align:center"><div class="label">Spiekbrief: de lampjescode</div>${snoer(w.map(() => 1))}<div class="som" style="font-size:18px">${w.join(' · ')}</div>${voorbeeldKaartje(e)}</div></div>`;
@@ -942,8 +951,8 @@ function voorbeeldKaartje(e) {
     <path d="M24 66h172" stroke="#2f6a3d" stroke-width="3"/>
     ${bits.map((b, i) => { const n = bits.length, x = 110 + (i - (n - 1) / 2) * 40; return `<circle cx="${x}" cy="78" r="13" fill="${b ? BOLKL[i % 4] : '#d5dbe8'}" stroke="${b ? '#fff' : '#aab4c8'}" stroke-width="2"/><rect x="${x - 5}" y="60" width="10" height="7" fill="#3b4766"/>`; }).join('')}
     ${e ? '<path d="M190 66l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#d5dbe8" stroke="#aab4c8" stroke-width="1.5"/>' : ''}
-    <text x="110" y="180" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="78" fill="#1b2335">#</text>
-    <text x="110" y="212" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" fill="#56627f">een cijfer van de kluiscode</text></svg>`;
+    <text x="110" y="180" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="78" fill="#1b2335">?</text>
+    <text x="110" y="212" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" fill="#56627f">een letter van de kluiscode</text></svg>`;
 }
 
 /* ================= SYSTEEM 4: SLEE-GPS ================= */
@@ -1080,10 +1089,10 @@ function vanRef(ref) { const p = prog(); const d = ref.split('-').map(Number); r
 function gpsWijzig() { S.s4.prog = prog(); bewaar(); if (!gpsLoopt) { clearTimeout(gpsTimer); render(); } }
 
 /* ================= FINALE ================= */
-function finLog() { if (!S.fin.log) S.fin.log = [['d', 'Kerst-IT-terminal v1.0 · verbonden met de Noordpool'], ['r', '⚠ grinch.exe is nog actief op dit systeem'], ['', isExp() ? 'Typ een commando. (Gebruik de handleiding van de IT-dienst!)' : 'Typ het commando dat rechts staat en druk op Enter.']]; return S.fin.log; }
+function finLog() { if (!S.fin.log) S.fin.log = [['d', 'Kerst-IT-terminal v1.0 · verbonden met de Noordpool'], ['r', '⚠ Er zit nog een verstopt virus op dit systeem'], ['', isExp() ? 'Typ een commando. (Gebruik de handleiding van de IT-dienst!)' : 'Typ het commando dat rechts staat en druk op Enter.']]; return S.fin.log; }
 function vFinale() {
   const t = S.fin.t, e = isExp();
-  const stappen = e ? [] : [['scan', 'Zoek het virus', t >= 1], ['wis grinch.exe', 'Probeer het virus te wissen', t >= 2], ['????', 'Typ de wiscode: de 4 herstelcodes na elkaar', false]];
+  const stappen = e ? [] : [['scan', 'Zoek het virus', t >= 1], ['wis + de naam van het virus', 'Wis het virus. Lees in de scan goed hoe het heet!', t >= 2], ['????', 'Typ de wiscode: de 4 herstelcodes na elkaar', false]];
   const huidig = stappen.findIndex(s => !s[2]);
   const gids = e
     ? `<div class="gids"><div class="stapje nu"><b>!</b><div><strong style="font-family:var(--h)">De Grinch heeft de hulp uitgeschakeld!</strong><p style="margin:6px 0 0">Zoek de <strong>Handleiding van de IT-dienst</strong> in het lokaal. Daarin staat hoe je een virus verwijdert.</p></div></div>
@@ -1091,7 +1100,7 @@ function vFinale() {
     : `<div class="gids">${stappen.map((s, i) => `<div class="stapje ${s[2] ? 'klaar' : i === huidig ? 'nu' : ''}"><b>${s[2] ? '✓' : i + 1}</b><div>${s[1]}${s[0] !== '????' ? `<br>Typ: <code>${s[0]}</code>` : '<br>Bv. herstelcodes 1, 2, 3, 4 → typ <code>1234</code>'}</div></div>`).join('')}
       <div class="stapje"><b>🔑</b><div>Jullie herstelcodes staan op de werkbon.</div></div></div>`;
   return hud() + `<main class="scherm"><div class="wrap">
-    <div class="schermkop"><button class="terug" data-a="kamer">${svgTerug()} Controlekamer</button><h2>${svgTerm()} Wis grinch.exe</h2><div class="vul"></div>${e ? `<button class="hintknop" data-a="hint">${svgLamp()} Hint <small>(−1 ★)</small></button>` : ''}</div>
+    <div class="schermkop"><button class="terug" data-a="kamer">${svgTerug()} Controlekamer</button><h2>${svgTerm()} Wis het virus</h2><div class="vul"></div>${e ? `<button class="hintknop" data-a="hint">${svgLamp()} Hint <small>(−1 ★)</small></button>` : ''}</div>
     <div class="finale"><div class="term"><div class="termbalk"><i></i><i></i><i></i>&nbsp; it-dienst@noordpool: ~</div>
       <div class="termuit" id="termuit" aria-live="polite">${finLog().map(([c, t]) => `<div class="${c}">${esc(t)}</div>`).join('')}</div>
       <form class="termin" id="termform" autocomplete="off"><span>it-dienst@noordpool:~$</span><input id="termin" spellcheck="false" autocapitalize="off" aria-label="Commando"></form></div>
@@ -1109,6 +1118,11 @@ function termSchrijf(regels, cb) {
   volgende();
 }
 const wiscode = () => S.frag.join('');
+const VIRUS = 'gr1nchy.exe';
+function bestandFout(naam) {
+  if (['kerstlijst.dat', 'slee-gps.sys', 'rendieren.db', 'kerstnet.app', 'grinch-weetjes.txt'].includes(naam)) return `"${naam}" is geen virus! Kijk in de scan welk bestand VIRUS is.`;
+  return `"${naam}" bestaat niet. Lees de naam van het virus in de scan letter per letter.`;
+}
 let termBezig = false;
 function commando(invoer) {
   const ruw = invoer.trim(); if (!ruw || termBezig) return;
@@ -1121,39 +1135,39 @@ function commando(invoer) {
   if (c === 'hoho' || c === 'ho ho ho') return zeg([['y', '🎅 Ho ho ho! Doe verder, IT\'ers. Ik reken op jullie!']]);
   if (c === 'grinch') return zeg([['g', '😈 Hihihi! Mij krijgen jullie nooit weg!']]);
   if (c === 'kerstman') return zeg([['y', '🎅 Ik zit duimen te draaien… of eerder: te duimen!']]);
-  if (c === 'ls' || c === 'lijst') return zeg([['d', 'kerstlijst.dat   slee-gps.sys   rendieren.db   kerstnet.app'], ...(t >= 1 ? [['g', 'verborgen/grinch.exe  ⚠']] : [])]);
+  if (c === 'ls' || c === 'lijst') return zeg([['d', 'kerstlijst.dat   slee-gps.sys   rendieren.db   kerstnet.app'], ...(t >= 1 ? [['d', 'grinch-weetjes.txt'], ['g', 'verborgen/' + VIRUS + '  ⚠']] : [])]);
   if (c === 'scan') {
     return zeg([['d', 'Systeem wordt gescand…', 400], ['', '[███░░░░░░░] 30%', 300], ['', '[██████░░░░] 60%', 300], ['', '[██████████] 100%', 300],
-      ['d', '✔ kerstlijst.dat      veilig'], ['d', '✔ slee-gps.sys        veilig'], ['d', '✔ rendieren.db        veilig'], ['g', '⚠ grinch.exe          VIRUS!  (map: verborgen)', 300],
-      ['y', e ? 'Virus gevonden. Wat nu? Kijk in de handleiding.' : 'Virus gevonden! Volgende stap: typ  wis grinch.exe']], () => { if (S.fin.t < 1) { S.fin.t = 1; bewaar(); if (!e) render(); } });
+      ['d', '✔ kerstlijst.dat      veilig'], ['d', '✔ slee-gps.sys        veilig'], ['d', '✔ rendieren.db        veilig'], ['d', '✔ grinch-weetjes.txt  veilig'], ['g', '⚠ ' + VIRUS + '         VIRUS!  (map: verborgen)', 300],
+      ['y', e ? 'Virus gevonden. Wat nu? Kijk in de handleiding.' : 'Virus gevonden! Volgende stap: typ wis en de naam van het virus.']], () => { if (S.fin.t < 1) { S.fin.t = 1; bewaar(); if (!e) render(); } });
   }
   const m = c.match(/^quarantaine\s+(\S+)(?:\s+(\S+))?$/);
   if (e && c.startsWith('quarantaine')) {
     if (!m) return zeg([['r', 'Gebruik: quarantaine [bestandsnaam] [wiscode]  (zie handleiding)']]);
     if (t < 1) return zeg([['r', `Bestand "${m[1]}" niet gevonden. Scan eerst het systeem.`]]);
-    if (m[1] !== 'grinch.exe') return zeg([['r', `"${m[1]}" is geen virus. Welk bestand vond de scan?`]]);
-    if (!m[2]) return zeg([['r', 'De wiscode ontbreekt. Gebruik: quarantaine grinch.exe [wiscode]']]);
+    if (m[1] !== VIRUS) return zeg([['r', bestandFout(m[1])]]);
+    if (!m[2]) return zeg([['r', 'De wiscode ontbreekt. Gebruik: quarantaine [naam van het virus] [wiscode]']]);
     if (m[2] !== wiscode()) { klank.fout(); return zeg([['r', '⛔ Foute wiscode! De wiscode = de herstelcodes van systeem 1, 2, 3 en 4 na elkaar.']]); }
-    return zeg([['d', 'grinch.exe wordt opgesloten…', 500], ['g', '🔒 grinch.exe zit in quarantaine. Het virus kan niets meer doen.'], ['y', 'Nu kan het virus gewist worden.']], () => { S.fin.t = 2; bewaar(); });
+    return zeg([['d', VIRUS + ' wordt opgesloten…', 500], ['g', '🔒 ' + VIRUS + ' zit in quarantaine. Het virus kan niets meer doen.'], ['y', 'Nu kan het virus gewist worden.']], () => { S.fin.t = 2; bewaar(); });
   }
-  if (c === 'wis grinch.exe' || c === 'wis verborgen/grinch.exe') {
+  if (c === 'wis ' + VIRUS || c === 'wis verborgen/' + VIRUS) {
     if (t < 1) return zeg([['r', 'Bestand niet gevonden. Scan eerst het systeem.']]);
     if (e) {
       if (t < 2) { klank.fout(); return zeg([['r', '⛔ Een actief virus kan je niet wissen! Zet het eerst in quarantaine (zie handleiding).']]); }
-      return zeg([['g', 'grinch.exe wordt gewist…', 400]], overwinning);
+      return zeg([['g', VIRUS + ' wordt gewist…', 400]], overwinning);
     }
-    return zeg([['r', '⛔ TOEGANG GEWEIGERD. grinch.exe is beveiligd met een wiscode.', 300], ['y', 'Typ de wiscode: de 4 herstelcodes van systeem 1, 2, 3 en 4 na elkaar.']], () => { if (S.fin.t < 2) { S.fin.t = 2; bewaar(); render(); } });
+    return zeg([['r', '⛔ TOEGANG GEWEIGERD. ' + VIRUS + ' is beveiligd met een wiscode.', 300], ['y', 'Typ de wiscode: de 4 herstelcodes van systeem 1, 2, 3 en 4 na elkaar.']], () => { if (S.fin.t < 2) { S.fin.t = 2; bewaar(); render(); } });
   }
-  if (c.startsWith('wis ')) return zeg([['r', `"${ruw.slice(4)}" kan je niet wissen. Welk bestand vond de scan?`]]);
+  if (c.startsWith('wis ')) return zeg([['r', t < 1 ? 'Welk bestand? Scan eerst het systeem.' : bestandFout(c.slice(4).trim())]]);
   if (!e && t >= 2 && /^\d+$/.test(c)) {
-    if (c === wiscode()) return zeg([['g', '✔ Wiscode juist! grinch.exe wordt gewist…', 400]], overwinning);
+    if (c === wiscode()) return zeg([['g', '✔ Wiscode juist! ' + VIRUS + ' wordt gewist…', 400]], overwinning);
     klank.fout(); return zeg([['r', '⛔ Foute wiscode. Kijk op jullie werkbon: systeem 1, 2, 3 en 4 na elkaar.']]);
   }
   zeg([['r', `Onbekend commando: ${ruw}`]]);
 }
 function overwinning() {
   S.eind = Date.now(); bewaar(); planSync();
-  laag.innerHTML = `<div class="wisscherm"><div><div class="weg">${svgVirus()}</div><div class="wisbalk"><b></b></div><p class="mono" style="color:var(--virus)">grinch.exe wordt gewist…</p></div></div>`;
+  laag.innerHTML = `<div class="wisscherm"><div><div class="weg">${svgVirus()}</div><div class="wisbalk"><b></b></div><p class="mono" style="color:var(--virus)">${VIRUS} wordt gewist…</p></div></div>`;
   [300, 600, 900, 1200, 1500, 1800].forEach((w, i) => setTimeout(() => toon(400 - i * 40, .15, 'sawtooth', .04), w));
   setTimeout(() => {
     laag.innerHTML = `<div class="wisscherm"><div class="pop"><div style="width:120px;margin:0 auto">${svgTerm()}</div><h2>KERSTMIS IS GERED!</h2><p style="font-size:20px">Het virus is weg. Alle systemen werken weer.</p></div></div>`;
@@ -1170,7 +1184,7 @@ function vEinde() {
     <h2>Certificaat</h2>
     <p>Hierbij verklaren wij dat</p>
     <div class="tn">${esc(teamNaam(S.team))}</div>
-    <p>het gevaarlijke virus <b>grinch.exe</b> heeft verwijderd, de Kerstman weer heeft laten inloggen, de valse mails heeft ontmaskerd, de cadeaulijst heeft teruggevonden en de slee-gps heeft gerepareerd. Dankzij jullie is <b>Kerstmis 2026 gered</b>!</p>
+    <p>het gevaarlijke virus <b>${VIRUS}</b> van de Grinch heeft verwijderd, de Kerstman weer heeft laten inloggen, de valse mails heeft ontmaskerd, de cadeaulijst heeft teruggevonden en de slee-gps heeft gerepareerd. Dankzij jullie is <b>Kerstmis 2026 gered</b>!</p>
     <div class="certstats"><div><b>${isExp() ? 'Expert' : 'Junior'}</b><span>niveau</span></div><div><b>${tijd()}</b><span>tijd</span></div><div><b class="sterren">${'★'.repeat(Math.min(st, 10))}<span style="color:#d5dbe8">${'★'.repeat(10 - Math.min(st, 10))}</span></b><span>${st} van de 10 sterren</span></div></div>
     <div class="handtekening"><svg class="zegel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#c81d3a"/><circle cx="50" cy="50" r="38" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="4 4"/><path d="M50 22l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd166"/><text x="50" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif">ECHT</text></svg>
       <div><div class="sig">De Kerstman</div><div style="font-size:14px;color:#56627f">Hoofd van de Noordpool</div></div></div>
@@ -1239,6 +1253,7 @@ const ACT = {
   nogHint() { toonHints(true); },
   sluit() { sluitModal(); },
   sluitNaarKamer() { sluitModal(); naar('kamer'); },
+  sluitNaarFinale() { sluitModal(); naar('finale'); },
   toonCode(b) { const i = +b.dataset.v; S.gezien[i] = 1; sterAf(1); sluitModal(); render(); },
   herinnering() { S.s1.herinnering = 1; bewaar(); render(); },
   kbToggle() { S.s1.kbOpen = !S.s1.kbOpen; bewaar(); render(); },
@@ -1327,18 +1342,18 @@ document.addEventListener('submit', e => {
     else { klank.fout(); mel.innerHTML = '<div class="melding fout" style="color:#8a1428;background:#ffe8eb">Die code klopt niet. Zoek de gsm van de Kerstman in het lokaal.</div>'; schud(f); }
   }
   if (f.id === 'woordform') {
-    const w = (document.getElementById('woord').value || '').replace(/\D/g, '');
+    const w = (document.getElementById('woord').value || '').toUpperCase().replace(/[^A-Z]/g, '');
     const mel = document.getElementById('woordmelding');
     if (w === KLUIS[lvl()]) { klank.goed(); systeemKlaar(2); }
-    else if (isExp() && w === '81530742') { klank.fout(); mel.innerHTML = '<div class="melding fout">Bijna! Maar er zit nog een vals pakketje tussen. Controleer elk kaartje met de controlester.</div>'; schud(f); }
-    else { klank.fout(); mel.innerHTML = `<div class="melding fout">De kluis blijft dicht. Hebben jullie alle ${isExp() ? 'rode' : 'groene'} kaartjes en staan de cijfers in de goede volgorde?</div>`; schud(f); }
+    else if (isExp() && w === 'PFXMSDWG') { klank.fout(); mel.innerHTML = '<div class="melding fout">Bijna! Maar er zit nog een vals pakketje tussen. Controleer elk kaartje met de controlester.</div>'; schud(f); }
+    else { klank.fout(); mel.innerHTML = `<div class="melding fout">De kluis blijft dicht. Hebben jullie alle ${isExp() ? 'rode' : 'groene'} kaartjes en staan de letters in de volgorde van de lampjesgetallen?</div>`; schud(f); }
   }
   if (f.id === 'termform') { const i = document.getElementById('termin'); const v = i.value; i.value = ''; commando(v); }
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'spelcode') { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); e.target.value = v; const was = keuze.spel.length === 4; keuze.spel = v; if ((v.length === 4) !== was) { render(); const s = document.getElementById('spelcode'); if (s) { s.focus(); s.setSelectionRange(4, 4); } } }
   if (e.target.id === 'nieuwww') { updateWw(); bewaar(); }
-  if (e.target.id === 'woord') e.target.value = e.target.value.replace(/\D/g, '');
+  if (e.target.id === 'woord') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '');
   if (e.target.id === 'facode') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
 });
 /* links in mails: tonen waar ze naartoe gaan */

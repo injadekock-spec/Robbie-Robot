@@ -206,7 +206,7 @@ async function haal() {
 function rangen() {
   const uit = {};
   ['junior', 'expert'].forEach(n => {
-    teams.filter(t => t.niveau === n && t.gegevens?.f).sort((a, b) => (a.gegevens.t || 0) - (b.gegevens.t || 0) || (b.gegevens.st || 0) - (a.gegevens.st || 0)).forEach((t, i) => { uit[t.id] = i + 1; });
+    teams.filter(t => t.niveau === n && t.gegevens?.f).sort((a, b) => (Number(b.gegevens.st) || 0) - (Number(a.gegevens.st) || 0) || (a.gegevens.t || 0) - (b.gegevens.t || 0)).forEach((t, i) => { uit[t.id] = i + 1; });
   });
   return uit;
 }

@@ -517,6 +517,31 @@ body{background-color:var(--nacht);background-image:linear-gradient(#ffffff08 1p
 .rooster.vijf thead th small{max-width:40px;font-size:9.5px}
 .rooster.vijf tbody th{font-size:13px}
 .knoppen{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+/* papieren dossiers */
+.papmaand{background:var(--manila);color:var(--inkt);border-radius:16px;padding:20px;margin-top:18px}
+.pmkop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.pmkop small{font:14px var(--tik);color:var(--inkt2)}
+.pmkop h3{font:clamp(24px,3vw,32px)/1.05 var(--tik)}
+.pmkop .chip{background:var(--inkt);color:var(--manila);border:0}
+.pmniv{display:flex;align-items:center;gap:10px;margin:18px 0 8px;flex-wrap:wrap}
+.pmniv small{color:var(--inkt2);font-size:14px}
+.bonusok{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--rood2)}
+.pmitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pmitem{background:#fffaf0;border-radius:12px;padding:12px;display:grid;gap:8px;align-content:start}
+.pmitem.ok{outline:2px solid var(--rood2)}
+.pmnaam{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pmnaam b{font-size:16px}.pmnaam small{color:var(--inkt2)}
+.pmform{display:flex;gap:8px}
+.pmform .invoer{min-height:44px;font:20px/1 var(--tik);letter-spacing:3px;text-transform:uppercase;padding:8px 10px}
+.pmok{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--rood2)}
+.pmok svg{width:22px;height:22px}
+.pmwacht{display:inline-flex;align-items:center;gap:6px;color:var(--inkt2);font-size:14px}
+.pmmeld{font-size:13.5px;color:var(--rood2);font-weight:600;min-height:0;margin:0}
+.pmmeld:empty{display:none}
+.pmform .invoer{flex:1;min-width:0;width:auto}
+.pmform .knop{flex:none;padding:6px 14px}
+.pmform .invoer::placeholder{letter-spacing:1px;font-size:15px;text-transform:none}
 </style>
 </head>
 <body>
@@ -568,6 +593,7 @@ body{background-color:var(--nacht);background-image:linear-gradient(#ffffff08 1p
 <symbol id="m-kamer" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="4" cy="4" r="1.6"/><circle cx="12" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="4" cy="20" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="20" cy="20" r="1.6"/></g><path d="M4 4h8v8H4zM12 12h8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 <symbol id="m-quarto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="7" height="12" rx="1"/><circle cx="17" cy="16" r="4.5"/><path d="M3 13h7"/></g><circle cx="17" cy="16" r="1.8" fill="currentColor"/></symbol>
 <symbol id="m-hex" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><path d="M12 8l3.5 2v4L12 16l-3.5-2v-4z"/></g></symbol>
+<symbol id="m-papier" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h9l4 4V21.5H5z"/><path d="M14 2.5v4h4M8 11h7M8 14.5h5"/><path d="M14.5 21l5.5-5.5 2 2-5.5 5.5h-2z"/></g></symbol>
 <symbol id="m-trofee" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h8V9a4 4 0 0 1-8 0z"/><path d="M8 5.5H5a3 3 0 0 0 3 4.5M16 5.5h3a3 3 0 0 1-3 4.5M12 13v4M9 21h6v-4H9z"/></g></symbol>
 <symbol id="v-hamer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6-4 3 3-6 4z"/><path d="M10 6.5l9.5 9.5a1.6 1.6 0 0 1-2.3 2.3L7.7 8.8"/></g></symbol>
 <symbol id="v-schaar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M8.2 15L16 3M15.8 15L8 3"/></g></symbol>
@@ -1632,6 +1658,12 @@ const SETS = {
   vuurtoren: { titel: 'Het licht van de vuurtoren', locatie: 'Vuurtoren Kaap Noord', intro: 'De grote lens van de vuurtoren is gestolen. Schepen varen nu in het donker.', v: ['kijker', 'zaklamp', 'touw', 'kompas', 'hengel'], p: ['toren', 'strand', 'haven', 'schuur', 'keuken'], slot: '{D} verstopte de lens, {p}, met {v}. Maar zo’n grote lens verstop je niet in je broekzak.' },
 };
 
+// settings voor de papieren maanddossiers
+Object.assign(SETS, {
+  sneeuwbol: { titel: 'De verdwenen sneeuwbol', locatie: 'Winterwonderland op de Grote Markt', intro: 'Op de winterkermis is de reuzensneeuwbol met de gouden schaatser verdwenen. Hij stond al 50 jaar in de etalage.', v: ['handsch', 'zaklamp', 'touw', 'rugzak', 'fluitje'], p: ['ijsbaan', 'kantine', 'winkel', 'podium', 'veld'], slot: '{D} smokkelde de sneeuwbol weg, {p}, met {v}. Maar wie een sneeuwbol schudt, laat overal glitters achter.' },
+  skihotel: { titel: 'Diefstal in het skihotel', locatie: 'Hotel Witte Piste', intro: 'Tijdens een sneeuwstorm verdween de gouden ski van de wereldkampioene uit het skihotel. Niemand kon naar buiten.', v: ['ladder', 'handsch', 'kompas', 'kaars', 'sleutels', 'koevoet'], p: ['keuken', 'zolder', 'kelder', 'lift', 'balzaal'], slot: '{D} verstopte de gouden ski, {p}, met {v}. Maar een ski van twee meter verstop je niet zomaar.' },
+});
+
 const Dossier = (() => {
   const vw = id => VOORW[id], pl = id => PLAATS[id];
   const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -1748,6 +1780,26 @@ const DOSSIERS = (typeof DATA !== 'undefined' && DATA.dossiers ? DATA.dossiers :
 
 if (typeof module !== 'undefined') module.exports = { CAST, VOORW, PLAATS, SETS, Dossier, LENGTE };
 
+// Codes van de papieren maanddossiers: normaliseren en hashen (geen echte beveiliging, wel geen leesbare antwoorden in de app)
+function papNorm(s) {
+  return String(s).toUpperCase().replace(/[ÀÁÂÄ]/g, 'A').replace(/[ÈÉÊË]/g, 'E').replace(/[ÌÍÎÏ]/g, 'I').replace(/[ÒÓÔÖ]/g, 'O').replace(/[ÙÚÛÜ]/g, 'U')
+    .replace(/[^A-Z0-9]/g, '').replace(/^(EEN|DE|HET)(?=[A-Z]{3})/, '');
+}
+function papHash(s) {
+  s = 'operatie-denkwerk|' + s;
+  let h1 = 0x811c9dc5, h2 = 0x2f6b9e31;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+    h2 = Math.imul(h2 ^ c, 2246822519) >>> 0; h2 = ((h2 << 13) | (h2 >>> 19)) >>> 0;
+  }
+  return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+}
+if (typeof module !== 'undefined') module.exports = { papHash, papNorm };
+
+/* Gegenereerd door gen/papier.js: papieren maanddossiers (alleen hashes van de codes) */
+const PAPIER = [{"id":"2027-01","titel":"Maanddossier januari","thema":"Operatie IJskoud","items":[{"id":"dA","naam":"Detectivedossier","niv":"agent","xp":60,"soort":"cijfers","len":3,"h":["642bd8c18cde9b81"]},{"id":"dE","naam":"Detectivedossier","niv":"elite","xp":120,"soort":"cijfers","len":3,"h":["bda74e5c3b3b8380"]},{"id":"bA","naam":"Binaire code","niv":"agent","xp":40,"soort":"cijfers","len":3,"h":["5c88397df1b87949"]},{"id":"bE","naam":"Binaire code","niv":"elite","xp":80,"soort":"cijfers","len":3,"h":["dd24389fee381f46"]},{"id":"kA","naam":"Kluiskraker","niv":"agent","xp":40,"soort":"cijfers","len":4,"h":["03f3d974038cdc68"]},{"id":"kE","naam":"Kluiskraker","niv":"elite","xp":80,"soort":"cijfers","len":5,"h":["f5aa9962b8fdd253"]},{"id":"sA","naam":"Sudoku","niv":"agent","xp":40,"soort":"cijfers","len":4,"h":["60ea60c2b581edb8"]},{"id":"sE","naam":"Sudoku","niv":"elite","xp":80,"soort":"cijfers","len":4,"h":["4b3589c0a0542aa9"]},{"id":"pA","naam":"Geheim beeld","niv":"agent","xp":40,"soort":"woord","len":9,"h":["a3996e10a1396fb1","3c0aa0af1f4026db"]},{"id":"pE","naam":"Geheim beeld","niv":"elite","xp":80,"soort":"woord","len":4,"h":["a5e8ecaed0e877a6","fd265d58a7f901b8"]},{"id":"gA","naam":"Bruggen bouwen","niv":"agent","xp":40,"soort":"woord","len":8,"h":["e7528ebdffb60682"]},{"id":"gE","naam":"Bruggen bouwen","niv":"elite","xp":80,"soort":"woord","len":9,"h":["72f0a705004c22bd"]}]}];
+
 {
 // ===== Portretten (SVG, getekend in code) =====
 const Portret = (() => {
@@ -1835,8 +1887,8 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   weg(k) { try { localStorage.removeItem(k); } catch (e) {} },
 };
-const LEEG = () => ({ xp: 0, xpd: {}, d: {}, p: {}, du: {}, wk: {}, tijd: {}, sessie: null, niv: null });
-function vul(x) { const d = Object.assign(LEEG(), x || {}); ['xpd', 'd', 'p', 'du', 'wk', 'tijd'].forEach(k => { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; }); return d; }
+const LEEG = () => ({ xp: 0, xpd: {}, d: {}, p: {}, du: {}, pp: {}, wk: {}, tijd: {}, sessie: null, niv: null });
+function vul(x) { const d = Object.assign(LEEG(), x || {}); ['xpd', 'd', 'p', 'du', 'pp', 'wk', 'tijd'].forEach(k => { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; }); return d; }
 let profiel = LS.get('ab-profiel', null);
 const sleutelId = () => (profiel && profiel.modus === 'klas' ? profiel.leerling.id : 'lokaal');
 const dataSleutel = () => 'ab-data-' + sleutelId(), instSleutel = () => 'ab-inst-' + sleutelId();
@@ -1846,14 +1898,14 @@ let inst = profiel ? LS.get(instSleutel(), {}) : {};
 /* ---------- XP en samenvoegen ---------- */
 function telXp(x = data) {
   let s = 0;
-  for (const g of ['d', 'p', 'du']) for (const v of Object.values(x[g])) s += +v.xp || 0;
+  for (const g of ['d', 'p', 'du', 'pp']) for (const v of Object.values(x[g])) s += +v.xp || 0;
   for (const v of Object.values(x.wk)) s += +v || 0;
   return s;
 }
 function samen(a, b) {
   a = vul(a); b = vul(b); const x = vul(null);
   const beste = (u, v) => !u ? v : !v ? u : (u.ok && !v.ok) ? u : (v.ok && !u.ok) ? v : ((u.st || 0) >= (v.st || 0) ? u : v);
-  for (const g of ['d', 'p']) for (const k of new Set([...Object.keys(a[g]), ...Object.keys(b[g])])) x[g][k] = beste(a[g][k], b[g][k]);
+  for (const g of ['d', 'p', 'pp']) for (const k of new Set([...Object.keys(a[g]), ...Object.keys(b[g])])) x[g][k] = beste(a[g][k], b[g][k]);
   for (const k of new Set([...Object.keys(a.du), ...Object.keys(b.du)])) {
     const u = a.du[k] || {}, v = b.du[k] || {}; const r = { xp: Math.max(+u.xp || 0, +v.xp || 0) };
     for (const s of ['k1', 'k2', 'k3', 'k4']) if (u[s] || v[s]) r[s] = 1;
@@ -2211,6 +2263,13 @@ function tegel(m, duel) {
     <span class="ic">${ico('m-' + m.id)}</span><b>${esc(m.naam)}</b><span>${esc(m.sub)}</span>
     <span class="voortgang"><i style="width:${Math.round((100 * n) / totaal)}%"></i></span></button>`;
 }
+function papierTegel() {
+  const m = papMaanden()[0]; if (!m) return '';
+  const n = papTel(m);
+  return `<button class="tegel" data-m="papier"><span class="tag ${n ? 'ok' : ''}">${n}/${m.items.length}</span>
+    <span class="ic">${ico('m-papier')}</span><b>Papieren dossiers</b><span>${esc(m.titel)}: codes invoeren</span>
+    <span class="voortgang"><i style="width:${Math.round((100 * n) / m.items.length)}%"></i></span></button>`;
+}
 function polaroid(id) { return `<div class="pol"><div class="ft">${Portret.teken(id)}</div><span>${esc(CAST[id].naam.split(' ').pop())}</span></div>`; }
 function toonHQ() {
   const niv = niveau();
@@ -2246,6 +2305,7 @@ function toonHQ() {
     </aside>
   </div>
   <section class="sectie"><h2>Missies <small>Logische puzzels, telkens moeilijker</small></h2><div class="tegels">${MISSIES.map(m => tegel(m)).join('')}</div></section>
+  <section class="sectie"><h2>Op papier <small>Werk zonder scherm en voer daarna je codes in</small></h2><div class="tegels">${papierTegel()}</div></section>
   <section class="sectie"><h2>Duels <small>Leer de truc en versla NEXUS</small></h2><div class="tegels">${DUELS.map(m => tegel(m, 1)).join('')}</div></section>
   </div>`;
   bindKop();
@@ -2254,6 +2314,7 @@ function toonHQ() {
   document.getElementById('week').onclick = () => (w.soort === 'dossier' ? ga(speelDossier, (w.niv === 'elite' ? 'e' : 'a') + w.nr) : ga(speelPuzzel, w.soort, w.niv, w.nr - 1));
   app.querySelectorAll('.tegel').forEach(b => b.onclick = () => {
     const m = b.dataset.m;
+    if (m === 'papier') return ga(toonPapier);
     if (b.dataset.duel) ga(toonDuel, m); else if (m === 'dossier') ga(toonDossiers); else ga(toonLevels, m);
   });
   laadKlassement();
@@ -3157,6 +3218,67 @@ const SPELEN = {
   },
 };
 
+// ===== Papieren maanddossiers: codes invoeren =====
+const PAP_BONUS = { agent: 75, elite: 150 };
+const papKey = (m, i) => `${m}/${i}`;
+const papOk = (m, i) => !!(data.pp[papKey(m, i)] || {}).ok;
+function papTel(m) { return m.items.filter(it => papOk(m.id, it.id)).length; }
+function papMaanden() {
+  // huidige en vorige maanden eerst, toekomstige niet tonen
+  const nu = new Date().toISOString().slice(0, 7);
+  const zicht = PAPIER.filter(m => m.id <= nu);
+  return (zicht.length ? zicht : PAPIER.slice(0, 1)).slice().reverse();
+}
+function toonPapier() {
+  const maanden = papMaanden();
+  const fouten = LS.get('ab-pf-' + sleutelId(), {});
+  app.innerHTML = `<div class="wrap">${kop('Hoofdkwartier')}
+    <section class="sectie" style="margin-top:14px"><h2>${ico('m-papier', 'ih')} Papieren dossiers <small>Opdrachten op papier, codes hier invoeren</small></h2>
+    <div class="regelbox"><b>Zo werkt het</b><ul><li>Je juf of meester geeft je het maanddossier op papier.</li><li>Los een opdracht op en zoek onderaan de geheime code.</li><li>Typ de code hieronder bij de juiste opdracht. Een juiste code levert XP op.</li><li>Na 3 foute codes voor dezelfde opdracht moet je 10 minuten wachten.</li></ul></div>
+    ${maanden.map(m => `<article class="papmaand">
+      <div class="pmkop"><div><small>${esc(m.thema)}</small><h3>${esc(m.titel)}</h3></div><span class="chip">${papTel(m)}/${m.items.length} codes</span></div>
+      ${['agent', 'elite'].map(nv => `<div class="pmniv"><span class="niv ${nv}">${nv === 'elite' ? 'Elite' : 'Agent'}</span>
+        ${papOk(m.id, 'bonus' + nv) ? `<span class="bonusok">${ico('iSter')} ${nv === 'elite' ? 'Elite-veldagent' : 'Veldagent'}: +${PAP_BONUS[nv]} XP</span>` : `<small>Alle 6 codes: +${PAP_BONUS[nv]} XP bonus</small>`}</div>
+        <div class="pmitems">${m.items.filter(it => it.niv === nv).map(it => {
+          const k = papKey(m.id, it.id), f = fouten[k] || {}, wacht = f.tot && f.tot > Date.now();
+          return `<div class="pmitem ${papOk(m.id, it.id) ? 'ok' : ''}" data-k="${k}">
+            <div class="pmnaam"><b>${esc(it.naam)}</b><small>${it.xp} XP</small></div>
+            ${papOk(m.id, it.id) ? `<span class="pmok">${ico('iV')} Gekraakt</span>` : wacht ? `<span class="pmwacht">${ico('iKlok')} Probeer opnieuw om ${new Date(f.tot).toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' })}</span>` :
+              `<form class="pmform" data-m="${esc(m.id)}" data-i="${esc(it.id)}"><input class="invoer pmcode" maxlength="${Math.max(it.len + 4, 6)}" ${it.soort === 'cijfers' ? 'inputmode="numeric"' : 'autocapitalize="characters"'} placeholder="${it.soort === 'cijfers' ? 'cijfers' : 'woord'}" aria-label="Code voor ${esc(it.naam)} ${nv}" autocomplete="off"><button class="knop klein rood">Controleer</button></form>`}
+            <p class="pmmeld" aria-live="polite"></p></div>`;
+        }).join('')}</div>`).join('')}
+    </article>`).join('')}
+    </section></div>`;
+  bindKop(() => ga(toonHQ));
+  app.querySelectorAll('.pmform').forEach(f => f.onsubmit = e => {
+    e.preventDefault();
+    const m = PAPIER.find(x => x.id === f.dataset.m), it = m.items.find(x => x.id === f.dataset.i), k = papKey(m.id, it.id);
+    const invoer = f.querySelector('input').value, meld = f.parentElement.querySelector('.pmmeld');
+    const norm = papNorm(invoer);
+    if (!norm) { meld.textContent = 'Typ eerst je code.'; return; }
+    if (it.soort === 'cijfers' && !/^\d+$/.test(norm)) { meld.textContent = 'Deze code bestaat alleen uit cijfers.'; return; }
+    const fl = LS.get('ab-pf-' + sleutelId(), {}); const r = fl[k] || { fout: 0 };
+    if (r.tot && r.tot > Date.now()) return toonPapier();
+    if (it.h.includes(papHash(`${m.id}/${it.id}/${norm}`))) {
+      delete fl[k]; LS.set('ab-pf-' + sleutelId(), fl);
+      const winst = beloon('pp', k, { xp: it.xp, st: 0 });
+      let bonus = 0;
+      if (m.items.filter(x => x.niv === it.niv).every(x => papOk(m.id, x.id)) && !papOk(m.id, 'bonus' + it.niv)) bonus = beloon('pp', papKey(m.id, 'bonus' + it.niv), { xp: PAP_BONUS[it.niv], st: 0 });
+      Geluid.stempel(); setTimeout(Geluid.goed, 300);
+      venster(`<div class="groot-stempel">Gekraakt</div><h2>${esc(it.naam)} (${it.niv === 'elite' ? 'Elite' : 'Agent'})</h2>
+        <div class="beloning"><b>+${winst} XP</b>${bonus ? `<b>+${bonus} XP bonus</b>` : ''}</div>
+        ${bonus ? `<p>Alle ${it.niv === 'elite' ? 'Elite' : 'Agent'}-codes van ${esc(m.titel.replace('Maanddossier ', ''))} gekraakt. Je bent ${it.niv === 'elite' ? 'Elite-veldagent' : 'Veldagent'} van de maand!</p>` : ''}
+        <div class="knoppen"><button class="knop inkt" id="pv">Verder</button></div>`, v => { v.querySelector('#pv').onclick = () => { sluit(); toonPapier(); }; });
+    } else {
+      r.fout = (r.fout || 0) + 1; Geluid.fout();
+      if (r.fout >= 3) { r.tot = Date.now() + 10 * 60000; r.fout = 0; fl[k] = r; LS.set('ab-pf-' + sleutelId(), fl); return toonPapier(); }
+      fl[k] = r; LS.set('ab-pf-' + sleutelId(), fl);
+      meld.textContent = `Die code klopt niet. Kijk je oplossing nog eens na. Nog ${3 - r.fout} ${3 - r.fout === 1 ? 'poging' : 'pogingen'}, daarna 10 minuten wachten.`;
+      f.classList.remove('schud'); void f.offsetWidth; f.classList.add('schud');
+    }
+  });
+}
+
 // ===== Lerarenpaneel =====
 const tokGet = () => { try { return sessionStorage.getItem('ab-tok'); } catch (e) { return null; } };
 const tokZet = t => { try { t ? sessionStorage.setItem('ab-tok', t) : sessionStorage.removeItem('ab-tok'); } catch (e) {} };
@@ -3216,9 +3338,10 @@ async function laadKlas(code, tok) {
   const w = instWaarden((lijst.find(l => l.heeft_code) || lijst[0]).instellingen || {});
   const rij = l => {
     const g = vul(l.gegevens), dA = Object.keys(g.d).filter(k => k[0] === 'a' && g.d[k].ok).length, dE = Object.keys(g.d).filter(k => k[0] === 'e' && g.d[k].ok).length;
+    const pap = Object.keys(g.pp).filter(k => !/\/bonus/.test(k) && g.pp[k].ok).length;
     const mis = Object.values(g.p).filter(x => x.ok).length, du = Object.values(g.du).reduce((s, v) => s + ['k1', 'k2', 'k3', 'k4'].filter(x => v[x]).length, 0);
     return `<tr data-id="${esc(l.id)}"><td><b>${esc(l.naam)}</b>${l.agentnaam ? `<br><small>${esc(l.agentnaam)}</small>` : ''}</td>
-      <td>${l.heeft_code ? 'ja' : '<span class="zacht">nog niet gestart</span>'}</td><td>${telXp(g)}</td><td>${weekXp(g)}</td><td>${dA}/12</td><td>${dE}/12</td><td>${mis}/192</td><td>${du}/40</td><td>${somDagen(g.tijd, 7)} min</td>
+      <td>${l.heeft_code ? 'ja' : '<span class="zacht">nog niet gestart</span>'}</td><td>${telXp(g)}</td><td>${weekXp(g)}</td><td>${dA}/12</td><td>${dE}/12</td><td>${mis}/192</td><td>${pap}</td><td>${du}/40</td><td>${somDagen(g.tijd, 7)} min</td>
       <td><button class="knop klein" data-d="${esc(l.id)}">Details</button></td></tr>`;
   };
   ov.innerHTML = `<section class="jufblok"><h3>Instellingen voor de hele groep</h3>
@@ -3231,8 +3354,10 @@ async function laadKlas(code, tok) {
       <p class="vb">De waarschuwing komt telkens 5 minuten voor het einde. Leerlingen kunnen zelf altijd wisselen tussen Agent en Elite; het startniveau is enkel de eerste keuze.</p>
       <div class="knoppen links"><button class="knop rood" id="bewaarAlles">Bewaar voor de hele groep</button><button class="knop" id="resetAlles">Nieuwe speelbeurt voor iedereen</button></div>
       <p class="melding" id="jm" aria-live="polite"></p></section>
+    <section class="jufblok"><h3>Papieren maanddossiers</h3><p class="vb">Print het bundeltje voor je leerlingen. De oplossingen kreeg je apart.</p>
+      <div class="knoppen links">${PAPIER.map(m => `<a class="knop" href="papier/Operatie-Denkwerk-${esc(m.id)}.pdf" target="_blank" rel="noopener">${esc(m.titel)} (PDF)</a>`).join('')}</div></section>
     <section class="jufblok"><h3>Overzicht <small>${lijst.length} leerlingen</small></h3>
-      <div class="scroll"><table class="jtab"><thead><tr><th>Leerling</th><th>Gestart</th><th>XP</th><th>XP week</th><th>Dossiers Agent</th><th>Dossiers Elite</th><th>Missies</th><th>Duelstappen</th><th>Tijd 7 dagen</th><th></th></tr></thead>
+      <div class="scroll"><table class="jtab"><thead><tr><th>Leerling</th><th>Gestart</th><th>XP</th><th>XP week</th><th>Dossiers Agent</th><th>Dossiers Elite</th><th>Missies</th><th>Op papier</th><th>Duelstappen</th><th>Tijd 7 dagen</th><th></th></tr></thead>
       <tbody>${lijst.map(rij).join('')}</tbody></table></div></section>`;
   const jm = t => { ov.querySelector('#jm').textContent = t; };
   ov.querySelector('#bewaarAlles').onclick = async () => {
@@ -3250,6 +3375,7 @@ function jufDetail(l, code, tok) {
   venster(`<h2>${esc(l.naam)}</h2><p>${l.agentnaam ? `Agentnaam: <b>${esc(l.agentnaam)}</b>. ` : ''}${telXp(g)} XP, waarvan ${weekXp(g)} deze week. ${somDagen(g.tijd, 7)} minuten gespeeld in de laatste 7 dagen.</p>
     <div class="scroll"><table class="jtab klein"><thead><tr><th>Missie</th><th>Agent</th><th>Elite</th></tr></thead><tbody>
     ${MISSIES.map(m => `<tr><td>${esc(m.naam)}</td><td>${lijn(m.id, 'agent')}/12</td><td>${lijn(m.id, 'elite')}/12</td></tr>`).join('')}
+    ${PAPIER.map(m => `<tr><td>${esc(m.titel)} (papier)</td>${['agent', 'elite'].map(n => `<td>${m.items.filter(it => it.niv === n && (g.pp[m.id + '/' + it.id] || {}).ok).length}/6</td>`).join('')}</tr>`).join('')}
     ${DUELS.map(m => `<tr><td>${esc(m.naam)} (duel)</td>${['agent', 'elite'].map(n => `<td>${['k1', 'k2', 'k3', 'k4'].filter(x => (g.du[m.id + '/' + n] || {})[x]).length}/4</td>`).join('')}</tr>`).join('')}
     </tbody></table></div>
     <h3 style="margin-top:14px">Instellingen voor deze leerling</h3>

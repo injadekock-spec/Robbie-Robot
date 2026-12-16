@@ -107,8 +107,26 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .bar span{font-weight:600;font-size:18px}
 #frame{flex:1;width:100%;border:0;background:#fff}
 </style>
+<style>
+/* computerbeurt (optioneel: ?beurt=15) */
+#beurtMeter{display:flex;gap:4px;align-items:center;margin-left:auto}
+#beurtMeter i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.18);display:block;transition:background .6s}
+#beurtMeter i.on{background:#fff;box-shadow:0 0 8px #fff}
+#beurtHint{font-weight:600;color:var(--gold)}
+#beurtOv{position:fixed;inset:0;z-index:20;background:rgba(8,40,28,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;text-align:center;padding:24px}
+#beurtOv h2{margin:0;font-size:clamp(30px,5vw,48px)}
+#beurtOv p{margin:0;font-size:clamp(20px,2.6vw,26px)}
+#beurtOv svg{width:150px;height:150px}
+#beurtOv button{background:var(--gold);color:#173b2f;border:0;border-radius:16px;padding:14px 28px;font-weight:700;font-size:22px;cursor:pointer;box-shadow:0 5px 0 #a87a12}
+</style>
+<div id="beurtOv" hidden>
+ <svg viewBox="0 0 120 110" aria-hidden="true"><rect x="10" y="26" width="100" height="70" rx="8" fill="#fff8e1" stroke="#173b2f" stroke-width="3"/><path d="M12 30 L60 66 L108 30" stroke="#173b2f" stroke-width="3" fill="none"/><circle cx="60" cy="66" r="11" fill="#d62839" stroke="#173b2f" stroke-width="2"/><polygon points="96,4 100,14 111,14 102,20 106,31 96,24 86,31 90,20 81,14 92,14" fill="#f2b632" stroke="#173b2f" stroke-width="2"/></svg>
+ <h2>Je computerbeurt zit erop!</h2>
+ <p>Knap gewerkt, elfje. Ga nu naar de elfentafel.</p>
+ <button id="beurtNext">Volgende elfje ▸</button>
+</div>
 <section id="playbox" hidden>
- <div class="bar"><button id="back">◂ Kies een ander spel</button><span id="appName"></span></div>
+ <div class="bar"><button id="back">◂ Kies een ander spel</button><span id="appName"></span><span id="beurtHint"></span><span id="beurtMeter" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
  <iframe id="frame" title="Spel"></iframe>
 </section>
 
@@ -131,8 +149,30 @@ $('#flakes').innerHTML=Array.from({length:24},(_,i)=>`<span class="fl" style="le
  let h='';T.forEach((row,y)=>[...row].forEach((c,x)=>{h+=`<rect x="${100+x*13}" y="${20+y*13}" width="12" height="12" rx="2" fill="${C[c]}" stroke="#cfe3ee"/>`}));
 
  $('#pixpic').innerHTML=h}
+
+/* optioneel: ?spel=lichtjesfabriek,cadeaumachine toont alleen die spellen */
+{const m=location.search.match(/[?&]spel=([a-z,]+)/);if(m){const keep=m[1].split(',');
+ document.querySelectorAll('.card').forEach(c=>{if(!keep.includes(c.dataset.app))c.remove()});
+ if(keep.length<=2)$('.cards').style.cssText='grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px'}}
+/* optioneel: ?beurt=15 geeft elk kind één computerbeurt van zoveel minuten (voor gedeelde chromebooks) */
+const BEURT=(location.search.match(/[?&]beurt=(\d+)/)||[])[1]*1||0;
+const BK='kerstwerkplaats-beurt-einde';
+let beurtEnd=0,warned=false;
+try{beurtEnd=+localStorage.getItem(BK)||0}catch(e){}
+function chime(f){try{const A=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());
+ [0,.3].forEach((t,i)=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f[i];g.gain.setValueAtTime(.18,A.currentTime+t);
+ g.gain.exponentialRampToValueAtTime(.001,A.currentTime+t+1.2);o.connect(g);g.connect(A.destination);o.start(A.currentTime+t);o.stop(A.currentTime+t+1.3)})}catch(e){}}
+function beurtStart(){if(!BEURT||beurtEnd)return;beurtEnd=Date.now()+BEURT*60000;warned=false;try{localStorage.setItem(BK,beurtEnd)}catch(e){}beurtTick()}
+function beurtTick(){if(!BEURT||!beurtEnd)return;const left=beurtEnd-Date.now(),done=1-left/(BEURT*60000);
+ $('#beurtMeter').hidden=false;[...$('#beurtMeter').children].forEach((x,i)=>x.classList.toggle('on',done>=(i+1)/5-.0001));
+ if(left<=60000&&left>0&&!warned){warned=true;$('#beurtHint').textContent='Bijna klaar: maak je niveau af';chime([660,880])}
+ if(left<=0){$('#beurtOv').hidden=false;$('#frame').src='about:blank';$('#frame').dataset.app='';chime([880,660])}}
+$('#beurtNext').addEventListener('click',()=>{
+ ['lichtjesfabriek-v1','cadeaumachine-v1','lichtjesfabriek-l3-v1','cadeaumachine-l3-v1','robbie-kerstrit-v1',BK].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+ beurtEnd=0;warned=false;$('#beurtHint').textContent='';$('#beurtMeter').hidden=true;$('#beurtOv').hidden=true;home()});
+if(BEURT){setInterval(beurtTick,5000);beurtTick()}
 let current='';
-function open(id){const a=APPS[id];if(!a)return;current=id;$('#appName').textContent=a.name;
+function open(id){const a=APPS[id];if(!a)return;current=id;beurtStart();if(BEURT&&beurtEnd&&beurtEnd<=Date.now())return;$('#appName').textContent=a.name;
  if($('#frame').dataset.app!==id){$('#frame').src=a.url;$('#frame').dataset.app=id}
  $('#home').hidden=true;$('#playbox').hidden=false;location.hash=id;setTimeout(()=>{try{$('#frame').focus()}catch(e){}},300)}
 function home(){$('#playbox').hidden=true;$('#home').hidden=false;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}

@@ -111,7 +111,7 @@ Zelfde Supabase-project, klassen, klascodes en leerkrachtaccount als de andere a
 - Zonder klascode kan je ook "Oefenen op dit toestel": de voortgang blijft dan op dat toestel en er is geen klassement.
 - Lerarenpaneel (*Voor de leerkracht*): tijdsslot per speelbeurt (10, 15, 20, 30 of 45 minuten, of geen tijdsslot) met een waarschuwing 5 minuten voor het einde, pauze erna, startniveau, klassement aan of uit, een nieuwe speelbeurt toelaten, en per leerling XP, dossiers, missies, duels en speeltijd.
 - Alle puzzels zijn vooraf gegenereerd en gecontroleerd op precies één oplossing (`gen/` in de bronmap).
-- **Papieren maanddossiers**: per maand een bundel van 8 pagina's A4 (detectivedossiers, binaire code, kluiskraker, sudoku, geheime beelden, bruggen; telkens Agent en Elite). Elke opdracht levert een code op die leerlingen invoeren bij *Papieren dossiers* voor XP. De PDF staat in [`agentschap/papier/`](agentschap/papier/) en is ook te openen vanuit het lerarenpaneel. Het oplossingenblad staat bewust niet online.
+- **Papieren maanddossiers**: per maand een Agent-bundel en een Elite-bundel op A4 (detectivedossier, binaire code, kluiskraker, sudoku, rekenkooien, geheim beeld en bruggen bouwen). Elke opdracht levert een code op die leerlingen invoeren bij *Papieren dossiers* voor XP. De PDF staat in [`agentschap/papier/`](agentschap/papier/) en is ook te openen vanuit het lerarenpaneel. Het oplossingenblad staat bewust niet online.
 
 ## Robbie's Denkdoos (denkdoos) instellen
 

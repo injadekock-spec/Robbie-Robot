@@ -21,7 +21,7 @@ Leerapps voor het basisonderwijs met Robbie Robot als gids. Elke app staat in ee
 
 De lichtjesfabriek en de cadeaumachine hebben ook een moeilijkere versie voor het 3de leerjaar: zet `?niveau=3` achter de link (bv. `…/lichtjesfabriek/?niveau=3`). Die versie bewaart haar voortgang apart.
 
-Robbie's Kerstwerkplaats (`kerst/`) kent nog twee extra's: `spel=lichtjesfabriek,cadeaumachine` toont alleen die spellen, en `beurt=20` geeft elk kind één computerbeurt van 20 minuten. Na de beurt zegt de pagina dat de beurt om is; met *Volgende elfje* begint het volgende kind met een lege voortgang (handig op gedeelde chromebooks). De korte link `kerstles/` opent de versie voor de kersthoekenwerkles van het 2de leerjaar: `kerst/?klas=2&beurt=20&spel=lichtjesfabriek,cadeaumachine`.
+Robbie's Kerstwerkplaats (`kerst/`) kent nog twee extra's: `spel=lichtjesfabriek,cadeaumachine` toont alleen die spellen, en `beurt=15` geeft elk kind één computerbeurt van 15 minuten. Na de beurt zegt de pagina dat de beurt om is; met *Volgende elfje* begint het volgende kind met een lege voortgang (handig op gedeelde chromebooks). De korte link `kerstles/` opent de versie voor de kersthoekenwerkles van het 2de leerjaar: `kerst/?klas=2&beurt=15&spel=lichtjesfabriek,cadeaumachine`.
 
 ## Online zetten (GitHub Pages)
 

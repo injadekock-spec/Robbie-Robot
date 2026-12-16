@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De koffiehoek</title>
+<meta name="claude:search" content="Een vrolijke koffiehoek voor een team. Je zet koffie met een gekeurde, volledig veilige virtuele koffiemachine die bij elk kopje een ludieke, positieve boodschap geeft. In de koekjestrommel ernaast geef je koekjes met complimenten aan collega's of aan het hele team. Op een tweede pagina speel je een snel koffiebonenspel met je naam op de beker, gekke power-ups en een klassement. Espressobruin, mintgroen en een blauwe koekjestrommel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f1,#170e09);--ink:light-dark(#2a1811,#f5e8db);--soft:light-dark(#76584a,#c7ab95);--esp:#2e1a12;--crema:#e8a75c;--mint:#16b39a;--mintd:#0e7c6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--esp);color:#f5e8db;font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+.in{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 17px Nunito,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--mint);color:#fff;cursor:pointer}
+button:hover{background:var(--mintd)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+.ghost{background:transparent;border:2px solid #6b4a3a;color:#f5e8db}
+.ghost:hover{background:#4a2d20}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#24140d;border-bottom:1px solid #4a2d20}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding-block:8px;align-items:center}
+nav b{font-family:"Baloo 2",sans-serif;font-size:20px;color:var(--crema);margin-right:10px;flex:none}
+nav a{flex:none;color:#f5e8db;text-decoration:none;font-weight:800;padding:0 16px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:#4a2d20}
+nav a[aria-current=page]{background:var(--crema);color:var(--esp)}
+.view{min-height:calc(100vh - 61px);padding:40px 0 60px}
+.view[hidden]{display:none}
+</style>
+<nav><div class="in"><b>De koffiehoek</b><a href="#koffie" aria-current="page">Koffie en koekjes</a><a href="#spel">Koffiebonenspel</a></div></nav>
+
+<style>
+#koffie .in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:36px;align-items:start}
+@media(max-width:900px){#koffie .in{grid-template-columns:minmax(0,1fr);gap:28px}}
+.head{grid-column:1/-1}
+.kick{color:var(--crema);font-weight:800;margin:0 0 8px;font-size:17px}
+#koffie h1{font-size:clamp(38px,6vw,56px)}
+.lead{font-size:18px;max-width:40em;color:#e6d3c2;margin:14px 0 0}
+#mach{width:100%;max-width:340px;display:block;margin:0 auto}
+.ctrl{max-width:460px;margin:16px auto 0;text-align:center}
+.drinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.drinks button{background:transparent;border:2px solid #6b4a3a;color:#f5e8db;font-size:15px;min-height:44px;padding:0 16px}
+.drinks button:hover{background:#4a2d20}
+.drinks button[aria-pressed=true]{background:var(--crema);border-color:var(--crema);color:var(--esp)}
+#msg{margin-top:18px;background:#fff8f1;color:#2a1811;border-radius:18px;padding:18px 20px;font-size:19px;font-weight:800;line-height:1.35;text-align:start;opacity:0;transform:translateY(8px);transition:.4s;min-height:20px}
+#msg.on{opacity:1;transform:none}
+#msg small{display:block;font-weight:600;font-size:14px;color:#76584a;margin-top:8px}
+#count{margin:14px 0 0;color:#cdb39f;font-size:15px}
+#stream{transform-box:fill-box;transform-origin:top;transform:scaleY(0);transition:transform .35s}
+#stream.on{transform:scaleY(1)}
+#fill{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .8s}
+#fill.on{transform:scaleY(1);transition:transform 2.2s ease-in-out}
+.steam{opacity:0;transform-box:fill-box}
+.steam.on{animation:st 2.4s ease-in-out infinite}
+.steam.s2{animation-delay:.7s}.steam.s3{animation-delay:1.4s}
+@keyframes st{0%{opacity:0;transform:translateY(8px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-24px)}}
+</style>
+<section id="koffie" class="view"><div class="in">
+  <div class="head">
+    <p class="kick">Voor iedereen die even een pauze verdient</p>
+    <h1>Een kopje goede moed, vers gezet</h1>
+    <p class="lead">Deze koffiemachine is volledig digitaal: geen stekker, geen kabels, dus officieel gekeurd en gegarandeerd veilig. Zet een kopje voor jezelf en geef daarna een koekje met een compliment aan een collega, of aan het hele team.</p>
+  </div>
+  <div>
+    <svg id="mach" viewBox="0 0 300 352" role="img" aria-label="Een mintgroene koffiemachine met een kopje eronder">
+      <rect x="70" y="118" width="160" height="196" fill="#123a33"/>
+      <rect x="30" y="118" width="42" height="200" rx="6" fill="#119a85"/>
+      <rect x="228" y="118" width="42" height="200" rx="6" fill="#119a85"/>
+      <rect x="24" y="16" width="252" height="112" rx="24" fill="#16b39a"/>
+      <rect x="46" y="38" width="152" height="50" rx="10" fill="#0b2420"/>
+      <text id="disp" x="122" y="70" text-anchor="middle" fill="#8ff5e1" font-size="17" font-family="ui-monospace,Menlo,monospace" font-weight="700">KLAAR</text>
+      <circle cx="234" cy="63" r="20" fill="#e8a75c"/><circle cx="234" cy="63" r="7" fill="#2e1a12"/>
+      <text x="150" y="113" text-anchor="middle" fill="#0b4d43" font-size="12" font-family="Nunito,sans-serif" font-weight="800">GEKEURD · 100% VEILIG</text>
+      <rect x="132" y="128" width="36" height="18" rx="4" fill="#0b4d43"/>
+      <g transform="translate(240 150) rotate(8)"><rect x="-22" y="-14" width="44" height="28" rx="4" fill="#fff8f1"/><text x="0" y="-2" text-anchor="middle" font-size="8" font-weight="800" fill="#d8402f" font-family="Nunito,sans-serif">KEURING</text><text x="0" y="9" text-anchor="middle" font-size="9" font-weight="800" fill="#0e7c6b" font-family="Nunito,sans-serif">OK ✓</text></g>
+      <rect id="stream" x="146" y="146" width="8" height="100" rx="4" fill="#3b1d0e"/>
+      <rect x="16" y="312" width="268" height="34" rx="12" fill="#0e7c6b"/>
+      <rect x="92" y="303" width="116" height="10" rx="5" fill="#e9eef0"/>
+      <path d="M192 254 h8 a14 14 0 0 1 0 28 h-8" fill="none" stroke="#ffffff" stroke-width="7"/>
+      <clipPath id="cupc"><path d="M111 242 h78 v44 a18 18 0 0 1 -18 18 h-42 a18 18 0 0 1 -18 -18 z"/></clipPath>
+      <path d="M108 240 h84 v46 a20 20 0 0 1 -20 20 h-44 a20 20 0 0 1 -20 -20 z" fill="#ffffff" opacity=".92"/>
+      <g clip-path="url(#cupc)"><rect id="fill" x="108" y="250" width="84" height="56" fill="#3b1d0e"/></g>
+      <path class="steam" d="M132 232 q-7 -10 0 -20 q7 -10 0 -20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path class="steam s2" d="M150 230 q-7 -10 0 -20 q7 -10 0 -20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path class="steam s3" d="M168 232 q-7 -10 0 -20 q7 -10 0 -20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div class="ctrl">
+      <div class="drinks" id="drinks"></div>
+      <button id="brew" type="button">Zet een koffie</button>
+      <div id="msg" aria-live="polite"></div>
+      <p id="count"></p>
+    </div>
+  </div>
+
+  <style>
+  .tin{background:#1f4e79;border:10px solid #c9a24a;border-radius:26px;padding:18px;box-shadow:inset 0 0 0 3px #e7c977}
+  .tin h2{font-size:clamp(28px,4vw,36px);color:#fff}
+  .tin .sub{margin:4px 0 14px;color:#d6e4f2;font-weight:600}
+  .kform{background:#fff8f1;color:#2a1811;border-radius:16px;padding:14px;display:grid;gap:12px;margin-bottom:18px}
+  .kform .lbl{font-size:14px;font-weight:800;margin:0 0 6px}
+  .kform input,.kform textarea{font:16px Nunito,sans-serif;border:1px solid #e2cfbd;border-radius:10px;padding:10px 12px;width:100%;color:#2a1811;background:#fff}
+  .kform textarea{resize:vertical;min-height:64px}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button,.chips button{background:#f3e6d8;color:#2a1811;font-size:15px;min-height:44px;padding:0 14px;border:2px solid transparent}
+  .seg button:hover,.chips button:hover{background:#ead6c1}
+  .seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:#fff;border-color:#1f4e79}
+  .kinds{display:flex;gap:8px;flex-wrap:wrap}
+  .kinds button{background:#f3e6d8;border:3px solid transparent;border-radius:14px;min-height:0;padding:6px 8px;display:grid;justify-items:center;gap:2px;color:#2a1811;font-size:13px}
+  .kinds button:hover{background:#ead6c1}
+  .kinds button[aria-pressed=true]{border-color:#1f4e79;background:#fff}
+  .kinds svg{width:46px;height:46px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips button{text-align:start;line-height:1.25;padding:8px 12px;border-radius:14px}
+  .krow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  #kmsg{font-size:14px;color:#76584a;margin:0;min-height:1.2em}
+  .plate{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-height:680px;overflow:auto;padding:4px}
+  .cookie{background:#fff8f1;color:#2a1811;border-radius:18px;padding:14px;position:relative;text-align:center;animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+  .cookie svg{width:72px;height:72px;display:block;margin:0 auto 6px;transform:rotate(var(--r))}
+  .cookie .to{font-weight:800;font-size:14px;margin:0;color:#1f4e79}
+  .cookie .tx{margin:6px 0 0;font-family:Caveat,cursive;font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+  .cookie .fr{margin:6px 0 0;font-size:13px;color:#76584a}
+  .del{position:absolute;top:2px;right:2px;width:36px;min-height:36px;padding:0;background:transparent;color:#2a1811;font-size:22px;line-height:1}
+  .del:hover{background:rgba(0,0,0,.08)}
+  .empty{grid-column:1/-1;color:#2a1811;font-weight:700;background:#fff8f1;border-radius:12px;padding:14px;margin:0}
+  </style>
+  <div class="tin">
+    <h2>De koekjestrommel</h2>
+    <p class="sub">Geef een koekje met een compliment aan een collega of aan het hele team.</p>
+    <form class="kform" id="kform">
+      <div><p class="lbl">Voor wie?</p>
+        <div class="seg" id="seg"><button type="button" data-t="0" aria-pressed="true">Een collega</button><button type="button" data-t="1" aria-pressed="false">Het hele team</button></div>
+        <input id="kVoor" maxlength="30" placeholder="Naam collega" autocomplete="off" aria-label="Naam collega" style="margin-top:8px">
+      </div>
+      <div><p class="lbl">Welk koekje?</p><div class="kinds" id="kinds"></div></div>
+      <div><p class="lbl">Kies een compliment of schrijf je eigen boodschap</p>
+        <div class="chips" id="chips"></div>
+        <textarea id="kTekst" maxlength="140" aria-label="Boodschap" placeholder="Of schrijf hier zelf iets liefs" style="margin-top:8px"></textarea>
+      </div>
+      <input id="kVan" maxlength="30" placeholder="Van (leeg laten mag: dan anoniem)" autocomplete="off" aria-label="Van wie">
+      <div class="krow"><p id="kmsg" aria-live="polite"></p><button id="kbtn">Geef het koekje</button></div>
+    </form>
+    <div class="plate" id="plate"></div>
+  </div>
+</div></section>
+
+<style>
+#spel .in{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:32px;align-items:start}
+@media(max-width:900px){#spel .in{grid-template-columns:minmax(0,1fr)}}
+#spel h1{font-size:clamp(36px,5.5vw,52px)}
+#spel .intro{color:#e6d3c2;margin:10px 0 20px;max-width:38em;font-size:17px}
+.housing{background:#16b39a;border-radius:28px;padding:12px 14px 16px;box-shadow:inset 0 -6px 0 #0e7c6b}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;color:#0b2420;font-weight:800;padding:2px 8px 10px;font-size:17px}
+#hName{font-family:"Baloo 2",sans-serif;font-size:20px;overflow-wrap:anywhere}
+#lives{color:#d8402f;letter-spacing:2px;font-size:22px}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#123a33}
+canvas#cv{display:block;width:100%;height:clamp(360px,62vh,480px);touch-action:none;cursor:pointer}
+.over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(11,36,32,.88)}
+.over[hidden]{display:none}
+.over h2{font-size:clamp(30px,5vw,40px);color:#fff}
+.over p{margin:8px 0 14px;color:#cfe9e3}
+.over .big{font-family:"Baloo 2",sans-serif;font-size:64px;line-height:1;color:var(--crema);margin:6px 0}
+.form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 10px}
+.form input{font:16px Nunito,sans-serif;min-height:48px;border-radius:999px;border:0;padding:0 18px;width:min(240px,100%);color:#1f1510;background:#fff}
+#saveMsg{min-height:1.4em;font-weight:800;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.over .ghost{border-color:#5fd3c0}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 16px;margin-top:22px;list-style:none;padding:0}
+.legend li{display:flex;align-items:center;gap:10px;font-size:15px;color:#e6d3c2}
+.legend b{color:#fff}
+.legend canvas{flex:none;width:40px;height:40px}
+.board{background:#3e2419;border-radius:22px;padding:22px}
+.board h2{font-size:30px}
+.board .note2{font-size:14px;color:#cdb39f;margin:6px 0 12px}
+.board ol{list-style:none;margin:0;padding:0}
+.board li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid #563628}
+.board .r{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--crema);font-size:21px}
+.board .n{overflow-wrap:anywhere;font-weight:700}
+.board .s{font-weight:800;font-size:19px}
+.board li.me{background:#563628;border-radius:10px}
+.share{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#shareMsg{font-size:14px;color:#cdb39f;flex-basis:100%;margin:0}
+</style>
+<section id="spel" class="view" hidden><div class="in">
+  <div>
+    <h1>Het koffiebonenspel</h1>
+    <p class="intro">Vang bonen in je eigen beker en bouw een combo op. Het gaat snel, steeds sneller, en er valt van alles uit de lucht. Lang overleven lukt niemand, je record breken wel.</p>
+    <div class="housing">
+      <div class="hud"><span id="hName">…</span><span>Punten <b id="score">0</b></span><span>Combo <b id="combo">x1</b></span><span id="lives" aria-label="Levens">♥♥♥</span></div>
+      <div class="stage">
+        <canvas id="cv" aria-label="Spelveld: vang koffiebonen met je beker"></canvas>
+        <div class="over" id="over">
+          <div id="startView">
+            <h2>Wie zet de koffie?</h2>
+            <p>Je naam komt op je beker en in het klassement.</p>
+            <form class="form" id="startForm"><input id="pname" maxlength="20" placeholder="Jouw naam" autocomplete="nickname" aria-label="Jouw naam"><button>Start</button></form>
+            <p style="font-size:14px;margin:0">Bewegen: vinger, muis of pijltjestoetsen</p>
+          </div>
+          <div id="endView" hidden>
+            <h2 id="endTitle">De pauzebel!</h2>
+            <p class="big" id="endScore">0</p>
+            <p id="saveMsg" aria-live="polite"></p>
+            <div class="btns"><button type="button" id="again">Nog een keer</button><button type="button" class="ghost" id="other">Andere naam</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="legend" id="legend"></ul>
+  </div>
+  <aside class="board">
+    <h2>Klassement</h2>
+    <p class="note2" id="bnote">Scores laden…</p>
+    <ol id="list"></ol>
+    <div class="share">
+      <button type="button" class="ghost" id="copy">Kopieer mijn record</button>
+      <p id="shareMsg" aria-live="polite"></p>
+    </div>
+  </aside>
+</div></section>
+
+<style>
+footer{padding:24px 0 30px;text-align:center;color:#cdb39f;font-size:15px;border-top:1px solid #4a2d20}
+</style>
+<footer><div class="in">Gekeurd en goedgekeurd door de Dienst Goede Moed.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const slug=n=>String(n).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'anoniem';
+/* Supabase: zelfde project als de andere Robbie-apps. Enkel de publishable key, nooit een geheime key. */
+const SB_URL='https://tkpwczonptfvaqexitaf.supabase.co',SB_KEY='sb_publishable_-yG-PMEeMZaj-y6cxErc6g_qvqB40tv';
+async function rpc(fn,args){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,
+      headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify(args||{})});
+    if(!r.ok)throw new Error('http '+r.status);
+    return await r.json();
+  }finally{clearTimeout(t)}
+}
+let online=false;
+
+/* ---------- koffiemachine ---------- */
+const drinks=[
+ ['Espresso','#3b1d0e','Espresso: klein, sterk en goedgekeurd.'],
+ ['Cappuccino','#a8754a','Cappuccino met een veilige laag schuim.'],
+ ['Warme choco','#5e3121','Warme choco: ook gekeurd voor volwassenen.'],
+ ['Thee','#c2842a','Thee, voor wie het rustig wil houden.']
+];
+const msgs=[
+ 'Dit kopje is warm, maar jij bent warmer.',
+ 'Je bent als een espresso: een klein momentje, een groot effect.',
+ 'Cafeïne helpt. Jij helpt meer.',
+ 'Sterk, warm en onmisbaar. De koffie, maar vooral jij.',
+ 'Er zit liefde in dit kopje. En een scheutje melk.',
+ 'Jij bent het koekje bij de koffie.',
+ 'Je legt iets voor de tiende keer uit alsof het de eerste keer is. Dat is een superkracht.',
+ 'Ergens denkt een kind nu aan jou, omdat je zo leuk uitlegt.',
+ 'Rapporten, oudercontacten, verloren turnzakken: jij overleeft het allemaal. Applaus!',
+ 'Je verdient een gouden stempel. Of tien. Met glitter.',
+ 'Lesvoorbereiding: check. Kinderen gelukkig: check. Koffie: nu ook check.',
+ 'Jij weet waar de lijm, de schaar én de verloren muts liggen. Legendarisch.',
+ 'Leg die rode pen even neer. Vandaag krijg jij een tien op tien.',
+ 'Opmerking op je rapport: werkt hard, is supergrappig, mag zo blijven.',
+ 'Deels leerkracht, deels detective, deels clown, en je doet ze alle drie fantastisch.',
+ 'Jij maakt van een gewone dinsdag een les om te onthouden.',
+ 'Gekeurd en goedgekeurd: jij scoort 100% op collegialiteit.',
+ 'Deze koffie is zo veilig dat hij een fluohesje draagt.',
+ 'CE-gekeurd: Collega Extraordinaire.',
+ 'Preventieadvies: krijg regelmatig een compliment. Bij deze: je doet het geweldig.',
+ 'Brandveilig gekeurd. Alleen jouw enthousiasme staat in vuur en vlam.',
+ 'Je bent als vrijdagnamiddag: iedereen is blij als je er bent.',
+ 'Proficiat! Je wint het kopje van de dag. De prijs: dit kopje.',
+ 'Ademen. Slokje. Glimlach. Je bent er weer helemaal.',
+ 'Deze machine is stiekem fan van je.',
+ 'Als enthousiasme elektriciteit was, verlichtte jij het hele gebouw.'
+];
+let drink=0,lastMsg=-1,busy=false,localCount=store.get('khKoffie',0),shared=null;
+const dWrap=$('#drinks'),disp=$('#disp'),stream=$('#stream'),fill=$('#fill'),msg=$('#msg'),brew=$('#brew');
+const steam=[...document.querySelectorAll('.steam')];
+dWrap.innerHTML=drinks.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${d[0]}</button>`).join('');
+dWrap.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||busy)return;
+  drink=+b.dataset.i;
+  dWrap.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+});
+function showCount(){
+  const n=shared!=null?shared:localCount;
+  $('#count').textContent=n===1?'Er werd al 1 gekeurd kopje gezet.':`Er werden al ${n} gekeurde kopjes gezet.`;
+}
+showCount();
+async function bump(){
+  localCount++;store.set('khKoffie',localCount);
+  try{const n=await rpc('koffiehoek_kopje');shared=+n||shared;showCount();return}catch(e){}
+  if(shared==null)showCount();
+}
+brew.addEventListener('click',async()=>{
+  if(busy)return;busy=true;brew.disabled=true;
+  msg.classList.remove('on');
+  steam.forEach(s=>s.classList.remove('on'));
+  fill.classList.remove('on');
+  disp.textContent='KEUREN...';
+  await wait(reduce?100:700);
+  disp.textContent='MALEN...';
+  await wait(reduce?100:700);
+  fill.setAttribute('fill',drinks[drink][1]);
+  stream.setAttribute('fill',drinks[drink][1]);
+  disp.textContent='SCHENKEN';
+  stream.classList.add('on');
+  await wait(reduce?50:300);
+  fill.classList.add('on');
+  await wait(reduce?100:2200);
+  stream.classList.remove('on');
+  steam.forEach(s=>s.classList.add('on'));
+  disp.textContent='SMAKELIJK';
+  let i;do{i=Math.floor(Math.random()*msgs.length)}while(i===lastMsg);lastMsg=i;
+  msg.textContent=msgs[i];
+  const sm=document.createElement('small');sm.textContent=drinks[drink][2];msg.append(sm);
+  msg.classList.add('on');
+  brew.textContent='Nog eentje';brew.disabled=false;busy=false;
+  bump();
+});
+
+/* ---------- koekjestrommel ---------- */
+const KINDS=[
+ ['choco','Chocolade',`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#d9a05b"/><circle cx="30" cy="30" r="26" fill="none" stroke="#b97c3a" stroke-width="3"/><g fill="#4a2414"><circle cx="20" cy="22" r="4"/><circle cx="36" cy="18" r="3.5"/><circle cx="40" cy="34" r="4.5"/><circle cx="24" cy="38" r="3.5"/><circle cx="31" cy="29" r="3"/><circle cx="16" cy="31" r="2.5"/><circle cx="33" cy="45" r="3"/></g></svg>`],
+ ['speculaas','Speculaas',`<svg viewBox="0 0 60 60"><rect x="10" y="6" width="40" height="48" rx="6" fill="#b8642a"/><rect x="10" y="6" width="40" height="48" rx="6" fill="none" stroke="#8a4519" stroke-width="3"/><g stroke="#8a4519" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M30 14 v32"/><path d="M20 22 l10 6 10 -6"/><path d="M20 34 l10 6 10 -6"/><circle cx="30" cy="12" r="2"/></g></svg>`],
+ ['stroopwafel','Stroopwafel',`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#d99a4e"/><clipPath id="sw"><circle cx="30" cy="30" r="21"/></clipPath><g clip-path="url(#sw)" stroke="#a8661f" stroke-width="2.5"><path d="M0 10 L50 60 M0 22 L38 60 M0 34 L26 60 M10 0 L60 50 M22 0 L60 38 M34 0 L60 26 M-2 46 L14 62 M46 -2 L62 14 M60 10 L10 60 M60 22 L22 60 M60 34 L34 60 M50 0 L0 50 M38 0 L0 38 M26 0 L0 26"/></g><circle cx="30" cy="30" r="24" fill="none" stroke="#a8661f" stroke-width="3"/></svg>`],
+ ['glazuur','Glazuurkoek',`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#e2b06d"/><path d="M8 30 a22 22 0 0 1 44 0 q-3 6 -7 2 q-4 7 -8 1 q-4 6 -8 0 q-4 6 -8 0 q-4 5 -7 -1 q-4 4 -6 -2z" fill="#ff8fb5"/><g stroke-width="2.5" stroke-linecap="round"><path d="M20 18 l3 2" stroke="#fff"/><path d="M34 14 l-2 3" stroke="#ffe066"/><path d="M40 22 l3 -1" stroke="#7fe0d0"/><path d="M27 25 l2 2" stroke="#7fe0d0"/><path d="M16 26 l-1 3" stroke="#ffe066"/><path d="M44 30 l1 -3" stroke="#fff"/></g></svg>`]
+];
+const COMPS=[
+ 'Jij bent de chocoladestukjes in ons team.',
+ 'Jouw lach maakt de leraarskamer een graad warmer.',
+ 'Dankjewel dat je er altijd bent als het druk is.',
+ 'Jij maakt van een maandag gewoon een vrijdag.',
+ 'Jouw ideeën zijn als koekjes: onweerstaanbaar.',
+ 'Topcollega, met strik erbij.',
+ 'Ik ben blij dat jij in ons team zit.',
+ 'Bedankt voor je hulp, je bent een schat.'
+];
+let cookies=store.get('khKoekjes',[]),ckShared=false,kind=0,team=false;
+let mijn=store.get('khMijn',{});if(!mijn||typeof mijn!=='object'||Array.isArray(mijn))mijn={};
+const isMine=id=>Object.prototype.hasOwnProperty.call(mijn,id);
+const kindSvg=i=>KINDS[(+i|0)%KINDS.length][2];
+$('#kinds').innerHTML=KINDS.map((k,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${k[2]}${k[1]}</button>`).join('');
+$('#chips').innerHTML=COMPS.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${c}</button>`).join('');
+$('#kinds').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;kind=+b.dataset.i;
+  $('#kinds').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+});
+$('#chips').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $('#kTekst').value=COMPS[+b.dataset.i];
+  $('#chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+});
+$('#kTekst').addEventListener('input',()=>$('#chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.textContent===$('#kTekst').value))));
+$('#seg').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;team=b.dataset.t==='1';
+  $('#seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $('#kVoor').hidden=team;
+});
+function hash(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)}
+function renderCookies(){
+  const p=$('#plate');
+  if(!cookies.length){p.innerHTML='<p class="empty">De trommel is nog leeg. Geef jij het eerste koekje?</p>';return}
+  p.innerHTML=cookies.map(n=>{
+    const r=(hash(n.id)%31)-15;
+    const voor=n.team?'Voor het hele team':'Voor '+esc(n.voor);
+    return `<div class="cookie" style="--r:${r}deg">${kindSvg(n.soort)}<p class="to">${voor}</p><p class="tx">${esc(n.tekst)}</p><p class="fr">${n.van?'van '+esc(n.van):'van een anonieme fan'}</p>${isMine(n.id)?`<button type="button" class="del" data-id="${esc(n.id)}" aria-label="Verwijder dit koekje">×</button>`:''}</div>`;
+  }).join('');
+}
+renderCookies();
+$('#kform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const voor=$('#kVoor').value.trim().slice(0,30),tekst=$('#kTekst').value.trim().slice(0,140),van=$('#kVan').value.trim().slice(0,30);
+  const km=$('#kmsg');
+  if(!team&&!voor){km.textContent='Voor wie is het koekje?';$('#kVoor').focus();return}
+  if(!tekst){km.textContent='Kies een compliment of schrijf iets.';$('#kTekst').focus();return}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const n={id,voor:team?'':voor,team,tekst,van,soort:kind,at:Date.now()};
+  $('#kbtn').disabled=true;
+  if(online){
+    try{
+      const r=await rpc('koffiehoek_koekje',{p_voor:n.voor,p_team:team,p_tekst:tekst,p_van:van,p_soort:kind});
+      mijn[r.id]=r.wis_token;store.set('khMijn',mijn);km.textContent='Koekje gegeven!';clearK();await refresh();
+    }catch(err){km.textContent='Dat lukte niet. Probeer het zo nog eens.'}
+  }else{
+    cookies.unshift(n);store.set('khKoekjes',cookies.slice(0,60));mijn[id]='lokaal';store.set('khMijn',mijn);
+    km.textContent='Koekje in de trommel van dit toestel gelegd.';clearK();renderCookies();
+  }
+  $('#kbtn').disabled=false;
+});
+function clearK(){$('#kVoor').value='';$('#kTekst').value='';$('#chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'))}
+$('#plate').addEventListener('click',async e=>{
+  const b=e.target.closest('.del');if(!b)return;const id=b.dataset.id;
+  if(online&&mijn[id]&&mijn[id]!=='lokaal'){
+    try{await rpc('koffiehoek_koekje_wissen',{p_id:id,p_token:mijn[id]});delete mijn[id];store.set('khMijn',mijn);await refresh()}
+    catch(err){$('#kmsg').textContent='Verwijderen lukte niet.'}
+  }else{cookies=cookies.filter(n=>n.id!==id);delete mijn[id];store.set('khMijn',mijn);store.set('khKoekjes',cookies);renderCookies()}
+});
+
+/* ---------- spel: tekenen ---------- */
+function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+const draws={
+  bean(c,x,y,r,a,gold){
+    c.save();c.translate(x,y);c.rotate(a);
+    c.fillStyle=gold?'#f2c230':'#6b3a1f';c.beginPath();c.ellipse(0,0,r,r*0.72,0,0,Math.PI*2);c.fill();
+    c.strokeStyle=gold?'#b8860b':'#3a1d0c';c.lineWidth=r*0.2;c.lineCap='round';
+    c.beginPath();c.moveTo(-r*0.72,0);c.bezierCurveTo(-r*0.25,-r*0.38,r*0.25,r*0.38,r*0.72,0);c.stroke();
+    if(gold){c.fillStyle='#fff6c2';c.beginPath();c.arc(-r*0.4,-r*0.32,r*0.16,0,Math.PI*2);c.fill()}
+    c.restore();
+  },
+  gold(c,x,y,r,a){draws.bean(c,x,y,r,a,true)},
+  plug(c,x,y,r,a){
+    const s=r*1.7;c.save();c.translate(x,y);c.rotate(Math.sin(a)*0.35);
+    c.strokeStyle='#1b1b1b';c.lineWidth=s*0.16;c.lineCap='round';
+    c.beginPath();c.moveTo(0,-s*0.5);c.quadraticCurveTo(s*0.45,-s*0.95,0,-s*1.3);c.stroke();
+    c.fillStyle='#e9e4dc';rr(c,-s*0.45,-s*0.55,s*0.9,s*0.85,s*0.18);c.fill();
+    c.fillStyle='#9aa0a6';c.fillRect(-s*0.28,s*0.3,s*0.13,s*0.36);c.fillRect(s*0.15,s*0.3,s*0.13,s*0.36);
+    c.strokeStyle='#ffd23f';c.lineWidth=s*0.1;
+    c.beginPath();c.moveTo(s*0.55,-s*0.35);c.lineTo(s*0.82,-s*0.12);c.lineTo(s*0.62,-s*0.02);c.lineTo(s*0.92,s*0.2);c.stroke();
+    c.fillStyle='#d8402f';c.font=`800 ${s*0.5}px Nunito,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('!',0,-s*0.1);
+    c.restore();
+  },
+  sugar(c,x,y,r,a){
+    c.save();c.translate(x,y);c.rotate(a*0.4);
+    c.fillStyle='#ffffff';rr(c,-r,-r,r*2,r*2,r*0.3);c.fill();
+    c.strokeStyle='#d9d0c4';c.lineWidth=2;c.stroke();
+    c.fillStyle='#e8e1d6';for(const[p,q]of[[-.4,-.3],[.3,.2],[-.1,.45],[.45,-.45]]){c.fillRect(p*r,q*r,r*.18,r*.18)}
+    c.restore();
+    c.fillStyle='#fff6a8';for(const[p,q]of[[1.3,-1],[-1.3,-.9]]){c.beginPath();c.arc(x+p*r,y+q*r,r*.14,0,7);c.fill()}
+  },
+  ice(c,x,y,r,a){
+    c.save();c.translate(x,y);c.rotate(a*0.3);
+    c.fillStyle='rgba(200,240,255,.9)';rr(c,-r,-r,r*2,r*2,r*0.35);c.fill();
+    c.strokeStyle='#7cc7e8';c.lineWidth=2;c.stroke();
+    c.strokeStyle='#ffffff';c.lineWidth=r*0.18;c.lineCap='round';c.beginPath();c.moveTo(-r*.5,-r*.55);c.lineTo(r*.1,-r*.55);c.stroke();
+    c.restore();
+  },
+  monday(c,x,y,r,a){
+    c.save();c.translate(x,y);c.rotate(Math.sin(a)*0.25);
+    c.fillStyle='#ffffff';rr(c,-r,-r,r*2,r*2.1,r*0.25);c.fill();
+    c.fillStyle='#d8402f';rr(c,-r,-r,r*2,r*0.65,[r*0.25,r*0.25,0,0]);c.fill();
+    c.fillStyle='#2a1811';c.font=`800 ${r*0.95}px "Baloo 2",Nunito,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('MA',0,r*0.35);
+    c.restore();
+  },
+  croissant(c,x,y,r,a){
+    c.save();c.translate(x,y);c.rotate(Math.sin(a)*0.3);
+    c.fillStyle='#e0a24a';c.strokeStyle='#a8661f';c.lineWidth=1.5;
+    const parts=[[-r*0.85,r*0.25,r*0.35,r*0.45,-0.6],[r*0.85,r*0.25,r*0.35,r*0.45,0.6],[-r*0.42,-r*0.05,r*0.42,r*0.6,-0.3],[r*0.42,-r*0.05,r*0.42,r*0.6,0.3],[0,-r*0.2,r*0.5,r*0.7,0]];
+    for(const p of parts){c.beginPath();c.ellipse(p[0],p[1],p[2],p[3],p[4],0,Math.PI*2);c.fill();c.stroke()}
+    c.restore();
+  }
+};
+function cup(c,x,top,w,h,name){
+  c.save();c.translate(x,top);
+  c.strokeStyle='#ffffff';c.lineWidth=w*0.1;c.beginPath();c.arc(w*0.47,h*0.42,h*0.24,-Math.PI/2,Math.PI/2);c.stroke();
+  c.fillStyle='#ffffff';c.beginPath();c.moveTo(-w/2,0);c.lineTo(w/2,0);c.lineTo(w*0.4,h);c.lineTo(-w*0.4,h);c.closePath();c.fill();
+  c.fillStyle='#5a2e17';c.beginPath();c.ellipse(0,3,w*0.45,h*0.1,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#e8a75c';c.fillRect(-w*0.43,h*0.36,w*0.86,h*0.28);
+  let fs=h*0.24;c.font=`800 ${fs}px "Baloo 2",Nunito,sans-serif`;
+  const tw=c.measureText(name).width,max=w*0.8;
+  if(tw>max){fs*=max/tw;c.font=`800 ${fs}px "Baloo 2",Nunito,sans-serif`}
+  c.fillStyle='#2e1a12';c.textAlign='center';c.textBaseline='middle';c.fillText(name,0,h*0.51);
+  c.restore();
+}
+
+/* legende */
+const legend=[
+ ['bean','Koffieboon','punten, en je combo groeit'],
+ ['gold','Gouden boon','5 keer zoveel punten'],
+ ['plug','Ongekeurde stekker','kost een leven'],
+ ['sugar','Suikerklontje','suikerpiek: dubbele punten'],
+ ['ice','IJsblokje','je beker bevriest even'],
+ ['monday','Maandag','links en rechts omgewisseld'],
+ ['croissant','Croissant','een extra leven']
+];
+$('#legend').innerHTML=legend.map((l,i)=>`<li><canvas width="80" height="80" data-i="${i}"></canvas><span><b>${l[1]}</b><br>${l[2]}</span></li>`).join('');
+document.querySelectorAll('#legend canvas').forEach(cn=>{const c=cn.getContext('2d');c.scale(2,2);draws[legend[+cn.dataset.i][0]](c,20,21,11,0.4)});
+
+/* ---------- spel: logica ---------- */
+const cv=$('#cv'),ctx=cv.getContext('2d');
+const g={run:false,name:'',score:0,lives:3,combo:0,items:[],pops:[],x:200,tx:200,px:200,spawn:0,t:0,flash:0,shake:0,l:false,r:false,last:0,fx:{sugar:0,ice:0,rev:0},shower:12,banner:null};
+let W=600,H=440;
+function size(){
+  const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  if(!r.width)return;
+  W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(!g.run){g.x=g.tx=g.px=W/2;draw()}
+}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const cupW=()=>Math.max(66,Math.min(100,W*0.18));
+const itemR=()=>Math.max(11,Math.min(16,W*0.026));
+function pop(x,y,txt,c){g.pops.push({x,y,txt,c,t:0})}
+function pick(t){
+  const opts=[['plug',Math.min(.42,.16+t*.007)],['gold',.06],['sugar',t>4?.035:0],['ice',t>7?.035:0],['monday',t>10?.04:0],['croissant',t>12?.018:0]];
+  let q=Math.random(),acc=0;for(const[k,p]of opts){acc+=p;if(q<acc)return k}return 'bean';
+}
+function spawn(type,x){
+  const lvl=1+g.t/13;
+  g.items.push({type,x:x??22+Math.random()*(W-44),y:-26,vy:(140+Math.random()*70)*lvl*Math.max(.85,H/440),rot:Math.random()*6,vr:(Math.random()-.5)*5,wob:Math.random()*6});
+}
+function draw(){
+  ctx.save();
+  if(g.shake>0)ctx.translate((Math.random()-.5)*g.shake*28,(Math.random()-.5)*g.shake*28);
+  ctx.fillStyle=g.fx.ice>0?'#1d4f5c':'#123a33';ctx.fillRect(-20,-20,W+40,H+40);
+  ctx.fillStyle='#0e2c27';ctx.fillRect(-20,H-12,W+40,40);
+  const r=itemR();
+  for(const it of g.items)draws[it.type](ctx,it.x,it.y,r,it.rot);
+  const w=cupW(),h=w*0.8,top=H-h-14;
+  if(g.fx.sugar>0){ctx.fillStyle='rgba(255,246,168,.25)';ctx.beginPath();ctx.ellipse(g.x,top+h*0.5,w*0.8,h*0.9,0,0,7);ctx.fill()}
+  cup(ctx,g.x,top,w,h,g.name||'?');
+  ctx.textAlign='center';
+  for(const p of g.pops){
+    ctx.globalAlpha=Math.max(0,1-p.t/0.8);ctx.fillStyle=p.c;ctx.font='800 22px "Baloo 2",Nunito,sans-serif';
+    ctx.fillText(p.txt,Math.min(W-60,Math.max(60,p.x)),p.y-p.t*60);ctx.globalAlpha=1;
+  }
+  const act=[];
+  if(g.fx.sugar>0)act.push(['SUIKERPIEK x2','#f2c230']);
+  if(g.fx.ice>0)act.push(['BEVROREN','#7cc7e8']);
+  if(g.fx.rev>0)act.push(['MAANDAG: OMGEKEERD','#ff8fa8']);
+  act.forEach((a,i)=>{
+    ctx.font='800 15px Nunito,sans-serif';const tw=ctx.measureText(a[0]).width+24,y=14+i*32;
+    ctx.fillStyle=a[1];rr(ctx,W/2-tw/2,y,tw,26,13);ctx.fill();
+    ctx.fillStyle='#1f1510';ctx.textBaseline='middle';ctx.fillText(a[0],W/2,y+13);ctx.textBaseline='alphabetic';
+  });
+  if(g.banner){
+    ctx.globalAlpha=Math.min(1,g.banner.t*1.5);
+    ctx.font='800 34px "Baloo 2",Nunito,sans-serif';ctx.fillStyle='#ffffff';ctx.fillText(g.banner.txt,W/2,H*0.4);ctx.globalAlpha=1;
+  }
+  if(g.flash>0){ctx.fillStyle=`rgba(216,64,47,${g.flash*0.7})`;ctx.fillRect(-20,-20,W+40,H+40)}
+  ctx.restore();
+}
+function hud(){
+  $('#hName').textContent=g.name||'…';
+  $('#score').textContent=g.score;
+  $('#combo').textContent='x'+mult();
+  const l=Math.max(0,g.lives);
+  $('#lives').textContent='♥'.repeat(l)+'♡'.repeat(Math.max(0,3-l));
+}
+const mult=()=>Math.min(5,1+Math.floor(g.combo/8));
+function update(dt){
+  g.t+=dt;
+  for(const k in g.fx)g.fx[k]=Math.max(0,g.fx[k]-dt);
+  const w=cupW(),h=w*0.8,top=H-h-14,ice=g.fx.ice>0,rev=g.fx.rev>0;
+  g.px+=((g.r?1:0)-(g.l?1:0))*(ice?240:600)*dt;
+  g.px=Math.min(W,Math.max(0,g.px));
+  g.tx=rev?W-g.px:g.px;
+  g.tx=Math.min(W-w/2,Math.max(w/2,g.tx));
+  g.x+=(g.tx-g.x)*Math.min(1,dt*(ice?2.2:18));
+  g.spawn-=dt;
+  if(g.spawn<=0){g.spawn=Math.max(.22,.72-g.t*.012)*(0.7+Math.random()*0.6);spawn(pick(g.t))}
+  if(g.t>g.shower){
+    g.shower+=11+Math.random()*6;
+    g.banner={txt:'Bonenregen!',t:1.4};
+    for(let i=0;i<9;i++)setTimeout(()=>{if(g.run)spawn(Math.random()<.12?'gold':'bean')},i*110);
+  }
+  if(g.banner){g.banner.t-=dt;if(g.banner.t<=0)g.banner=null}
+  for(let i=g.items.length-1;i>=0;i--){
+    const it=g.items[i];it.y+=it.vy*dt;it.rot+=it.vr*dt;
+    if(it.type==='plug'){it.wob+=dt*3;it.x+=Math.sin(it.wob)*40*dt}
+    if(it.y>=top-4&&it.y<=top+h*0.5&&Math.abs(it.x-g.x)<w/2+8){
+      g.items.splice(i,1);catchIt(it,top);
+      hud();
+      if(g.lives<=0){end();return}
+    }else if(it.y>H+30){
+      g.items.splice(i,1);
+      if((it.type==='bean'||it.type==='gold')&&g.combo>=8){pop(it.x,H-40,'Combo kwijt!','#ffb3a8')}
+      if(it.type==='bean'||it.type==='gold'){g.combo=0;hud()}
+    }
+  }
+  for(let i=g.pops.length-1;i>=0;i--){g.pops[i].t+=dt;if(g.pops[i].t>0.8)g.pops.splice(i,1)}
+  g.flash=Math.max(0,g.flash-dt*1.6);g.shake=Math.max(0,g.shake-dt*1.4);
+}
+const ouch=['Au! Ongekeurd!','Kortsluiting!','Zzzzt!','Niet gekeurd!'];
+function catchIt(it,top){
+  const x=it.x;
+  switch(it.type){
+    case 'plug':g.lives--;g.flash=.45;g.shake=.5;g.combo=0;pop(x,top,ouch[Math.floor(Math.random()*ouch.length)],'#ffb3a8');break;
+    case 'croissant':if(g.lives<3){g.lives++;pop(x,top,'+1 leven!','#ffd08a')}else{g.score+=10;pop(x,top,'Croissant! +10','#ffd08a')}break;
+    case 'sugar':g.fx.sugar=6;pop(x,top,'Suikerpiek!','#fff6a8');break;
+    case 'ice':g.fx.ice=3;pop(x,top,'Brrr!','#bfe9ff');break;
+    case 'monday':g.fx.rev=4;pop(x,top,'Oh nee, maandag!','#ffb3c7');break;
+    default:{
+      g.combo++;
+      const base=it.type==='gold'?5:1,m=mult()*(g.fx.sugar>0?2:1),pts=base*m;
+      g.score+=pts;pop(x,top,'+'+pts,it.type==='gold'?'#f2c230':'#ffffff');
+      if(g.combo>0&&g.combo%8===0&&mult()<=5)pop(W/2,H*0.55,'Combo x'+mult()+'!','#9be7d8');
+    }
+  }
+}
+function loop(ts){
+  if(!g.run)return;
+  const dt=Math.min(.05,(ts-g.last)/1000);g.last=ts;
+  update(dt);
+  draw();
+  if(g.run)requestAnimationFrame(loop);
+}
+function start(){
+  Object.assign(g,{run:true,score:0,lives:3,combo:0,items:[],pops:[],t:0,spawn:.4,flash:0,shake:0,l:false,r:false,shower:10+Math.random()*4,banner:null,fx:{sugar:0,ice:0,rev:0}});
+  g.x=g.tx=g.px=W/2;
+  $('#over').hidden=true;hud();
+  g.last=performance.now();requestAnimationFrame(loop);
+}
+const endTitles=['De pauzebel!','Je koffie is koud.','Kortsluiting!','Machine in onderhoud.','Pauze voorbij!'];
+function end(){
+  g.run=false;g.items=[];g.pops=[];g.flash=0;g.shake=0;g.banner=null;g.fx={sugar:0,ice:0,rev:0};draw();
+  $('#endTitle').textContent=endTitles[Math.floor(Math.random()*endTitles.length)];
+  $('#endScore').textContent=g.score;
+  $('#saveMsg').textContent='Score bewaren…';
+  $('#startView').hidden=true;$('#endView').hidden=false;$('#over').hidden=false;
+  saveScore(g.name,g.score);
+}
+function stopGame(){
+  g.run=false;g.items=[];g.pops=[];g.fx={sugar:0,ice:0,rev:0};g.banner=null;
+  $('#endView').hidden=true;$('#startView').hidden=false;$('#over').hidden=false;draw();
+}
+function move(e){const r=cv.getBoundingClientRect();g.px=e.clientX-r.left}
+cv.addEventListener('pointerdown',e=>{if(g.run)move(e)});
+cv.addEventListener('pointermove',e=>{if(g.run&&(e.pointerType==='mouse'||e.buttons))move(e)});
+window.addEventListener('keydown',e=>{
+  if(!g.run)return;
+  if(e.key==='ArrowLeft'){g.l=true;e.preventDefault()}
+  if(e.key==='ArrowRight'){g.r=true;e.preventDefault()}
+});
+window.addEventListener('keyup',e=>{
+  if(e.key==='ArrowLeft')g.l=false;
+  if(e.key==='ArrowRight')g.r=false;
+});
+$('#pname').value=store.get('khNaam','');
+$('#startForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#pname').value.trim().slice(0,20);
+  if(!n){$('#pname').focus();return}
+  g.name=n;store.set('khNaam',n);myId=slug(n);renderBoard();start();
+});
+$('#again').addEventListener('click',start);
+$('#other').addEventListener('click',()=>{$('#endView').hidden=true;$('#startView').hidden=false;$('#pname').focus()});
+
+/* ---------- klassement ---------- */
+let board=store.get('khBoard',[]),mode='lokaal';
+let myId=store.get('khNaam','')?slug(store.get('khNaam','')):null;
+function renderBoard(){
+  const ol=$('#list');
+  if(!board.length){ol.innerHTML='<li><span class="r">–</span><span class="n">Nog geen scores. Wie zet de eerste?</span><span class="s"></span></li>'}
+  else ol.innerHTML=board.slice(0,10).map((b,i)=>`<li${slug(b.name)===myId?' class="me"':''}><span class="r">${i+1}</span><span class="n">${esc(b.name)}</span><span class="s">${esc(+b.score||0)}</span></li>`).join('');
+  $('#bnote').textContent=mode==='gedeeld'?'Gedeeld klassement voor iedereen met de link. Elke naam telt met zijn beste score.':'Scores op dit toestel. Speel je met een paar collega\'s op één Chromebook? Dan komen jullie hier allemaal samen.';
+}
+renderBoard();
+async function saveScore(name,score){
+  const id=slug(name);let old=-1,done=false;
+  if(online){
+    try{const r=await rpc('koffiehoek_score',{p_naam:name,p_score:score});old=+r.vorige;done=true;refresh()}catch(e){}
+  }
+  if(!done){
+    const lb=store.get('khBoard',[]);const f=lb.find(b=>slug(b.name)===id);old=f?f.score:-1;
+    if(f){if(score>f.score){f.score=score;f.name=name}}else lb.push({name,score});
+    lb.sort((a,b)=>b.score-a.score);store.set('khBoard',lb.slice(0,50));
+    if(mode!=='gedeeld'){board=lb;renderBoard()}
+  }
+  let t=old<0?'Je staat op het klassement!':score>old?'Nieuw persoonlijk record!':`Je record blijft ${old}. Nog eens?`;
+  if(!done&&mode==='gedeeld')t+=' (Bewaard op dit toestel.)';
+  $('#saveMsg').textContent=t;
+}
+$('#copy').addEventListener('click',async()=>{
+  const lb=board.find(b=>slug(b.name)===myId);const best=lb?lb.score:0;
+  const t=`Ik ving ${best} punten in het koffiebonenspel van de koffiehoek. Kan jij beter?`;
+  try{await navigator.clipboard.writeText(t);$('#shareMsg').textContent='Gekopieerd! Plak het in jullie groepsgesprek.'}
+  catch(e){$('#shareMsg').textContent=t}
+});
+
+/* ---------- pagina's ---------- */
+function route(){
+  const v=location.hash==='#spel'?'spel':'koffie';
+  document.querySelectorAll('.view').forEach(s=>{s.hidden=s.id!==v});
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  if(v!=='spel'&&g.run)stopGame();
+  window.scrollTo(0,0);
+  if(v==='spel')requestAnimationFrame(size);
+}
+window.addEventListener('hashchange',route);
+route();
+
+/* ---------- gedeelde data (Supabase) ---------- */
+async function refresh(){
+  try{
+    const d=await rpc('koffiehoek_lees');
+    online=true;mode='gedeeld';
+    shared=+d.kopjes||0;showCount();
+    board=(Array.isArray(d.scores)?d.scores:[]).map(x=>({name:String(x.naam||''),score:+x.score||0}));renderBoard();
+    cookies=Array.isArray(d.koekjes)?d.koekjes:[];renderCookies();
+  }catch(e){
+    if(!online){mode='lokaal';board=store.get('khBoard',[]);renderBoard()}
+  }
+}
+refresh();
+setInterval(()=>{if(!document.hidden&&!g.run)refresh()},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!g.run)refresh()});
+}
+</script>
+</body>
+</html>

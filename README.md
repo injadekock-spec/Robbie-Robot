@@ -7,6 +7,7 @@ Leerapps voor het basisonderwijs met Robbie Robot als gids. Elke app staat in ee
 | Robbie in Robotland | [`robotland/`](robotland/) | 2de kleuterklas – 6de leerjaar |
 | Robbie's Raketrace (maaltafels) | [`maaltafels/`](maaltafels/) | vanaf het 2de leerjaar |
 | Robbie's pixeltekenaar | [`pixeltekenaar/`](pixeltekenaar/) | 1ste en 2de leerjaar |
+| Robbie's kralenketting (K1: patronen, met ingesproken stem) | [`kralenketting/`](kralenketting/) | 2de en 3de kleuterklas |
 | Robbie's Schaakkasteel | [`schaken/`](schaken/) | sterke denkers vanaf 7 jaar |
 | Robbie's Denkdoos | [`denkdoos/`](denkdoos/) | sterke denkers, 1ste tot 3de leerjaar (3 niveaus) |
 | Operatie Denkwerk | [`agentschap/`](agentschap/) | 5de en 6de leerjaar (niveaus Agent en Elite) |

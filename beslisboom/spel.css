@@ -1,0 +1,51 @@
+/* B5 De beslisboombouwer · 2e graad, stoerdere stijl, geen mascotte */
+:root{
+  --kaart:#16233a;
+  --inkt:#e8eef7;
+  --accent:#ff8f2e;
+  --lucht1:#1d3b63;
+  --lucht2:#13243f;
+  --lucht3:#0a1526;
+}
+.paneel{color:var(--inkt)}
+.ballon{background:#1f3253;border-color:#3d5f91;color:var(--inkt)}
+.lees{background:#2b4472;color:#e8eef7}
+.nivtop .tag{background:var(--accent);color:#2a1500}
+.deel{border-bottom-color:#2a3d5e}
+.nivb .n{color:#cfe0f7;text-shadow:0 0 4px #0a1526,0 0 4px #0a1526}
+.opnieuw button{color:#7f93b4}
+.effen{background:#2b4472;color:#dbe7f7}
+/* de boom */
+.boom{display:flex;justify-content:center;background:#0f1d33;border:2px solid #2a3d5e;border-radius:20px;padding:16px 10px;overflow-x:auto}
+.tak{display:flex;flex-direction:column;align-items:center;gap:6px}
+.kinderen{display:flex;gap:18px;align-items:flex-start}
+.been{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:4px;border-top:3px solid #3d5f91}
+.been .tak-lab{font-size:15px;font-weight:bold;letter-spacing:1px;padding:2px 10px;border-radius:10px}
+.been.ja .tak-lab{background:#1b5e20;color:#c8e6c9}
+.been.nee .tak-lab{background:#7f1d1d;color:#ffcdd2}
+.vraag{min-width:190px;min-height:60px;border-radius:14px;border:3px solid var(--accent);background:#2a1a08;color:#ffd9b0;
+  font-family:inherit;font-size:17px;font-weight:bold;padding:8px 12px;cursor:pointer;text-align:center}
+.vraag.leeg{border-style:dashed;color:#b08047;background:#1a2438}
+.vraag.vast{border-color:#4e6b96;background:#1b2b47;color:#cfe0f7;cursor:default}
+.vraag.actief{box-shadow:0 0 0 4px #ffd54f}
+/* bakken */
+.bak2{min-width:150px;border-radius:14px;border:3px solid #3d5f91;background:#15243d;padding:8px}
+.bak2 .naam{font-size:15px;font-weight:bold;color:#9fc0ea;margin-bottom:4px;text-align:center}
+.bak2 .rij{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:52px}
+.bak2.goed{border-color:#43a047;background:#14301c}
+.bak2.mis{border-color:#e53935;background:#331518}
+.kri{width:46px;height:46px}
+.kri.kri-groot{width:60px;height:60px}
+/* vragenlade */
+.vlade{display:flex;gap:10px;flex-wrap:wrap;background:#15243d;border-radius:16px;padding:10px 12px;align-items:center}
+.vlade .lbl{width:100%;font-size:16px;font-weight:bold;color:#9fc0ea;margin-bottom:2px}
+.vkaart{border-radius:12px;border:3px solid #4e6b96;background:#1b2b47;color:#dbe7f7;font-family:inherit;
+  font-size:16px;font-weight:bold;padding:10px 14px;cursor:pointer;min-height:48px}
+.vkaart:hover{border-color:var(--accent)}
+.vkaart.weg{opacity:.3;pointer-events:none}
+/* het kristal dat door de boom reist */
+.reiziger{display:flex;align-items:center;gap:12px;background:#15243d;border:3px solid var(--accent);border-radius:16px;padding:8px 14px;font-size:17px;font-weight:bold;color:#ffd9b0}
+.jaNee{display:flex;gap:12px}
+.telwerk{font-size:16px;color:#9fc0ea;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+body{background:linear-gradient(rgba(8,18,34,.62),rgba(8,18,34,.62)),url("prenten/achtergrond.jpg") center/cover fixed no-repeat;background-color:#0a1526}

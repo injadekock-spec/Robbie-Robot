@@ -1,0 +1,45 @@
+/* A1 De patroonmachine · eigen opmaak bovenop het skelet */
+:root{
+  --kaart:#fffdf7;
+  --accent:#1565c0;
+  --lucht1:#6fb1e8;
+  --lucht2:#2f74b8;
+  --lucht3:#1a4a80;
+}
+.lijnvak{background:url("prenten/lucht.jpg") center 16%/cover no-repeat,linear-gradient(#bfe0f7,#8ec6ef);border-radius:20px;padding:6px 10px;margin:4px 0;position:relative;box-shadow:inset 0 0 0 3px rgba(255,255,255,.5)}
+.lijnvak.klein{padding-top:24px}
+.lijnvak svg{width:100%;display:block}
+.lijnvak.klein svg{max-height:120px}
+.inlabel{position:absolute;left:16px;top:5px;font-size:15px;font-weight:bold;color:#13456f}
+/* palet */
+.palet{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f6efe1;border-radius:16px;padding:10px 12px}
+.palet .pl{font-size:18px;color:#5b6b7c;font-weight:bold;margin-right:2px}
+.kb{width:58px;height:58px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #c9d3dd,0 4px 0 rgba(0,0,0,.2);cursor:pointer}
+.kb.gekozen{box-shadow:0 0 0 5px var(--accent),0 4px 0 rgba(0,0,0,.2);transform:scale(1.08)}
+.gom{width:58px;height:58px;border-radius:16px;border:3px solid #c9d3dd;background:#fff;font-size:26px;cursor:pointer}
+.gom.gekozen{box-shadow:0 0 0 5px var(--accent)}
+/* codekaart */
+.code{display:block;background:#f08a24;border-radius:16px;padding:10px 14px 12px;color:#fff;font-weight:bold;
+  font-size:21px;box-shadow:0 5px 0 #b8650f}
+.code-top{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}
+.code .num{display:inline-block;min-width:42px;text-align:center;background:#fff;color:#b8650f;border-radius:12px;padding:2px 6px}
+.nb{width:46px;height:46px;border-radius:50%;border:0;background:#fff3e3;color:#b8650f;font-size:24px;font-weight:bold;cursor:pointer;line-height:1;flex:none}
+.code-body{margin:8px 0 0 0;background:#fff6e8;border-radius:12px;min-height:70px;min-width:220px;display:flex;gap:8px;
+  padding:9px;align-items:center;border:3px dashed #f6c48a;flex-wrap:wrap}
+.code-body .leeg{color:#c58a46;font-size:16px;font-weight:normal;padding:0 6px}
+.blok{width:46px;height:52px;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%);position:relative}
+.blok.bewerk{cursor:pointer}
+.blok.bewerk:hover{filter:brightness(1.15)}
+.telling{font-size:16px;color:#8a7a5c;margin-top:8px}
+g.wappert{animation:wapper 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes wapper{50%{transform:rotate(4deg)}}
+g.beef{animation:beef .45s 2;transform-box:fill-box;transform-origin:50% 0}
+@keyframes beef{25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
+.vlaghit{cursor:pointer}
+
+/* ---------- prenten ---------- */
+body{background:linear-gradient(rgba(14,40,70,.5),rgba(14,40,70,.5)),url("prenten/achtergrond.jpg") center/cover fixed no-repeat;
+  background-color:#2f74b8}
+.machineprent{text-align:center}
+.machineprent img{width:100%;max-width:160px;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.inlabel{background:rgba(255,255,255,.85);border-radius:8px;padding:1px 8px;color:#13456f}

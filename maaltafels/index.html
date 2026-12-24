@@ -1714,7 +1714,7 @@ function petCard(p){
     :`Volgroeid! Nog <b>${PET_DONE-pet.food}</b> sommen, dan verhuist het naar je dierentuin en krijg je een nieuw ei.`;
   return `<div class="card petcard"><div class="lbl">🥚 Mijn diertje</div>
     <div class="row nowrap"><div class="pet ${today?'happy':'sleepy'}" style="font-size:${PET_SZ[st]}px">${petIcon(pet)}</div>
-     <div class="grow"><div style="font-size:19px;font-weight:600">${name} <span style="font-size:16px">${today?'😊':'💤'}</span></div>
+     <div class="grow"><div style="font-size:19px;font-weight:600">${name} <span style="font-size:16px">${today?'😊':'💤'}</span>${st>0?' <button class="btn small" data-a="petname" title="Naam veranderen" style="padding:2px 8px;font-size:15px">✏️</button>':''}</div>
       <div class="fuel"><div style="width:${prog*100}%;background:linear-gradient(90deg,#9be06b,#3ccf6e)"></div></div>
       <div class="muted" style="font-size:15px">${sub}</div></div></div>
     ${p.zoo.length?`<div class="zoo">Mijn dierentuin: ${p.zoo.map(z=>`<span title="${esc(z.name)}">${petSp(z.sp).s[4]}</span>`).join('')}</div>`:''}
@@ -1742,6 +1742,17 @@ function petPop(){
   const nm=$('#petname'); if(nm) nm.focus();
   const ok=()=>{ if(nm){const v=nm.value.trim().slice(0,14); pet.name=v||sp.n; save()} $('#ov').classList.remove('on'); if($('#s-menu').classList.contains('on')) renderMenu() };
   $('#petok').onclick=ok; if(nm) nm.onkeydown=e=>{if(e.key==='Enter')ok()};
+}
+function petRename(){
+  const p=P(); if(!p) return; const pet=ensurePet(p), sp=petSp(pet.sp); if(petStage(pet)===0) return;
+  $('#ov').innerHTML=`<div class="modal" style="text-align:center"><div class="petbig">${petIcon(pet)}</div>
+    <h2>Hoe heet je ${sp.n}?</h2>
+    <input id="petname" maxlength="14" value="${esc(pet.name||'')}" placeholder="${esc(sp.n)}" autocomplete="off">
+    <div class="row"><button class="btn grow" data-a="closeOv">Terug</button><button class="btn teal grow" id="petok">Bewaren</button></div></div>`;
+  $('#ov').classList.add('on');
+  const nm=$('#petname'); nm.focus(); nm.select();
+  const ok=()=>{pet.name=nm.value.trim().slice(0,14)||sp.n; save(); $('#ov').classList.remove('on'); renderMenu()};
+  $('#petok').onclick=ok; nm.onkeydown=e=>{if(e.key==='Enter')ok()};
 }
 function dayPetCards(p){
   const parts=[]; if(isOn('dagmix')) parts.push(dayCard(p)); if(petOn()) parts.push(petCard(p));
@@ -2224,6 +2235,7 @@ const A={
   optdier:el=>{const O=ovOptEdit||cloneOpt(ovOpt);O.dier=el.checked;ovOptEdit=O;ovOptMsg='';ovRender()},
   optundo:()=>{ovOptEdit=null;ovOptMsg='';ovRender()},
   optsave:()=>optSave(),
+  petname:()=>petRename(),
   duel:()=>startDuel(),
   gates:()=>startGates(),
   practice:()=>startGame('practice'),
